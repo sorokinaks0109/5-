@@ -511,6 +511,15 @@ button:focus-visible, [tabindex]:focus-visible { outline-color: var(--orange); }
 .mdone img { width: 110px; height: auto; }
 .mdone .final { font-size: 20px; font-weight: 800; }
 
+.mbig { display: grid; gap: 6px; justify-items: center; padding: 14px 10px; border-radius: 18px; background: #fff; box-shadow: 0 3px 0 var(--shadow); }
+.mbig .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
+.mbig .row i { font-style: normal; color: var(--muted); font-weight: 900; }
+.mbig .line { width: 92%; height: 3px; border-radius: 2px; background: var(--ink); }
+.mchip { min-width: 46px; padding: 6px 8px; border-radius: 12px; background: #f6efe4; font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; display: inline-flex; align-items: baseline; justify-content: center; gap: 3px; border: 3px solid transparent; }
+.mchip.on { border-color: var(--orange); background: #fff1dc; }
+.mchip s, .cx s { color: #b9ad9e; font-size: .7em; text-decoration-thickness: 2px; }
+.mchip.cut b, .cx b { color: var(--orange-d); }
+.cx { display: inline-flex; align-items: baseline; gap: 2px; }
 /* Разложение, НОД, НОК и объяснения кота */
 .xrule { padding: 10px 14px; border-radius: 14px; background: #fff; border-left: 5px solid var(--orange); font-size: 14px; color: var(--muted); font-weight: 700; }
 .xrule b { color: var(--ink); }
@@ -966,14 +975,14 @@ function verseHtml(lines, renderLine) {
 // Названия математических тренажёров (сами генераторы — ниже, в MATH).
 const MATH_META = { factor: { name: 'Разложение', sub: 'На простые множители' }, nod: { name: 'НОД', sub: 'Наибольший общий делитель' }, nok: { name: 'НОК', sub: 'Наименьшее общее кратное' },
   'common-denominator': { name: 'Общий знаменатель', sub: 'Приведи дроби к наименьшему' }, reduce: { name: 'Сократи дробь', sub: 'Через НОД' },
-  'to-decimal': { name: 'В десятичную', sub: 'Обыкновенная → десятичная' } };
+  'to-decimal': { name: 'В десятичную', sub: 'Обыкновенная → десятичная' }, multiply: { name: 'Умножь дроби', sub: 'Сократи, потом перемножь' } };
 const HISTORY_GAMES = [
   { id: 'match', name: 'Соедини', sub: 'Кто что сделал', icon: 'link', color: 'c-pink', make: makeMatch },
   { id: 'memory', name: 'Мемори', sub: 'Термин и его значение', icon: 'cards', color: 'c-violet', make: makeMemory },
   { id: 'timeline', name: 'Лента времени', sub: 'Событие и его год', icon: 'hourglass', color: 'c-orange', make: makeTimeline },
   { id: 'map', name: 'Карта Смуты', sub: 'Где это было', icon: 'pin', color: 'c-mint', make: makeMap },
   { id: 'truth', name: 'Правда или нет', sub: 'Найди ошибку в фразе', icon: 'eye', color: 'c-sky', make: makeTruth },
-  ...Object.entries(MATH_META).map(([id, m], k) => ({ id: 'm-' + id, name: m.name, sub: m.sub, icon: ['blocks', 'link', 'cards', 'gap', 'next', 'eye'][k], color: ['c-orange', 'c-sky', 'c-pink', 'c-mint', 'c-violet', 'c-yellow'][k], make: (L) => (['factor', 'nod', 'nok'].includes(id) ? makeFactorGame(L, id) : makeMath(L, id)) })),
+  ...Object.entries(MATH_META).map(([id, m], k) => ({ id: 'm-' + id, name: m.name, sub: m.sub, icon: ['blocks', 'link', 'cards', 'gap', 'next', 'eye', 'blocks'][k], color: ['c-orange', 'c-sky', 'c-pink', 'c-mint', 'c-violet', 'c-yellow', 'c-orange'][k], make: (L) => (['factor', 'nod', 'nok'].includes(id) ? makeFactorGame(L, id) : id === 'multiply' ? makeMulGame(L) : makeMath(L, id)) })),
   { id: 'quiz', name: 'Вопрос — ответ', sub: 'Выбери правильный ответ', icon: 'gap', color: 'c-violet', make: makeQuiz },
   { id: 'steps', name: 'Порядок действий', sub: 'Что сначала, что потом', icon: 'next', color: 'c-orange', make: makeSteps },
   { id: 'groups', name: 'Разложи по группам', sub: 'К какой группе относится', icon: 'blocks', color: 'c-mint', make: makeGroups },
@@ -1624,6 +1633,156 @@ function makeFactorGame(L, mode) {
   return g;
 }
 
+
+/* ===== Умножение дробей и смешанных чисел (п. 12): под одну черту → сократить → перемножить → целая часть ===== */
+const MUL_RULE = ['Смешанные числа запиши неправильными дробями', 'Запиши под одной чертой: числители сверху, знаменатели снизу', 'Сократи: число сверху и число снизу дели на общий делитель', 'Перемножь оставшиеся числа сверху и снизу', 'Если дробь неправильная — выдели целую часть'];
+function genMul(l) {
+  const irr = (dmin, dmax) => { for (;;) { const d = rnd(dmin, dmax), n = rnd(1, d - 1); if (gcd(n, d) === 1) return { w: 0, n, d }; } };
+  for (;;) {
+    let items;
+    if (l === 0) items = [irr(2, 12), irr(2, 12)];
+    else if (l === 1) items = [irr(3, 30), irr(3, 30), irr(3, 30)];
+    else { items = [irr(2, 9), irr(2, 9)]; items[0].w = rnd(1, 5); if (Math.random() < 0.7) items[1].w = rnd(1, 3); }
+    const tops = items.map((x) => x.w * x.d + x.n), bots = items.map((x) => x.d);
+    const P = prod(tops), Q = prod(bots), G = gcd(P, Q);
+    if (G < (l === 1 ? 6 : 3) || P / G > 200 || Q / G > 200 || Q / G === 1) continue;
+    if (l === 2 && P / G <= Q / G) continue; // ответ со смешанным числом — тренируем и целую часть
+    return items;
+  }
+}
+const mixedStr = (x) => (x.w ? `${x.w}${fr(x.n, x.d)}` : fr(x.n, x.d));
+function makeMulGame(L) {
+  const g = base(5);
+  g.title = 'Умножь дроби'; g.math = true; g.solved = 0; g.n = 0;
+  const setup = () => {
+    const items = genMul(mathLevel);
+    g.T = { items, conv: items.map((x) => !x.w), ci: items.findIndex((x) => x.w),
+      tops: items.map((x) => ({ v: x.w * x.d + x.n, h: [] })), bots: items.map((x) => ({ v: x.d, h: [] })), sel: { t: null, b: null }, stage: '' };
+    g.T.stage = g.T.ci >= 0 ? 'conv' : 'cancel';
+    Object.assign(g, { input: '', msg: null, err: false, clean: true, badSlot: false });
+  };
+  setup();
+  g.done = () => g.solved;
+  g.hint = () => '';
+  const T = () => g.T;
+  const P = () => prod(T().tops.map((x) => x.v)), Q = () => prod(T().bots.map((x) => x.v));
+  const slot = () => `<span class="mslot${g.input ? ' filled' : ''}${g.badSlot ? ' bad' : ''}">${g.input || '?'}</span>`;
+  const msg = () => (g.msg ? `<div class="mhint${g.err ? ' err' : ''}"><img src="${CAT(g.err ? 'oops' : 'think')}" alt=""><div>${g.msg}</div></div>` : '');
+  const pad = () => `<div class="mpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button class="b3 c-card" data-act="md" data-id="${d}">${d}</button>`).join('')}
+    <button class="b3 c-card help" data-act="mhelp">Подсказка</button><button class="b3 c-card" data-act="md" data-id="0">0</button><button class="b3 c-card" data-act="mdel" aria-label="Стереть">⌫</button>
+    <button class="b3 c-orange btn" data-act="mok" style="grid-column:1 / -1">Проверить</button></div>`;
+  const pair = () => { const t = T(); for (let i = 0; i < t.tops.length; i++) for (let j = 0; j < t.bots.length; j++) if (gcd(t.tops[i].v, t.bots[j].v) > 1) return [i, j]; return null; };
+  const stepNo = () => ({ conv: 0, cancel: 2, div: 2, mulN: 3, mulD: 3, whole: 4, rest: 4, done: 5 })[T().stage];
+  const rule = () => { const now = stepNo(), mixed = T().items.some((x) => x.w);
+    return `<div class="xrule"><b>Алгоритм из учебника (п. 12)</b><ol>${MUL_RULE.map((t, i) => (i === 0 && !mixed ? '' : `<li class="${i < now ? 'ok' : i === now ? 'now' : ''}">${t}</li>`)).join('')}</ol></div>`; };
+  const chip = (c, k, side) => {
+    const t = T(), on = t.sel[side] === k, can = t.stage === 'cancel';
+    const inner = c.h.length ? `<s>${c.h[c.h.length - 1]}</s><b>${c.v}</b>` : `${c.v}`;
+    return can ? `<button class="mchip ${side}${on ? ' on' : ''}${c.h.length ? ' cut' : ''}" data-act="msel" data-id="${side}${k}">${inner}</button>` : `<span class="mchip ${side}${on ? ' on' : ''}${c.h.length ? ' cut' : ''}">${inner}</span>`;
+  };
+  const big = () => { const t = T(); return `<div class="mbig"><div class="row">${t.tops.map((c, k) => (k ? '<i>·</i>' : '') + chip(c, k, 't')).join('')}</div><div class="line"></div><div class="row">${t.bots.map((c, k) => (k ? '<i>·</i>' : '') + chip(c, k, 'b')).join('')}</div></div>`; };
+  g.body = () => {
+    const t = T(), levels = `<div class="levels">${['Две дроби', 'Три дроби', 'Смешанные'].map((x, i) => `<button class="${i === mathLevel ? 'on' : ''}" data-act="mlvl" data-id="${i}">${x}</button>`).join('')}</div>`;
+    const task = `<div class="mtask"><div class="lbl">Пример ${g.n + 1} из ${g.total}</div><div class="q">${t.items.map(mixedStr).join(' · ')} = ?</div></div>`;
+    let work = '', ctrl = '';
+    if (t.stage === 'conv') {
+      const x = t.items[t.ci];
+      work = `<div class="xfrow" style="justify-content:center;gap:10px">${t.items.map((y, k) => (k ? '<span class="xdot">·</span>' : '') + (t.conv[k] ? fr(y.w * y.d + y.n, y.d) : k === t.ci ? `${mixedStr(y)} = ${fr(slot(), y.d)}` : mixedStr(y))).join('')}</div>`;
+      ctrl = `<div class="xnote">Переведи ${x.w}${fr(x.n, x.d)} в неправильную дробь: какой будет числитель?</div>` + pad();
+    } else {
+      work = big();
+      if (t.stage === 'cancel') ctrl = `<div class="xnote">Нажми на число сверху и число снизу, которые делятся на одно и то же число</div><button class="b3 c-orange btn" data-act="mnone">Больше не сокращается</button><button class="b3 c-card btn" data-act="mhelp">Подсказка</button>`;
+      else if (t.stage === 'div') { const a = t.tops[t.sel.t].v, b = t.bots[t.sel.b].v; ctrl = `<div class="xnote">На какое число разделим ${a} и ${b}?</div><div class="xfrow" style="justify-content:center">${a} и ${b} делим на ${slot()}</div><button class="b3 c-card btn" data-act="munsel">Выбрать другую пару</button>` + pad(); }
+      else if (t.stage === 'mulN') ctrl = `<div class="xfrow" style="justify-content:center">Сверху: ${t.tops.map((c) => c.v).join(' · ')} = ${slot()}</div>` + pad();
+      else if (t.stage === 'mulD') ctrl = `<div class="xfrow" style="justify-content:center">${fr(P(), slot())} &nbsp;снизу: ${t.bots.map((c) => c.v).join(' · ')}</div>` + pad();
+      else if (t.stage === 'whole') ctrl = `<div class="xfrow" style="justify-content:center">${fr(P(), Q())} = ${slot()}${fr('?', Q())}</div><div class="xnote">Сколько целых? ${P()} : ${Q()}</div>` + pad();
+      else if (t.stage === 'rest') ctrl = `<div class="xfrow" style="justify-content:center">${fr(P(), Q())} = ${Math.floor(P() / Q())}${fr(slot(), Q())}</div><div class="xnote">Остаток: ${P()} − ${Q()} · ${Math.floor(P() / Q())}</div>` + pad();
+      else {
+        const p = P(), q = Q(), res = q === 1 ? `${p}` : p > q ? (p % q ? `${Math.floor(p / q)}${fr(p % q, q)}` : `${p / q}`) : fr(p, q);
+        ctrl = `<div class="xresult">${t.items.map(mixedStr).join(' · ')} = ${res}</div><button class="b3 c-orange btn" style="width:100%" data-act="mnext">${g.n + 1 < g.total ? 'Следующий пример' : 'Готово'}</button>`;
+      }
+    }
+    return levels + rule() + task + work + msg() + ctrl;
+  };
+  const miss = () => { const k = 'x' + g.n; if (g.missed.has(k)) return; const t = T();
+    const G = gcd(prod(t.items.map((x) => x.w * x.d + x.n)), prod(t.items.map((x) => x.d))), a = prod(t.items.map((x) => x.w * x.d + x.n)) / G, b = prod(t.items.map((x) => x.d)) / G;
+    g.missed.set(k, { q: t.items.map((x) => (x.w ? `${x.w} ${x.n}/${x.d}` : `${x.n}/${x.d}`)).join(' · '), right: b === 1 ? `${a}` : a > b ? `${Math.floor(a / b)} ${a % b}/${b}` : `${a}/${b}` }); };
+  const mistake = (m) => { g.msg = m; g.err = true; g.clean = false; g.wrong++; g.combo = 0; miss(); sfx('bad'); buzz(); draw(); };
+  const good = (pts = 5) => { g.score += g.clean ? pts : Math.round(pts / 2); g.bumped = true; g.msg = null; g.err = false; sfx('ok'); };
+  const afterCancel = () => { const t = T(); t.sel = { t: null, b: null }; t.stage = 'cancel'; };
+  const toResult = () => { const t = T(), p = P(), q = Q(); t.stage = q === 1 || p < q ? 'done' : 'whole'; };
+  const numberOk = (answer, onOk, hintText) => {
+    if (g.input === '') return;
+    if (+g.input === answer) { g.input = ''; good(); onOk(); return draw(); }
+    g.badSlot = true; g.msg = hintText; g.err = true; g.clean = false; g.wrong++; miss(); sfx('bad'); buzz(); draw();
+    const g0 = g; setTimeout(() => { if (S.game !== g0) return; g.badSlot = false; g.input = ''; draw(); }, 450);
+  };
+  function help() {
+    const t = T(); g.err = false;
+    if (t.stage === 'conv') { const x = t.items[t.ci]; g.msg = `Целую часть умножь на знаменатель и прибавь числитель: ${x.w} · ${x.d} + ${x.n}`; }
+    else if (t.stage === 'cancel') { const pr = pair(); g.msg = pr ? `Посмотри на ${t.tops[pr[0]].v} сверху и ${t.bots[pr[1]].v} снизу — оба делятся на ${gcd(t.tops[pr[0]].v, t.bots[pr[1]].v)}` : 'Похоже, сокращать больше нечего — жми «Больше не сокращается»'; }
+    else if (t.stage === 'div') g.msg = `Оба числа делятся на ${gcd(t.tops[t.sel.t].v, t.bots[t.sel.b].v)}`;
+    else if (t.stage === 'mulN') g.msg = `Перемножь: ${t.tops.map((c) => c.v).join(' · ')}`;
+    else if (t.stage === 'mulD') g.msg = `Перемножь: ${t.bots.map((c) => c.v).join(' · ')}`;
+    else if (t.stage === 'whole') g.msg = `Сколько раз ${Q()} помещается в ${P()}? ${Q()} · ${Math.floor(P() / Q())} = ${Q() * Math.floor(P() / Q())}`;
+    else if (t.stage === 'rest') g.msg = `${P()} − ${Q() * Math.floor(P() / Q())} = ?`;
+    draw();
+  }
+  g.key = (k) => {
+    if (/^[0-9]$/.test(k)) { if (g.input.length < 5) g.input += k; return draw(); }
+    if (k === 'Backspace') { g.input = g.input.slice(0, -1); return draw(); }
+    if (k === 'Enter') return g.on('mok');
+  };
+  g.on = (a, id) => {
+    const t = T();
+    if (a === 'md') return g.key(id);
+    if (a === 'mdel') return g.key('Backspace');
+    if (a === 'mhelp') return help();
+    if (a === 'mlvl') { mathLevel = +id; store.set('mlevel', mathLevel); setup(); return draw(); }
+    if (a === 'mnext' && t.stage === 'done') {
+      g.solved++; g.n++; if (g.clean) { g.right++; g.combo++; }
+      if (g.n >= g.total) { draw(); return maybeFinish(); }
+      setup(); window.scrollTo(0, 0); return draw();
+    }
+    if (a === 'mok' && t.stage === 'conv') {
+      const x = t.items[t.ci];
+      return numberOk(x.w * x.d + x.n, () => { t.conv[t.ci] = true; const nx = t.items.findIndex((y, k) => !t.conv[k]); if (nx >= 0) t.ci = nx; else t.stage = 'cancel'; }, `Не так. ${x.w} · ${x.d} + ${x.n} = ?`);
+    }
+    if (a === 'msel' && t.stage === 'cancel') {
+      const side = id[0], k = +id.slice(1); t.sel[side] = t.sel[side] === k ? null : k; g.msg = null; sfx('tap');
+      if (t.sel.t != null && t.sel.b != null) {
+        const x = t.tops[t.sel.t].v, y = t.bots[t.sel.b].v;
+        if (gcd(x, y) === 1) { t.sel = { t: null, b: null }; return mistake(`У ${x} и ${y} нет общего делителя, кроме 1. Выбери другую пару`); }
+        t.stage = 'div';
+      }
+      return draw();
+    }
+    if (a === 'munsel' && t.stage === 'div') { afterCancel(); g.input = ''; return draw(); }
+    if (a === 'mok' && t.stage === 'div') {
+      if (g.input === '') return;
+      const d = +g.input, A = t.tops[t.sel.t], B = t.bots[t.sel.b];
+      if (d < 2) { g.input = ''; return mistake('На 1 делить бесполезно — числа не изменятся. Найди число побольше'); }
+      if (A.v % d || B.v % d) { g.input = ''; return mistake(`${A.v % d ? A.v : B.v} не делится на ${d}. Попробуй другое число`); }
+      A.h.push(A.v); B.h.push(B.v); A.v /= d; B.v /= d; g.input = ''; good();
+      if (gcd(A.v, B.v) > 1) g.msg = `${A.v} и ${B.v} ещё можно сократить`;
+      afterCancel(); return draw();
+    }
+    if (a === 'mnone' && t.stage === 'cancel') {
+      const pr = pair();
+      if (pr) return mistake('Ещё можно сократить — поищи пару. Не нашёл — нажми «Подсказка»');
+      good(); t.stage = 'mulN'; return draw();
+    }
+    if (a === 'mok' && t.stage === 'mulN') return numberOk(P(), () => { t.stage = 'mulD'; }, `Перемножь ещё раз: ${t.tops.map((c) => c.v).join(' · ')}`);
+    if (a === 'mok' && t.stage === 'mulD') return numberOk(Q(), toResult, `Перемножь ещё раз: ${t.bots.map((c) => c.v).join(' · ')}`);
+    if (a === 'mok' && t.stage === 'whole') return numberOk(Math.floor(P() / Q()), () => { t.stage = P() % Q() ? 'rest' : 'done'; }, `Сколько раз ${Q()} помещается в ${P()}?`);
+    if (a === 'mok' && t.stage === 'rest') return numberOk(P() % Q(), () => { t.stage = 'done'; }, `${P()} − ${Q()} · ${Math.floor(P() / Q())} = ?`);
+  };
+  g.stat = () => `Без ошибок: ${g.total - g.missed.size} из ${g.total}`;
+  g.review = () => [...g.missed.values()];
+  g.reviewTitle = 'Где были ошибки';
+  return g;
+}
+
 /* ===== Котик объясняет: перед первым заходом в каждый тренажёр, на примерах ===== */
 const BAR = (rows) => `<div class="xbar flat">${rows.map(([l, r]) => `<span class="l">${l}</span><span class="r">${r}</span>`).join('')}</div>`;
 const MATH_EXPLAIN = {
@@ -1670,6 +1829,18 @@ Object.assign(MATH_EXPLAIN, {
     { cat: 'think', say: 'Десятичная дробь — это дробь со знаменателем 10, 100, 1000… Значит, знаменатель 4 надо дополнить до такого числа. 10 на 4 не делится, а 100 — делится.', board: '<div class="ln">10 : 4 — <span class="x">не делится</span></div><div class="ln">100 : 4 = <span class="u">25</span></div>' },
     { cat: 'point', say: '25 — дополнительный множитель. Умножаем на него и числитель, и знаменатель.', board: `<div class="ln">${fr('3 · 25', '4 · 25')} = ${fr(75, 100)}</div>` },
     { cat: 'happy', say: 'В 100 два нуля — значит, после запятой две цифры. 3/4 часа = 0,75 часа, то есть 45 минут.', board: `<div class="ln">${fr(75, 100)} = <span class="g">0,75</span></div>` },
+  ],
+});
+const CX = (a, b) => `<span class="cx"><s>${a}</s><b>${b}</b></span>`;
+Object.assign(MATH_EXPLAIN, {
+  multiply: [
+    { cat: 'point', say: 'Участок — 3/4 гектара. Под огород отвели 2/3 участка, а из огорода половину — под картошку. Какая площадь под картошкой? «Часть от части» — это <b>умножение</b>.', board: `<div class="ln">${fr(3, 4)} · ${fr(2, 3)} · ${fr(1, 2)} = ?</div>` },
+    { cat: 'think', say: 'Правило из учебника: <b>числитель умножаем на числитель, знаменатель — на знаменатель</b>. Пишем всё под одну черту. Но умножать пока не спешим!', board: `<div class="ln">${fr('3 · 2 · 1', '4 · 3 · 2')}</div>` },
+    { cat: 'point', say: 'Сначала <b>сокращаем</b>: ищем число сверху и число снизу, которые делятся на одно и то же. 3 сверху и 3 снизу — делим на 3. 2 сверху и 2 снизу — делим на 2.', board: `<div class="ln">${fr(`${CX(3, 1)} · ${CX(2, 1)} · 1`, `4 · ${CX(3, 1)} · ${CX(2, 1)}`)}</div>` },
+    { cat: 'happy', say: 'Теперь перемножаем то, что осталось: сверху 1, снизу 4. Под картошкой 1/4 гектара. Сокращать до умножения выгодно: числа маленькие, и не надо сокращать большую дробь в конце.', board: `<div class="ln g">${fr(3, 4)} · ${fr(2, 3)} · ${fr(1, 2)} = ${fr(1, 4)}</div>` },
+    { cat: 'point', say: '<b>Смешанные числа</b> сначала переводим в неправильные дроби: целую часть умножаем на знаменатель и прибавляем числитель. Пример из учебника: турист идёт 1 7/8 часа со скоростью 5 1/5 км/ч.', board: `<div class="ln">5${fr(1, 5)} = ${fr('5 · 5 + 1', 5)} = ${fr(26, 5)}</div><div class="ln">1${fr(7, 8)} = ${fr('1 · 8 + 7', 8)} = ${fr(15, 8)}</div>` },
+    { cat: 'point', say: 'Дальше — как обычно: под одну черту и сокращаем. 15 и 5 делим на 5, 26 и 8 делим на 2.', board: `<div class="ln">${fr(`${CX(26, 13)} · ${CX(15, 3)}`, `${CX(5, 1)} · ${CX(8, 4)}`)} = ${fr(39, 4)}</div>` },
+    { cat: 'happy', say: 'Дробь неправильная — выделяем целую часть: 39 : 4 = 9, остаток 3. Турист пройдёт 9 3/4 км. И запомни: умножить на 0 — будет 0, на 1 — число не изменится.', board: `<div class="ln g">${fr(39, 4)} = 9${fr(3, 4)}</div>` },
   ],
 });
 const lineOf = (L) => { const l = (typeof selLines === 'function' && selLines()[0]) || LINES[0]; return l ? l.t : ''; };
@@ -2195,7 +2366,10 @@ const SUBJECTS = {
 /* Уроки с фото хранятся на этом устройстве. Примеры (Смута, «Перчатка») — встроенные. */
 const stripNum = (t) => String(t || '').replace(/^\s*(?:[0-9]{1,2}|[а-яa-z])\s*[).:]\s*|^\s*[•\-–—]\s*/i, '').trim();
 let myLessons = (store.get('lessons') || []).map((L) => (L.steps ? { ...L, steps: L.steps.map((st) => ({ ...st, items: (st.items || []).map(stripNum) })) } : L));
-const allLessons = () => [HISTORY, PERCHATKA, ...myLessons];
+const MATH6 = { id: 'math6', kind: 'history', color: 'c-orange', subjectKey: 'math', subject: 'Математика · 6 класс', title: 'Дроби: тренажёры по учебнику', years: 'Виленкин, 6 класс, п. 6–12',
+  persons: [], terms: [], events: [], facts: [], words: [], steps: [], groups: [], quiz: [], questions: [], map: null,
+  mathTopics: ['factor', 'nod', 'nok', 'reduce', 'common-denominator', 'to-decimal', 'multiply'] };
+const allLessons = () => [HISTORY, PERCHATKA, MATH6, ...myLessons];
 const lessonById = (id) => allLessons().find((x) => x.id === id);
 HISTORY.subjectKey = 'history'; PERCHATKA.subjectKey = 'literature';
 function subjectKeyOf(name, kind) {
