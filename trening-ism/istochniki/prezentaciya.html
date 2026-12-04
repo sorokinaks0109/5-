@@ -62,9 +62,8 @@ p{font-size:32px;line-height:1.4;margin:0}
 .ftile span{font-size:40px}
 .xl .card{font-size:37px}.sm .card{font-size:25px;padding:20px 26px}.sm .lead{font-size:34px}.tight .card{padding:16px 28px;font-size:28px}.tight{gap:12px!important}.xl p{font-size:38px}.xl .lead{font-size:46px}.xl .card h3{font-size:28px}
 .note{position:absolute;bottom:22px;left:56px;font-size:16px;color:var(--muted)}
-.picbox{border-radius:14px;overflow:hidden;display:flex;min-height:200px;background:#fff;box-shadow:0 2px 10px rgba(0,30,90,.08)}
-.picbox img{width:100%;height:100%;object-fit:cover;display:block}
-.picbox[data-img="auditor"] img{object-position:50% 12%}.picbox[data-img="kran"] img{object-position:60% 50%}.picbox[data-img="zimnik"] img{object-position:50% 40%}
+.picbox{display:flex;align-items:center;justify-content:center;min-height:0}
+.picbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:14px;box-shadow:0 2px 12px rgba(0,30,90,.12)}
 </style>
 </head>
 <body>
@@ -158,13 +157,13 @@ p{font-size:32px;line-height:1.4;margin:0}
   <div class="hd teal"><h2>Как это в ГПН-Снабжении</h2><span class="tag">наша область применения</span></div>
   <div class="body" style="flex-direction:row;gap:28px;align-items:stretch;padding-top:30px">
     <div class="col" style="gap:12px;justify-content:center">
-      <div class="card f" style="font-size:28px;padding:16px 26px">🏬 Услуги складской логистики и управление транспортной логистикой</div>
-      <div class="card f" style="font-size:28px;padding:16px 26px">🧾 Управление закупками</div>
-      <div class="card f" style="font-size:28px;padding:16px 26px">🛩️ Перевозки грузов авиационным, речным и морским транспортом</div>
-      <div class="card f" style="font-size:28px;padding:16px 26px">🔍 Инспекционные услуги и технические аудиты</div>
-      <div class="card f" style="font-size:28px;padding:16px 26px">📐 Инженерные изыскания в строительстве</div>
+      <div class="card f" style="font-size:25px;padding:14px 22px">🏬 Услуги складской логистики и управление транспортной логистикой</div>
+      <div class="card f" style="font-size:25px;padding:14px 22px">🧾 Управление закупками</div>
+      <div class="card f" style="font-size:25px;padding:14px 22px">🛩️ Перевозки грузов авиационным, речным и морским транспортом</div>
+      <div class="card f" style="font-size:25px;padding:14px 22px">🔍 Инспекционные услуги и технические аудиты</div>
+      <div class="card f" style="font-size:25px;padding:14px 22px">📐 Инженерные изыскания в строительстве</div>
     </div>
-    <div class="picbox a" data-img="oblast" style="flex:0 0 640px;min-height:0;contain:size"></div>
+    <div class="picbox a" data-img="oblast" style="flex:0 0 800px;min-height:0"></div>
   </div>
 </section>
 
@@ -518,7 +517,7 @@ p{font-size:32px;line-height:1.4;margin:0}
   <div class="body sm" style="gap:20px">
     <div style="display:grid;grid-template-columns:1fr 260px 1fr;gap:18px;align-items:center">
       <div class="card f" style="border-left:10px solid var(--purple);font-size:24px"><h3 style="color:var(--purple)">Риск-факторы: почему</h3>• нарушили условия хранения<br>• взяли неподходящее подъёмное сооружение<br>• взяли неподходящие стропы и захваты<br>• слабую упаковку не заметили на входном контроле</div>
-      <div class="pop f" style="background:var(--orange);color:#fff;border-radius:50%;width:240px;height:240px;display:grid;place-items:center;text-align:center;font-size:30px;font-weight:800;line-height:1.2">ПОВРЕЖДЕНИЕ<br>МТР</div>
+      <div class="pop f" style="background:var(--orange);color:#fff;border-radius:50%;width:240px;height:240px;display:grid;place-items:center;text-align:center;font-size:24px;font-weight:800;line-height:1.25">ПОВРЕЖ-<br>ДЕНИЕ<br>МТР</div>
       <div class="card f" style="border-left:10px solid var(--red);font-size:24px"><h3 style="color:var(--red)">Последствия: к чему приведёт</h3>• возмещаем стоимость МТР<br>• платим за ремонт и восстановление<br>• штрафы<br>• срываем сроки поставки заказчику</div>
     </div>
     <div class="card fact f" style="font-size:25px"><h3>Тяжесть важнее вероятности</h3>Самолёт опоздал: тяжесть 1, вероятность 5, итого 5 баллов. Авиакатастрофа: тяжесть 5, вероятность 1, тоже 5 баллов. Баллы равны, а значимость разная. Поэтому риски раскладывают по матрице и в первую очередь смотрят на тяжесть.</div>
@@ -614,27 +613,18 @@ p{font-size:32px;line-height:1.4;margin:0}
 </section>
 
 <!-- 39 -->
-<section class="slide" data-title="Внутренний аудит">
+<section class="slide" data-title="Внутренний аудит" data-step="700">
   <div class="hd"><h2>Внутренний аудит</h2></div>
-  <div class="body">
-    <div class="row">
-      <div class="col">
-        <div class="card term a" style="font-size:27px"><h3>Аудит</h3>Систематическая, независимая и документированная проверка: делаем ли мы то, что сами себе пообещали</div>
-        <div class="card how f" style="font-size:25px"><h3>Главное про аудитора</h3>Его задача <b>не накопать несоответствий</b>, а найти доказательства, что мы работаем так, как договорились.</div>
-        <div class="picbox f" data-img="auditor" style="flex:1;min-height:0;contain:size"></div>
+  <div class="body" style="gap:22px;padding-top:26px">
+    <div class="row" style="align-items:stretch">
+      <div class="col" style="gap:14px">
+        <div class="card term a" style="font-size:26px"><h3>Аудит</h3>Систематическая, независимая и документированная проверка: делаем ли мы то, что сами себе пообещали</div>
+        <div class="card how a" style="--d:.2s;font-size:25px"><h3>Главное про аудитора</h3>Его задача <b>не накопать несоответствий</b>, а найти доказательства, что мы работаем так, как договорились.</div>
       </div>
-      <svg viewBox="0 0 560 560" style="width:620px;flex:none">
-        <g font-family="Segoe UI,Arial" font-size="19" text-anchor="middle" font-weight="600" fill="#fff">
-          <g class="f"><circle cx="280" cy="70" r="76" fill="#7957B2"/><text x="280" y="66">Программа</text><text x="280" y="90">на год</text></g>
-          <g class="f"><circle cx="462" cy="175" r="76" fill="#0097D8"/><text x="462" y="171">План</text><text x="462" y="195">аудита</text></g>
-          <g class="f"><circle cx="462" cy="385" r="76" fill="#48A044"/><text x="462" y="381">Проведение</text><text x="462" y="405">аудита</text></g>
-          <g class="f"><circle cx="280" cy="490" r="76" fill="#E6B800"/><text x="280" y="486">Отчёт</text></g>
-          <g class="f"><circle cx="98" cy="385" r="76" fill="#E65907"/><text x="98" y="381">Мероприятия</text></g>
-          <g class="f"><circle cx="98" cy="175" r="76" fill="#00A7A3"/><text x="98" y="171">Выполнение</text></g>
-        </g>
-        <text x="280" y="290" text-anchor="middle" font-family="Segoe UI,Arial" font-size="26" font-weight="800" fill="#003196">ЦИКЛ АУДИТА</text>
-      </svg>
+      <div class="picbox a" data-img="auditor" style="--d:.3s;flex:0 0 470px;height:352px"></div>
     </div>
+    <div style="font-size:24px;font-weight:800;color:#003196;text-transform:uppercase;letter-spacing:.5px" class="f">Цикл аудита</div>
+    <div style="display:flex;align-items:center;gap:8px"><div class="f" style="flex:1;background:#7957B2;color:#fff;border-radius:40px;padding:14px 10px;text-align:center;font-size:21px;font-weight:700;line-height:1.2">Программа на год</div><div class="f" style="font-size:34px;color:#003196;font-weight:800">→</div><div class="f" style="flex:1;background:#0097D8;color:#fff;border-radius:40px;padding:14px 10px;text-align:center;font-size:21px;font-weight:700;line-height:1.2">План аудита</div><div class="f" style="font-size:34px;color:#003196;font-weight:800">→</div><div class="f" style="flex:1;background:#48A044;color:#fff;border-radius:40px;padding:14px 10px;text-align:center;font-size:21px;font-weight:700;line-height:1.2">Проведение аудита</div><div class="f" style="font-size:34px;color:#003196;font-weight:800">→</div><div class="f" style="flex:1;background:#E6B800;color:#fff;border-radius:40px;padding:14px 10px;text-align:center;font-size:21px;font-weight:700;line-height:1.2">Отчёт</div><div class="f" style="font-size:34px;color:#003196;font-weight:800">→</div><div class="f" style="flex:1;background:#E65907;color:#fff;border-radius:40px;padding:14px 10px;text-align:center;font-size:21px;font-weight:700;line-height:1.2">Мероприятия</div><div class="f" style="font-size:34px;color:#003196;font-weight:800">→</div><div class="f" style="flex:1;background:#00A7A3;color:#fff;border-radius:40px;padding:14px 10px;text-align:center;font-size:21px;font-weight:700;line-height:1.2">Выполнение</div><div class="f" style="font-size:34px;color:#003196;font-weight:800">↻</div></div>
   </div>
 </section>
 
