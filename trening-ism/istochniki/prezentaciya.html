@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренинг ИСМ</title>
+<style>
+:root{--blue:#003196;--sky:#0097D8;--green:#48A044;--orange:#E65907;--purple:#7957B2;--teal:#00A7A3;--yellow:#F2C500;--red:#CD242C;--ink:#1B1B1B;--muted:#5d6470;--bg:#F4F6FA}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f1a33;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--bg);overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column}
+.slide.active{display:flex}
+.hd{display:flex;align-items:center;gap:18px;padding:22px 48px;color:#fff;background:var(--blue);min-height:96px}
+.hd h2{margin:0;font-size:44px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.hd .tag{margin-left:auto;font-size:18px;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:20px}
+.hd.green{background:var(--green)}.hd.purple{background:var(--purple)}.hd.teal{background:var(--teal)}.hd.orange{background:var(--orange)}
+.body{flex:1;padding:36px 56px 64px;display:flex;flex-direction:column;justify-content:center;gap:26px;position:relative}
+.row{display:flex;gap:28px;align-items:stretch}
+.col{flex:1;display:flex;flex-direction:column;gap:16px}
+.lead{font-size:42px;line-height:1.3;margin:0}
+.big{font-size:54px;font-weight:700;line-height:1.2;margin:0}
+.muted{color:var(--muted)}
+p{font-size:32px;line-height:1.4;margin:0}
+.card{background:#fff;border-radius:18px;padding:28px 32px;box-shadow:0 2px 10px rgba(0,30,90,.08);font-size:30px;line-height:1.4}
+.card h3{margin:0 0 12px;font-size:25px;text-transform:uppercase;letter-spacing:.5px;color:var(--orange)}
+.card.term{border-top:8px solid var(--orange)}
+.card.how{border-top:8px solid var(--teal)}.card.how h3{color:var(--teal)}
+.card.fact{border-left:10px solid var(--yellow);background:#FFFBE6}.card.fact h3{color:#8a6d00}
+.chip{display:inline-block;padding:10px 22px;border-radius:30px;font-size:28px;color:#fff;margin:6px}
+/* появление */
+.f{opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
+.f.on{opacity:1;transform:none}
+.slide.active .a{animation:up .6s both;animation-delay:var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pop.on,.slide.active .pop.a{animation:pop .5s both;animation-delay:var(--d,0s)}
+/* нижняя панель */
+#bar{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(10,20,45,.85);color:#fff;font-size:15px;z-index:10;opacity:.25;transition:opacity .3s}
+#bar:hover{opacity:1}
+#bar button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:4px 12px;font-size:15px;cursor:pointer}
+#bar .prog{flex:1;height:6px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
+#bar .prog i{display:block;height:100%;background:var(--green);transition:width .3s}
+#menu{position:fixed;inset:0;background:rgba(10,20,45,.92);z-index:20;display:none;overflow:auto;padding:40px}
+#menu.open{display:block}
+#menu ol{columns:3;color:#fff;font-size:17px;max-width:1300px;margin:0 auto}
+#menu li{margin:6px 0;cursor:pointer}#menu li:hover{color:var(--yellow)}
+#menu li.ex{color:#8fd88a}
+.frame{flex:1;border:0;width:100%;background:#F4F6FA}
+.slide[data-ex]{padding-bottom:44px;background:#F4F6FA}
+.exhd{display:flex;align-items:center;gap:16px;padding:16px 40px;background:var(--green);color:#fff}
+.exhd h2{margin:0;font-size:32px;text-transform:uppercase}
+.exhd .tag{margin-left:auto;font-size:17px;background:rgba(255,255,255,.2);padding:5px 14px;border-radius:20px}
+.chat{display:flex;align-items:center;gap:26px;background:#fff;border-radius:20px;padding:30px 36px;font-size:36px;box-shadow:0 2px 10px rgba(0,30,90,.08)}
+.chat .ic{font-size:64px}
+.num{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800;font-size:26px;flex:none}
+.fpanel{border:4px solid;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.fph{font-size:34px;font-weight:800}.fph small{display:block;font-size:22px;font-weight:400;color:#555}
+.fgrid{display:grid;gap:14px;flex:1;align-content:center}
+.ftile{background:#fff;border:3px solid;border-radius:14px;padding:16px 10px;text-align:center;font-size:23px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.2}
+.ftile span{font-size:40px}
+.xl .card{font-size:37px}.sm .card{font-size:25px;padding:20px 26px}.sm .lead{font-size:34px}.tight .card{padding:16px 28px;font-size:28px}.tight{gap:12px!important}.xl p{font-size:38px}.xl .lead{font-size:46px}.xl .card h3{font-size:28px}
+.note{position:absolute;bottom:22px;left:56px;font-size:16px;color:var(--muted)}
+.picbox{border-radius:14px;overflow:hidden;display:flex;min-height:200px;background:#fff;box-shadow:0 2px 10px rgba(0,30,90,.08)}
+.picbox img{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide" data-title="Титул" style="background:linear-gradient(135deg,#003196,#0097D8);color:#fff">
+  <div class="body" style="justify-content:center;padding:80px 100px">
+    <div class="a" style="font-size:28px;opacity:.85">Онлайн-тренинг · ООО «Газпромнефть-Снабжение»</div>
+    <h1 class="a" style="--d:.2s;font-size:96px;margin:10px 0 0;line-height:1.05">ЗАДАЧА:<br>ВНЕДРИТЬ СИСТЕМУ<br>МЕНЕДЖМЕНТА</h1>
+    <div class="a" style="--d:.5s;font-size:30px;margin-top:24px">…и немного про интегрированную систему менеджмента ГПН-Снабжения</div>
+    <div style="display:flex;gap:18px;margin-top:50px;font-size:64px">
+      <span class="pop a" style="--d:.8s">⚙️</span><span class="pop a" style="--d:.95s">🎯</span><span class="pop a" style="--d:1.1s">📊</span><span class="pop a" style="--d:1.25s">📑</span><span class="pop a" style="--d:1.4s">🛡️</span><span class="pop a" style="--d:1.55s">🔍</span><span class="pop a" style="--d:1.7s">🚀</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Правила онлайн-встречи">
+  <div class="hd"><h2>5 правил нашей онлайн-встречи</h2></div>
+  <div class="body tight" style="justify-content:center">
+    <div class="card f" style="display:flex;gap:24px;align-items:center"><span style="font-size:54px">🎙️</span><div><b>Микрофон выключен,</b> включаем, когда хотим сказать</div></div>
+    <div class="card f" style="display:flex;gap:24px;align-items:center"><span style="font-size:54px">💬</span><div><b>Отвечаем как удобно:</b> голосом или в чат</div></div>
+    <div class="card f" style="display:flex;gap:24px;align-items:center"><span style="font-size:54px">📷</span><div><b>Камера по желанию,</b> но с лицами веселее</div></div>
+    <div class="card f" style="display:flex;gap:24px;align-items:center"><span style="font-size:54px">❓</span><div><b>Глупых вопросов не бывает.</b> Бывают незаданные</div></div>
+    <div class="card f" style="display:flex;gap:24px;align-items:center"><span style="font-size:54px">🤝</span><div><b>Позитив и уважение.</b> У каждого свой опыт, и он ценен</div></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Маршрут тренинга">
+  <div class="hd purple"><h2>Наш маршрут на сегодня</h2><span class="tag">7 этапов стройки + проверка</span></div>
+  <div class="body" style="justify-content:center">
+    <svg viewBox="0 0 1480 520" style="width:100%">
+      <path d="M40,420 C250,420 250,120 470,140 S700,420 900,380 S1150,100 1440,120" fill="none" stroke="#C9D3E6" stroke-width="16" stroke-linecap="round"/>
+      <path d="M40,420 C250,420 250,120 470,140 S700,420 900,380 S1150,100 1440,120" fill="none" stroke="#48A044" stroke-width="16" stroke-linecap="round" stroke-dasharray="1900" stroke-dashoffset="1900" style="animation:draw 3.5s .3s ease forwards"/>
+      <g font-size="22" font-family="Segoe UI,Arial" text-anchor="middle">
+        <g class="pop a" style="--d:.4s"><circle cx="40" cy="420" r="30" fill="#003196"/><text x="40" y="428" fill="#fff" font-weight="700">1</text><text x="70" y="490">Область</text></g>
+        <g class="pop a" style="--d:.8s"><circle cx="270" cy="250" r="30" fill="#003196"/><text x="270" y="258" fill="#fff" font-weight="700">2</text><text x="160" y="250">Процессы</text></g>
+        <g class="pop a" style="--d:1.2s"><circle cx="470" cy="140" r="30" fill="#003196"/><text x="470" y="148" fill="#fff" font-weight="700">3</text><text x="470" y="90">Среда и стороны</text></g>
+        <g class="pop a" style="--d:1.6s"><circle cx="700" cy="330" r="30" fill="#003196"/><text x="700" y="338" fill="#fff" font-weight="700">4</text><text x="700" y="400">Документы и цели</text></g>
+        <g class="pop a" style="--d:2s"><circle cx="900" cy="380" r="30" fill="#7957B2"/><text x="900" y="388" fill="#fff">🏁</text><text x="900" y="450">Пит-стоп</text></g>
+        <g class="pop a" style="--d:2.4s"><circle cx="1110" cy="230" r="30" fill="#003196"/><text x="1110" y="238" fill="#fff" font-weight="700">5</text><text x="1110" y="300">Риски</text></g>
+        <g class="pop a" style="--d:2.8s"><circle cx="1280" cy="140" r="30" fill="#003196"/><text x="1280" y="148" fill="#fff" font-weight="700">6</text><text x="1280" y="90">Проверка и аудит</text></g>
+        <g class="pop a" style="--d:3.2s"><circle cx="1440" cy="120" r="34" fill="#E65907"/><text x="1440" y="128" fill="#fff">🏆</text><text x="1390" y="200">Финальная гонка</text></g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Что такое система" data-first="2500">
+  <div class="hd"><h2>1. С чего начинается система</h2></div>
+  <div class="body sm">
+    <div class="row">
+      <div class="col">
+        <div class="card term a"><h3>Система</h3>Совокупность <b>взаимосвязанных</b> элементов</div>
+        <div class="card term a" style="--d:.2s"><h3>Система менеджмента</h3>Элементы организации, которые вместе <b>планируют, контролируют и улучшают</b> работу, чтобы достичь целей компании</div>
+        <div class="card term a" style="--d:.4s"><h3>Интегрированная система менеджмента</h3>Процессы, процедуры, правила, структура и ресурсы, которые нужны, чтобы <b>выполнять политики и достигать целей</b> Общества. Одна система вместо нескольких.</div>
+      </div>
+      <div class="col" style="align-items:center;justify-content:center">
+        <div class="f" data-bricks></div>
+        <div id="bricks" style="position:relative;width:520px;height:300px"></div>
+        <p class="f" style="text-align:center;font-size:30px"><b>Куча кирпичей не система. Стена уже система.</b></p>
+        <p class="f" style="text-align:center;font-size:26px;color:var(--blue)">«Даже если вы об этом не знаете, вы уже в системе»</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Область применения">
+  <div class="hd"><h2>Шаг 1. Область применения</h2></div>
+  <div class="body">
+    <p class="lead a">Любая система начинается с <b>границ</b>: для чего и где она работает.</p>
+    <div class="row">
+      <div class="card term col a" style="--d:.2s"><h3>Область применения</h3>
+        <div>📦 <b>Что:</b> какие услуги мы оказываем</div>
+        <div>📍 <b>Где:</b> на каких площадках, складах, в каких филиалах</div></div>
+    </div>
+    <div class="chat f"><span class="ic">🙋</span><div>Как думаете, чем занимается ГПН-Снабжение? Сейчас проверим!</div></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Упражнение: область применения" data-ex="1">
+  <div class="exhd"><h2>Задание: область применения</h2><span class="tag">Выбери нужное</span></div>
+  <iframe class="frame" data-src="uprazhneniya/01-oblast.html?embed"></iframe>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Наша область применения">
+  <div class="hd teal"><h2>Как это в ГПН-Снабжении</h2></div>
+  <div class="body xl" style="justify-content:center">
+    <div class="card f" style="font-size:36px;padding:22px 32px">🏬 Услуги складской логистики и управление транспортной логистикой</div>
+    <div class="card f" style="font-size:36px;padding:22px 32px">🧾 Управление закупками</div>
+    <div class="card f" style="font-size:36px;padding:22px 32px">🛩️ Перевозки грузов авиационным, речным и морским транспортом</div>
+    <div class="card f" style="font-size:36px;padding:22px 32px">🔍 Инспекционные услуги и технические аудиты</div>
+    <div class="card f" style="font-size:36px;padding:22px 32px">📐 Инженерные изыскания в строительстве</div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Стандарты">
+  <div class="hd purple"><h2>Шаг 2. По каким правилам строим</h2></div>
+  <div class="body sm">
+    <div class="row" style="flex-wrap:wrap;gap:14px">
+      <div class="card a" style="--d:.0s;flex:1 1 30%;border-top:8px solid var(--green)"><b style="font-size:30px">ISO 9001</b><br>Качество</div>
+      <div class="card a" style="--d:.15s;flex:1 1 30%;border-top:8px solid var(--green)"><b style="font-size:30px">ISO 14001</b><br>Экология</div>
+      <div class="card a" style="--d:.3s;flex:1 1 30%;border-top:8px solid var(--green)"><b style="font-size:30px">ISO 45001</b><br>Охрана здоровья и безопасность труда</div>
+      <div class="card a muted" style="--d:.45s;flex:1 1 18%;font-size:20px">ISO 50001<br>Энергетика</div>
+      <div class="card a muted" style="--d:.55s;flex:1 1 18%;font-size:20px">ISO 39001<br>Дорожная безопасность</div>
+      <div class="card a muted" style="--d:.65s;flex:1 1 18%;font-size:20px">ISO 31000<br>Риски</div>
+      <div class="card a muted" style="--d:.75s;flex:1 1 18%;font-size:20px">ISO 28001<br>Цепи поставок</div>
+      <div class="card a muted" style="--d:.85s;flex:1 1 18%;font-size:20px">ГОСТ Р 56404<br>Бережливое производство</div>
+    </div>
+    <div class="row">
+      <div class="card fact col f"><h3>История</h3>ISO основали в 1947 году в Женеве. Самый известный стандарт, ISO 9001, вышел в 1987-м. Его корни уходят в военную приёмку: военные первыми поняли, что проверить готовый снаряд мало, надо управлять тем, как его делают.</div>
+      <div class="card how col f"><h3>Почему «интегрированная»</h3>Три системы означают три пачки документов, три аудита и три отчёта. Одна общая система делает всё это один раз.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8а -->
+<section class="slide" data-title="Зачем нам ИСМ">
+  <div class="hd teal"><h2>Зачем нам ИСМ</h2><span class="tag">польза или ограничения?</span></div>
+  <div class="body sm" style="gap:20px">
+    <div class="chat a" style="font-size:32px"><span class="ic">🙋</span><div>Как думаете: ИСМ даёт пользу или только ограничивает? <b>Кому и какую пользу?</b></div></div>
+    <div class="row" style="gap:16px">
+      <div class="card col f" style="text-align:center;border-top:10px solid var(--blue)"><span style="font-size:48px">👔</span><b>Руководителю</b>прозрачность, управляемость, развитие, конкурентоспособность</div>
+      <div class="card col f" style="text-align:center;border-top:10px solid var(--green)"><span style="font-size:48px">🤝</span><b>Клиентам</b>качество услуг и продукции</div>
+      <div class="card col f" style="text-align:center;border-top:10px solid var(--orange)"><span style="font-size:48px">👷</span><b>Сотрудникам</b>понятные полномочия и ответственность, мотивация</div>
+      <div class="card col f" style="text-align:center;border-top:10px solid var(--purple)"><span style="font-size:48px">🚚</span><b>Подрядчикам и поставщикам</b>взаимовыгодное партнёрство и развитие</div>
+    </div>
+    <div class="card term f" style="font-size:26px"><h3>Качество для ГПН-Снабжения</h3>Услуги складской и транспортной логистики и закупки МТР <b>с оптимальными затратами</b> (не минимальными!), <b>в сжатые сроки</b>, сохраняя жизнь и здоровье работников и защищая окружающую среду.</div>
+  </div>
+</section>
+
+
+<!-- 9 -->
+<section class="slide" data-title="Цикл PDCA">
+  <div class="hd"><h2>Сердце любой системы: цикл PDCA</h2></div>
+  <div class="body sm">
+    <div class="row" style="align-items:center">
+      <svg viewBox="0 0 520 520" style="width:460px;flex:none">
+        <g font-family="Segoe UI,Arial" font-weight="700" font-size="34" fill="#fff" text-anchor="middle">
+          <g class="f"><path d="M260,20 A240,240 0 0 1 500,260 L380,260 A120,120 0 0 0 260,140 Z" fill="#E65907"/><text x="395" y="150">PLAN</text></g>
+          <g class="f"><path d="M500,260 A240,240 0 0 1 260,500 L260,380 A120,120 0 0 0 380,260 Z" fill="#0097D8"/><text x="395" y="395">DO</text></g>
+          <g class="f"><path d="M260,500 A240,240 0 0 1 20,260 L140,260 A120,120 0 0 0 260,380 Z" fill="#48A044"/><text x="130" y="395">CHECK</text></g>
+          <g class="f"><path d="M20,260 A240,240 0 0 1 260,20 L260,140 A120,120 0 0 0 140,260 Z" fill="#E6B800"/><text x="130" y="150">ACT</text></g>
+        </g>
+        <circle cx="260" cy="260" r="105" fill="#7957B2"/><text x="260" y="270" text-anchor="middle" fill="#fff" font-size="26" font-family="Segoe UI,Arial" font-weight="700">УЛУЧШЕНИЕ</text>
+      </svg>
+      <div class="col">
+        <div class="card f"><b style="color:var(--orange)">Plan</b>: планируй, что и как сделать</div>
+        <div class="card f"><b style="color:var(--sky)">Do</b>: делай по плану</div>
+        <div class="card f"><b style="color:var(--green)">Check</b>: проверяй, что получилось</div>
+        <div class="card f"><b style="color:#b38f00">Act</b>: исправляй и закрепляй удачное</div>
+        <div class="card fact f"><h3>История</h3>Цикл придумал Уолтер Шухарт в 1920–30-х, а прославил Эдвардс Деминг. В 1950-х он читал лекции японским руководителям, и они назвали в его честь главную премию за качество. Её вручают до сих пор.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Высшее руководство">
+  <div class="hd"><h2>Кто отвечает за систему</h2></div>
+  <div class="body">
+    <div class="row">
+      <div class="card term col a" style="font-size:27px"><h3>Высшее руководство</h3>Те, кто управляет организацией и отвечает за неё.<br><br><span class="muted">У нас: генеральный директор, его прямые подчинённые и директора дивизионов.</span></div>
+      <div class="card term col a" style="--d:.2s;font-size:27px"><h3>Представитель руководства</h3>Следит, чтобы система работала, и докладывает об этом руководству.<br><br><span class="muted">У нас: директор программ по операционной эффективности Упорова А.Е. (приказ от 01.02.2021 №02-П). Права и обязанности: Положение об ответственном за ИСМ (приказ от 01.12.2025 №135-П).</span></div>
+    </div>
+    <div class="card fact f"><h3>Любопытно</h3>В ISO 9001 версии 2015 года требование назначать представителя убрали: за систему должно отвечать всё руководство. Но многие компании, и мы тоже, его оставили. Когда отвечают все, часто не отвечает никто.</div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Что такое процесс">
+  <div class="hd"><h2>Шаг 3. Процессы</h2><span class="tag">самое главное слово дня</span></div>
+  <div class="body sm" style="gap:18px">
+    <p class="lead a"><b>Процесс</b>: то, что мы <b>регулярно</b> делаем, чтобы превратить «что получили» в «что отдали».</p>
+    <svg viewBox="0 0 1480 300" style="width:100%;max-height:250px">
+      <g font-family="Segoe UI,Arial" font-size="24" text-anchor="middle">
+        <g class="f"><rect x="0" y="40" width="250" height="110" rx="14" fill="#fff" stroke="#003196" stroke-width="3"/><text x="125" y="90" font-weight="700">Поставщик</text><text x="125" y="122" font-size="18" fill="#5d6470">кто даёт на вход</text></g>
+        <g class="f"><path d="M260,95 h40" stroke="#003196" stroke-width="4"/><rect x="300" y="40" width="250" height="110" rx="14" fill="#0097D8"/><text x="425" y="90" fill="#fff" font-weight="700">Вход</text><text x="425" y="122" font-size="18" fill="#fff">заявка, МТР, данные</text></g>
+        <g class="f"><path d="M560,95 h40" stroke="#003196" stroke-width="4"/><rect x="600" y="30" width="280" height="130" rx="14" fill="#003196"/><text x="740" y="90" fill="#fff" font-weight="700">Деятельность</text><text x="740" y="122" font-size="18" fill="#fff">что мы делаем</text></g>
+        <g class="f"><path d="M890,95 h40" stroke="#003196" stroke-width="4"/><rect x="930" y="40" width="250" height="110" rx="14" fill="#48A044"/><text x="1055" y="90" fill="#fff" font-weight="700">Выход</text><text x="1055" y="122" font-size="18" fill="#fff">груз доставлен</text></g>
+        <g class="f"><path d="M1190,95 h40" stroke="#003196" stroke-width="4"/><rect x="1230" y="40" width="250" height="110" rx="14" fill="#fff" stroke="#003196" stroke-width="3"/><text x="1355" y="90" font-weight="700">Получатель</text><text x="1355" y="122" font-size="18" fill="#5d6470">кому отдаём</text></g>
+        <g class="f"><rect x="560" y="210" width="360" height="70" rx="14" fill="#FFFBE6" stroke="#E6B800" stroke-width="3"/><text x="740" y="253">📏 Контрольные точки</text><path d="M740,170 v36" stroke="#E6B800" stroke-width="4" stroke-dasharray="6 6"/></g>
+      </g>
+    </svg>
+    <div class="row">
+      <div class="card fact col f"><h3>История</h3>1776 год, Адам Смит описывает мастерскую по производству булавок. Один рабочий, который делает булавку целиком, успевает 20 штук в день. Десять человек, разделивших работу на операции, делают 48 000. Люди те же, изменился процесс.</div>
+      <div class="card term col f"><h3>Аутсорсинг</h3>Процесс отдали сторонней компании. Отдали работу, но не ответственность: если подвёл перевозчик, клиент спросит с нас.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="4 типа процессов">
+  <div class="hd purple"><h2>4 типа процессов</h2></div>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="card col f" style="border-top:10px solid var(--blue)"><b style="font-size:30px;color:var(--blue)">Управляющие</b><i style="font-size:26px">«Куда летим и по каким правилам?»</i><span>У нас: стратегия, бюджет, управление ИСМ</span></div>
+      <div class="card col f" style="border-top:10px solid var(--green)"><b style="font-size:30px;color:var(--green)">Основные</b><i style="font-size:26px">«За что нам платит клиент?»</i><span>У нас: закупки, склад, доставка МТР</span></div>
+      <div class="card col f" style="border-top:10px solid var(--sky)"><b style="font-size:30px;color:var(--sky)">Поддерживающие</b><i style="font-size:26px">«Без чего остальные не смогут работать?»</i><span>У нас: персонал, ИТ, бухгалтерия</span></div>
+      <div class="card col f" style="border-top:10px solid var(--purple)"><b style="font-size:30px;color:var(--purple)">Развития</b><i style="font-size:26px">«Как будем работать лучше завтра?»</i><span>У нас: цифровизация, бережливое производство</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12а -->
+<section class="slide" data-title="Процессы связаны">
+  <div class="hd"><h2>Все процессы связаны</h2><span class="tag">плохой вход, плохой выход</span></div>
+  <div class="body sm" style="gap:22px">
+    <div class="row" style="align-items:stretch">
+      <div class="card fact col a" style="font-size:26px;line-height:1.45"><h3>Самуил Маршак, «Гвоздь и подкова»</h3><i>Не было гвоздя,<br>подкова пропала.<br>Не было подковы,<br>лошадь захромала.<br>Лошадь захромала,<br>командир убит.<br>Конница разбита,<br>армия бежит…<br>Оттого, что в кузнице<br>не было гвоздя.</i></div>
+      <div class="card how col a" style="--d:.2s;font-size:25px"><h3>Каким должен быть процесс</h3>
+        <div>✅ Непрерывным и последовательным</div>
+        <div>✅ Описанным в документах</div>
+        <div>✅ Нацеленным на результат, который <b>ценен для потребителя</b></div>
+        <div>✅ Контролируемым: есть точки, методы и средства контроля</div>
+        <div>✅ Рациональным: без возвратов и лишних операций</div></div>
+    </div>
+    <div class="chat f" style="font-size:32px"><span class="ic">🧤</span><div>Если результат процесса никому не нужен, <b>зачем этот процесс?</b> Отчёт, который никто не читает, это варежки без большого пальца.</div></div>
+  </div>
+</section>
+
+
+<!-- 13 -->
+<section class="slide" data-title="Назовите процессы">
+  <div class="hd green"><h2>Задание: мозговой штурм</h2></div>
+  <div class="body" style="justify-content:center">
+    <div class="chat a"><span class="ic">🙋</span><div>Назовите <b>процессы ГПН-Снабжения.</b><br>Не отделы, а то, что делается регулярно.<br><span class="muted" style="font-size:28px">Не «бухгалтерия», а «ведём учёт». Не «склад», а «принимаем и храним МТР».</span></div></div>
+    <p class="f" style="text-align:center;font-size:30px">⏱ 2 минуты. Собираем 10 процессов!</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="Упражнение: типы процессов" data-ex="1">
+  <div class="exhd"><h2>Задание: разложите процессы по типам</h2><span class="tag">Разложи по колонкам</span></div>
+  <iframe class="frame" data-src="uprazhneniya/02-processy.html?embed"></iframe>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Среда организации">
+  <div class="hd"><h2>Шаг 4. Что вокруг нас: среда организации</h2></div>
+  <div class="body xl">
+    <p class="lead a">Компания живёт не в вакууме. На неё влияют <b>внутренние</b> и <b>внешние</b> факторы.</p>
+    <div class="row">
+      <div class="card col f" style="border-top:10px solid var(--green)"><b style="font-size:30px;color:var(--green)">Внутренние</b><div>Ими мы <b>управляем</b>: структура, правила, культура, технологии, ИТ-системы, знания людей</div></div>
+      <div class="card col f" style="border-top:10px solid var(--sky)"><b style="font-size:30px;color:var(--sky)">Внешние</b><div>Их мы можем только <b>учитывать</b>: законы, экономика, погода, конкуренты, санкции</div></div>
+    </div>
+    <div class="card fact f"><h3>Простой пример</h3>Поменять оргструктуру мы можем. А перенести закрытие зимника не можем. Зато можем заранее спланировать завоз.</div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="Упражнение: мишень" data-ex="1">
+  <div class="exhd"><h2>Задание: мишень факторов</h2><span class="tag">Внутри или снаружи</span></div>
+  <iframe class="frame" data-src="uprazhneniya/03-sreda.html?embed"></iframe>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="Наша среда">
+  <div class="hd teal"><h2>Как это в ГПН-Снабжении</h2><span class="tag">внутренние и внешние факторы</span></div>
+  <div class="body" style="padding-top:28px">
+    <div style="display:grid;grid-template-columns:1fr 200px 1.4fr;gap:24px;align-items:stretch;flex:1">
+      <div class="fpanel a" style="background:#E6F4E5;border-color:#48A044"><div class="fph" style="color:#2E7D32">Внутренняя среда<small>этим мы управляем</small></div><div class="fgrid" style="grid-template-columns:1fr 1fr"><div class="ftile pop a" style="--d:0.30s;border-color:#48A044"><span>🏛️</span>Оргструктура</div><div class="ftile pop a" style="--d:0.42s;border-color:#48A044"><span>📜</span>Правила и процедуры</div><div class="ftile pop a" style="--d:0.54s;border-color:#48A044"><span>🤝</span>Корпоративная культура</div><div class="ftile pop a" style="--d:0.66s;border-color:#48A044"><span>⚙️</span>Технологии</div><div class="ftile pop a" style="--d:0.78s;border-color:#48A044"><span>💻</span>ИТ-системы</div><div class="ftile pop a" style="--d:0.90s;border-color:#48A044"><span>🧠</span>Знания сотрудников</div></div></div>
+      <div class="pop a" style="--d:.1s;align-self:center;justify-self:center;width:190px;height:190px;border-radius:50%;background:#003196;color:#fff;display:grid;place-items:center;font-size:40px;font-weight:800;box-shadow:0 0 0 12px #C9D3E6">ГПН-С</div>
+      <div class="fpanel a" style="--d:.15s;background:#E3F3FB;border-color:#0097D8"><div class="fph" style="color:#0074A8">Внешняя среда<small>это мы можем только учитывать</small></div><div class="fgrid" style="grid-template-columns:1fr 1fr 1fr"><div class="ftile pop a" style="--d:1.10s;border-color:#0097D8"><span>⚖️</span>Законодательство</div><div class="ftile pop a" style="--d:1.22s;border-color:#0097D8"><span>🏦</span>Финансовая система</div><div class="ftile pop a" style="--d:1.34s;border-color:#0097D8"><span>📈</span>Экономика</div><div class="ftile pop a" style="--d:1.46s;border-color:#0097D8"><span>🌐</span>Политическая обстановка</div><div class="ftile pop a" style="--d:1.58s;border-color:#0097D8"><span>🏁</span>Конкуренты</div><div class="ftile pop a" style="--d:1.70s;border-color:#0097D8"><span>👥</span>Социальная среда</div><div class="ftile pop a" style="--d:1.82s;border-color:#0097D8"><span>🎭</span>Культурные особенности</div><div class="ftile pop a" style="--d:1.94s;border-color:#0097D8"><span>🔬</span>Технологии на рынке</div><div class="ftile pop a" style="--d:2.06s;border-color:#0097D8"><span>❄️</span>Климат и сезонность</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="Заинтересованные стороны">
+  <div class="hd"><h2>Заинтересованные стороны</h2></div>
+  <div class="body">
+    <p class="lead a">Это все, <b>кто влияет на нас</b> или <b>на кого влияем мы</b>.</p>
+    <div class="row">
+      <div class="card col f" style="border-top:10px solid var(--green)"><b style="font-size:28px;color:var(--green)">Внутренние</b><div><span class="chip" style="background:var(--green)">Работники</span><span class="chip" style="background:var(--green)">Высшее руководство</span><span class="chip" style="background:var(--green)">ПАО «Газпром нефть»</span></div></div>
+      <div class="card col f" style="border-top:10px solid var(--sky)"><b style="font-size:28px;color:var(--sky)">Внешние</b><div><span class="chip" style="background:var(--sky)">Клиенты</span><span class="chip" style="background:var(--sky)">Поставщики</span><span class="chip" style="background:var(--sky)">Подрядчики</span><span class="chip" style="background:var(--sky)">Госорганы</span><span class="chip" style="background:var(--sky)">Местные жители</span><span class="chip" style="background:var(--sky)">Конкуренты</span></div></div>
+    </div>
+    <div class="card fact f"><h3>История</h3>Ещё 40 лет назад считалось, что компания должна думать только об акционерах. В 1984 году профессор Эдвард Фриман написал: компания зависит от гораздо большего числа людей. Сегодня это требование ISO.</div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-title="Упражнение: ожидания сторон" data-ex="1">
+  <div class="exhd"><h2>Задание: кто чего от нас ждёт</h2><span class="tag">Соедини пары</span></div>
+  <iframe class="frame" data-src="uprazhneniya/04-zainteresovannye.html?embed"></iframe>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-title="Документированная информация">
+  <div class="hd"><h2>Шаг 5. Записать договорённости</h2></div>
+  <div class="body xl">
+    <div class="row">
+      <div class="col">
+        <div class="card term a"><h3>Документированная информация</h3>Любая информация на любом носителе: бумага, файл, запись в учётной системе, даже фото</div>
+        <div class="card a" style="--d:.2s"><b>📘 Документ</b> говорит, <b>как надо</b> делать<br><b>🧾 Запись</b> доказывает, <b>что сделали</b></div>
+      </div>
+      <div class="col" style="justify-content:center;gap:10px">
+        <div class="f" style="margin:0 auto;width:40%;background:var(--blue);color:#fff;padding:26px;text-align:center;border-radius:12px;font-size:30px"><b>Уровень 1</b><br>Законы, постановления, кодексы, ГОСТы, ТУ</div>
+        <div class="f" style="margin:0 auto;width:70%;background:var(--purple);color:#fff;padding:26px;text-align:center;border-radius:12px;font-size:30px"><b>Уровень 2</b><br>Стратегии, политики, цели, Руководство по ИСМ</div>
+        <div class="f" style="margin:0 auto;width:100%;background:var(--teal);color:#fff;padding:26px;text-align:center;border-radius:12px;font-size:30px"><b>Уровень 3</b><br>Стандарты, методические документы, инструкции, каталоги</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-title="Политика">
+  <div class="hd"><h2>Политика: во что мы верим</h2></div>
+  <div class="body xl">
+    <p class="lead a">Политика: обещание руководства, <b>что для нас важно</b> и <b>куда мы идём</b>.</p>
+    <div class="row">
+      <div class="card col f"><span class="num">1</span>Соответствует целям и устройству компании</div>
+      <div class="card col f"><span class="num">2</span>Даёт основу для целей</div>
+      <div class="card col f"><span class="num">3</span>Обещает выполнять требования</div>
+      <div class="card col f"><span class="num">4</span>Обещает постоянно улучшаться</div>
+    </div>
+    <div class="chat f"><span class="ic">🙋</span><div>Представьте, что вы генеральный директор. Какие <b>три фразы</b> про качество вы бы написали в политике?</div></div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-title="Наши политики">
+  <div class="hd teal"><h2>Как это в ГПН-Снабжении</h2></div>
+  <div class="body" style="padding:20px 40px 60px;align-items:center">
+    <img src="slaidy/politiki.jpg" alt="Политики ГПН-Снабжения" class="a" style="max-height:600px;max-width:100%;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.15)">
+    <div class="chat f" style="font-size:28px;padding:18px 30px;margin-top:-6px"><span class="ic" style="font-size:44px">🙋</span><div>Политику не нужно знать наизусть. Важно понимать свою роль: <b>какой пункт политики касается вашей работы?</b></div></div>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-title="Цели SMART">
+  <div class="hd"><h2>Цели: куда и к какому сроку</h2></div>
+  <div class="body">
+    <div class="row">
+      <div class="pop f card" style="flex:1;text-align:center"><b style="font-size:64px;color:var(--orange)">S</b><br>Конкретная</div>
+      <div class="pop f card" style="flex:1;text-align:center"><b style="font-size:64px;color:var(--sky)">M</b><br>Измеримая</div>
+      <div class="pop f card" style="flex:1;text-align:center"><b style="font-size:64px;color:var(--green)">A</b><br>Достижимая</div>
+      <div class="pop f card" style="flex:1;text-align:center"><b style="font-size:64px;color:var(--purple)">R</b><br>Значимая</div>
+      <div class="pop f card" style="flex:1;text-align:center"><b style="font-size:64px;color:var(--teal)">T</b><br>Со сроком</div>
+    </div>
+    <div class="row">
+      <div class="card col f" style="background:#FBE4E5">❌ «Улучшить качество поставок»<br><span class="muted">Это пожелание, а не цель</span></div>
+      <div class="card col f" style="background:#E6F4E5">✅ «Доля поставок в срок не менее 95% к 31 декабря»</div>
+    </div>
+    <div class="card fact f"><h3>История</h3>Аббревиатуру SMART придумал консультант Джордж Доран в 1981 году, в статье на пару страниц. Статью мало кто читал, а аббревиатуру знает весь мир.</div>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-title="Цели у нас">
+  <div class="hd teal"><h2>Как это в ГПН-Снабжении</h2><span class="tag">от цели к цифре</span></div>
+  <div class="body" style="padding:20px 40px 60px;align-items:center">
+    <img src="slaidy/reestr.jpg" alt="Цели и реестр процессов" class="a" style="max-height:700px;max-width:100%;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.15)">
+  </div>
+</section>
+
+<!-- 24а -->
+<section class="slide" data-title="Каскад целей">
+  <div class="hd"><h2>Каскад целей</h2><span class="tag">от политики до процесса</span></div>
+  <div class="body sm" style="gap:20px">
+    <div class="row" style="align-items:stretch">
+      <div class="col" style="gap:10px">
+        <div class="f" style="background:var(--blue);color:#fff;padding:18px 26px;border-radius:14px;font-size:24px;width:70%;margin:0 auto"><b>Стратегический уровень · Политики</b><br>основа для целей</div>
+        <div class="f" style="background:var(--purple);color:#fff;padding:18px 26px;border-radius:14px;font-size:24px;width:85%;margin:0 auto"><b>Тактический уровень · Цели ИСМ</b><br>на период, для всего Общества</div>
+        <div class="f" style="background:var(--teal);color:#fff;padding:18px 26px;border-radius:14px;font-size:24px;width:100%"><b>Оперативный уровень · Реестры процессов ИСМ</b><br>цели на год для процессов Общества и дивизионов</div>
+      </div>
+      <div class="col" style="flex:0 0 640px">
+        <div class="card how f"><h3>К каждой цели нужен план</h3>Мероприятия · сроки · ответственные · ресурсы. И регулярно: мониторинг, измерение, анализ, оценка.</div>
+        <div class="card f" style="border-left:10px solid var(--red);background:#FBE4E5"><b>Частая ошибка на аудите:</b> в плане мероприятий вместо мероприятий записана сама цель, например «выручка по внешним клиентам». Как её достигать, непонятно.</div>
+      </div>
+    </div>
+    <div class="chat f" style="font-size:30px"><span class="ic">🙋</span><div>На достижение какой цели влияете <b>лично вы</b>? Как именно?</div></div>
+  </div>
+</section>
+
+
+<!-- 25 -->
+<section class="slide" data-title="Записи">
+  <div class="hd"><h2>Записи: доказательство, что сделано</h2></div>
+  <div class="body xl" style="justify-content:center">
+    <p class="big a" style="text-align:center">«Не записано, значит, не сделано»</p>
+    <p class="a muted" style="--d:.3s;text-align:center">поговорка аудиторов</p>
+    <div class="card fact f" style="font-size:28px">Вы провели отличный инструктаж. Но если в журнале нет подписей, для аудитора и инспектора его не было.</div>
+    <div class="card how f" style="font-size:28px"><h3>Как узнать запись</h3>Заполненная форма, дата, подпись. И главное: <b>запись не исправляют</b>. Подписанный приказ не правят ручкой. Ошиблись, значит, выпускаем новый документ.</div>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-title="Упражнение: записи" data-ex="1">
+  <div class="exhd"><h2>Задание: запись или документ?</h2><span class="tag">Карточки-перевёртыши</span></div>
+  <iframe class="frame" data-src="uprazhneniya/05-zapisi.html?embed"></iframe>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-title="Ресурсы">
+  <div class="hd"><h2>Шаг 6. Ресурсы</h2></div>
+  <div class="body">
+    <p class="lead a">Идеальные документы не поедут без людей, техники и знаний.</p>
+    <div class="row" style="flex-wrap:wrap">
+      <div class="card pop f" style="flex:1 1 30%;text-align:center"><span style="font-size:56px">👷</span><br><b>Персонал</b><br>компетентность, мотивация, осведомлённость, обмен информацией</div>
+      <div class="card pop f" style="flex:1 1 30%;text-align:center"><span style="font-size:56px">🏗️</span><br><b>Инфраструктура</b><br>здания, оборудование, транспорт, ИТ</div>
+      <div class="card pop f" style="flex:1 1 30%;text-align:center"><span style="font-size:56px">🌡️</span><br><b>Среда</b><br>физические, социальные и психологические факторы</div>
+      <div class="card pop f" style="flex:1 1 30%;text-align:center"><span style="font-size:56px">🧠</span><br><b>Знания</b><br>опыт, который не должен уйти с человеком</div>
+      <div class="card pop f" style="flex:1 1 30%;text-align:center"><span style="font-size:56px">📏</span><br><b>Ресурсы для мониторинга и измерений</b><br>весы, термометры, поверка</div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-title="Пит-стоп">
+  <div class="hd purple"><h2>🏁 Пит-стоп: что уже построили</h2></div>
+  <div class="body tight" style="justify-content:center">
+    <div class="card f">✅ Определили область применения</div>
+    <div class="card f">✅ Выбрали стандарты</div>
+    <div class="card f">✅ Выделили процессы</div>
+    <div class="card f">✅ Разобрались со средой и заинтересованными сторонами</div>
+    <div class="card f">✅ Написали документы и поставили цели</div>
+    <div class="card f">✅ Обеспечили ресурсами</div>
+    <p class="big f" style="text-align:center;margin-top:10px">Можно работать? Или мы что-то забыли?</p>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-title="Цитата капитана">
+  <div class="hd purple"><h2>Как вы думаете, кто это сказал?</h2></div>
+  <div class="body">
+    <div class="row" style="align-items:center;flex:1">
+      <div class="card col a" style="font-size:30px;line-height:1.45;font-style:italic">«За всю свою профессиональную жизнь я ни разу не попадал в серьёзную аварию… Я никогда не видел крушения и не оказывался в ситуации, которая грозила бы катастрофой».</div>
+      <div class="col f" style="align-items:center;flex:0 0 360px;gap:4px"><img src="slaidy/kapitan.jpg" alt="Эдвард Смит" style="width:230px;border-radius:12px"><b style="font-size:24px;margin-top:10px">Эдвард Смит, капитан «Титаника»</b><span class="muted" style="font-size:20px">интервью 1907 года</span></div>
+    </div>
+    <div class="row">
+      <div class="card col f"><div>🧊 В тот день пришло <b>несколько предупреждений</b> об айсбергах</div></div>
+      <div class="card col f"><div>🚤 Шлюпок хватало примерно <b>на половину</b> людей на борту</div></div>
+      <div class="card col f"><div>⚠️ Самый опасный риск тот, который <b>ни разу не случался</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-title="Что такое риск">
+  <div class="hd"><h2>Шаг 7. Риски</h2></div>
+  <div class="body xl">
+    <div class="card term a" style="font-size:30px"><h3>Риск</h3>Событие, которое <b>может произойти в будущем</b> и <b>повлиять на наши цели</b>: отрицательно или положительно</div>
+    <p class="f">Это <b>не</b> риски:</p>
+    <div class="row">
+      <div class="card col f"><div>🕰️ То, что <b>уже случилось</b></div><span class="muted">это инцидент</span></div>
+      <div class="card col f"><div>📅 То, что <b>случится точно</b></div><span class="muted">это план</span></div>
+      <div class="card col f"><div>😟 <b>Переживания</b></div><span class="muted">это эмоции</span></div>
+      <div class="card col f"><div>🍲 То, что <b>не влияет на цели</b> Общества или подразделения</div><span class="muted">например, меню в столовой</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-title="Упражнение: риск или нет" data-ex="1">
+  <div class="exhd"><h2>Задание: риск или не риск?</h2><span class="tag">Карточки «да или нет»</span></div>
+  <iframe class="frame" data-src="uprazhneniya/06-risk-ili-net.html?embed"></iframe>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-title="Формула риска">
+  <div class="hd"><h2>Как правильно записать риск</h2></div>
+  <div class="body" style="justify-content:center">
+    <div class="row" style="gap:12px;align-items:stretch">
+      <div class="card pop f" style="flex:1;background:var(--orange);color:#fff;text-align:center"><small>Что случится</small><br><b style="font-size:34px">Задержка</b></div>
+      <div class="card pop f" style="flex:1.3;background:var(--sky);color:#fff;text-align:center"><small>Чего</small><br><b style="font-size:30px">поставки МТР</b></div>
+      <div class="card pop f" style="flex:1.6;background:var(--purple);color:#fff;text-align:center"><small>Почему</small><br><b style="font-size:28px">из-за раннего закрытия зимника</b></div>
+      <div class="card pop f" style="flex:1.6;background:var(--green);color:#fff;text-align:center"><small>К чему приведёт</small><br><b style="font-size:28px">простой бурения у заказчика</b></div>
+    </div>
+    <p class="f" style="text-align:center;font-size:28px">Начинаем со слова-действия: <b>нарушение, задержка, отказ, срыв, остановка…</b></p>
+  </div>
+</section>
+
+<!-- 32а -->
+<section class="slide" data-title="Факторы и последствия">
+  <div class="hd"><h2>Причины, риск, последствия</h2><span class="tag">пример из снабжения</span></div>
+  <div class="body sm" style="gap:20px">
+    <div style="display:grid;grid-template-columns:1fr 260px 1fr;gap:18px;align-items:center">
+      <div class="card f" style="border-left:10px solid var(--purple);font-size:24px"><h3 style="color:var(--purple)">Риск-факторы: почему</h3>• нарушили условия хранения<br>• взяли неподходящее подъёмное сооружение<br>• взяли неподходящие стропы и захваты<br>• слабую упаковку не заметили на входном контроле</div>
+      <div class="pop f" style="background:var(--orange);color:#fff;border-radius:50%;width:240px;height:240px;display:grid;place-items:center;text-align:center;font-size:30px;font-weight:800;line-height:1.2">ПОВРЕЖДЕНИЕ<br>МТР</div>
+      <div class="card f" style="border-left:10px solid var(--red);font-size:24px"><h3 style="color:var(--red)">Последствия: к чему приведёт</h3>• возмещаем стоимость МТР<br>• платим за ремонт и восстановление<br>• штрафы<br>• срываем сроки поставки заказчику</div>
+    </div>
+    <div class="card fact f" style="font-size:25px"><h3>Тяжесть важнее вероятности</h3>Самолёт опоздал: тяжесть 1, вероятность 5, итого 5 баллов. Авиакатастрофа: тяжесть 5, вероятность 1, тоже 5 баллов. Баллы равны, а значимость разная. Поэтому риски раскладывают по матрице и в первую очередь смотрят на тяжесть.</div>
+  </div>
+</section>
+
+
+<!-- 33 -->
+<section class="slide" data-title="Стратегии управления риском">
+  <div class="hd"><h2>Что делать с риском: 4 стратегии</h2></div>
+  <div class="body sm">
+    <div class="row">
+      <div class="card col f" style="text-align:center;border-top:10px solid var(--green)"><span style="font-size:60px">📉</span><b style="font-size:28px">Снизить</b>Уменьшить вероятность или последствия<br><span class="muted">проверяем подрядчика до допуска, держим запасного поставщика</span></div>
+      <div class="card col f" style="text-align:center;border-top:10px solid var(--sky)"><span style="font-size:60px">🤝</span><b style="font-size:28px">Передать</b>Последствия полностью или частично берёт третья сторона<br><span class="muted">страховая компания, подрядчик</span></div>
+      <div class="card col f" style="text-align:center;border-top:10px solid var(--yellow)"><span style="font-size:60px">🤷</span><b style="font-size:28px">Принять</b>Ничего не делаем и принимаем любые последствия<br><span class="muted">когда бороться с риском дороже, чем пережить его</span></div>
+      <div class="card col f" style="text-align:center;border-top:10px solid var(--red)"><span style="font-size:60px">🏃</span><b style="font-size:28px">Уклониться</b>Меняем планы, чтобы вероятность стала 0%<br><span class="muted">не берёмся за перевозку, риск которой неприемлем</span></div>
+    </div>
+    <div class="card fact f"><h3>История</h3>В конце XVII века в Лондоне была кофейня Эдварда Ллойда. Капитаны и купцы прямо за чашкой кофе договаривались страховать корабли и грузы. Из этой кофейни вырос Lloyd's, один из самых известных страховых рынков мира. Передача риска началась с кофе.</div>
+  </div>
+</section>
+
+<!-- 34 -->
+<section class="slide" data-title="Упражнение: стратегии" data-ex="1">
+  <div class="exhd"><h2>Задание: выбери стратегию</h2><span class="tag">Квиз</span></div>
+  <iframe class="frame" data-src="uprazhneniya/07-strategii.html?embed"></iframe>
+</section>
+
+<!-- 35 -->
+<section class="slide" data-title="Опасности и экоаспекты">
+  <div class="hd"><h2>Люди и природа: ISO 45001 и ISO 14001</h2></div>
+  <div class="body xl" style="gap:20px">
+    <div class="row">
+      <div class="card term col a"><h3>Опасность</h3><div>То, что может <b>навредить человеку</b>: высота, движущаяся техника, груз на крюке</div></div>
+      <div class="card term col a" style="--d:.2s;border-top-color:var(--green)"><h3 style="color:var(--green)">Экологический аспект</h3><div>Часть нашей работы, которая <b>соприкасается с природой</b>. Сжигаем топливо в двигателе (аспект), получаем выбросы в воздух (воздействие)</div></div>
+    </div>
+    <p class="f">5 видов воздействия на природу:</p>
+    <div class="row">
+      <div class="card col pop f" style="text-align:center;font-size:28px">💨<br>Выбросы в атмосферу</div>
+      <div class="card col pop f" style="text-align:center;font-size:28px">💧<br>Сбросы в воду и на грунт</div>
+      <div class="card col pop f" style="text-align:center;font-size:28px">🗑️<br>Размещение отходов</div>
+      <div class="card col pop f" style="text-align:center;font-size:28px">🌲<br>Использование природных ресурсов</div>
+      <div class="card col pop f" style="text-align:center;font-size:28px">🔊<br>Излучение энергии: шум, тепло</div>
+    </div>
+  </div>
+</section>
+
+<!-- 36 -->
+<section class="slide" data-title="Упражнение: склад" data-ex="1">
+  <div class="exhd"><h2>Задание: экоаспекты склада</h2><span class="tag">Выбери нужное</span></div>
+  <iframe class="frame" data-src="uprazhneniya/08-opasnosti-aspekty.html?embed"></iframe>
+</section>
+
+<!-- 36а -->
+<section class="slide" data-title="Экология: мы и я">
+  <div class="hd teal"><h2>Воздействие бывает и хорошим</h2><span class="tag">что делает компания и что могу я</span></div>
+  <div class="body sm" style="gap:20px">
+    <div class="row" style="align-items:stretch">
+      <div class="card col f" style="border-top:10px solid var(--teal);font-size:26px"><b style="font-size:28px;color:var(--teal)">🏢 Компания</b>
+        <div>🚛 Техника на газомоторном топливе и электромобили</div>
+        <div>📦 Собираем и повторно используем свою упаковку</div>
+        <div>🐟 Выпускаем мальков, чтобы восстановить рыбные запасы</div>
+        <div>🌳 Убираем тундру, сажаем деревья, восстанавливаем землю</div></div>
+      <div class="card col f" style="border-top:10px solid var(--green);font-size:26px"><b style="font-size:28px;color:var(--green)">🙋 Каждый из нас</b>
+        <div>💡 Выключаю свет и монитор, когда ухожу</div>
+        <div>☕ Пью из кружки, а не из одноразового стаканчика</div>
+        <div>🔋 Сдаю батарейки, крышечки и макулатуру</div>
+        <div>🖨️ Печатаю только то, что нужно</div></div>
+    </div>
+    <div class="chat f" style="font-size:30px"><span class="ic">🗑️</span><div>Загляните в свою корзину для мусора: <b>сколько там бумажных стаканчиков?</b></div></div>
+  </div>
+</section>
+
+
+<!-- 37 -->
+<section class="slide" data-title="Проверка: Check">
+  <div class="hd green"><h2>Буква C: проверяем, что получилось</h2></div>
+  <div class="body xl">
+    <div class="row">
+      <div class="card col f"><b style="font-size:28px;color:var(--blue)">Мониторинг</b>Статус: да или нет, в норме или нет<br><span class="muted">📋 На обходе: проходы между стеллажами свободны</span></div>
+      <div class="card col f"><b style="font-size:28px;color:var(--sky)">Измерение</b>Конкретное число<br><span class="muted">🌡️ Температура в зоне хранения: +4 °C</span></div>
+      <div class="card col f"><b style="font-size:28px;color:var(--purple)">Анализ</b>Ищем закономерности<br><span class="muted">📈 Срывы сроков растут каждую весну, в распутицу</span></div>
+      <div class="card col f"><b style="font-size:28px;color:var(--green)">Оценка</b>Вывод: достигли или нет<br><span class="muted">🎯 Цель «95% поставок в срок» за год достигнута</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 38 -->
+<section class="slide" data-title="Упражнение: пропуски" data-ex="1">
+  <div class="exhd"><h2>Задание: мониторинг, измерение, анализ, оценка</h2><span class="tag">Заполни пропуски</span></div>
+  <iframe class="frame" data-src="uprazhneniya/09-proverka.html?embed"></iframe>
+</section>
+
+<!-- 39 -->
+<section class="slide" data-title="Внутренний аудит">
+  <div class="hd"><h2>Внутренний аудит</h2></div>
+  <div class="body">
+    <div class="row">
+      <div class="col">
+        <div class="card term a" style="font-size:27px"><h3>Аудит</h3>Систематическая, независимая и документированная проверка: делаем ли мы то, что сами себе пообещали</div>
+        <div class="card how f" style="font-size:25px"><h3>Главное про аудитора</h3>Его задача <b>не накопать несоответствий</b>, а найти доказательства, что мы работаем так, как договорились.</div>
+        <div class="card fact f" style="font-size:24px"><h3>Откуда слово</h3>«Аудит» происходит от латинского <i>audire</i>, «слушать». Раньше отчёты читали вслух, а проверяющий слушал. Хороший аудитор и сейчас больше слушает, чем говорит.</div>
+      </div>
+      <svg viewBox="0 0 560 560" style="width:620px;flex:none">
+        <g font-family="Segoe UI,Arial" font-size="19" text-anchor="middle" font-weight="600" fill="#fff">
+          <g class="f"><circle cx="280" cy="70" r="76" fill="#7957B2"/><text x="280" y="66">Программа</text><text x="280" y="90">на год</text></g>
+          <g class="f"><circle cx="462" cy="175" r="76" fill="#0097D8"/><text x="462" y="171">План</text><text x="462" y="195">аудита</text></g>
+          <g class="f"><circle cx="462" cy="385" r="76" fill="#48A044"/><text x="462" y="381">Проведение</text><text x="462" y="405">аудита</text></g>
+          <g class="f"><circle cx="280" cy="490" r="76" fill="#E6B800"/><text x="280" y="486">Отчёт</text></g>
+          <g class="f"><circle cx="98" cy="385" r="76" fill="#E65907"/><text x="98" y="381">Мероприятия</text></g>
+          <g class="f"><circle cx="98" cy="175" r="76" fill="#00A7A3"/><text x="98" y="171">Выполнение</text></g>
+        </g>
+        <text x="280" y="290" text-anchor="middle" font-family="Segoe UI,Arial" font-size="26" font-weight="800" fill="#003196">ЦИКЛ АУДИТА</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 40 -->
+<section class="slide" data-title="Упражнение: цикл аудита" data-ex="1">
+  <div class="exhd"><h2>Задание: соберите цикл аудита</h2><span class="tag">Расставь по порядку</span></div>
+  <iframe class="frame" data-src="uprazhneniya/13-audit.html?embed"></iframe>
+</section>
+
+<!-- 41 -->
+<section class="slide" data-title="Коррекция и КРД">
+  <div class="hd"><h2>Нашли несоответствие. Что дальше?</h2></div>
+  <div class="body sm" style="gap:18px">
+    <p class="lead a" style="font-size:34px"><b>Несоответствие</b>: невыполнение требования. На него два ответа:</p>
+    <div class="row">
+      <div class="card col f" style="text-align:center;border-top:10px solid var(--orange)"><span style="font-size:70px">🧽🩹</span><b style="font-size:30px">Коррекция</b>Вытереть лужу и залатать дыру в крыше<br><span class="muted">убираем само несоответствие</span></div>
+      <div class="card col f" style="text-align:center;border-top:10px solid var(--green)"><span style="font-size:70px">🔍📋</span><b style="font-size:30px">Корректирующее действие</b>Выяснить, почему крыша протекла, и поменять процесс: ввести осмотр кровли перед сезоном дождей<br><span class="muted">убираем причину, чтобы не повторилось</span></div>
+    </div>
+    <div class="card fact f" style="font-size:25px"><h3>Пример с аудита</h3>Сотрудник не ознакомлен с должностной инструкцией. Коррекция: ознакомить и подписать. Корректирующее действие: спросить «почему?» и поправить процесс приёма на работу, чтобы ни один новичок не остался без ДИ.</div>
+    <p class="f" style="text-align:center;font-size:28px">В ИСМ ищем причину <b>в системе</b>, а не виноватого</p>
+  </div>
+</section>
+
+<!-- 42 -->
+<section class="slide" data-title="Упражнение: коррекция и КРД" data-ex="1">
+  <div class="exhd"><h2>Задание: заполните таблицу мер</h2><span class="tag">Заполни таблицу</span></div>
+  <iframe class="frame" data-src="uprazhneniya/10-nesootvetstviya.html?embed"></iframe>
+</section>
+
+<!-- 43 -->
+<section class="slide" data-title="Постоянное улучшение">
+  <div class="hd"><h2>Буква A: постоянное улучшение</h2></div>
+  <div class="body">
+    <div class="row" style="gap:14px">
+      <div class="card pop f" style="flex:1 1 0;padding:20px 12px;font-size:26px;text-align:center"><span style="font-size:44px">💡</span><br><b>Подача идей</b></div>
+      <div class="card pop f" style="flex:1 1 0;padding:20px 12px;font-size:26px;text-align:center"><span style="font-size:44px">🚩</span><br><b>Подача проблем</b></div>
+      <div class="card pop f" style="flex:1 1 0;padding:20px 12px;font-size:26px;text-align:center"><span style="font-size:44px">🔄</span><br><b>Обмен успешными практиками</b></div>
+      <div class="card pop f" style="flex:1 1 0;padding:20px 12px;font-size:26px;text-align:center"><span style="font-size:44px">🧩</span><br><b>Решение задач от бизнеса</b></div>
+      <div class="card pop f" style="flex:1 1 0;padding:20px 12px;font-size:26px;text-align:center"><span style="font-size:44px">🗂️</span><br><b>Проекты</b></div>
+      <div class="card pop f" style="flex:1 1 0;padding:20px 12px;font-size:26px;text-align:center"><span style="font-size:44px">🌱</span><br><b>Развитие сотрудников</b></div>
+    </div>
+    <div class="card fact f"><h3>История</h3>В Toyota система предложений работает с 1951 года. Секрет не в одной гениальной идее, а в тысячах маленьких: удобнее полка, быстрее отчёт.</div>
+    <div class="chat f"><span class="ic">🙋</span><div>Какое маленькое улучшение вы бы сделали у себя на работе уже завтра?</div></div>
+  </div>
+</section>
+
+<!-- 44 -->
+<section class="slide" data-title="Особо ответственные процессы">
+  <div class="hd"><h2>Где ошибка стоит дороже всего</h2></div>
+  <div class="body sm" style="gap:18px">
+    <div class="row">
+      <div class="card col f"><div style="display:flex;align-items:center;gap:18px"><svg width="70" height="70"><rect x="5" y="5" width="60" height="60" fill="#0097D8"/></svg><b style="font-size:28px">Особо ответственные процессы</b></div>Ошибка критична для качества.<br><span class="muted">У нас: погрузка плавкраном, погрузчиком, автокраном, перевозка крупногабаритных грузов</span></div>
+      <div class="card col f"><div style="display:flex;align-items:center;gap:18px"><svg width="70" height="70"><polygon points="35,4 66,66 4,66" fill="#0097D8"/></svg><b style="font-size:28px">Специальные характеристики</b></div>Параметры, отклонение которых бьёт по безопасности и качеству.<br><span class="muted">Процесса: ветер до 15 м/с, температура воздуха до −50 °C, грузоподъёмность до 25 т, скорость перевозки по разрешению<br>Продукции: хранение не ниже 0 °C, влажность не менее 65%</span></div>
+    </div>
+    <div class="card how f" style="font-size:25px"><h3>Специальные характеристики услуги</h3>Срок поставки МТР категории «свободный запас»: 100% · своевременное определение НМЦ: 95% · использование складских площадей: более 80%</div>
+    <p class="f" style="text-align:center;font-size:28px">Запомните: <b>квадрат</b> и <b>треугольник</b>. В финале пригодится 😉</p>
+  </div>
+</section>
+
+<!-- 45 -->
+<section class="slide" data-title="Верификация и валидация">
+  <div class="hd"><h2>Верификация и валидация</h2></div>
+  <div class="body sm" style="gap:18px">
+    <div class="row">
+      <div class="card col f" style="border-top:10px solid var(--blue)"><b style="font-size:30px;color:var(--blue)">Верификация</b>«Сделали по требованиям?»<br><span class="muted">Велосипед: руль есть? педали есть? колёса есть?</span></div>
+      <div class="card col f" style="border-top:10px solid var(--green)"><b style="font-size:30px;color:var(--green)">Валидация</b>«Работает так, как ждёт клиент?»<br><span class="muted">Велосипед: а ехать он может?</span></div>
+    </div>
+    <div class="card how f" style="font-size:24px"><h3>Как это у нас</h3>Особо ответственные процессы проходят валидацию по графику. Выходим на площадку с чек-листом: есть ли СОП и инструкции по охране труда, есть ли у людей СИЗ и удостоверения стропальщика и крановщика, соблюдается ли порядок работ. Итог: протокол валидации.</div>
+    <div class="card fact f" style="font-size:24px"><h3>История</h3>1999 год, аппарат NASA Mars Climate Orbiter долетел до Марса и погиб. Одна команда считала в американских единицах, другая в метрических. Каждая часть по отдельности прошла проверки, а вместе они не сработали. Потеряли сотни миллионов долларов и годы работы.</div>
+  </div>
+</section>
+
+<!-- 46 -->
+<section class="slide" data-title="Упражнение: велосипед" data-ex="1">
+  <div class="exhd"><h2>Задание: делаем велосипеды</h2><span class="tag">Карточки «да или нет»</span></div>
+  <iframe class="frame" data-src="uprazhneniya/11-velosiped.html?embed"></iframe>
+</section>
+
+<!-- 47 -->
+<section class="slide" data-title="Финальная гонка" data-ex="1">
+  <div class="exhd" style="background:var(--purple)"><h2>🏁 Финальная гонка</h2></div>
+  <iframe class="frame" data-src="uprazhneniya/12-pit-stop.html?embed"></iframe>
+</section>
+
+<!-- 48 -->
+<section class="slide" data-title="Финал" style="background:linear-gradient(135deg,#003196,#7957B2);color:#fff">
+  <div class="body" style="justify-content:center;align-items:center;text-align:center">
+    <h1 class="a" style="font-size:72px;margin:0">Задача выполнена ✅</h1>
+    <p class="a" style="--d:.3s;font-size:32px;max-width:1200px">Мы прошли весь круг PDCA: спланировали, сделали, проверили и улучшили.<br>Система менеджмента не папка на полке. Это то, как вы работаете каждый день.</p>
+    <p class="a" style="--d:.7s;font-size:40px;margin-top:30px">Спасибо! Ваши вопросы? 💬</p>
+  </div>
+</section>
+
+</div>
+
+<div id="bar">
+  <button id="bPrev" title="Назад (←)">◀</button><button id="bNext" title="Вперёд (→, пробел)">▶</button>
+  <span id="cnt"></span><div class="prog"><i id="pr"></i></div>
+  <button id="bMenu" title="Все слайды (M)">☰ Слайды</button><button id="bFull" title="Полный экран (F)">⛶</button>
+</div>
+<div id="menu"><ol id="list"></ol></div>
+
+<script>
+(function(){
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* кирпичи на слайде «система» */
+const B=document.getElementById('bricks');
+if(B){for(let k=0;k<15;k++){const b=document.createElement('div');const r=Math.floor(k/5),c=k%5;
+  b.style.cssText=`position:absolute;width:96px;height:44px;background:#C0573A;border:3px solid #8a3a24;border-radius:4px;transition:all .9s cubic-bezier(.3,1.3,.5,1);transition-delay:${k*0.05}s`;
+  b.dataset.x=(c*102+(r%2?51:0))+'px';b.dataset.y=(250-r*50)+'px';
+  b.style.left=(Math.random()*420)+'px';b.style.top=(150+Math.random()*120)+'px';b.style.transform=`rotate(${Math.random()*80-40}deg)`;B.appendChild(b)}}
+function buildWall(on){if(!B)return;[...B.children].forEach(b=>{if(on){b.style.left=b.dataset.x;b.style.top=b.dataset.y;b.style.transform='none'}})}
+
+function frags(s){return [...s.querySelectorAll('.f')]}
+let auto=[];
+function stopAuto(){auto.forEach(clearTimeout);auto=[]}
+function reveal(f){f.classList.add('on');if(f.hasAttribute('data-bricks'))buildWall(true)}
+function autoReveal(s){stopAuto();const fs=frags(s);const step=+(s.dataset.step||1100);const first=+(s.dataset.first||700);
+  fs.forEach((f,k)=>auto.push(setTimeout(()=>reveal(f),first+k*step)))}
+function show(n,allFrags){
+  stopAuto();
+  slides[i].classList.remove('active');
+  i=Math.max(0,Math.min(slides.length-1,n));const s=slides[i];
+  frags(s).forEach(f=>f.classList.toggle('on',!!allFrags));
+  s.classList.add('active');
+  const fr=s.querySelector('iframe[data-src]');if(fr&&!fr.src)fr.src=fr.dataset.src;
+  if(s.querySelector('#bricks'))buildWall(!!allFrags);
+  document.getElementById('cnt').textContent=`${i+1} / ${slides.length}`;
+  document.getElementById('pr').style.width=((i+1)/slides.length*100)+'%';
+  history.replaceState(null,'','#'+(i+1));
+  if(!allFrags)autoReveal(s);
+  [...document.querySelectorAll('#list li')].forEach((li,k)=>li.style.fontWeight=k===i?'700':'');
+}
+function next(){const h=frags(slides[i]).filter(f=>!f.classList.contains('on'));
+  if(h.length){stopAuto();h.forEach(reveal);return}
+  if(i<slides.length-1)show(i+1,false)}
+function prev(){if(i>0)show(i-1,true)}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('menu').classList.contains('open')){if(e.key==='Escape'||e.key==='m'||e.key==='ь')toggleMenu();return}
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='а')full();else if(e.key==='m'||e.key==='ь')toggleMenu();
+});
+addEventListener('message',e=>{if(e.data&&e.data.deck==='next')next();if(e.data&&e.data.deck==='prev')prev()});
+stage.addEventListener('click',e=>{if(e.target.closest('iframe,button,a,input'))return;if(slides[i].dataset.ex)return;next()});
+function full(){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}
+function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
+document.getElementById('bPrev').onclick=prev;document.getElementById('bNext').onclick=next;
+document.getElementById('bFull').onclick=full;document.getElementById('bMenu').onclick=toggleMenu;
+const L=document.getElementById('list');
+slides.forEach((s,k)=>{const li=document.createElement('li');li.textContent=(s.dataset.ex?'🎮 ':'')+s.dataset.title;if(s.dataset.ex)li.className='ex';li.onclick=()=>{toggleMenu();show(k,false)};L.appendChild(li)});
+document.getElementById('menu').addEventListener('click',e=>{if(e.target.id==='menu')toggleMenu()});
+show((parseInt(location.hash.slice(1))||1)-1,false);
+})();
+</script>
+</body>
+</html>
