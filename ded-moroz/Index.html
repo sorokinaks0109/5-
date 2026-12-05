@@ -74,7 +74,7 @@
   </div>
 
   <div class="card" id="card"></div>
-  <footer>Бюджет подарка — <span id="budget"></span> · Пиши на личную почту, туда придёт письмо</footer>
+  <footer>Бюджет подарка — <span id="budget"></span> · Указывай личную почту — туда придёт тайна</footer>
 </main>
 
 <script>
@@ -105,7 +105,7 @@
   function renderForm(){
     const deptField = (D.departments && D.departments.length)
       ? '<select id="dept"><option value="">— выбери —</option>' + D.departments.map(d=>'<option>'+esc(d)+'</option>').join('') + '</select>'
-      : '<input id="dept" maxlength="80" placeholder="Например, отдел ИСМ">';
+      : '<input id="dept" maxlength="80" placeholder="Как называется твой отдел">';
     card.innerHTML = `
       <h2>Письмо Деду Морозу</h2>
       <p class="sub">Чем честнее напишешь, тем точнее будет подарок</p>
@@ -113,8 +113,8 @@
         <div><label>Как тебя зовут</label><input id="name" maxlength="80" placeholder="Имя и фамилия"></div>
         <div><label>Отдел</label>${deptField}</div>
       </div>
-      <label>Почта <small>— сюда придёт тайна</small></label>
-      <input id="email" type="email" maxlength="120" placeholder="name@mail.ru">
+      <label>Личная почта <small>— не рабочая, сюда придёт тайна</small></label>
+      <input id="email" type="email" maxlength="120" placeholder="например, ivanova@mail.ru">
       <label>Мечтаю о… <small>— что порадует</small></label>
       <textarea id="wish" maxlength="600" placeholder="Люблю чай с бергамотом, настолки, всё с котиками…"></textarea>
       <label>Только не это 🚫 <small>— что точно не дарить</small></label>
@@ -134,6 +134,8 @@
     if(!f.name.trim()) return $('err').textContent='Напиши, как тебя зовут.';
     if(!f.dept.trim()) return $('err').textContent='Укажи отдел.';
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return $('err').textContent='Проверь адрес почты.';
+    const dom=f.email.trim().toLowerCase().split('@')[1];
+    if((D.blocked||[]).some(b=>dom===b||dom.endsWith('.'+b))) return $('err').textContent='Нужна личная почта, а не рабочая.';
     if(!f.wish.trim()) return $('err').textContent='Напиши хотя бы пару слов о том, что тебя порадует.';
     const b=$('send'); b.disabled=true; b.textContent='Отправляем на Северный полюс…';
     google.script.run

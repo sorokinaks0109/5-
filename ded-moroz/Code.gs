@@ -17,6 +17,10 @@ const CONFIG = {
   // Список отделов для выпадающего списка. Пусто [] — человек впишет отдел сам.
   // Жеребьёвка старается, чтобы подарок выпадал человеку из ДРУГОГО отдела.
   DEPARTMENTS: [],
+
+  // Рабочие домены почты, которые НЕ принимаем (нужна личная почта).
+  // Впиши домен своей компании, например ['company.ru'].
+  BLOCKED_DOMAINS: [],
 };
 
 const SHEET_PEOPLE = 'Участники';
@@ -52,6 +56,7 @@ function getPublicState_() {
     place: CONFIG.PLACE_TEXT,
     budget: CONFIG.BUDGET_TEXT,
     departments: CONFIG.DEPARTMENTS,
+    blocked: CONFIG.BLOCKED_DOMAINS.map(d => String(d).toLowerCase()),
     reveal: state === 'reveal' ? readPairs_().map(p => [p.giver, p.receiver]) : [],
   };
 }
@@ -73,6 +78,10 @@ function register(form) {
   if (!p.name) throw new Error('Напиши, как тебя зовут.');
   if (!p.dept) throw new Error('Укажи отдел.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) throw new Error('Проверь адрес почты.');
+  const dom = p.email.split('@')[1];
+  if (CONFIG.BLOCKED_DOMAINS.some(d => { d = String(d).toLowerCase(); return dom === d || dom.endsWith('.' + d); })) {
+    throw new Error('Нужна личная почта, а не рабочая.');
+  }
   if (!p.wish) throw new Error('Напиши хотя бы пару слов о том, что тебя порадует.');
 
   const lock = LockService.getScriptLock();
@@ -200,7 +209,10 @@ function resetDraw() {
 // Строим одну общую цепочку: А дарит Б, Б дарит В … последний дарит А.
 // Так никто не дарит сам себе и не бывает «замкнутых пар» из двух человек.
 function makeChain_(people) {
-  const dep = p => String(p.dept || '').trim().toLowerCase();
+  // «Отдел закупок», «закупки», «ОТДЕЛ ЗАКУПОК» — по возможности считаем одним отделом
+  const dep = p => String(p.dept || '').toLowerCase().replace(/ё/g, 'е')
+    .replace(/(отдел\S*|отд\.|служб\S*|управлени\S*|групп\S*|сектор\S*)/g, '')
+    .replace(/[^a-zа-я0-9]/g, '').slice(0, 5);
   const n = people.length;
   for (let t = 0; t < 50000; t++) {
     const a = shuffle_(people.slice());
