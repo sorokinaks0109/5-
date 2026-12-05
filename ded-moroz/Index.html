@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0b1633;--ink2:#13234d;--paper:#fbf6ec;--gold:#e3c98f;--gold2:#c9a45c;--red:#b3242f;--text:#2a2320;}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:'Golos Text',system-ui,sans-serif;color:var(--paper);
+    background:radial-gradient(ellipse at 50% -10%,#28407e 0%,var(--ink2) 35%,var(--ink) 75%) fixed;overflow-x:hidden}
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+  main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:40px 18px 60px}
+  .hero{text-align:center;margin-bottom:26px}
+  .badge{display:inline-block;border:1px solid rgba(227,201,143,.5);color:var(--gold);border-radius:99px;
+    padding:6px 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  h1{font-family:Lora,serif;font-weight:700;font-size:clamp(34px,8vw,54px);margin:16px 0 8px;line-height:1.05}
+  h1 span{color:var(--gold)}
+  .lead{color:#c9d3ee;font-size:17px;line-height:1.5;margin:0 auto;max-width:460px}
+  .stats{display:flex;gap:12px;justify-content:center;margin:26px 0 8px;flex-wrap:wrap}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 18px;min-width:130px}
+  .stat b{display:block;font-family:Lora,serif;font-size:28px;color:var(--gold)}
+  .stat small{color:#aeb9d8;font-size:13px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 28px}
+  .step{text-align:center;font-size:13px;color:#c9d3ee;line-height:1.35}
+  .step i{display:block;font-style:normal;font-size:24px;margin-bottom:4px}
+  .card{background:var(--paper);color:var(--text);border-radius:18px;padding:28px 24px;
+    box-shadow:0 20px 60px rgba(0,0,0,.45);border:1px solid var(--gold);position:relative}
+  .card:before{content:"";position:absolute;inset:8px;border:1px dashed rgba(201,164,92,.55);border-radius:12px;pointer-events:none}
+  .card h2{font-family:Lora,serif;margin:0 0 4px;font-size:26px;color:var(--ink)}
+  .card .sub{color:#8a6d3b;margin:0 0 20px;font-style:italic;font-family:Lora,serif}
+  label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px;color:var(--ink)}
+  label small{font-weight:400;color:#8a7a6a}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;
+    border:1px solid #d9c9a7;background:#fff;color:var(--text);outline:none;transition:border .15s,box-shadow .15s}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(179,36,47,.15)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media(max-width:520px){.row{grid-template-columns:1fr}.step{font-size:12px}}
+  button{margin-top:24px;width:100%;font:inherit;font-weight:600;font-size:17px;padding:15px;border:0;border-radius:12px;
+    background:var(--red);color:#fff;cursor:pointer;box-shadow:0 6px 0 #7d1820;transition:transform .08s,box-shadow .08s}
+  button:active{transform:translateY(3px);box-shadow:0 3px 0 #7d1820}
+  button:disabled{opacity:.6;cursor:wait}
+  .err{color:var(--red);font-size:14px;margin-top:12px;min-height:1em}
+  .note{font-size:13px;color:#8a7a6a;margin-top:12px;text-align:center}
+  .done{text-align:center;padding:10px 0}
+  .done .big{font-size:58px;animation:pop .6s ease}
+  @keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .chain{list-style:none;padding:0;margin:8px 0 0}
+  .chain li{padding:10px 0;border-bottom:1px dashed #e0d0ad;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .chain li span{color:#8a6d3b}
+  footer{text-align:center;color:#7f8bb0;font-size:13px;margin-top:26px}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+  <div class="hero">
+    <div class="badge">Новогодняя игра для своих</div>
+    <h1>Тайный <span>Дед Мороз</span></h1>
+    <p class="lead">Напиши письмо Деду Морозу — и в назначенный день он доверит тебе тайну: кому ты будешь дарить подарок.</p>
+    <div class="stats">
+      <div class="stat"><b id="count">0</b><small id="countLabel">участников</small></div>
+      <div class="stat" id="timerBox"><b id="timer">—</b><small id="timerLabel">до конца приёма писем</small></div>
+    </div>
+  </div>
+
+  <div class="steps" id="steps">
+    <div class="step"><i>✍️</i>Пишешь письмо<br><span id="s1"></span></div>
+    <div class="step"><i>✉️</i>Получаешь тайну<br><span id="s2"></span></div>
+    <div class="step"><i>🎁</i>Даришь подарок<br><span id="s3"></span></div>
+  </div>
+
+  <div class="card" id="card"></div>
+  <footer>Бюджет подарка — <span id="budget"></span> · Пиши на личную почту, туда придёт письмо</footer>
+</main>
+
+<script>
+  const D = <?!= data ?>;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function plural(n, a, b, c){ n=Math.abs(n)%100; const m=n%10;
+    if(n>10&&n<20) return c; if(m>1&&m<5) return b; if(m===1) return a; return c; }
+  function setCount(n){ $('count').textContent=n; $('countLabel').textContent=plural(n,'участник','участника','участников'); }
+
+  setCount(D.count);
+  $('s1').textContent = 'до ' + new Date(D.deadline).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  $('s2').textContent = D.drawDate;
+  $('s3').textContent = D.giftDay;
+  $('budget').textContent = D.budget;
+
+  // таймер
+  function tick(){
+    const ms = new Date(D.deadline) - new Date();
+    if (D.state !== 'open' || ms <= 0){ $('timerBox').style.display='none'; return; }
+    const d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60;
+    $('timer').textContent = d>0 ? d+' дн '+h+' ч' : h+' ч '+m+' мин';
+  }
+  tick(); setInterval(tick, 30000);
+
+  const card = $('card');
+  function renderForm(){
+    const deptField = (D.departments && D.departments.length)
+      ? '<select id="dept"><option value="">— выбери —</option>' + D.departments.map(d=>'<option>'+esc(d)+'</option>').join('') + '</select>'
+      : '<input id="dept" maxlength="80" placeholder="Например, отдел ИСМ">';
+    card.innerHTML = `
+      <h2>Письмо Деду Морозу</h2>
+      <p class="sub">Чем честнее напишешь, тем точнее будет подарок</p>
+      <div class="row">
+        <div><label>Как тебя зовут</label><input id="name" maxlength="80" placeholder="Имя и фамилия"></div>
+        <div><label>Отдел</label>${deptField}</div>
+      </div>
+      <label>Почта <small>— сюда придёт тайна</small></label>
+      <input id="email" type="email" maxlength="120" placeholder="name@mail.ru">
+      <label>Мечтаю о… <small>— что порадует</small></label>
+      <textarea id="wish" maxlength="600" placeholder="Люблю чай с бергамотом, настолки, всё с котиками…"></textarea>
+      <label>Только не это 🚫 <small>— что точно не дарить</small></label>
+      <textarea id="nope" maxlength="600" placeholder="Аллергия на орехи, хватит свечек и кружек…"></textarea>
+      <label>Обо мне мало кто знает… <small>— подсказка Деду Морозу</small></label>
+      <textarea id="about" maxlength="600" placeholder="Пеку хлеб, коллекционирую магниты, бегаю по утрам…"></textarea>
+      <button id="send">Отправить письмо ✉️</button>
+      <div class="err" id="err"></div>
+      <div class="note">Захочешь что-то поправить — отправь письмо ещё раз с той же почтой.</div>`;
+    $('send').onclick = submit;
+  }
+
+  function submit(){
+    const f = {name:$('name').value, dept:$('dept').value, email:$('email').value,
+               wish:$('wish').value, nope:$('nope').value, about:$('about').value};
+    $('err').textContent = '';
+    if(!f.name.trim()) return $('err').textContent='Напиши, как тебя зовут.';
+    if(!f.dept.trim()) return $('err').textContent='Укажи отдел.';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return $('err').textContent='Проверь адрес почты.';
+    if(!f.wish.trim()) return $('err').textContent='Напиши хотя бы пару слов о том, что тебя порадует.';
+    const b=$('send'); b.disabled=true; b.textContent='Отправляем на Северный полюс…';
+    google.script.run
+      .withSuccessHandler(r => { setCount(r.count); renderDone(f.name.trim(), r.updated); })
+      .withFailureHandler(e => { b.disabled=false; b.textContent='Отправить письмо ✉️';
+        $('err').textContent = (e && e.message || 'Что-то пошло не так, попробуй ещё раз.').replace(/^Error:\s*/,''); })
+      .register(f);
+  }
+
+  function renderDone(name, updated){
+    card.innerHTML = `<div class="done"><div class="big">🎅</div>
+      <h2>${updated ? 'Письмо обновлено' : 'Письмо получено!'}</h2>
+      <p class="sub">${esc(name)}, ты в игре.</p>
+      <p><b>${esc(D.drawDate)}</b> на почту придёт письмо-конверт с именем того, кому даришь ты.<br>
+      Подтверждение уже отправлено — проверь почту (и папку «Спам»).</p></div>`;
+    burst();
+  }
+
+  function renderClosed(text){
+    card.innerHTML = `<div class="done"><div class="big">❄️</div><h2>${text[0]}</h2><p>${text[1]}</p></div>`;
+  }
+
+  function renderReveal(){
+    const items = D.reveal.map(p => `<li><b>${esc(p[0])}</b><span>дарит →</span><b>${esc(p[1])}</b></li>`).join('');
+    card.innerHTML = `<h2>Тайное стало явным ✨</h2><p class="sub">Вот как выглядела волшебная цепочка</p><ul class="chain">${items}</ul>`;
+  }
+
+  if (D.state === 'open') renderForm();
+  else if (D.state === 'closed') renderClosed(['Приём писем закрыт','Дед Мороз уже проводит жеребьёвку. Скоро всем придут письма-конверты.']);
+  else if (D.state === 'drawn') renderClosed(['Жеребьёвка прошла!','Загляни в почту: там письмо «Дед Мороз доверил тебе тайну». Вручение — ' + esc(D.giftDay) + '.']);
+  else renderReveal();
+
+  // снег
+  const cv=$('snow'), cx=cv.getContext('2d'); let W,H,flakes=[];
+  function size(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+  size(); addEventListener('resize', size);
+  for(let i=0;i<120;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,s:Math.random()*.6+.3,w:Math.random()*Math.PI*2});
+  function burst(){ for(let i=0;i<80;i++) flakes.push({x:W/2+(Math.random()-.5)*200,y:H*.4,r:Math.random()*3+1,s:Math.random()*1.5+.5,w:Math.random()*6,t:1}); }
+  (function draw(){
+    cx.clearRect(0,0,W,H); cx.fillStyle='rgba(255,255,255,.85)';
+    flakes.forEach(f=>{ f.y+=f.s; f.w+=.01; f.x+=Math.sin(f.w)*.4;
+      if(f.y>H){ if(f.t){f.dead=1} f.y=-5; f.x=Math.random()*W; }
+      cx.beginPath(); cx.arc(f.x,f.y,f.r,0,7); cx.fill(); });
+    flakes = flakes.filter(f=>!f.dead);
+    requestAnimationFrame(draw);
+  })();
+</script>
+</body>
+</html>
