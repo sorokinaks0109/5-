@@ -44,10 +44,13 @@ Paws always empty: nothing in his paws, nothing in his mouth, no envelope.
 ```
 
 ## Лист размеров (вставлять в каждый промпт, где больше одного героя)
+Образец: obrazcy/masshtab.png (прикладывать ко всем кадрам, где героев больше одного).
+Замер по листу: Митя 100 %, снеговик 95 %, Огонёк 68 %.
 ```
-SIZE LOCK: the snowman is exactly as tall as Mitya (top of the snowman's hat = top of Mitya's hat, about 120 cm).
-Ogonyok reaches Mitya's waist = the top of the snowman's bottom ball (about 60 cm).
-Grandma is one and a half times taller than Mitya.
+SIZE LOCK (as in the attached lineup): the snowman is almost as tall as Mitya:
+the top of the snowman's pompom is level with the top of Mitya's knitted hat (below Mitya's pompom).
+Ogonyok, standing on his hind legs, reaches Mitya's collar: the tips of his horns are level
+with Mitya's chin, and with the snowman's scarf. Grandma is one and a half times taller than Mitya.
 Sizes never change between frames.
 ```
 
