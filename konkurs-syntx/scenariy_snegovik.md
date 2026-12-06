@@ -14,9 +14,10 @@
 SNOWMAN: three stacked snowballs, bottom ball the biggest, middle ball 3/4 of it, head 1/2 of it.
 Two round black coal eyes, a carrot nose, a smile of five small coals.
 A small dark-blue knitted hat with a white pompom.
-A red knitted scarf with two white stripes at the ends, tied on the left side.
+A red knitted scarf with two white stripes at the ends; both ends hang down the FRONT of his chest
+on the viewer's left side (the snowman's right side), never on his back.
 Two thin birch-twig arms, three little twig fingers on each.
-Three coal buttons on the middle ball. Nothing else on him.
+Exactly three coal buttons, all on the middle ball, none on the bottom ball. Nothing else on him.
 ```
 
 ### Митя (мальчик, 7 лет)
