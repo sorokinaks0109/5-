@@ -22,8 +22,9 @@ Exactly three coal buttons, all on the middle ball, none on the bottom ball. Not
 
 ### Митя (мальчик, 7 лет)
 ```
-BOY: Mitya, 7 years old, round face, rosy cheeks, light-brown hair showing from under the hat.
-Blue winter jacket, yellow knitted hat with a pompom, dark-grey snow pants, red mittens, brown boots.
+BOY: Mitya, 7 years old, round face, rosy cheeks, big brown eyes, messy light-brown hair showing from under the hat.
+Puffy quilted royal-blue winter jacket with a hood and a soft fuzzy texture, zipped up,
+chunky yellow knitted hat with a big yellow pompom, dark-grey snow pants, red mittens, brown boots.
 ```
 Дома (сцены 10–12): светло-зелёный свитер, без шапки.
 
