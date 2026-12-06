@@ -35,9 +35,12 @@ GRANDMA: kind old woman, grey hair in a bun, round glasses, warm brown cardigan,
 
 ### Огонёк (дракончик, друг)
 ```
-OGONYOK: a cute baby dragon. Warm orange-red scales, cream round belly, two short rounded horns,
-big amber eyes, small bat-like wings, a short tail with a tiny living flame at the tip.
-Nothing in his paws, nothing in his mouth.
+OGONYOK: the same baby dragon as in the attached reference. Bright red-orange glossy scales,
+a crest of red spikes on top of his head, two cream ribbed horns, big fin-like ears,
+big amber eyes with thick dark brows, a wide happy smile with two tiny fangs,
+cream belly plates, red wings with lighter orange membranes, cream claws,
+a tail with a bright living flame at the tip.
+Paws always empty: nothing in his paws, nothing in his mouth, no envelope.
 ```
 
 ## Лист размеров (вставлять в каждый промпт, где больше одного героя)
