@@ -4,7 +4,7 @@
 
 ## Общий блок (добавлять в конец каждого промпта)
 ```
-Static camera or a very slow push-in, constant speed, no sudden moves, no cuts.
+The camera is completely STATIC: no zoom, no push-in, no pan. Constant speed, no sudden moves, no cuts.
 Keep every character's size, colors, clothes and proportions identical to the start frame.
 The snowman never walks or moves his body: only his coal eyes, coal mouth, head tilt and twig arms move.
 The snowman always has exactly three coal buttons on the middle snowball, a dark-blue hat with a white pompom
@@ -16,10 +16,10 @@ and a plain red scarf with two white stripes. No new characters, no new objects.
 **01** (кадр 01) Двор, вечер
 ```
 Gentle snowfall. The fairy lights on the birch twinkle softly. Warm light flickers in the window.
-The snowman stands still; at the end he slowly blinks his coal eyes once. Very slow push-in.
+The snowman stands still; at the end he slowly blinks his coal eyes once.
 ```
 
-**02** (кадр 02) Митя обнимает снеговика
+**02** (кадр 02) Митя обнимает снеговика ✅ готов
 ```
 Mitya hugs the snowman tighter and laughs, swaying a little from side to side, eyes closed.
 The snowman's coal smile grows a little wider and he glances at Mitya. Mitya never sees it. Gentle snowfall.
@@ -68,7 +68,6 @@ and looks at them, smiling. A few snowflakes fall from the birch branches.
 ```
 Grey cold day. A light wind blows thin snow across the deep snowdrifts.
 The icicles on the roof stay frozen, no drops. The snowman stands still, calm.
-Very slow push-in.
 ```
 
 **10** (кадр 10) Бабушка у окна
@@ -92,7 +91,7 @@ then lowers his hand and looks at his drawing with quiet hope. The drawing stays
 **13** (кадр 13) Снеговик понял
 ```
 The snowman slowly lowers his gaze down to the snow; the tear slides down his cheek.
-His coal mouth trembles a little. Light snowflakes fall. Very slow push-in on his face.
+His coal mouth trembles a little. Light snowflakes fall. 
 ```
 
 **14** (кадр 14) Огонёк в небе
@@ -150,5 +149,5 @@ rising a little on his toes, his mittens clasped. The snowman stands perfectly s
 ```
 The snowman looks into the camera, then slowly and clearly WINKS with his right coal eye and smiles wider.
 On the roof, the dragon claps his paws happily, his tail flame flickering.
-Big snowflakes fall. Very slow push-in.
+Big snowflakes fall.
 ```
