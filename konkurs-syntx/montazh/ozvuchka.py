@@ -11,5 +11,5 @@ for k,(f,a,b,c,o) in enumerate(R):
     inp+=['-i',G+f+'.mp3'];t=st[c]+o;ms=int(t*1000)
     fl.append(f"[{k+1}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st={b-a-0.1}:d=0.1,adelay={ms}|{ms}[v{k}]")
     print(f,c,round(t,2),'->',round(t+b-a,2))
-mix=''.join(f'[v{k}]' for k in range(len(R)))+f"amix=inputs={len(R)}:normalize=0,loudnorm=I=-16:TP=-1.5[a]"
+mix=''.join(f'[v{k}]' for k in range(len(R)))+f"amix=inputs={len(R)}:normalize=0,loudnorm=I=-16:TP=-1.5,apad[a]"
 subprocess.run(['ffmpeg','-v','error','-y','-i','../vechnyj_snegovik_chernovik.mp4']+inp+['-filter_complex',';'.join(fl)+';'+mix,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','../vechnyj_snegovik_s_golosom.mp4'],check=True)
