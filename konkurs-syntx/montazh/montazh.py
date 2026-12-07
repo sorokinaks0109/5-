@@ -6,7 +6,7 @@ PL=[("01",0,3.5),("01a",0,4.0),("02",0,4.0),("03_shirokij",0,2.7,"crop=553:983:9
     ("05",0,4.0),("06",0,5.0),("07",0,4.0,None,None,"white"),("08",0,2.2,None,"white"),("08a",0,4.0,None,None,"black"),
     ("09",0,4.0,None,"black"),("10",0,4.0),("11",0,4.0),("12",0,2.8),("12a",0,4.0),("13",0,5.0),("14",0,4.5),
     ("15",0,4.0),("16",0,4.5),("17",0,5.0,None,None,"white"),("18",0,4.5,None,"white"),("19",0,4.0),
-    ("20",0,4.5,None,None,"black"),("20a",0,4.5,None,"black","black"),("21",0,4.0,None,"black"),("21a",1.6,5.0),("22",0,2.5)]
+    ("20",0,4.5,None,None,"black"),("20a",0,4.5,None,"black","black"),("21a_cut",0,2.55,None,"black"),("21",0,4.0),("22",0,2.5)]
 os.makedirs('seg',exist_ok=True);lst=[];t=0;starts={}
 for i,s in enumerate(PL):
     f,a,b=s[:3];crop=s[3] if len(s)>3 else None;fin=s[4] if len(s)>4 else None;fout=s[5] if len(s)>5 else None
@@ -32,7 +32,7 @@ subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-t','3.5','-i','seg/kart
 open('seg/list.txt','w').write(''.join(f"file '{os.path.basename(x)}'\n" for x in lst))
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','seg/list.txt','-vf','setpts=N/24/TB,fps=24','-c:v','libx264','-crf','16','seg/all.mp4'],check=True)
 def ts(x): return f"0:{int(x//60):02d}:{x%60:05.2f}"
-T=[("Лето",starts["20a"]+0.4,starts["20a"]+3.4),("Март",starts["09"]+0.4,starts["09"]+3.2),("Апрель",starts["11"]+0.3,starts["11"]+3.2),("Следующая зима",starts["21"]+0.4,starts["21"]+3.4)]
+T=[("Лето",starts["20a"]+0.4,starts["20a"]+3.4),("Март",starts["09"]+0.4,starts["09"]+3.2),("Апрель",starts["11"]+0.3,starts["11"]+3.2),("Следующая зима",starts["21a_cut"]+0.3,starts["21"]+1.5)]
 ass="""[Script Info]
 ScriptType: v4.00+
 PlayResX: 720
