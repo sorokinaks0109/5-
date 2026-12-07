@@ -6,7 +6,8 @@
 ```
 The camera is completely STATIC: no zoom, no push-in, no pan. Constant speed, no sudden moves, no cuts.
 Keep every character's size, colors, clothes and proportions identical to the start frame.
-The snowman never walks or moves his body: only his coal eyes, coal mouth, head tilt and twig arms move.
+The snowman never walks or moves his body: only his eyes, head tilt and twig arms move.
+His mouth NEVER opens: it stays separate small black coals that only curve a little up or down. He does not talk.
 The snowman always has exactly three coal buttons on the middle snowball, a dark-blue hat with a white pompom
 and a plain red scarf with two white stripes. No new characters, no new objects.
 ```
@@ -48,7 +49,7 @@ their light flickering on the snow. The snowman slowly lifts his head higher, lo
 ```
 The falling star slowly crosses the sky from left to right, leaving a golden trail.
 The snowman follows it with his eyes, then slowly closes his coal eyes, making a wish.
-His coal mouth whispers something. Snowflakes drift slowly.
+His mouth stays closed: separate small coals in a calm smile. Snowflakes drift slowly.
 ```
 
 **07** (кадр 07) Чудо
@@ -91,7 +92,7 @@ then lowers his hand and looks at his drawing with quiet hope. The drawing stays
 **13** (кадр 13) Снеговик понял
 ```
 The snowman slowly lowers his gaze down to the snow; the tear slides down his cheek.
-His coal mouth trembles a little. Light snowflakes fall. 
+ Light snowflakes fall. 
 ```
 
 **14** (кадр 14) Огонёк в небе
@@ -103,7 +104,7 @@ The snowman waves his raised twig arm, following the dragon with his eyes.
 **15** (кадр 15, обрезанный) «Растопи меня»
 ```
 The dragon folds his wings and looks up at the snowman with a friendly smile.
-The snowman looks down at him and speaks, his coal mouth moving, serious and gentle.
+The snowman looks down at him and nods slowly, serious and gentle. His coal mouth stays closed.
 The tail flame flickers softly. The camera stays still.
 ```
 
