@@ -54,4 +54,5 @@ total=t
 subprocess.run(['ffmpeg','-v','error','-y','-i','seg/all.mp4','-i','logo_big.png','-filter_complex',
  f"[1]scale=150:-1,format=rgba,colorchannelmixer=aa=0.85[l];[0][l]overlay=W-w-14:20[b];movie=seg/99.mp4,setpts=PTS-STARTPTS[c];[b][c]concat=n=2:v=1:a=0",
  '-c:v','libx264','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart','../vechnyj_snegovik_chernovik.mp4'],check=True)
+import json;json.dump(starts,open('seg/starts.json','w'))
 print('total',round(total+3.5,1))
