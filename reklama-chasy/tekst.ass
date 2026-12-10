@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T,Yeseva One,58,&H00FFFFFF,&H00FFFFFF,&H20140A28,&H80000000,0,0,0,0,100,100,1,0,1,5,4,2,30,30,230,1
+Style: V,Yeseva One,58,&H00FFFFFF,&H00FFFFFF,&H20140A28,&H80000000,0,0,0,0,100,100,1,0,1,5,4,8,30,30,150,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:02.30,T,,0,0,0,,{\fad(300,250)}Пришлите фото\Nвашего ребёнка
+Dialogue: 0,0:00:02.50,0:00:05.10,T,,0,0,0,,{\fad(300,250)}и он станет героем\N{\c&H0070D8FF&}новогодней сказки
+Dialogue: 0,0:00:05.30,0:00:10.90,T,,0,0,0,,{\fad(300,250)}Волшебная книга\Nперенесёт его в сказку
+Dialogue: 0,0:00:11.10,0:00:15.70,V,,0,0,0,,{\fad(300,250)}Вместе с Дедом Морозом\Nон спасёт {\c&H0070D8FF&}Новый год
