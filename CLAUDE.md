@@ -16,6 +16,6 @@
 - папка «МурМемо»: 15yDT9oUHyDbF4n6EmCzKmjxtcKzQRfLV
 - «Код — актуальная версия»: 1UDCVSukc_jQYtfCkWxOEj7QuBJ7l3n7C
 - «Код — актуальная версия/img»: 19rLNGwTJhNNIGHpYGekJ-CCYAT3dqXQG
-- Документ «МурМемо — инструкция»: 1RoIeBJhhwIJdvUDNMWzxXFRTQSblbKhehiiyj1UU698
+- Документ «МурМемо — инструкция»: 1zJHVO-RiMaVcXWFiddZKsda-cvEtAQENWtWidZt5S1Y
 
 Никогда не класть на Диск и в репозиторий API-ключ и PDF учебников.
