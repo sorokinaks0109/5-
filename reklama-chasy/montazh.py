@@ -1,4 +1,5 @@
-import subprocess
+import subprocess,sys
+VK=len(sys.argv)>1 and sys.argv[1]=="vk"
 # фото от мамы: неподвижный кадр с медленным приближением
 subprocess.run(["ffmpeg","-v","error","-y","-framerate","30","-loop","1","-t","2.7","-i","kadry/01_foto_a.png","-vf",
  "scale=1440:2560,zoompan=z='1+0.0009*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=720x1280:fps=30,format=yuv420p",
@@ -9,7 +10,7 @@ subprocess.run(["ffmpeg","-v","error","-y","-ss","3.9","-i","klipy/07.mp4","-fra
 im=Image.open("klipy/07_kadr.png").convert("RGB").resize((720,1280)).filter(ImageFilter.GaussianBlur(16));im=ImageEnhance.Brightness(im).enhance(0.5)
 d=ImageDraw.Draw(im);F=ImageFont.truetype("shrifty/YesevaOne-Regular.ttf",62);F2=ImageFont.truetype("shrifty/YesevaOne-Regular.ttf",46)
 y=380
-for txt,fnt,col in [("Мультфильм,",F,"white"),("где главный герой",F,"white"),("ваш ребёнок",F,(255,216,112)),("",F,"white"),("Пришлите фото",F2,"white"),("и напишите «сказка»",F2,"white"),("в директ",F2,"white")]:
+for txt,fnt,col in [("Мультфильм,",F,"white"),("где главный герой",F,"white"),("ваш ребёнок",F,(255,216,112)),("",F,"white"),("Пришлите фото",F2,"white"),("и напишите «сказка»",F2,"white")]+([("в сообщения",F2,"white"),("сообщества",F2,"white")] if VK else [("в директ",F2,"white")]):
     w=d.textlength(txt,font=fnt);d.text(((720-w)/2,y),txt,font=fnt,fill=col,stroke_width=3,stroke_fill=(20,10,40));y+=fnt.size+22
 im.save("klipy/karta.png")
 subprocess.run(["ffmpeg","-v","error","-y","-framerate","30","-loop","1","-t","3.2","-i","klipy/karta.png","-vf","format=yuv420p","-c:v","libx264","-crf","18","klipy/08.mp4"],check=True)
@@ -50,5 +51,5 @@ open("tekst.ass","w",encoding="utf-8").write(ass)
 fc=";".join(f)+f";[{cur}]fade=t=out:st={tot-0.5:.2f}:d=0.5,ass=tekst.ass:fontsdir=shrifty[v]"
 subprocess.run(["ffmpeg","-v","error","-y"]+ins+["-f","lavfi","-t",f"{tot:.2f}","-i","anullsrc=r=48000:cl=stereo",
   "-filter_complex",fc,"-map","[v]","-map",f"{len(D)}:a","-c:v","libx264","-profile:v","high","-pix_fmt","yuv420p","-crf","19",
-  "-c:a","aac","-shortest","-movflags","+faststart","rils_chasy_reklama.mp4"],check=True)
+  "-c:a","aac","-shortest","-movflags","+faststart",("rils_chasy_reklama_vk.mp4" if VK else "rils_chasy_reklama.mp4")],check=True)
 print(round(tot,2),[round(x,1) for x in st])
