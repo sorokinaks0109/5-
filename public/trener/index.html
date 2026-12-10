@@ -521,6 +521,17 @@ button:focus-visible, [tabindex]:focus-visible { outline-color: var(--orange); }
 .mchip.cut b, .cx b { color: var(--orange-d); }
 .cx { display: inline-flex; align-items: baseline; gap: 2px; }
 /* Разложение, НОД, НОК и объяснения кота */
+.mfr { padding: 6px 10px; border-radius: 12px; background: #f6efe4; border: 3px dashed var(--orange); font-size: 20px; font-weight: 900; }
+.mfr.done { border-style: solid; border-color: var(--mint-d); background: #e6f6ec; }
+.tgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tcell { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 var(--shadow); border: 3px solid transparent; }
+.tcell small { font-size: 12px; color: var(--muted); font-weight: 700; }
+.tcell b { font-size: 21px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.tcell.warm b { color: #d2502e; } .tcell.cold b { color: #2f73c9; }
+.tcell.hl { border-color: var(--orange); background: #fff1dc; }
+.tcell.max { border-color: #d2502e; } .tcell.min { border-color: #2f73c9; }
+.tlog { padding: 10px 14px; border-radius: 14px; background: #fff; font-size: 15px; display: grid; gap: 3px; }
+.tsign { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .xrule { padding: 10px 14px; border-radius: 14px; background: #fff; border-left: 5px solid var(--orange); font-size: 14px; color: var(--muted); font-weight: 700; }
 .xrule b { color: var(--ink); }
 .xrule ol { margin: 4px 0 0; padding-left: 20px; }
@@ -975,14 +986,15 @@ function verseHtml(lines, renderLine) {
 // Названия математических тренажёров (сами генераторы — ниже, в MATH).
 const MATH_META = { factor: { name: 'Разложение', sub: 'На простые множители' }, nod: { name: 'НОД', sub: 'Наибольший общий делитель' }, nok: { name: 'НОК', sub: 'Наименьшее общее кратное' },
   'common-denominator': { name: 'Общий знаменатель', sub: 'Приведи дроби к наименьшему' }, reduce: { name: 'Сократи дробь', sub: 'Через НОД' },
-  'to-decimal': { name: 'В десятичную', sub: 'Обыкновенная → десятичная' }, multiply: { name: 'Умножь дроби', sub: 'Сократи, потом перемножь' } };
+  'to-decimal': { name: 'В десятичную', sub: 'Обыкновенная → десятичная' }, multiply: { name: 'Умножь и раздели', sub: 'Дроби и смешанные числа' },
+  temperature: { name: 'Средняя температура', sub: 'Плюсы, минусы, амплитуда' } };
 const HISTORY_GAMES = [
   { id: 'match', name: 'Соедини', sub: 'Кто что сделал', icon: 'link', color: 'c-pink', make: makeMatch },
   { id: 'memory', name: 'Мемори', sub: 'Термин и его значение', icon: 'cards', color: 'c-violet', make: makeMemory },
   { id: 'timeline', name: 'Лента времени', sub: 'Событие и его год', icon: 'hourglass', color: 'c-orange', make: makeTimeline },
   { id: 'map', name: 'Карта Смуты', sub: 'Где это было', icon: 'pin', color: 'c-mint', make: makeMap },
   { id: 'truth', name: 'Правда или нет', sub: 'Найди ошибку в фразе', icon: 'eye', color: 'c-sky', make: makeTruth },
-  ...Object.entries(MATH_META).map(([id, m], k) => ({ id: 'm-' + id, name: m.name, sub: m.sub, icon: ['blocks', 'link', 'cards', 'gap', 'next', 'eye', 'blocks'][k], color: ['c-orange', 'c-sky', 'c-pink', 'c-mint', 'c-violet', 'c-yellow', 'c-orange'][k], make: (L) => (['factor', 'nod', 'nok'].includes(id) ? makeFactorGame(L, id) : id === 'multiply' ? makeMulGame(L) : makeMath(L, id)) })),
+  ...Object.entries(MATH_META).map(([id, m], k) => ({ id: 'm-' + id, name: m.name, sub: m.sub, icon: ['blocks', 'link', 'cards', 'gap', 'next', 'eye', 'blocks', 'pin'][k], color: ['c-orange', 'c-sky', 'c-pink', 'c-mint', 'c-violet', 'c-yellow', 'c-orange', 'c-sky'][k], make: (L) => (['factor', 'nod', 'nok'].includes(id) ? makeFactorGame(L, id) : id === 'multiply' ? makeMulGame(L) : id === 'temperature' ? makeTempGame(L) : makeMath(L, id)) })),
   { id: 'quiz', name: 'Вопрос — ответ', sub: 'Выбери правильный ответ', icon: 'gap', color: 'c-violet', make: makeQuiz },
   { id: 'steps', name: 'Порядок действий', sub: 'Что сначала, что потом', icon: 'next', color: 'c-orange', make: makeSteps },
   { id: 'groups', name: 'Разложи по группам', sub: 'К какой группе относится', icon: 'blocks', color: 'c-mint', make: makeGroups },
@@ -1634,16 +1646,25 @@ function makeFactorGame(L, mode) {
 }
 
 
-/* ===== Умножение дробей и смешанных чисел (п. 12): под одну черту → сократить → перемножить → целая часть ===== */
-const MUL_RULE = ['Смешанные числа запиши неправильными дробями', 'Запиши под одной чертой: числители сверху, знаменатели снизу', 'Сократи: число сверху и число снизу дели на общий делитель', 'Перемножь оставшиеся числа сверху и снизу', 'Если дробь неправильная — выдели целую часть'];
+/* ===== Умножение (п. 12) и деление (п. 15) дробей: перевернуть делитель → под одну черту → сократить → перемножить → целая часть ===== */
+const MUL_RULE = [['conv', 'Смешанные числа запиши неправильными дробями'], ['flip', 'Деление замени умножением: дробь после «:» переверни'], ['line', 'Запиши под одной чертой: числители сверху, знаменатели снизу'], ['cancel', 'Сократи: число сверху и число снизу дели на общий делитель'], ['mul', 'Перемножь оставшиеся числа сверху и снизу'], ['whole', 'Если дробь неправильная — выдели целую часть']];
+let mulLevel = store.get('mullevel') ?? Math.min(mathLevel, 2);
+// Что стоит сверху и снизу после переворота делителя
+const mulTop = (x) => (x.op === ':' ? x.d : x.w * x.d + x.n), mulBot = (x) => (x.op === ':' ? x.w * x.d + x.n : x.d);
 function genMul(l) {
   const irr = (dmin, dmax) => { for (;;) { const d = rnd(dmin, dmax), n = rnd(1, d - 1); if (gcd(n, d) === 1) return { w: 0, n, d }; } };
   for (;;) {
     let items;
     if (l === 0) items = [irr(2, 12), irr(2, 12)];
     else if (l === 1) items = [irr(3, 30), irr(3, 30), irr(3, 30)];
-    else { items = [irr(2, 9), irr(2, 9)]; items[0].w = rnd(1, 5); if (Math.random() < 0.7) items[1].w = rnd(1, 3); }
-    const tops = items.map((x) => x.w * x.d + x.n), bots = items.map((x) => x.d);
+    else if (l === 2) { items = [irr(2, 9), irr(2, 9)]; items[0].w = rnd(1, 5); if (Math.random() < 0.7) items[1].w = rnd(1, 3); }
+    else { // деление: a : b или a : b · c (a · b : c), как в 2.494
+      items = Math.random() < 0.45 ? [irr(2, 9), irr(2, 9)] : [irr(2, 9), irr(2, 9), irr(2, 9)];
+      items.forEach((x) => { if (Math.random() < 0.5) x.w = rnd(1, 4); });
+      if (!items.some((x) => x.w)) items[rnd(0, items.length - 1)].w = rnd(1, 3);
+      if (items.length === 2) items[1].op = ':'; else { const k = rnd(1, 2); items[k].op = ':'; items[3 - k].op = '·'; }
+    }
+    const tops = items.map(mulTop), bots = items.map(mulBot);
     const P = prod(tops), Q = prod(bots), G = gcd(P, Q);
     if (G < (l === 1 ? 6 : 3) || P / G > 200 || Q / G > 200 || Q / G === 1) continue;
     if (l === 2 && P / G <= Q / G) continue; // ответ со смешанным числом — тренируем и целую часть
@@ -1651,14 +1672,18 @@ function genMul(l) {
   }
 }
 const mixedStr = (x) => (x.w ? `${x.w}${fr(x.n, x.d)}` : fr(x.n, x.d));
+const mulExpr = (items, cell = mixedStr) => items.map((x, k) => (k ? `<span class="xdot">${x.op || '·'}</span>` : '') + cell(x, k)).join(' ');
+const mulText = (items) => items.map((x, k) => (k ? ` ${x.op || '·'} ` : '') + (x.w ? `${x.w} ${x.n}/${x.d}` : `${x.n}/${x.d}`)).join('');
 function makeMulGame(L) {
   const g = base(5);
-  g.title = 'Умножь дроби'; g.math = true; g.solved = 0; g.n = 0;
+  g.title = 'Умножь и раздели дроби'; g.math = true; g.solved = 0; g.n = 0;
+  const lines = () => { const t = g.T; t.tops = t.items.map((x) => ({ v: mulTop(x), h: [] })); t.bots = t.items.map((x) => ({ v: mulBot(x), h: [] })); };
   const setup = () => {
-    const items = genMul(mathLevel);
-    g.T = { items, conv: items.map((x) => !x.w), ci: items.findIndex((x) => x.w),
-      tops: items.map((x) => ({ v: x.w * x.d + x.n, h: [] })), bots: items.map((x) => ({ v: x.d, h: [] })), sel: { t: null, b: null }, stage: '' };
-    g.T.stage = g.T.ci >= 0 ? 'conv' : 'cancel';
+    const items = genMul(mulLevel);
+    g.T = { items, conv: items.map((x) => !x.w), ci: items.findIndex((x) => x.w), flip: items.map((x) => x.op !== ':'),
+      tops: [], bots: [], sel: { t: null, b: null }, stage: '' };
+    g.T.stage = g.T.ci >= 0 ? 'conv' : g.T.flip.every(Boolean) ? 'cancel' : 'flip';
+    lines();
     Object.assign(g, { input: '', msg: null, err: false, clean: true, badSlot: false });
   };
   setup();
@@ -1672,9 +1697,11 @@ function makeMulGame(L) {
     <button class="b3 c-card help" data-act="mhelp">Подсказка</button><button class="b3 c-card" data-act="md" data-id="0">0</button><button class="b3 c-card" data-act="mdel" aria-label="Стереть">⌫</button>
     <button class="b3 c-orange btn" data-act="mok" style="grid-column:1 / -1">Проверить</button></div>`;
   const pair = () => { const t = T(); for (let i = 0; i < t.tops.length; i++) for (let j = 0; j < t.bots.length; j++) if (gcd(t.tops[i].v, t.bots[j].v) > 1) return [i, j]; return null; };
-  const stepNo = () => ({ conv: 0, cancel: 2, div: 2, mulN: 3, mulD: 3, whole: 4, rest: 4, done: 5 })[T().stage];
-  const rule = () => { const now = stepNo(), mixed = T().items.some((x) => x.w);
-    return `<div class="xrule"><b>Алгоритм из учебника (п. 12)</b><ol>${MUL_RULE.map((t, i) => (i === 0 && !mixed ? '' : `<li class="${i < now ? 'ok' : i === now ? 'now' : ''}">${t}</li>`)).join('')}</ol></div>`; };
+  const rule = () => { const t = T(), mixed = t.items.some((x) => x.w), dv = t.items.some((x) => x.op === ':');
+    const steps = MUL_RULE.filter(([k]) => (k !== 'conv' || mixed) && (k !== 'flip' || dv));
+    const key = { conv: 'conv', flip: 'flip', cancel: 'cancel', div: 'cancel', mulN: 'mul', mulD: 'mul', whole: 'whole', rest: 'whole' }[t.stage];
+    const now = key ? steps.findIndex(([k]) => k === key) : steps.length;
+    return `<div class="xrule"><b>Алгоритм из учебника (п. ${dv ? '12 и 15' : '12'})</b><ol>${steps.map(([, s], i) => `<li class="${i < now ? 'ok' : i === now ? 'now' : ''}">${s}</li>`).join('')}</ol></div>`; };
   const chip = (c, k, side) => {
     const t = T(), on = t.sel[side] === k, can = t.stage === 'cancel';
     const inner = c.h.length ? `<s>${c.h[c.h.length - 1]}</s><b>${c.v}</b>` : `${c.v}`;
@@ -1682,13 +1709,18 @@ function makeMulGame(L) {
   };
   const big = () => { const t = T(); return `<div class="mbig"><div class="row">${t.tops.map((c, k) => (k ? '<i>·</i>' : '') + chip(c, k, 't')).join('')}</div><div class="line"></div><div class="row">${t.bots.map((c, k) => (k ? '<i>·</i>' : '') + chip(c, k, 'b')).join('')}</div></div>`; };
   g.body = () => {
-    const t = T(), levels = `<div class="levels">${['Две дроби', 'Три дроби', 'Смешанные'].map((x, i) => `<button class="${i === mathLevel ? 'on' : ''}" data-act="mlvl" data-id="${i}">${x}</button>`).join('')}</div>`;
-    const task = `<div class="mtask"><div class="lbl">Пример ${g.n + 1} из ${g.total}</div><div class="q">${t.items.map(mixedStr).join(' · ')} = ?</div></div>`;
+    const t = T(), levels = `<div class="levels">${['Две дроби', 'Три дроби', 'Смешанные', 'Деление'].map((x, i) => `<button class="${i === mulLevel ? 'on' : ''}" data-act="mlvl" data-id="${i}">${x}</button>`).join('')}</div>`;
+    const task = `<div class="mtask"><div class="lbl">Пример ${g.n + 1} из ${g.total}</div><div class="q">${mulExpr(t.items)} = ?</div></div>`;
     let work = '', ctrl = '';
     if (t.stage === 'conv') {
       const x = t.items[t.ci];
-      work = `<div class="xfrow" style="justify-content:center;gap:10px">${t.items.map((y, k) => (k ? '<span class="xdot">·</span>' : '') + (t.conv[k] ? fr(y.w * y.d + y.n, y.d) : k === t.ci ? `${mixedStr(y)} = ${fr(slot(), y.d)}` : mixedStr(y))).join('')}</div>`;
+      work = `<div class="xfrow" style="justify-content:center;gap:10px">${mulExpr(t.items, (y, k) => (t.conv[k] ? fr(y.w * y.d + y.n, y.d) : k === t.ci ? `${mixedStr(y)} = ${fr(slot(), y.d)}` : mixedStr(y)))}</div>`;
       ctrl = `<div class="xnote">Переведи ${x.w}${fr(x.n, x.d)} в неправильную дробь: какой будет числитель?</div>` + pad();
+    } else if (t.stage === 'flip') {
+      const ops = t.items.map((x, k) => ({ ...x, op: k && (x.op === ':' && !t.flip[k]) ? ':' : '·' }));
+      work = `<div class="xfrow mflip" style="justify-content:center;gap:10px">${mulExpr(ops, (y, k) => { const x = t.items[k], W = x.w * x.d + x.n;
+        return `<button class="mfr${t.flip[k] && x.op === ':' ? ' done' : ''}" data-act="mflip" data-id="${k}">${x.op === ':' && t.flip[k] ? fr(x.d, W) : fr(W, x.d)}</button>`; })}</div>`;
+      ctrl = '<div class="xnote">Делить на дробь — значит умножать на перевёрнутую. Нажми на дробь, на которую делим (она стоит после знака «:»)</div><button class="b3 c-card btn" data-act="mhelp">Подсказка</button>';
     } else {
       work = big();
       if (t.stage === 'cancel') ctrl = `<div class="xnote">Нажми на число сверху и число снизу, которые делятся на одно и то же число</div><button class="b3 c-orange btn" data-act="mnone">Больше не сокращается</button><button class="b3 c-card btn" data-act="mhelp">Подсказка</button>`;
@@ -1699,14 +1731,14 @@ function makeMulGame(L) {
       else if (t.stage === 'rest') ctrl = `<div class="xfrow" style="justify-content:center">${fr(P(), Q())} = ${Math.floor(P() / Q())}${fr(slot(), Q())}</div><div class="xnote">Остаток: ${P()} − ${Q()} · ${Math.floor(P() / Q())}</div>` + pad();
       else {
         const p = P(), q = Q(), res = q === 1 ? `${p}` : p > q ? (p % q ? `${Math.floor(p / q)}${fr(p % q, q)}` : `${p / q}`) : fr(p, q);
-        ctrl = `<div class="xresult">${t.items.map(mixedStr).join(' · ')} = ${res}</div><button class="b3 c-orange btn" style="width:100%" data-act="mnext">${g.n + 1 < g.total ? 'Следующий пример' : 'Готово'}</button>`;
+        ctrl = `<div class="xresult">${mulExpr(t.items)} = ${res}</div><button class="b3 c-orange btn" style="width:100%" data-act="mnext">${g.n + 1 < g.total ? 'Следующий пример' : 'Готово'}</button>`;
       }
     }
     return levels + rule() + task + work + msg() + ctrl;
   };
   const miss = () => { const k = 'x' + g.n; if (g.missed.has(k)) return; const t = T();
-    const G = gcd(prod(t.items.map((x) => x.w * x.d + x.n)), prod(t.items.map((x) => x.d))), a = prod(t.items.map((x) => x.w * x.d + x.n)) / G, b = prod(t.items.map((x) => x.d)) / G;
-    g.missed.set(k, { q: t.items.map((x) => (x.w ? `${x.w} ${x.n}/${x.d}` : `${x.n}/${x.d}`)).join(' · '), right: b === 1 ? `${a}` : a > b ? `${Math.floor(a / b)} ${a % b}/${b}` : `${a}/${b}` }); };
+    const P0 = prod(t.items.map(mulTop)), Q0 = prod(t.items.map(mulBot)), G = gcd(P0, Q0), a = P0 / G, b = Q0 / G;
+    g.missed.set(k, { q: mulText(t.items), right: b === 1 ? `${a}` : a > b ? `${Math.floor(a / b)} ${a % b}/${b}` : `${a}/${b}` }); };
   const mistake = (m) => { g.msg = m; g.err = true; g.clean = false; g.wrong++; g.combo = 0; miss(); sfx('bad'); buzz(); draw(); };
   const good = (pts = 5) => { g.score += g.clean ? pts : Math.round(pts / 2); g.bumped = true; g.msg = null; g.err = false; sfx('ok'); };
   const afterCancel = () => { const t = T(); t.sel = { t: null, b: null }; t.stage = 'cancel'; };
@@ -1720,6 +1752,7 @@ function makeMulGame(L) {
   function help() {
     const t = T(); g.err = false;
     if (t.stage === 'conv') { const x = t.items[t.ci]; g.msg = `Целую часть умножь на знаменатель и прибавь числитель: ${x.w} · ${x.d} + ${x.n}`; }
+    else if (t.stage === 'flip') { const k = t.items.findIndex((x, i) => !t.flip[i]), x = t.items[k], W = x.w * x.d + x.n; g.msg = `Делим на ${fr(W, x.d)} — значит умножаем на ${fr(x.d, W)}. Нажми на неё`; }
     else if (t.stage === 'cancel') { const pr = pair(); g.msg = pr ? `Посмотри на ${t.tops[pr[0]].v} сверху и ${t.bots[pr[1]].v} снизу — оба делятся на ${gcd(t.tops[pr[0]].v, t.bots[pr[1]].v)}` : 'Похоже, сокращать больше нечего — жми «Больше не сокращается»'; }
     else if (t.stage === 'div') g.msg = `Оба числа делятся на ${gcd(t.tops[t.sel.t].v, t.bots[t.sel.b].v)}`;
     else if (t.stage === 'mulN') g.msg = `Перемножь: ${t.tops.map((c) => c.v).join(' · ')}`;
@@ -1738,7 +1771,7 @@ function makeMulGame(L) {
     if (a === 'md') return g.key(id);
     if (a === 'mdel') return g.key('Backspace');
     if (a === 'mhelp') return help();
-    if (a === 'mlvl') { mathLevel = +id; store.set('mlevel', mathLevel); setup(); return draw(); }
+    if (a === 'mlvl') { mulLevel = +id; store.set('mullevel', mulLevel); setup(); return draw(); }
     if (a === 'mnext' && t.stage === 'done') {
       g.solved++; g.n++; if (g.clean) { g.right++; g.combo++; }
       if (g.n >= g.total) { draw(); return maybeFinish(); }
@@ -1746,7 +1779,14 @@ function makeMulGame(L) {
     }
     if (a === 'mok' && t.stage === 'conv') {
       const x = t.items[t.ci];
-      return numberOk(x.w * x.d + x.n, () => { t.conv[t.ci] = true; const nx = t.items.findIndex((y, k) => !t.conv[k]); if (nx >= 0) t.ci = nx; else t.stage = 'cancel'; }, `Не так. ${x.w} · ${x.d} + ${x.n} = ?`);
+      return numberOk(x.w * x.d + x.n, () => { t.conv[t.ci] = true; const nx = t.items.findIndex((y, k) => !t.conv[k]); if (nx >= 0) t.ci = nx; else t.stage = t.flip.every(Boolean) ? 'cancel' : 'flip'; }, `Не так. ${x.w} · ${x.d} + ${x.n} = ?`);
+    }
+    if (a === 'mflip' && t.stage === 'flip') {
+      const k = +id, x = t.items[k];
+      if (x.op !== ':') return mistake(k === 0 ? 'Первую дробь не трогаем — переворачиваем только ту, на которую делим' : 'Эту дробь умножаем, её не переворачиваем. Найди дробь после знака «:»');
+      if (t.flip[k]) return;
+      t.flip[k] = true; good(); if (t.flip.every(Boolean)) t.stage = 'cancel';
+      return draw();
     }
     if (a === 'msel' && t.stage === 'cancel') {
       const side = id[0], k = +id.slice(1); t.sel[side] = t.sel[side] === k ? null : k; g.msg = null; sfx('tap');
@@ -1776,6 +1816,139 @@ function makeMulGame(L) {
     if (a === 'mok' && t.stage === 'mulD') return numberOk(Q(), toResult, `Перемножь ещё раз: ${t.bots.map((c) => c.v).join(' · ')}`);
     if (a === 'mok' && t.stage === 'whole') return numberOk(Math.floor(P() / Q()), () => { t.stage = P() % Q() ? 'rest' : 'done'; }, `Сколько раз ${Q()} помещается в ${P()}?`);
     if (a === 'mok' && t.stage === 'rest') return numberOk(P() % Q(), () => { t.stage = 'done'; }, `${P()} − ${Q()} · ${Math.floor(P() / Q())} = ?`);
+  };
+  g.stat = () => `Без ошибок: ${g.total - g.missed.size} из ${g.total}`;
+  g.review = () => [...g.missed.values()];
+  g.reviewTitle = 'Где были ошибки';
+  return g;
+}
+
+/* ===== Средняя температура и амплитуда (география, § 40): плюсы, минусы, знак, деление, амплитуда ===== */
+const TEMP_HOURS = [3, 6, 9, 12, 15, 18, 21, 24];
+const TEMP_SHAPE = [-1, -0.9, -0.3, 0.5, 1, 0.6, 0, -0.5]; // ночью холоднее всего, после полудня теплее всего
+const tSign = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+const tNum = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1).replace('.', ','));
+let tempLevel = store.get('templevel') || 0;
+function genTemp(l) {
+  for (;;) {
+    const base = l === 0 ? rnd(8, 18) : l === 1 ? rnd(-14, -6) : rnd(-3, 2), amp = rnd(5, 11);
+    const v = TEMP_SHAPE.map((k) => Math.round(base + (amp / 2) * k + rnd(-1, 1)));
+    if (v.includes(0)) continue;
+    if (l === 0 && v.some((x) => x < 0)) continue;
+    if (l === 1 && v.some((x) => x > 0)) continue;
+    if (l === 2 && (v.filter((x) => x > 0).length < 2 || v.filter((x) => x < 0).length < 2)) continue;
+    const sum = v.reduce((a, b) => a + b, 0);
+    if (!sum || sum % 4) continue; // средняя — целое или с половинкой
+    return v;
+  }
+}
+function makeTempGame(L) {
+  const g = base(3);
+  g.title = 'Средняя температура'; g.math = true; g.solved = 0; g.n = 0;
+  const setup = () => {
+    const v = genTemp(tempLevel), neg = v.filter((x) => x < 0).map((x) => -x), pos = v.filter((x) => x > 0);
+    const N = neg.reduce((a, b) => a + b, 0), Pz = pos.reduce((a, b) => a + b, 0), sum = Pz - N;
+    const stages = [...(pos.length ? ['pos'] : []), ...(neg.length ? ['neg'] : []), ...(pos.length && neg.length ? ['diff'] : []), ...(neg.length ? ['sign'] : []), 'avg', 'max', 'min', 'amp', 'done'];
+    g.T = { v, neg, pos, N, P: Pz, sum, stages, si: 0, mx: Math.max(...v), mn: Math.min(...v), imax: null, imin: null };
+    Object.assign(g, { input: '', msg: null, err: false, clean: true, badSlot: false });
+  };
+  setup();
+  g.done = () => g.solved;
+  g.hint = () => '';
+  const T = () => g.T, st = () => T().stages[T().si], past = (x) => T().stages.indexOf(x) < T().si && T().stages.includes(x);
+  const next = () => { T().si++; g.input = ''; };
+  const slot = () => `<span class="mslot${g.input ? ' filled' : ''}${g.badSlot ? ' bad' : ''}">${g.input || '?'}</span>`;
+  const msg = () => (g.msg ? `<div class="mhint${g.err ? ' err' : ''}"><img src="${CAT(g.err ? 'oops' : 'think')}" alt=""><div>${g.msg}</div></div>` : '');
+  const pad = (comma) => `<div class="mpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button class="b3 c-card" data-act="md" data-id="${d}">${d}</button>`).join('')}
+    <button class="b3 c-card help" data-act="mhelp">Подсказка</button><button class="b3 c-card" data-act="md" data-id="0">0</button><button class="b3 c-card" data-act="mdel" aria-label="Стереть">⌫</button>
+    ${comma ? '<button class="b3 c-card" data-act="md" data-id=",">,</button><button class="b3 c-orange btn" data-act="mok" style="grid-column:span 2">Проверить</button>' : '<button class="b3 c-orange btn" data-act="mok" style="grid-column:1 / -1">Проверить</button>'}</div>`;
+  const avgAbs = () => Math.abs(T().sum) / 8, sgn = () => (T().sum < 0 ? '−' : '');
+  const RULE = [['pos', 'Сложи все плюсы'], ['neg', 'Сложи все минусы (без знака)'], ['diff', 'Из большей суммы вычти меньшую'], ['sign', 'Знак ответа — как у большей суммы'], ['avg', 'Раздели на число измерений'], ['amp', 'Амплитуда: от самой низкой до самой высокой']];
+  const rule = () => { const t = T(), cur = st() === 'max' || st() === 'min' ? 'amp' : st();
+    const steps = RULE.filter(([k]) => t.stages.includes(k)), now = cur === 'done' ? steps.length : steps.findIndex(([k]) => k === cur);
+    return `<div class="xrule"><b>Как считать (учебник, с. 133)</b><ol>${steps.map(([, x], i) => `<li class="${i < now ? 'ok' : i === now ? 'now' : ''}">${x}</li>`).join('')}</ol></div>`; };
+  const cells = () => { const t = T(), s = st(), tap = s === 'max' || s === 'min';
+    return `<div class="tgrid">${t.v.map((x, k) => { const hl = (s === 'pos' && x > 0) || (s === 'neg' && x < 0), pick = k === t.imax ? ' max' : k === t.imin ? ' min' : '';
+      const inner = `<small>${TEMP_HOURS[k]} ч</small><b>${tSign(x)}°</b>`;
+      return tap ? `<button class="tcell ${x < 0 ? 'cold' : 'warm'}${pick}" data-act="tcell" data-id="${k}">${inner}</button>` : `<span class="tcell ${x < 0 ? 'cold' : 'warm'}${hl ? ' hl' : ''}${pick}">${inner}</span>`; }).join('')}</div>`; };
+  const log = () => { const t = T(), r = [];
+    if (past('pos')) r.push(`Плюсы: ${t.pos.join(' + ')} = <b>${t.P}</b>`);
+    if (past('neg')) r.push(`Минусы: ${t.neg.join(' + ')} = <b>${t.N}</b>`);
+    if (past('diff')) r.push(`${Math.max(t.P, t.N)} − ${Math.min(t.P, t.N)} = <b>${Math.abs(t.sum)}</b>`);
+    if (past('sign')) r.push(`Сумма всех: <b>${tSign(t.sum)}</b>`);
+    if (past('avg')) r.push(`Средняя: ${tSign(t.sum)} : 8 = <b>${sgn() || '+'}${tNum(avgAbs())}°</b>`);
+    if (past('amp')) r.push(`Амплитуда: <b>${t.mx - t.mn}°</b>`);
+    return r.length ? `<div class="tlog">${r.map((x) => `<div>${x}</div>`).join('')}</div>` : ''; };
+  g.body = () => {
+    const t = T(), s = st(), levels = `<div class="levels">${['Тепло', 'Мороз', 'Плюс и минус'].map((x, i) => `<button class="${i === tempLevel ? 'on' : ''}" data-act="mlvl" data-id="${i}">${x}</button>`).join('')}</div>`;
+    const task = `<div class="mtask"><div class="lbl">Дневник погоды · ${g.n + 1} из ${g.total}</div><div class="q" style="font-size:17px">Найди среднюю температуру за сутки и амплитуду</div></div>`;
+    let ctrl = '';
+    if (s === 'pos') ctrl = `<div class="xfrow" style="justify-content:center;flex-wrap:wrap">Плюсы: ${t.pos.join(' + ')} = ${slot()}</div>` + pad();
+    else if (s === 'neg') ctrl = `<div class="xfrow" style="justify-content:center;flex-wrap:wrap">Минусы без знака: ${t.neg.join(' + ')} = ${slot()}</div>` + pad();
+    else if (s === 'diff') ctrl = `<div class="xnote">Плюсов набралось ${t.P}, минусов ${t.N}. Из большего вычти меньшее</div><div class="xfrow" style="justify-content:center">${Math.max(t.P, t.N)} − ${Math.min(t.P, t.N)} = ${slot()}</div>` + pad();
+    else if (s === 'sign') ctrl = `<div class="xnote">${t.pos.length ? `Плюсов ${t.P}, минусов ${t.N}.` : 'Все измерения с минусом.'} Какой знак будет у суммы?</div><div class="tsign"><button class="b3 c-card btn" data-act="tsign" data-id="+">плюс +</button><button class="b3 c-sky btn" data-act="tsign" data-id="-">минус −</button></div>`;
+    else if (s === 'avg') ctrl = `<div class="xnote">Измерений было 8. Раздели сумму на 8${avgAbs() % 1 ? ' — получится десятичная дробь, ставь запятую' : ''}</div><div class="xfrow" style="justify-content:center">${tSign(t.sum)} : 8 = ${sgn() || '+'}${slot()}°</div>` + pad(true);
+    else if (s === 'max') ctrl = '<div class="xnote">Нажми на <b>самую высокую</b> температуру за сутки</div>';
+    else if (s === 'min') ctrl = '<div class="xnote">Теперь нажми на <b>самую низкую</b> температуру</div>';
+    else if (s === 'amp') ctrl = `<div class="xnote">Самая высокая ${tSign(t.mx)}°, самая низкая ${tSign(t.mn)}°. Сколько градусов между ними?</div><div class="xfrow" style="justify-content:center">Амплитуда = ${slot()}°</div>` + pad();
+    else ctrl = `<div class="xresult">Средняя ${sgn() || '+'}${tNum(avgAbs())}°, амплитуда ${t.mx - t.mn}°</div><button class="b3 c-orange btn" style="width:100%" data-act="mnext">${g.n + 1 < g.total ? 'Следующий день' : 'Готово'}</button>`;
+    return levels + rule() + task + cells() + log() + msg() + ctrl;
+  };
+  const miss = () => { const k = 'x' + g.n; if (g.missed.has(k)) return; const t = T();
+    g.missed.set(k, { q: t.v.map(tSign).join(', '), right: `средняя ${sgn() || '+'}${tNum(avgAbs())}°, амплитуда ${t.mx - t.mn}°` }); };
+  const mistake = (m) => { g.msg = m; g.err = true; g.clean = false; g.wrong++; g.combo = 0; miss(); sfx('bad'); buzz(); draw(); };
+  const good = (pts = 5) => { g.score += g.clean ? pts : Math.round(pts / 2); g.bumped = true; g.msg = null; g.err = false; sfx('ok'); };
+  const numberOk = (answer, hintText) => {
+    if (g.input === '') return;
+    if (Math.abs(parseFloat(g.input.replace(',', '.')) - answer) < 1e-9) { good(); next(); return draw(); }
+    g.badSlot = true; g.msg = hintText; g.err = true; g.clean = false; g.wrong++; miss(); sfx('bad'); buzz(); draw();
+    const g0 = g; setTimeout(() => { if (S.game !== g0) return; g.badSlot = false; g.input = ''; draw(); }, 450);
+  };
+  const ampHint = () => { const t = T(); return t.mx > 0 && t.mn < 0 ? `Знаки разные — складываем: от ${tSign(t.mn)}° до 0 это ${-t.mn}°, от 0 до ${tSign(t.mx)}° ещё ${t.mx}°. ${-t.mn} + ${t.mx} = ?` : t.mx < 0 ? `Оба с минусом — вычитаем без знаков: ${-t.mn} − ${-t.mx} = ?` : `Оба с плюсом — вычитаем: ${t.mx} − ${t.mn} = ?`; };
+  function help() {
+    const t = T(), s = st(); g.err = false;
+    if (s === 'pos') g.msg = `Плюсы — это как деньги в копилке. Сложи их по одному: ${t.pos.join(' + ')}`;
+    else if (s === 'neg') g.msg = `Минусы — это долги. Знак пока не пишем, просто сложи числа: ${t.neg.join(' + ')}`;
+    else if (s === 'diff') g.msg = `В копилке ${t.P}, долгов ${t.N}. ${t.P > t.N ? 'Отдаём все долги — сколько останется?' : 'Отдаём всё, что есть, — сколько долга останется?'} ${Math.max(t.P, t.N)} − ${Math.min(t.P, t.N)}`;
+    else if (s === 'sign') g.msg = t.pos.length ? `Чего больше — плюсов (${t.P}) или минусов (${t.N})? Знак берём у большего` : 'Одни долги — значит и в итоге долг, знак минус';
+    else if (s === 'avg') g.msg = `${Math.abs(t.sum)} : 8. ${avgAbs() % 1 ? `8 · ${Math.floor(avgAbs())} = ${8 * Math.floor(avgAbs())}, остаётся ${Math.abs(t.sum) - 8 * Math.floor(avgAbs())} — это половинка, пиши «,5»` : 'Делится нацело'}`;
+    else if (s === 'max') g.msg = t.mx < 0 ? 'Все с минусом. Теплее та, что ближе к нулю: −2 теплее, чем −10' : 'Ищи самое большое число со знаком плюс';
+    else if (s === 'min') g.msg = t.mn < 0 ? 'Холоднее та, у которой минус с самым большим числом: −10 холоднее, чем −2' : 'Ищи самое маленькое число';
+    else if (s === 'amp') g.msg = ampHint();
+    draw();
+  }
+  g.key = (k) => {
+    if (/^[0-9]$/.test(k)) { if (g.input.length < 5) g.input += k; return draw(); }
+    if ((k === ',' || k === '.') && st() === 'avg' && g.input && !g.input.includes(',')) { g.input += ','; return draw(); }
+    if (k === 'Backspace') { g.input = g.input.slice(0, -1); return draw(); }
+    if (k === 'Enter') return g.on('mok');
+  };
+  g.on = (a, id) => {
+    const t = T(), s = st();
+    if (a === 'md') return g.key(id);
+    if (a === 'mdel') return g.key('Backspace');
+    if (a === 'mhelp') return help();
+    if (a === 'mlvl') { tempLevel = +id; store.set('templevel', tempLevel); setup(); return draw(); }
+    if (a === 'mnext' && s === 'done') {
+      g.solved++; g.n++; if (g.clean) { g.right++; g.combo++; }
+      if (g.n >= g.total) { draw(); return maybeFinish(); }
+      setup(); window.scrollTo(0, 0); return draw();
+    }
+    if (a === 'mok' && s === 'pos') return numberOk(t.P, `Сложи ещё раз: ${t.pos.join(' + ')}`);
+    if (a === 'mok' && s === 'neg') return numberOk(t.N, `Сложи ещё раз, без знаков: ${t.neg.join(' + ')}`);
+    if (a === 'mok' && s === 'diff') return numberOk(Math.abs(t.sum), `Минусы с плюсами не складываем, а вычитаем: ${Math.max(t.P, t.N)} − ${Math.min(t.P, t.N)}`);
+    if (a === 'tsign' && s === 'sign') {
+      if ((id === '-') === (t.sum < 0)) { good(); next(); return draw(); }
+      return mistake(t.pos.length ? `Минусов ${t.N}, плюсов ${t.P}. Знак — как у большего: ${t.sum < 0 ? 'долгов больше, значит минус' : 'плюсов больше, значит плюс'}` : 'Если все температуры с минусом, сумма тоже с минусом');
+    }
+    if (a === 'mok' && s === 'avg') return numberOk(avgAbs(), `Раздели ${Math.abs(t.sum)} на 8. Знак уже стоит, его не меняем`);
+    if (a === 'tcell' && (s === 'max' || s === 'min')) {
+      const x = t.v[+id];
+      if (s === 'max') { if (x === t.mx) { t.imax = +id; good(); next(); return draw(); } return mistake(x < 0 && t.mx < 0 ? `${tSign(x)}° — не самая тёплая. Чем ближе минус к нулю, тем теплее` : `${tSign(x)}° — не самая высокая. Поищи ещё`); }
+      if (x === t.mn) { t.imin = +id; good(); next(); return draw(); }
+      return mistake(x < 0 ? `${tSign(x)}° — не самая холодная. Холоднее та, где после минуса число больше` : `${tSign(x)}° — не самая низкая. ${t.mn < 0 ? 'Минус всегда холоднее плюса' : 'Поищи число поменьше'}`);
+    }
+    if (a === 'mok' && s === 'amp') return numberOk(t.mx - t.mn, ampHint());
   };
   g.stat = () => `Без ошибок: ${g.total - g.missed.size} из ${g.total}`;
   g.review = () => [...g.missed.values()];
@@ -1841,6 +2014,22 @@ Object.assign(MATH_EXPLAIN, {
     { cat: 'point', say: '<b>Смешанные числа</b> сначала переводим в неправильные дроби: целую часть умножаем на знаменатель и прибавляем числитель. Пример из учебника: турист идёт 1 7/8 часа со скоростью 5 1/5 км/ч.', board: `<div class="ln">5${fr(1, 5)} = ${fr('5 · 5 + 1', 5)} = ${fr(26, 5)}</div><div class="ln">1${fr(7, 8)} = ${fr('1 · 8 + 7', 8)} = ${fr(15, 8)}</div>` },
     { cat: 'point', say: 'Дальше — как обычно: под одну черту и сокращаем. 15 и 5 делим на 5, 26 и 8 делим на 2.', board: `<div class="ln">${fr(`${CX(26, 13)} · ${CX(15, 3)}`, `${CX(5, 1)} · ${CX(8, 4)}`)} = ${fr(39, 4)}</div>` },
     { cat: 'happy', say: 'Дробь неправильная — выделяем целую часть: 39 : 4 = 9, остаток 3. Турист пройдёт 9 3/4 км. И запомни: умножить на 0 — будет 0, на 1 — число не изменится.', board: `<div class="ln g">${fr(39, 4)} = 9${fr(3, 4)}</div>` },
+    { cat: 'point', say: 'Теперь <b>деление</b> (п. 15). Сколько стаканов по 3/8 литра нальём из бутылки в 3/4 литра? Это 3/4 : 3/8. Делить сложно, поэтому деление превращаем в умножение.', board: `<div class="ln">${fr(3, 4)} : ${fr(3, 8)} = ?</div>` },
+    { cat: 'think', say: 'Правило: <b>разделить на дробь — значит умножить на перевёрнутую дробь</b>. Числитель и знаменатель меняются местами. Переворачиваем только ту дробь, НА которую делим, — первую не трогаем.', board: `<div class="ln">${fr(3, 4)} : ${fr(3, 8)} = ${fr(3, 4)} · ${fr(8, 3)}</div>` },
+    { cat: 'happy', say: 'Дальше всё как при умножении: под одну черту, сокращаем 3 и 3, 8 и 4. Получилось 2 стакана. Проверим: 3/8 + 3/8 = 6/8 = 3/4. Сходится!', board: `<div class="ln g">${fr(`${CX(3, 1)} · ${CX(8, 2)}`, `${CX(4, 1)} · ${CX(3, 1)}`)} = 2</div>` },
+    { cat: 'point', say: 'Если в примере есть смешанные числа — <b>сначала</b> переводим их в неправильные дроби, <b>потом</b> переворачиваем делитель. Иначе легко перевернуть не то.', board: `<div class="ln">2${fr(1, 3)} : 4${fr(2, 3)} · ${fr(6, 7)} = ${fr(7, 3)} : ${fr(14, 3)} · ${fr(6, 7)}</div><div class="ln">= ${fr(7, 3)} · ${fr(3, 14)} · ${fr(6, 7)} = ${fr(3, 7)}</div>` },
+    { cat: 'oops', say: 'Частая ошибка: искать общий знаменатель. Общий знаменатель нужен только для <b>сложения и вычитания</b>. При умножении и делении он не нужен — только переворот и сокращение.', board: '<div class="ln">+ и − → общий знаменатель</div><div class="ln g">· и : → переворот и сокращение</div>' },
+  ],
+});
+Object.assign(MATH_EXPLAIN, {
+  temperature: [
+    { cat: 'point', say: 'Метеорологи меряют температуру воздуха 8 раз в сутки: в 3, 6, 9, 12, 15, 18, 21 и 24 часа. Чтобы описать весь день одним числом, считают <b>среднюю суточную температуру</b>.', board: '<div class="ln">3 ч · 6 ч · 9 ч · 12 ч · 15 ч · 18 ч · 21 ч · 24 ч</div>' },
+    { cat: 'think', say: 'Летом всё просто: все температуры с плюсом. Складываем и делим на число измерений. Пример из учебника:', board: '<div class="ln">9 + 8 + 12 + 14 + 17 + 15 + 12 + 6 = 93</div><div class="ln g">93 : 8 ≈ +11,6°</div>' },
+    { cat: 'point', say: 'Зимой бывают минусы. Представь: <b>плюс — это деньги в копилке, минус — долг</b>. Сначала считаем все долги (минусы) без знака, потом все деньги (плюсы).', board: '<div class="ln">−8, −10, −7, −2, +1, −1, −4, −6</div><div class="ln">Долги: 8 + 10 + 7 + 2 + 1 + 4 + 6 = 38</div><div class="ln">Деньги: 1</div>' },
+    { cat: 'think', say: 'Отдаём долг тем, что есть: 38 − 1 = 37. Долгов было больше — значит в итоге <b>долг, знак минус</b>. Правило: из большего вычитаем меньшее, знак — как у большего.', board: '<div class="ln">38 − 1 = 37</div><div class="ln g">сумма = −37</div>' },
+    { cat: 'happy', say: 'Теперь делим на 8. Знак не теряем! Проверка здравым смыслом: средняя не может быть теплее самой тёплой и холоднее самой холодной. −4,6 лежит между −10 и +1 — верно.', board: '<div class="ln g">−37 : 8 ≈ −4,6°</div>' },
+    { cat: 'point', say: '<b>Амплитуда</b> — разница между самой высокой и самой низкой температурой. Представь термометр как лестницу. От −10 до 0 — 10 ступенек, от 0 до +1 — ещё одна. Всего 11.', board: '<div class="ln">+1° и −10°: 10 + 1 = 11°</div><div class="muted">Знаки разные — складываем</div>' },
+    { cat: 'oops', say: 'Если обе с минусом, например −4 и −15, — вычитаем: 15 − 4 = 11. Если обе с плюсом — тоже вычитаем. И запомни: <b>у амплитуды нет знака</b>, она не бывает отрицательной.', board: '<div class="ln">−4° и −15°: 15 − 4 = 11°</div><div class="ln g">Амплитуда — всегда без минуса</div>' },
   ],
 });
 const lineOf = (L) => { const l = (typeof selLines === 'function' && selLines()[0]) || LINES[0]; return l ? l.t : ''; };
@@ -1934,11 +2123,13 @@ function introView(g) {
   </div>`;
 }
 // Первый заход в тренажёр — сразу объяснение. Потом — по кнопке «Как решать?».
+// Объяснение дополнили — показываем ещё раз, начиная с новых экранов: [версия, с какого экрана]
+const INTRO_VER = { 'm-multiply': [2, 7] };
 function withIntro(g, gid, L) {
-  const list = introOf(gid, L);
-  g.introKey = gid; g.introList = list && list.length ? list : null;
+  const list = introOf(gid, L), ver = INTRO_VER[gid];
+  g.introKey = ver ? gid + ':' + ver[0] : gid; g.introList = list && list.length ? list : null;
   const seen = store.get('seen') || {};
-  g.intro = g.introList && !seen[gid] ? 0 : -1;
+  g.intro = !g.introList || seen[g.introKey] ? -1 : ver && seen[gid] ? ver[1] : 0;
   return g;
 }
 
@@ -2369,7 +2560,24 @@ let myLessons = (store.get('lessons') || []).map((L) => (L.steps ? { ...L, steps
 const MATH6 = { id: 'math6', kind: 'history', color: 'c-orange', subjectKey: 'math', subject: 'Математика · 6 класс', title: 'Дроби: тренажёры по учебнику', years: 'Виленкин, 6 класс, п. 6–12',
   persons: [], terms: [], events: [], facts: [], words: [], steps: [], groups: [], quiz: [], questions: [], map: null,
   mathTopics: ['factor', 'nod', 'nok', 'reduce', 'common-denominator', 'to-decimal', 'multiply'] };
-const allLessons = () => [HISTORY, PERCHATKA, MATH6, ...myLessons];
+const GEO6 = { id: 'geo6', kind: 'history', color: 'c-mint', subjectKey: 'geography', subject: 'География · 6 класс', title: 'Температура воздуха', years: '§ 40–41',
+  persons: [], events: [], words: [], steps: [], groups: [], quiz: [], questions: [], map: null,
+  terms: [
+    { id: 'tavg', term: 'Среднесуточная температура', text: 'Сумма всех измерений за сутки, делённая на число измерений' },
+    { id: 'tamp', term: 'Суточная амплитуда', text: 'Разница между самой высокой и самой низкой температурой за сутки' },
+    { id: 'tyear', term: 'Годовая амплитуда', text: 'Разница между средней температурой самого тёплого и самого холодного месяца' },
+    { id: 'tbox', term: 'Метеобудка', text: 'Белый ящик с решётчатыми стенками на высоте 2 м, где стоят термометры' },
+    { id: 'tterm', term: 'Термометр', text: 'Прибор для измерения температуры' },
+  ],
+  facts: [
+    { text: 'Воздух нагревается от поверхности Земли, а не прямо от солнечных лучей', false: 'Воздух нагревается прямо от солнечных лучей, а не от земли' },
+    { text: 'В тропосфере с подъёмом на каждый километр становится холоднее примерно на 6 °C', false: 'В тропосфере с подъёмом на каждый километр становится теплее примерно на 6 °C' },
+    { text: 'Суша нагревается и остывает быстрее, чем вода', false: 'Суша нагревается и остывает медленнее, чем вода' },
+    { text: 'Самая высокая температура за день бывает примерно через 2 часа после полудня', false: 'Самая высокая температура за день бывает ровно в полдень' },
+    { text: 'Чем дальше от экватора, тем ниже Солнце над горизонтом и тем холоднее', false: 'Чем дальше от экватора, тем выше Солнце над горизонтом и тем теплее' },
+  ],
+  mathTopics: ['temperature'] };
+const allLessons = () => [HISTORY, PERCHATKA, MATH6, GEO6, ...myLessons];
 const lessonById = (id) => allLessons().find((x) => x.id === id);
 HISTORY.subjectKey = 'history'; PERCHATKA.subjectKey = 'literature';
 function subjectKeyOf(name, kind) {
