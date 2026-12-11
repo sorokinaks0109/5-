@@ -60,18 +60,18 @@ table.t td.nt{background:none;padding:0 0 0 14px;width:230px;vertical-align:midd
 svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
 
 /* обложка */
-#cover .folder{position:absolute;left:170px;top:120px;width:1080px;height:660px;transform:rotate(-2deg)}
+#cover .folder{position:absolute;left:70px;top:150px;width:920px;height:620px;transform:rotate(-2deg)}
 #cover .folder .tab{position:absolute;left:40px;top:-46px;width:300px;height:60px;background:var(--paper2);border-radius:10px 10px 0 0;box-shadow:0 -4px 10px #0004}
 #cover .folder .in{position:absolute;inset:0;padding:70px 80px}
-#cover .label{font-family:var(--mono);font-size:22px;color:#6b5a3e;letter-spacing:.2em}
+#cover .label{font-family:var(--mono);font-size:18px;color:#6b5a3e;letter-spacing:.12em;white-space:nowrap}
 #cover h1{font-family:var(--mono);font-size:100px;line-height:1;margin:26px 0 18px}
 #cover .sub{font-size:28px;color:#4a4036}
-#cover .q{margin-top:60px;font-family:var(--mono);font-size:30px;background:#fff8;border-left:8px solid var(--red);padding:18px 26px;width:760px}
-#cover .st{position:absolute;right:60px;top:190px;font-size:44px}
+#cover .q{margin-top:56px;font-family:var(--mono);font-size:30px;background:#fff8;border-left:8px solid var(--red);padding:18px 26px;display:inline-block}
+#cover .st{position:absolute;right:50px;top:222px;font-size:40px}
 #cover .photo{position:absolute;right:-120px;bottom:-30px;width:330px;height:250px;background:#e8e8e4;transform:rotate(7deg);padding:14px 14px 40px;box-shadow:0 18px 40px #0008}
 #cover .photo img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.15) contrast(1.05)}
-#cover .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
-#cover .bgv-dim{position:absolute;inset:0;background:linear-gradient(90deg,#0b1222cc 0%,#0b122266 55%,#0b122222 100%)}
+#cover .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateX(400px) scale(1.08);transform-origin:50% 0}
+#cover .bgv-dim{position:absolute;inset:0;background:linear-gradient(90deg,#0b1222 0%,#0b1222 22%,#0b122200 55%)}
 #cover .note{position:absolute;right:-60px;top:-40px;transform:rotate(6deg);font-size:44px;color:#ff9a8a}
 
 /* маршрут */
@@ -231,6 +231,7 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
 #zakryto .big{position:absolute;left:560px;top:560px;font-size:84px;color:var(--green);background:#111b30aa}
 #nav{position:fixed;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:center;gap:16px;color:#ffffff80;font:14px var(--mono);opacity:.3;transition:.2s;z-index:50}
 #nav:hover{opacity:1}
+body.idle #nav{opacity:0;pointer-events:none}
 #nav button{background:none;border:1px solid #ffffff40;color:#fff;border-radius:6px;padding:4px 12px;cursor:pointer;font:14px var(--mono)}
 #menu{position:fixed;inset:0;background:#000c;display:none;z-index:60;overflow:auto;padding:40px}
 #menu.on{display:block}
@@ -270,7 +271,6 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
    <div class="q">Прошёл год. Нарушение повторится?</div>
   </div>
   <div class="st stamp red slam">Дело № 1054</div>
-  <div class="photo"><img src="assets/cover-desk.jpg" alt=""></div>
  </div>
 </section>
 
@@ -278,7 +278,7 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
 <section class="slide" data-title="Правила следователя">
  <div class="hd"><h2>Правила следователя</h2></div>
  <div class="body">
-  <p class="lead">Сегодня мы не зубрим определения. Мы расследуем дела. Задача следователя: найти настоящую причину, а не первого, кто попался под руку.</p>
+  <p class="lead">Сегодня мы работаем как следователи. Наша задача: найти настоящую причину нарушения, а не первого, кто попался под руку.</p>
   <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:60px">
    <div class="card paper tape f" style="transform:rotate(-1.5deg)"><svg class="i ic"><use href="#i-chat"/></svg><h3>Чат главный инструмент</h3>Говорим по одному, а в чат пишем все сразу.</div>
    <div class="card paper tape f" style="transform:rotate(1deg)"><svg class="i ic"><use href="#i-folder"/></svg><h3>Неверных версий нет</h3>Любая версия идёт в материалы дела.</div>
@@ -323,7 +323,7 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
  <div class="body" style="justify-content:flex-start;top:120px">
   <table class="t">
    <tr><th style="width:31%">Нарушение</th><th style="width:25%">Причина в записи</th><th>КРД в записи</th><th></th></tr>
-   <tr class="f"><td>Не разработана инструкция по ОТ для мойки высокого давления</td><td>Не было потребности от руководителей</td><td>Формирование единого перечня инструкций</td><td class="nt"><span class="pen w f" data-ord="2">перечень ≠ инструкция</span></td></tr>
+   <tr class="f"><td>Не разработана инструкция по ОТ для мойки высокого давления</td><td>Не было потребности от руководителей</td><td>Формирование единого перечня инструкций</td><td class="nt"><span class="pen w f wt" data-ord="2">перечень ≠ инструкция</span></td></tr>
    <tr class="f"><td>Нарушение сроков повторного инструктажа по ЧС</td><td>Недостаточный контроль за сроками со стороны ответственного лица</td><td>Усилить контроль за сроками проведения повторных инструктажей</td><td class="nt"><span class="pen w f" data-ord="2">«усилить» как проверить?</span></td></tr>
    <tr class="f"><td>Заблокирован путь к эвакуационному выходу</td><td>Низкий уровень культуры ПБ</td><td>Освободить проход к эвакуационному выходу</td><td class="nt"><span class="pen w f" data-ord="2">это коррекция!</span></td></tr>
    <tr class="f"><td>Нарушение схемы складирования МКР</td><td>Выход из зимы</td><td>Организовать переукладку МКР с нарушением схемы размещения</td><td class="nt"><span class="pen w f" data-ord="2">зима не причина</span></td></tr>
@@ -355,7 +355,7 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
  <div class="scr"><video id="ccv" src="assets/cctv-priemka.mp4" poster="assets/cctv-priemka.jpg" muted playsinline></video><div class="scan"></div>
   <div class="osd rec"><i></i>REC</div><div class="osd ts" id="cts">12.11.2025 09:14:07</div><div class="osd cam">КАМЕРА 3 · СЕКТОР А-5</div></div>
  <button class="btn ghost replay" id="ccr">▶ Ещё раз</button>
- <div class="pen w f" style="position:absolute;left:1180px;top:44px;font-size:42px;transform:rotate(-4deg)">куда поставили катушку?</div>
+ <div class="pen w f" data-d="3500" style="position:absolute;left:1180px;top:44px;font-size:42px;transform:rotate(-4deg)">куда поставили катушку?</div>
 </section>
 
 <!-- 7 -->
@@ -363,15 +363,15 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
  <div class="hd"><h2>Дело № 1054: улики</h2><span class="tag">склад № 1054 · сектор А-5</span></div>
  <div class="board">
   <div class="ev paper pin" style="left:0;top:0;transform:rotate(-2deg)"><b>УЛИКА 1 · МЕСТО ПРОИСШЕСТВИЯ</b><img class="ph" src="assets/ulika-baraban.jpg" alt="">Катушка с кабелем хранится вплотную к отопительной батарее.<div class="q">Кто виноват? Первая версия в чат.</div></div>
-  <div class="ev paper pin f" data-m="70" style="left:510px;top:30px;transform:rotate(1.5deg)"><b>УЛИКА 2 · ПОКАЗАНИЯ КЛАДОВЩИКА</b>«Видел, что стоит у батареи. Но переместить нечем: катушка тяжёлая, вручную не сдвинуть, нужна техника, а техника только по заявке».<div class="q">Версия меняется?</div></div>
-  <div class="ev paper pin f" data-m="40" style="left:20px;top:350px;transform:rotate(1deg)"><b>УЛИКА 3 · ЗАЯВКА НА ТЕХНИКУ</b>Заявка идёт через отдел транспортной логистики и исполняется несколько дней.<div class="q">Внимательность тут поможет?</div></div>
-  <div class="ev paper pin f" data-m="8" style="left:520px;top:370px;transform:rotate(-1.5deg)"><b>УЛИКА 4 · СХЕМА СКЛАДИРОВАНИЯ</b>Места у батарей на схеме ничем не отличаются от остальных: ни запрета, ни разметки.<div class="q">Новая катушка встанет куда?</div></div>
+  <div class="ev paper pin f wt" data-m="70" style="left:510px;top:30px;transform:rotate(1.5deg)"><b>УЛИКА 2 · ПОКАЗАНИЯ КЛАДОВЩИКА</b>«Видел, что стоит у батареи. Но переместить нечем: катушка тяжёлая, вручную не сдвинуть, нужна техника, а техника только по заявке».<div class="q">Версия меняется?</div></div>
+  <div class="ev paper pin f wt" data-m="40" style="left:20px;top:350px;transform:rotate(1deg)"><b>УЛИКА 3 · ЗАЯВКА НА ТЕХНИКУ</b>Заявка идёт через отдел транспортной логистики и исполняется несколько дней.<div class="q">Внимательность тут поможет?</div></div>
+  <div class="ev paper pin f wt" data-m="8" style="left:520px;top:370px;transform:rotate(-1.5deg)"><b>УЛИКА 4 · СХЕМА СКЛАДИРОВАНИЯ</b>Места у батарей на схеме ничем не отличаются от остальных: ни запрета, ни разметки.<div class="q">Новая катушка встанет куда?</div></div>
  </div>
  <div class="suspect paper" id="sus">
   <div class="mug"><img src="assets/podozrevaemyj.jpg" alt=""><div class="x"></div></div>
   <div class="nm">ПОДОЗРЕВАЕМЫЙ № 1<br>«Человеческий фактор»</div>
   <div class="meter">Подозрение<div class="bar"><i id="bar"></i></div></div>
-  <div class="stamp green f" data-free="1" style="position:absolute;left:80px;top:130px;font-size:40px;background:#fffc">Оправдан</div>
+  <div class="stamp green f wt" data-free="1" style="position:absolute;left:80px;top:130px;font-size:40px;background:#fffc">Оправдан</div>
  </div>
  <div class="rule"><b>Правило следователя:</b> «человеческий фактор» почти всегда невиновен. Ищите, что ему помешало.</div>
 </section>
@@ -402,10 +402,10 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
  <div class="hd"><h2>Допрос: ветка Б</h2><span class="tag">почему катушку не убрали</span></div>
  <div class="body">
   <div class="stair">
-   <div class="s paper f"><span class="k">ПОЧЕМУ 1</span><span>Почему не переместили? <b>Нечем: нужна техника.</b></span></div>
-   <div class="s paper f"><span class="k">ПОЧЕМУ 2</span><span>Почему не было техники? <b>Только по заявке через отдел транспортной логистики.</b></span></div>
-   <div class="s paper f"><span class="k">ПОЧЕМУ 3</span><span>Почему не подали заявку? <b>Оперативно невозможно, исполнение несколько дней.</b></span></div>
-   <div class="s paper f"><span class="k">ПОЧЕМУ 4</span><span>Почему так? <b>Порядок обеспечения техникой не предусматривает срочных заявок.</b></span></div>
+   <div class="s paper f" data-d="1300"><span class="k">ПОЧЕМУ 1</span><span>Почему не переместили? <b>Нечем: нужна техника.</b></span></div>
+   <div class="s paper f" data-d="1300"><span class="k">ПОЧЕМУ 2</span><span>Почему не было техники? <b>Только по заявке через отдел транспортной логистики.</b></span></div>
+   <div class="s paper f" data-d="1300"><span class="k">ПОЧЕМУ 3</span><span>Почему не подали заявку? <b>Оперативно невозможно, исполнение несколько дней.</b></span></div>
+   <div class="s paper f" data-d="1300"><span class="k">ПОЧЕМУ 4</span><span>Почему так? <b>Порядок обеспечения техникой не предусматривает срочных заявок.</b></span></div>
   </div>
   <div class="f" style="margin-top:34px;display:flex;align-items:center;gap:40px"><span class="lead">Две ветки, две причины. Какая устранит нарушение?</span><span class="pen w" style="font-size:42px;transform:rotate(-3deg)">проверим главным вопросом →</span></div>
  </div>
@@ -419,11 +419,11 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
    <div class="plan paper f"><h3 style="color:var(--blue)">ИСПРАВИЛИ ТОЛЬКО ВЕТКУ Б</h3>
     <svg viewBox="0 0 600 300" id="planB"></svg>
     <div class="tl"><div>приёмка</div><div class="bad">у батареи</div><div>заметили</div><div>убрали быстро</div><div class="bad">снова у батареи</div></div>
-    <span class="stamp red f">Повторится</span></div>
+    <span class="stamp red f wt">Повторится</span></div>
    <div class="plan paper f"><h3 style="color:var(--green)">ИСПРАВИЛИ ВЕТКУ А</h3>
     <svg viewBox="0 0 600 300" id="planA"></svg>
     <div class="tl"><div>приёмка</div><div class="ok">зона запрещена</div><div class="ok">место по схеме</div><div>проверка</div><div class="ok">нарушения нет</div></div>
-    <span class="stamp green f">Не повторится</span></div>
+    <span class="stamp green f wt">Не повторится</span></div>
   </div>
   <p class="lead f" style="margin-top:22px;font-size:27px">А «невнимательный осмотр» и «усилить контроль»? Кладовщика поругали, катушку переставили, через месяц всё повторилось. <b>Причина в процессе, а не в человеке.</b></p>
  </div>
@@ -542,11 +542,11 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
  <div class="body">
   <div class="form paper clip">
    <h3><span>ПРОТОКОЛ ПРОВЕРКИ КРД</span><span>ФОРМА № 5</span></h3>
-   <div class="r f"><span class="box"><svg viewBox="0 0 58 58"><path d="M8 30l14 14L52 6"/></svg></span><span><b>Связана с найденной причиной.</b></span></div>
-   <div class="r f"><span class="box"><svg viewBox="0 0 58 58"><path d="M8 30l14 14L52 6"/></svg></span><span><b>Конкретна:</b> что именно делаем, кто ответственный, срок.</span></div>
-   <div class="r f"><span class="box"><svg viewBox="0 0 58 58"><path d="M8 30l14 14L52 6"/></svg></span><span><b>Есть свидетельство выполнения:</b> документ, запись, приказ.</span></div>
-   <div class="r f"><span class="box"><svg viewBox="0 0 58 58"><path d="M8 30l14 14L52 6"/></svg></span><span><b>Не дублирует</b> обычные обязанности из должностной инструкции.</span></div>
-   <div class="r f"><span class="box"><svg viewBox="0 0 58 58"><path d="M8 30l14 14L52 6"/></svg></span><span><b>Проходит следственный эксперимент:</b> через год нарушение не повторится.</span></div>
+   <div class="r f" data-d="900"><span class="box"><svg viewBox="0 0 58 58"><path d="M8 30l14 14L52 6"/></svg></span><span><b>Связана с найденной причиной.</b></span></div>
+   <div class="r f" data-d="900"><span class="box"><svg viewBox="0 0 58 58"><path d="M8 30l14 14L52 6"/></svg></span><span><b>Конкретна:</b> что именно делаем, кто ответственный, срок.</span></div>
+   <div class="r f" data-d="900"><span class="box"><svg viewBox="0 0 58 58"><path d="M8 30l14 14L52 6"/></svg></span><span><b>Есть свидетельство выполнения:</b> документ, запись, приказ.</span></div>
+   <div class="r f" data-d="900"><span class="box"><svg viewBox="0 0 58 58"><path d="M8 30l14 14L52 6"/></svg></span><span><b>Не дублирует</b> обычные обязанности из должностной инструкции.</span></div>
+   <div class="r f" data-d="900"><span class="box"><svg viewBox="0 0 58 58"><path d="M8 30l14 14L52 6"/></svg></span><span><b>Проходит следственный эксперимент:</b> через год нарушение не повторится.</span></div>
   </div>
  </div>
  <div class="rule"><b>Правило следователя:</b> если мероприятие нельзя проверить, его нельзя выполнить.</div>
@@ -561,7 +561,7 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
    <div class="pen w" style="font-size:44px;max-width:430px;transform:rotate(-3deg)">нет действия, срока, свидетельства</div>
   </div>
   <p class="lead" style="margin:34px 0">Как переписать, чтобы прошло чек-лист и било в причину: договор на вывоз отходов закончился, и никто не заметил?</p>
-  <div class="card paper f" style="border-left:12px solid var(--green)"><h3 class="c-grn">Например</h3>Включить в чек-лист ежемесячной проверки склада пункт «срок действия договора на вывоз отходов» с датой окончания. Отметка в чек-листе. Срок: [дата], отв.: [начальник склада].</div>
+  <div class="card paper f wt" style="border-left:12px solid var(--green)"><h3 class="c-grn">Например</h3>Включить в чек-лист ежемесячной проверки склада пункт «срок действия договора на вывоз отходов» с датой окончания. Отметка в чек-листе. Срок: [дата], отв.: [начальник склада].</div>
  </div>
 </section>
 
@@ -617,7 +617,7 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
    <span class="chip">Если мероприятие нельзя проверить, его нельзя выполнить</span><span class="chip">Прошёл год. Повторится?</span>
   </div>
  </div>
- <div class="big stamp f">Дело закрыто</div>
+ <div class="big stamp f" data-d="2500">Дело закрыто</div>
  <div class="rule" style="font-size:22px">Спасибо за работу! Памятка придёт на почту. Заполните, пожалуйста, анкету обратной связи.</div>
 </section>
 
@@ -633,18 +633,23 @@ addEventListener('resize',fit);fit();
 const K=()=>st.getBoundingClientRect().width/1600;
 const slides=[...document.querySelectorAll('.slide')];let i=0;
 const pend=s=>[...s.querySelectorAll('.f:not(.on)')].map((e,j)=>({e,j,o:+(e.dataset.ord||0)})).sort((a,b)=>a.o-b.o||a.j-b.j).map(x=>x.e);
-function show(n,all){slides[i].classList.remove('active');i=Math.max(0,Math.min(slides.length-1,n));const s=slides[i];s.classList.add('active');
+let autoT;
+function auto(){clearTimeout(autoT);const p=pend(slides[i]);if(!p.length||p[0].classList.contains('wt'))return;const e=p[0];autoT=setTimeout(()=>{reveal(e);auto()},+(e.dataset.d||650))}
+function show(n,all){clearTimeout(autoT);slides[i].classList.remove('active');i=Math.max(0,Math.min(slides.length-1,n));const s=slides[i];s.classList.add('active');
  s.querySelectorAll('.f').forEach(f=>f.classList.toggle('on',!!all));
  if(s.id==='uliki'){document.getElementById('sus').classList.toggle('free',!!all);document.getElementById('bar').style.width=all?'8%':'100%'}
  if(s.id==='stat')chart(!!all);
  document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));
  const fn=window['init_'+s.id];if(fn)fn();
- document.querySelectorAll('video').forEach(v=>{if(s.contains(v)){v.currentTime=0;const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()});}
-function next(){const f=pend(slides[i]);if(f.length){reveal(f[0]);return}show(i+1)}
+ document.querySelectorAll('video').forEach(v=>{if(s.contains(v)){v.currentTime=0;const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()});
+ if(!all)auto();}
+function next(){const f=pend(slides[i]);if(f.length){clearTimeout(autoT);reveal(f[0]);auto();return}show(i+1)}
 function prev(){show(i-1,true)}
 function reveal(el){el.classList.add('on');if(el.dataset.m)document.getElementById('bar').style.width=el.dataset.m+'%';
  if(el.dataset.free)document.getElementById('sus').classList.add('free')}
 window.__showAll=n=>show(n,true);
+let idleT;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)};
+['pointermove','pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
  if('mMьЬ'.includes(e.key)&&e.key.length===1)toggleMenu();if(e.key==='Escape')document.getElementById('menu').classList.remove('on')});
