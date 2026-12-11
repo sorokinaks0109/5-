@@ -56,7 +56,9 @@ table.t td.bad{color:var(--red)}
 #cover .st{position:absolute;right:60px;top:190px;font-size:44px}
 #cover .clip{position:absolute;right:240px;top:-40px;width:40px;height:120px;border:7px solid #9aa4b2;border-radius:20px;border-bottom:none}
 #cover .photo{position:absolute;right:-120px;bottom:-30px;width:330px;height:250px;background:#ddd;transform:rotate(7deg);padding:14px 14px 40px;box-shadow:0 18px 40px #0008}
-#cover .photo div{width:100%;height:100%;background:linear-gradient(135deg,#5b6b7d,#2c3848);display:flex;align-items:center;justify-content:center;font-size:90px}
+#cover .photo img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.15) contrast(1.05)}
+#cover .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+#cover .bgv-dim{position:absolute;inset:0;background:linear-gradient(180deg,#0b122200 0%,#0b122255 40%,#0b1222aa 100%)}
 
 /* маршрут */
 .route{display:flex;align-items:center;gap:0;margin-top:0}
@@ -73,6 +75,9 @@ table.t td.bad{color:var(--red)}
 .ev .q{margin-top:12px;font-style:italic;color:#5a4c3a;font-size:20px}
 #uliki .suspect{position:absolute;right:80px;top:150px;width:400px;padding:22px;text-align:center}
 #uliki .mug{height:250px;background:repeating-linear-gradient(0deg,#cfd6df 0 22px,#bcc5d0 22px 24px);display:flex;align-items:flex-end;justify-content:center;font-size:170px;line-height:1;position:relative}
+#uliki .mug img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#uliki .ev .ph{float:right;width:170px;height:128px;object-fit:cover;margin:4px 0 8px 16px;border:6px solid #fff;border-bottom-width:14px;box-shadow:0 6px 14px #0005;transform:rotate(3deg)}
+#uliki .suspect .stamp{mix-blend-mode:normal;z-index:2}
 #uliki .mug .x{position:absolute;inset:0;display:none}
 #uliki .mug .x:before,#uliki .mug .x:after{content:'';position:absolute;left:-10px;right:-10px;top:50%;height:12px;background:var(--red);border-radius:6px;transform:rotate(35deg)}
 #uliki .mug .x:after{transform:rotate(-35deg)}
@@ -179,6 +184,7 @@ table.t td.bad{color:var(--red)}
 
 <!-- 1 -->
 <section class="slide" id="cover" data-title="Обложка">
+ <video class="bgv" src="assets/cover-lamp.mp4" muted autoplay loop playsinline aria-hidden="true"></video><div class="bgv-dim"></div>
  <div class="folder paper"><div class="tab"></div><div class="clip"></div>
   <div class="in">
    <div class="label">ООО «ГАЗПРОМНЕФТЬ-СНАБЖЕНИЕ» · СОВЕРШЕННО НЕСЕКРЕТНО</div>
@@ -187,7 +193,7 @@ table.t td.bad{color:var(--red)}
    <div class="q">Прошёл год. Нарушение повторится?</div>
   </div>
   <div class="st stamp red slam">Дело № 1054</div>
-  <div class="photo"><div>🕵️</div></div>
+  <div class="photo"><img src="assets/cover-desk.jpg" alt=""></div>
  </div>
 </section>
 
@@ -265,13 +271,13 @@ table.t td.bad{color:var(--red)}
 <section class="slide" id="uliki" data-title="Дело № 1054: улики">
  <div class="hd"><h2>Дело № 1054: улики</h2><span class="tag">склад № 1054 · сектор А-5</span></div>
  <div class="board">
-  <div class="ev paper pin" style="left:0;top:0;transform:rotate(-2deg)"><b>УЛИКА 1 · МЕСТО ПРОИСШЕСТВИЯ</b>Катушка с кабелем хранится вплотную к отопительной батарее.<div class="q">Кто виноват? Первая версия в чат.</div></div>
+  <div class="ev paper pin" style="left:0;top:0;transform:rotate(-2deg)"><b>УЛИКА 1 · МЕСТО ПРОИСШЕСТВИЯ</b><img class="ph" src="assets/ulika-baraban.jpg" alt="Катушка у батареи">Катушка с кабелем хранится вплотную к отопительной батарее.<div class="q">Кто виноват? Первая версия в чат.</div></div>
   <div class="ev paper pin f" data-m="70" style="left:510px;top:30px;transform:rotate(1.5deg)"><b>УЛИКА 2 · ПОКАЗАНИЯ КЛАДОВЩИКА</b>«Видел, что стоит у батареи. Но переместить нечем: катушка тяжёлая, вручную не сдвинуть, нужна техника, а техника только по заявке».<div class="q">Версия меняется?</div></div>
   <div class="ev paper pin f" data-m="40" style="left:20px;top:340px;transform:rotate(1deg)"><b>УЛИКА 3 · ЗАЯВКА НА ТЕХНИКУ</b>Заявка идёт через отдел транспортной логистики и исполняется несколько дней.<div class="q">Внимательность кладовщика тут поможет?</div></div>
   <div class="ev paper pin f" data-m="8" style="left:520px;top:360px;transform:rotate(-1.5deg)"><b>УЛИКА 4 · СХЕМА СКЛАДИРОВАНИЯ</b>Места у батарей на схеме ничем не отличаются от остальных: ни запрета, ни разметки.<div class="q">Завтра приедет новая катушка. Куда её поставят?</div></div>
  </div>
  <div class="suspect paper" id="sus">
-  <div class="mug"><span>🧍</span><div class="x"></div></div>
+  <div class="mug"><img src="assets/podozrevaemyj.jpg" alt="Подозреваемый № 1"><div class="x"></div></div>
   <div class="nm">ПОДОЗРЕВАЕМЫЙ № 1<br>«Человеческий фактор»</div>
   <div class="meter">Подозрение<div class="bar"><i id="bar"></i></div></div>
   <div class="stamp green f" data-free="1" style="position:absolute;left:80px;top:130px;font-size:40px;background:#fffc">Оправдан</div>
@@ -492,6 +498,7 @@ function show(n,all){slides[i].classList.remove('active');i=Math.max(0,Math.min(
  s.querySelectorAll('.f').forEach(f=>f.classList.toggle('on',!!all));
  if(s.id==='uliki'){document.getElementById('sus').classList.toggle('free',!!all);document.getElementById('bar').style.width=all?'8%':'100%'}
  document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));
+ const bv=document.querySelector('#cover .bgv');if(bv){if(s.id==='cover'){const pr=bv.play();if(pr)pr.catch(()=>{})}else bv.pause()}
  const fn=window['init_'+s.id];if(fn)fn();}
 function next(){const f=[...slides[i].querySelectorAll('.f:not(.on)')];if(f.length){reveal(f[0]);return}show(i+1)}
 function prev(){show(i-1,true)}
