@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Следствие по КРД</title>
+<style>
+@font-face{font-family:'PT Mono';src:url(assets/ptmono-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'PT Mono';src:url(assets/ptmono-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+:root{--desk:#14213D;--desk2:#1F3157;--paper:#F4EBD6;--paper2:#E9DBB9;--ink:#2A2622;--red:#B3261E;--green:#2E7D32;--blue:#0070BA;--gold:#F2C14E;--cork:#C79A63;--mono:'PT Mono','Courier New',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b1222;overflow:hidden;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,var(--desk2),var(--desk) 70%)}
+.slide.active{display:block}
+.mono{font-family:var(--mono)}
+.f{opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
+.f.on{opacity:1;transform:none}
+.hd{position:absolute;left:70px;top:46px;right:70px;display:flex;align-items:baseline;gap:22px;color:#fff;z-index:3}
+.hd h2{font-family:var(--mono);font-size:44px;letter-spacing:.02em;text-transform:uppercase}
+.tag{font-family:var(--mono);font-size:20px;color:var(--gold);border:2px solid var(--gold);padding:2px 12px;border-radius:4px;transform:rotate(-2deg);display:inline-block;white-space:nowrap}
+.body{position:absolute;left:70px;right:70px;top:130px;bottom:70px;display:flex;flex-direction:column;justify-content:center}
+.lead{color:#dfe6f2;font-size:31px;line-height:1.4}
+.stamp{white-space:nowrap;font-family:var(--mono);font-weight:700;text-transform:uppercase;border:6px double currentColor;padding:6px 22px;border-radius:10px;display:inline-block;letter-spacing:.06em;transform:rotate(-9deg)}
+.stamp.red{color:var(--red)}.stamp.green{color:var(--green)}.stamp.gold{color:var(--gold)}
+.paper .stamp{mix-blend-mode:multiply}
+@keyframes slam{0%{transform:scale(2.6) rotate(-14deg);opacity:0}60%{transform:scale(.92) rotate(-9deg);opacity:1}100%{transform:scale(1) rotate(-9deg);opacity:1}}
+.slam{animation:slam .45s cubic-bezier(.2,.8,.3,1.2) forwards}
+.f.stamp{transition:none}.f.stamp.on{animation:slam .45s cubic-bezier(.2,.8,.3,1.2) forwards}
+@keyframes shake{0%,100%{translate:0}20%,60%{translate:-10px}40%,80%{translate:10px}}
+.shake{animation:shake .4s}
+.paper{background:linear-gradient(180deg,var(--paper),var(--paper2));box-shadow:0 18px 40px #0007;border-radius:4px;position:relative}
+.pin:before{content:'';position:absolute;top:-12px;left:50%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7b6b,#a3180f);box-shadow:0 3px 4px #0006}
+.btn{font-family:var(--mono);font-size:22px;border:0;border-radius:8px;padding:12px 26px;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 4px 0 #0005}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0005}
+.btn.red{background:var(--red)}.btn.green{background:var(--green)}.btn.ghost{background:#ffffff1c;border:2px solid #ffffff55}
+.rule{position:absolute;left:70px;bottom:26px;color:#ffffff99;font-family:var(--mono);font-size:19px}
+.rule b{color:var(--gold);font-weight:400}
+.grid{display:grid;gap:26px}
+.card{padding:30px 34px;font-size:28px;line-height:1.35}
+.card h3{font-family:var(--mono);font-size:25px;letter-spacing:.06em;margin-bottom:10px;text-transform:uppercase}
+.card .ex{margin-top:14px;padding-top:12px;border-top:1px dashed #0003;font-size:24px;color:#5a4c3a}
+.c-red h3{color:var(--red)}.c-org h3{color:#C55A11}.c-grn h3{color:var(--green)}.c-blu h3{color:var(--blue)}.c-gry h3{color:#6b6b6b}
+table.t{width:100%;border-collapse:collapse;font-size:24px;line-height:1.3}
+table.t th{font-family:var(--mono);text-align:left;color:var(--gold);font-weight:400;font-size:19px;padding:8px 14px;border-bottom:2px solid #ffffff40}
+table.t td{background:var(--paper);padding:16px 16px;border-bottom:6px solid var(--desk)}
+table.t td.bad{color:var(--red)}
+.num{font-family:var(--mono);font-size:72px;color:var(--gold);line-height:1}
+.chip{display:inline-block;background:#ffffff1c;border:2px solid #ffffff40;color:#fff;border-radius:30px;padding:10px 22px;font-size:24px}
+
+/* 1 обложка */
+#cover .folder{position:absolute;left:170px;top:120px;width:1080px;height:660px;transform:rotate(-2deg)}
+#cover .folder .tab{position:absolute;left:40px;top:-46px;width:300px;height:60px;background:var(--paper2);border-radius:10px 10px 0 0}
+#cover .folder .in{position:absolute;inset:0;padding:70px 80px}
+#cover .label{font-family:var(--mono);font-size:22px;color:#6b5a3e;letter-spacing:.2em}
+#cover h1{font-family:var(--mono);font-size:96px;line-height:1;margin:26px 0 18px}
+#cover .sub{font-size:28px;color:#4a4036}
+#cover .q{margin-top:60px;font-family:var(--mono);font-size:30px;background:#fff8;border-left:8px solid var(--red);padding:18px 26px;width:760px}
+#cover .st{position:absolute;right:60px;top:190px;font-size:44px}
+#cover .clip{position:absolute;right:240px;top:-40px;width:40px;height:120px;border:7px solid #9aa4b2;border-radius:20px;border-bottom:none}
+#cover .photo{position:absolute;right:-120px;bottom:-30px;width:330px;height:250px;background:#ddd;transform:rotate(7deg);padding:14px 14px 40px;box-shadow:0 18px 40px #0008}
+#cover .photo div{width:100%;height:100%;background:linear-gradient(135deg,#5b6b7d,#2c3848);display:flex;align-items:center;justify-content:center;font-size:90px}
+
+/* маршрут */
+.route{display:flex;align-items:center;gap:0;margin-top:0}
+.route .st{flex:1;text-align:center;color:#fff}
+.route .ic{width:160px;height:160px;margin:0 auto 18px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:62px;box-shadow:0 10px 24px #0007}
+.route .nm{font-family:var(--mono);font-size:26px;text-transform:uppercase}
+.route .ds{font-size:22px;color:#c4cede;margin-top:6px;padding:0 10px}
+.route .ar{color:var(--gold);font-size:40px;margin-top:-90px}
+
+/* улики */
+#uliki .board{position:absolute;left:70px;top:140px;width:1000px;height:700px}
+.ev{position:absolute;width:470px;padding:26px 28px 22px;font-size:23px;line-height:1.35}
+.ev b{display:block;font-family:var(--mono);color:var(--red);font-size:20px;margin-bottom:8px;letter-spacing:.08em}
+.ev .q{margin-top:12px;font-style:italic;color:#5a4c3a;font-size:20px}
+#uliki .suspect{position:absolute;right:80px;top:150px;width:400px;padding:22px;text-align:center}
+#uliki .mug{height:250px;background:repeating-linear-gradient(0deg,#cfd6df 0 22px,#bcc5d0 22px 24px);display:flex;align-items:flex-end;justify-content:center;font-size:170px;line-height:1;position:relative}
+#uliki .mug .x{position:absolute;inset:0;display:none}
+#uliki .mug .x:before,#uliki .mug .x:after{content:'';position:absolute;left:-10px;right:-10px;top:50%;height:12px;background:var(--red);border-radius:6px;transform:rotate(35deg)}
+#uliki .mug .x:after{transform:rotate(-35deg)}
+#uliki .free .mug .x{display:block}
+#uliki .nm{font-family:var(--mono);font-size:24px;margin-top:14px}
+#uliki .meter{margin-top:18px;text-align:left;font-size:18px;color:#5a4c3a}
+#uliki .bar{height:22px;background:#0002;border-radius:11px;overflow:hidden;margin-top:6px}
+#uliki .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e0533f,var(--red));transition:width .8s}
+
+/* доска версий */
+#doska .cork{position:absolute;left:50px;top:118px;width:1500px;height:600px;border-radius:12px;background:
+ radial-gradient(#0000 60%,#0002),repeating-radial-gradient(circle at 20% 30%,#c99c66 0 2px,#bf9259 2px 5px),var(--cork);box-shadow:inset 0 0 0 14px #6f4b27,0 20px 40px #0008}
+#doska svg.fish{position:absolute;left:0;top:0}
+.zone{position:absolute;width:300px;min-height:126px;border:3px dashed #fff8;border-radius:10px;padding:38px 8px 8px;display:flex;flex-direction:column;gap:6px;background:#0000000d}
+.zone>h4{position:absolute;top:6px;left:0;right:0;text-align:center;font-family:var(--mono);color:#fff;font-size:20px;text-shadow:0 2px 3px #0008;text-transform:uppercase}
+.zone.hov{background:#fff3;border-color:#fff}
+.zone.trash{border-color:#ffffff70;background:#0002}.zone.trash>h4{color:#ffd6d0}
+.zone.trash .note{background:#ddd;text-decoration:line-through;color:#555}
+.note{background:#FFF59D;padding:8px 12px;font-size:18px;line-height:1.25;box-shadow:0 4px 8px #0005;cursor:grab;user-select:none;border-radius:2px;position:relative;touch-action:none}
+.note.pl{background:#FFF9C4;cursor:default;font-size:15.5px;padding:6px 10px;box-shadow:0 2px 4px #0004}
+.note.pick{outline:4px solid var(--red)}
+#doska .pile{position:absolute;left:60px;right:60px;top:735px;display:flex;flex-wrap:wrap;gap:12px 14px;justify-content:center}
+#doska .pile .note{transform:rotate(var(--r))}
+#doska .head{position:absolute;left:1180px;top:238px;width:270px;padding:18px;background:#fff;font-weight:700;font-size:22px;text-align:center;box-shadow:0 8px 18px #0007;border-left:10px solid var(--red)}
+.msg{position:absolute;font-family:var(--mono);color:#fff;font-size:22px;background:#000b;padding:8px 18px;border-radius:8px;opacity:0;transition:.3s;z-index:40;white-space:nowrap;pointer-events:none}
+.msg.on{opacity:1}
+#doska .msg{left:50%;top:60px;transform:translateX(-50%)}
+#doska .ctrl{position:absolute;right:70px;top:46px;display:flex;gap:12px;z-index:5}
+#doska svg.thread{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none;z-index:4}
+
+/* допрос */
+.proto{position:absolute;left:70px;top:130px;width:880px;height:720px;padding:36px 44px;font-family:var(--mono);font-size:22px;line-height:1.45;overflow:hidden}
+.proto h3{font-size:26px;border-bottom:2px solid #0003;padding-bottom:8px;margin-bottom:14px}
+.ln{margin-bottom:12px}
+.ln .qq{color:var(--red)}
+.ln .aa{display:block;padding-left:28px}
+.typing:after{content:'▌';animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.opts{position:absolute;left:1000px;top:150px;width:540px;display:flex;flex-direction:column;gap:16px}
+.opts .qh{color:#fff;font-family:var(--mono);font-size:26px;margin-bottom:6px}
+.opts .sm{color:var(--gold);font-family:var(--mono);font-size:20px}
+.op{background:#fff;border-radius:10px;padding:18px 20px;font-size:21px;line-height:1.3;cursor:pointer;border:3px solid transparent;transition:background .2s,border-color .2s}
+.op:hover{border-color:var(--gold)}
+.op.bad{background:#FBE3E1;border-color:var(--red)}
+.op small{display:block;color:var(--red);font-size:17px;margin-top:6px}
+.op.good{background:#E3F2E4;border-color:var(--green);cursor:default}
+.fin{position:absolute;left:520px;top:640px;font-size:38px;display:none}
+
+/* ветка Б и развязка */
+.steps{display:flex;flex-direction:column;gap:14px}
+.steps .s{display:flex;gap:18px;align-items:flex-start;background:var(--paper);border-radius:6px;padding:20px 26px;font-size:27px;line-height:1.35}
+.steps .s .k{font-family:var(--mono);color:var(--red);min-width:140px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:10px}
+.vs .card{min-height:400px}
+.vs .res{margin-top:18px;font-size:27px}
+.vs .stamp{position:absolute;right:30px;bottom:26px;font-size:30px}
+
+/* быстрые вопросы, эксперимент */
+.qcard{position:absolute;left:200px;top:160px;width:1200px;min-height:300px;padding:44px 56px 90px}
+.qcard .no{font-family:var(--mono);color:#6b5a3e;font-size:22px;letter-spacing:.15em}
+.qcard .t{font-size:38px;line-height:1.25;margin-top:18px;font-weight:600}
+.qcard .st{position:absolute;right:46px;bottom:22px;font-size:30px;opacity:0;background:var(--paper)}
+.ansrow{position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:26px}
+.ansrow .btn{font-size:26px;padding:18px 34px}
+.why{position:absolute;left:200px;width:1200px;top:520px;color:#fff;font-size:26px;line-height:1.4;display:none;background:#ffffff14;border-left:6px solid var(--gold);padding:18px 24px}
+.yr{position:absolute;left:200px;top:118px;color:var(--gold);font-family:var(--mono);font-size:24px}
+.score{position:absolute;right:70px;top:56px;color:#fff;font-family:var(--mono);font-size:22px;z-index:4}
+.nxt{position:absolute;right:200px;top:790px;display:none}
+
+/* конструктор */
+#kon .rows{position:absolute;left:70px;top:128px;width:960px;display:flex;flex-direction:column;gap:14px}
+#kon .row{background:#ffffff10;border-radius:10px;padding:12px 16px}
+#kon .row .lb{font-family:var(--mono);color:var(--gold);font-size:20px;margin-bottom:8px;display:flex;justify-content:space-between}
+#kon .row .lb i{font-style:normal;color:#ffb3ab;font-size:17px}
+#kon .chs{display:flex;flex-wrap:wrap;gap:8px}
+#kon .ch{background:#fff;border-radius:8px;padding:9px 14px;font-size:18px;line-height:1.25;cursor:pointer;border:3px solid transparent;max-width:100%}
+#kon .ch:hover{border-color:var(--gold)}
+#kon .ch.bad{background:#FBE3E1;border-color:var(--red);color:#7a1b14}
+#kon .ch.good{background:#E3F2E4;border-color:var(--green)}
+#kon .row.done .ch:not(.good){display:none}
+#kon .side{position:absolute;left:1060px;top:128px;width:470px}
+#kon .chk{padding:22px 26px}
+#kon .chk h3{font-family:var(--mono);font-size:22px;margin-bottom:12px}
+#kon .chk div{display:flex;gap:12px;align-items:flex-start;font-size:20px;line-height:1.3;margin-bottom:10px;color:#6b5a3e}
+#kon .chk div b{min-width:30px;height:30px;border-radius:50%;border:3px solid #b9a888;display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:#fff;transition:.3s}
+#kon .chk div.on{color:var(--ink)}
+#kon .chk div.on b{background:var(--green);border-color:var(--green)}
+#kon .res{margin-top:20px;padding:20px 24px;font-size:19px;line-height:1.4;min-height:200px;font-family:var(--mono)}
+#kon .res .em{color:#a89a7c}
+#kon .fin2{position:absolute;left:330px;top:600px;font-size:56px;display:none;background:#14213Dcc}
+#kon .msg{left:540px;top:800px;transform:translateX(-50%)}
+
+/* финал */
+#zakryto .big{position:absolute;left:560px;top:560px;font-size:84px;color:var(--green);background:#14213Daa}
+#nav{position:fixed;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:center;gap:16px;color:#ffffff80;font:14px var(--mono);opacity:.3;transition:.2s;z-index:50}
+#nav:hover{opacity:1}
+#nav button{background:none;border:1px solid #ffffff40;color:#fff;border-radius:6px;padding:4px 12px;cursor:pointer;font:14px var(--mono)}
+#menu{position:fixed;inset:0;background:#000c;display:none;z-index:60;overflow:auto;padding:40px}
+#menu.on{display:block}
+#menu ol{columns:2;color:#fff;font:18px var(--mono);max-width:1100px;margin:auto}
+#menu li{padding:6px;cursor:pointer}#menu li:hover{color:var(--gold)}
+</style></head><body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide" id="cover" data-title="Обложка">
+ <div class="folder paper"><div class="tab"></div><div class="clip"></div>
+  <div class="in">
+   <div class="label">ООО «ГАЗПРОМНЕФТЬ-СНАБЖЕНИЕ» · СОВЕРШЕННО НЕСЕКРЕТНО</div>
+   <h1>СЛЕДСТВИЕ<br>ПО КРД</h1>
+   <div class="sub">Онлайн-тренинг «Управление корректирующими действиями»</div>
+   <div class="q">Прошёл год. Нарушение повторится?</div>
+  </div>
+  <div class="st stamp red slam">Дело № 1054</div>
+  <div class="photo"><div>🕵️</div></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Правила следователя">
+ <div class="hd"><h2>Правила следователя</h2></div>
+ <div class="body">
+  <p class="lead">Сегодня мы не зубрим определения. Мы расследуем дела. Задача следователя: найти настоящую причину, а не первого, кто попался под руку.</p>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:50px">
+   <div class="card paper pin f"><div style="font-size:56px">💬</div><h3 style="margin-top:10px">Чат главный инструмент</h3>Говорим по одному, а в чат пишем все сразу.</div>
+   <div class="card paper pin f"><div style="font-size:56px">🗂️</div><h3 style="margin-top:10px">Неверных версий нет</h3>Любая версия идёт в материалы дела.</div>
+   <div class="card paper pin f"><div style="font-size:56px">🎙️</div><h3 style="margin-top:10px">Микрофон и камера</h3>По желанию. Отвечаем, как удобно.</div>
+  </div>
+ </div>
+ <div class="rule"><b>Правило следователя:</b> спрашивайте «почему», а не «кто».</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Ход следствия">
+ <div class="hd"><h2>Ход следствия</h2></div>
+ <div class="body">
+  <div class="route">
+   <div class="st f"><div class="ic">🗄️</div><div class="nm">Архив дел</div><div class="ds">почему нарушения возвращаются</div></div><div class="ar">→</div>
+   <div class="st f"><div class="ic">🔍</div><div class="nm">Дело № 1054</div><div class="ds">ищем настоящую причину</div></div><div class="ar">→</div>
+   <div class="st f"><div class="ic">📜</div><div class="nm">Протокол</div><div class="ds">коррекция или КРД</div></div><div class="ar">→</div>
+   <div class="st f"><div class="ic">⏳</div><div class="nm">Эксперимент</div><div class="ds">повторится через год?</div></div><div class="ar">→</div>
+   <div class="st f"><div class="ic">✅</div><div class="nm">Дело закрыто</div><div class="ds">пишем КРД, которое работает</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Архив дел: ваша версия">
+ <div class="hd"><h2>Архив дел</h2><span class="tag">ваша версия</span></div>
+ <div class="body">
+  <p class="lead">Выберите <b style="color:var(--gold)">одно</b> нарушение и напишите в чат номер и КРД, которое вы бы предложили.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:40px">
+   <div class="card paper"><h3 style="color:var(--red)">Дело № 1</h3>Не разработана инструкция по охране труда при использовании мойки высокого давления</div>
+   <div class="card paper"><h3 style="color:var(--red)">Дело № 2</h3>Допущено нарушение сроков проведения повторного инструктажа по ЧС</div>
+   <div class="card paper"><h3 style="color:var(--red)">Дело № 3</h3>Заблокирован путь к эвакуационному выходу</div>
+   <div class="card paper"><h3 style="color:var(--red)">Дело № 4</h3>Нарушение схемы складирования МКР</div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Архив дел: как записано">
+ <div class="hd"><h2>Как дела закрыли</h2><span class="tag">записи из учётной системы</span></div>
+ <div class="body">
+  <table class="t">
+   <tr><th style="width:36%">Нарушение</th><th style="width:30%">Причина в записи</th><th>КРД в записи</th></tr>
+   <tr class="f"><td>Не разработана инструкция по ОТ для мойки высокого давления</td><td>Не было потребности от руководителей</td><td>Формирование единого перечня инструкций</td></tr>
+   <tr class="f"><td>Нарушение сроков повторного инструктажа по ЧС</td><td>Недостаточный контроль за сроками со стороны ответственного лица</td><td>Усилить контроль за сроками проведения повторных инструктажей</td></tr>
+   <tr class="f"><td>Заблокирован путь к эвакуационному выходу</td><td>Низкий уровень культуры ПБ</td><td>Освободить проход к эвакуационному выходу</td></tr>
+   <tr class="f"><td>Нарушение схемы складирования МКР</td><td>Выход из зимы</td><td>Организовать переукладку МКР с нарушением схемы размещения</td></tr>
+  </table>
+  <div class="f" style="margin-top:34px;display:flex;align-items:center;gap:30px"><span class="stamp gold" style="font-size:30px">Дело закрыто?</span><span class="lead">Как думаете, через год эти нарушения повторятся? <b style="color:#fff">Да / Нет / Не знаю</b> в чат.</span></div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Рецидивы">
+ <div class="hd"><h2>Рецидивы</h2><span class="tag">результаты АПК одного из дивизионов</span></div>
+ <div class="body">
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:30px">
+   <div class="card paper f"><h3 style="color:var(--blue)">2024</h3><div class="num" style="color:var(--blue)">79</div><div style="margin-top:10px">нарушений, КРД записали на 77</div></div>
+   <div class="card paper f"><h3 style="color:var(--red)">2025</h3><div class="num" style="color:var(--red)">82</div><div style="margin-top:10px">нарушения, и почти все это повторы</div></div>
+   <div class="card paper f"><h3 style="color:var(--red)">Повторы</h3><div class="num" style="color:var(--red)">104%</div><div style="margin-top:10px">всё, что нашли в 2024, нашли снова, и ещё сверху</div></div>
+  </div>
+  <div class="f" style="margin-top:50px;display:flex;gap:30px;align-items:center"><span class="stamp red" style="font-size:30px;flex:none">Рецидив</span><span class="lead">КРД было почти на каждое нарушение. А нарушения вернулись. Значит, дело не в том, есть ли КРД, а в том, какое оно. Каждое повторное нарушение это дело, которое закрыли, но не раскрыли.</span></div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="uliki" data-title="Дело № 1054: улики">
+ <div class="hd"><h2>Дело № 1054: улики</h2><span class="tag">склад № 1054 · сектор А-5</span></div>
+ <div class="board">
+  <div class="ev paper pin" style="left:0;top:0;transform:rotate(-2deg)"><b>УЛИКА 1 · МЕСТО ПРОИСШЕСТВИЯ</b>Катушка с кабелем хранится вплотную к отопительной батарее.<div class="q">Кто виноват? Первая версия в чат.</div></div>
+  <div class="ev paper pin f" data-m="70" style="left:510px;top:30px;transform:rotate(1.5deg)"><b>УЛИКА 2 · ПОКАЗАНИЯ КЛАДОВЩИКА</b>«Видел, что стоит у батареи. Но переместить нечем: катушка тяжёлая, вручную не сдвинуть, нужна техника, а техника только по заявке».<div class="q">Версия меняется?</div></div>
+  <div class="ev paper pin f" data-m="40" style="left:20px;top:340px;transform:rotate(1deg)"><b>УЛИКА 3 · ЗАЯВКА НА ТЕХНИКУ</b>Заявка идёт через отдел транспортной логистики и исполняется несколько дней.<div class="q">Внимательность кладовщика тут поможет?</div></div>
+  <div class="ev paper pin f" data-m="8" style="left:520px;top:360px;transform:rotate(-1.5deg)"><b>УЛИКА 4 · СХЕМА СКЛАДИРОВАНИЯ</b>Места у батарей на схеме ничем не отличаются от остальных: ни запрета, ни разметки.<div class="q">Завтра приедет новая катушка. Куда её поставят?</div></div>
+ </div>
+ <div class="suspect paper" id="sus">
+  <div class="mug"><span>🧍</span><div class="x"></div></div>
+  <div class="nm">ПОДОЗРЕВАЕМЫЙ № 1<br>«Человеческий фактор»</div>
+  <div class="meter">Подозрение<div class="bar"><i id="bar"></i></div></div>
+  <div class="stamp green f" data-free="1" style="position:absolute;left:80px;top:130px;font-size:40px;background:#fffc">Оправдан</div>
+ </div>
+ <div class="rule"><b>Правило следователя:</b> «человеческий фактор» почти всегда невиновен. Ищите, что ему помешало.</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="doska" data-title="🎮 Доска версий">
+ <div class="hd"><h2>Доска версий</h2><span class="tag">диаграмма Исикавы</span></div>
+ <div class="ctrl"><button class="btn ghost" id="b3vote">Голосуем: главные версии</button><button class="btn ghost" id="b3reset">Сначала</button></div>
+ <div class="cork" id="cork">
+  <svg class="fish" width="1500" height="600" viewBox="0 0 1500 600"></svg>
+  <div class="head">Катушка с кабелем хранится вплотную к батарее</div>
+ </div>
+ <div class="pile" id="pile"></div>
+ <svg class="thread" id="thread" viewBox="0 0 1600 900"></svg>
+ <div class="msg" id="msg3"></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="dopros" data-title="🎮 Допрос: ветка А">
+ <div class="hd"><h2>Допрос: 5 «почему»</h2><span class="tag">ветка А · почему катушка у батареи</span></div>
+ <div class="proto paper" id="proto"></div>
+ <div class="opts" id="opts"></div>
+ <div class="fin stamp red" id="fin">Корневая причина</div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Допрос: ветка Б">
+ <div class="hd"><h2>Допрос: ветка Б</h2><span class="tag">почему катушку не убрали</span></div>
+ <div class="body">
+  <div class="steps">
+   <div class="s f"><span class="k">Почему 1</span><span>Почему не переместили? <b>Нечем: нужна техника.</b></span></div>
+   <div class="s f"><span class="k">Почему 2</span><span>Почему не было техники? <b>Её выделяют только по заявке через отдел транспортной логистики.</b></span></div>
+   <div class="s f"><span class="k">Почему 3</span><span>Почему не подали заявку? <b>Оперативно подать невозможно, исполнение занимает несколько дней.</b></span></div>
+   <div class="s f"><span class="k">Почему 4</span><span>Почему так? <b>Порядок обеспечения склада техникой не предусматривает срочных заявок.</b></span></div>
+  </div>
+  <p class="lead f" style="margin-top:34px">Две ветки, две причины. Какая из них устранит нарушение? Проверим главным вопросом.</p>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Развязка">
+ <div class="hd"><h2>Развязка</h2><span class="tag">прошёл год</span></div>
+ <div class="body">
+  <div class="vs">
+   <div class="card paper f"><h3 style="color:var(--blue)">Исправили только ветку Б</h3>Технику теперь дают по срочной заявке.<div class="res">Катушки к батареям ставят? <b>Ставят.</b> Просто быстрее убирают. Проверка снова найдёт нарушение.</div><span class="stamp red f">Повторится</span></div>
+   <div class="card paper f"><h3 style="color:var(--green)">Исправили ветку А</h3>В схеме складирования запретные зоны у батарей, на полу разметка.<div class="res">Катушку к батарее <b>просто не поставят.</b> Ветка Б полезна как подстраховка, но причину устраняет ветка А.</div><span class="stamp green f">Не повторится</span></div>
+  </div>
+  <p class="lead f" style="margin-top:28px">А если бы записали «невнимательный осмотр» и «усилить контроль»? Кладовщика поругали, катушку переставили, через месяц всё повторилось. Причина в процессе, а не в человеке.</p>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Протокол: три понятия">
+ <div class="hd"><h2>Протокол следователя</h2><span class="tag">дело № 1054</span></div>
+ <div class="body">
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:20px">
+   <div class="card paper c-red f"><div style="font-size:54px">💧</div><h3 style="margin-top:8px">Несоответствие</h3>Нарушение требования.<div class="ex">Катушка с кабелем хранится вплотную к батарее.</div></div>
+   <div class="card paper c-org f"><div style="font-size:54px">🔧</div><h3 style="margin-top:8px">Коррекция</h3>Устраняет само несоответствие.<div class="ex">Переместить катушку от батареи.</div></div>
+   <div class="card paper c-grn f"><div style="font-size:54px">🎯</div><h3 style="margin-top:8px">КРД</h3>Устраняет причину, чтобы не повторилось.<div class="ex">Обозначить в схеме складирования запретные зоны у отопительных приборов и разметить их на полу.</div></div>
+  </div>
+  <p class="lead f" style="margin-top:40px">Исправить, заменить, переложить: это <b style="color:#ffb074">коррекция</b>. <b style="color:#8fd694">КРД</b> меняет порядок работы: регламент, схему, договор, учётную систему.</p>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="Крыша и ведро">
+ <div class="hd"><h2>Чтобы запомнить</h2><span class="tag">протекающая крыша</span></div>
+ <div class="body">
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:20px">
+   <div class="card paper c-red f"><div style="font-size:54px">🏚️</div><h3 style="margin-top:8px">Несоответствие</h3>Течёт крыша склада.</div>
+   <div class="card paper c-org f"><div style="font-size:54px">🔨</div><h3 style="margin-top:8px">Коррекция</h3>Залатали дыру. Течи нет.</div>
+   <div class="card paper c-grn f"><div style="font-size:54px">🎯</div><h3 style="margin-top:8px">КРД</h3>Дыры пробивают ломами при уборке снега. Поменяли инвентарь и порядок уборки.</div>
+   <div class="card paper c-gry f"><div style="font-size:54px">🪣</div><h3 style="margin-top:8px">А ведро?</h3>Ни то ни другое. Временная мера: склад не зальёт, но крыша течёт.</div>
+  </div>
+ </div>
+ <div class="rule"><b>Правило следователя:</b> дело закрыто, когда нет рецидива, а не когда подписан протокол.</div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="quiz" data-title="🎮 Быстрые вопросы">
+ <div class="hd"><h2>Быстрые вопросы</h2><span class="tag">ответ в чат</span></div>
+ <div class="score" id="scq"></div>
+ <div class="qcard paper"><div class="no" id="noq"></div><div class="t" id="tq"></div><div class="st stamp" id="stq"></div></div>
+ <div class="ansrow" id="ansq"></div>
+ <div class="why" id="whyq" style="top:560px"></div>
+ <button class="btn nxt" id="nxq">Следующий вопрос →</button>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Материалы дела № 1076">
+ <div class="hd"><h2>Материалы дела № 1076</h2><span class="tag">склад № 1076 · сектор В-17</span></div>
+ <div class="body">
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:20px">
+   <div class="card paper pin f"><h3 style="color:var(--red)">Несоответствие</h3>На открытой площадке не соблюдаются требования раздельного накопления отходов.</div>
+   <div class="card paper pin f"><h3 style="color:var(--blue)">Причина в плане</h3>Не заключён договор с подрядной организацией по вывозу отходов.</div>
+  </div>
+  <div class="f" style="margin-top:60px;text-align:center"><span class="stamp gold" style="font-size:40px">⏳ Прошёл год</span>
+  <p class="lead" style="margin-top:30px">Мысленно переносимся на год вперёд и смотрим, что изменило каждое мероприятие из плана.</p></div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" id="exp" data-title="🎮 Следственный эксперимент">
+ <div class="hd"><h2>Следственный эксперимент</h2><span class="tag">склад № 1076</span></div>
+ <div class="score" id="sc5"></div>
+ <div class="yr">⏳ ПРОШЁЛ ГОД. НАРУШЕНИЕ ПОВТОРИТСЯ?</div>
+ <div class="qcard paper"><div class="no" id="no5"></div><div class="t" id="t5"></div><div class="st stamp" id="st5"></div></div>
+ <div class="ansrow" id="ans5"><button class="btn red" data-a="1">Повторится</button><button class="btn green" data-a="0">Не повторится</button></div>
+ <div class="why" id="why5" style="top:560px"></div>
+ <button class="btn nxt" id="nx5">Следующее мероприятие →</button>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="Четыре ложных следа">
+ <div class="hd"><h2>Четыре ложных следа</h2><span class="tag">как распознать</span></div>
+ <div class="body">
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:10px">
+   <div class="card paper f"><h3 style="color:var(--red)">🧭 Поди туда, не знаю куда</h3>Общие слова: усилить, улучшить, обеспечить, провести работу.<div class="ex">Спросите себя: что я покажу как доказательство, когда наступит срок?</div></div>
+   <div class="card paper f"><h3 style="color:var(--red)">🪆 Матрёшка</h3>Мероприятие о разработке мероприятий: разработать план, провести анализ.<div class="ex">Решение откладывается.</div></div>
+   <div class="card paper f"><h3 style="color:var(--red)">² Мероприятие в квадрате</h3>Обычные обязанности из должностной инструкции: проводить мониторинг, соблюдать правила.<div class="ex">Если это и так делается, что изменится?</div></div>
+   <div class="card paper f"><h3 style="color:var(--red)">🎯 Мимо причины</h3>Мероприятие хорошее, но бьёт мимо найденной причины.<div class="ex">Проверка: «сделали это, и причина исчезла» читается?</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="Чек-лист хорошей КРД">
+ <div class="hd"><h2>Чек-лист хорошей КРД</h2></div>
+ <div class="body">
+  <div class="steps" style="max-width:1100px">
+   <div class="s f"><span class="k">✓ 1</span><span><b>Связана с найденной причиной.</b></span></div>
+   <div class="s f"><span class="k">✓ 2</span><span><b>Конкретна:</b> что именно делаем, кто ответственный, срок.</span></div>
+   <div class="s f"><span class="k">✓ 3</span><span><b>Есть свидетельство выполнения:</b> документ, запись, приказ.</span></div>
+   <div class="s f"><span class="k">✓ 4</span><span><b>Не дублирует</b> обычные обязанности из должностной инструкции.</span></div>
+   <div class="s f"><span class="k">✓ 5</span><span><b>Проходит следственный эксперимент:</b> через год нарушение не повторится.</span></div>
+  </div>
+ </div>
+ <div class="rule"><b>Правило следователя:</b> если мероприятие нельзя проверить, его нельзя выполнить.</div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-title="Задание: перепишите № 6">
+ <div class="hd"><h2>Перепишите № 6</h2><span class="tag">задание 1 · версии в чат</span></div>
+ <div class="body">
+  <div class="card paper" style="max-width:1100px"><h3 style="color:var(--red)">Было</h3><span style="text-decoration:line-through;text-decoration-color:#b3261e88">Внимательнее отнестись к проверкам требований</span></div>
+  <p class="lead" style="margin:26px 0">Как переписать, чтобы мероприятие прошло чек-лист и било в причину: договор на вывоз отходов закончился, и никто не заметил?</p>
+  <div class="card paper f" style="max-width:1100px;border-left:10px solid var(--green)"><h3 style="color:var(--green)">Например</h3>Включить в чек-лист ежемесячной проверки склада пункт «срок действия договора на вывоз отходов» с датой окончания. Отметка в чек-листе. Срок: [дата], отв.: [начальник склада].</div>
+ </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" id="kon" data-title="🎮 Конструктор КРД">
+ <div class="hd"><h2>Конструктор КРД</h2><span class="tag">задание 2 · доводим № 4 до системы</span></div>
+ <div class="rows" id="rows"></div>
+ <div class="side">
+  <div class="chk paper" id="chk"><h3>ЧЕК-ЛИСТ</h3></div>
+  <div class="res paper" id="kres"></div>
+ </div>
+ <div class="fin2 stamp green" id="fin2">Дело закрыто</div>
+ <div class="msg" id="msgk"></div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-title="Почему КРД не работает">
+ <div class="hd"><h2>Почему КРД не работает</h2></div>
+ <div class="body">
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:20px">
+   <div class="card paper pin f"><div style="font-size:56px">🕵️</div><h3 style="margin-top:10px;color:var(--red)">Не тот подозреваемый</h3>Неверно определена корневая причина.</div>
+   <div class="card paper pin f"><div style="font-size:56px">🆕</div><h3 style="margin-top:10px;color:var(--red)">Новые обстоятельства</h3>Условия изменились, нужно новое расследование.</div>
+   <div class="card paper pin f"><div style="font-size:56px">📎</div><h3 style="margin-top:10px;color:var(--red)">Закрыто на бумаге</h3>Мероприятия выполнили формально.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-title="Как понять, что КРД сработало">
+ <div class="hd"><h2>Как понять, что КРД сработало</h2></div>
+ <div class="body">
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:10px">
+   <div class="card paper f"><h3 style="color:var(--blue)">⏱️ Когда смотрим</h3>Не в день выполнения, а когда нарушение успело бы повториться: обычно на следующей проверке.</div>
+   <div class="card paper f"><h3 style="color:var(--blue)">🔎 По какому признаку</h3>Нарушение того же требования не повторилось ни на этом складе, ни на соседних.</div>
+   <div class="card paper f"><h3 style="color:var(--blue)">✍️ Кто отмечает</h3>Ответственный за КРД записывает результат, проверяющий подтверждает на следующей проверке.</div>
+   <div class="card paper f"><h3 style="color:var(--red)">🔁 Если повторилось</h3>Дело открываем заново: причину нашли неверно или мероприятие выполнили формально.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" id="zakryto" data-title="Дело закрыто">
+ <div class="hd"><h2>Финальный вопрос</h2></div>
+ <div class="body" style="justify-content:flex-start;top:150px">
+  <p class="lead" style="font-size:38px;margin-top:20px">Какое одно правило следователя вы заберёте в работу? Пишите в чат.</p>
+  <div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:14px">
+   <span class="chip">«Человеческий фактор» почти всегда невиновен</span><span class="chip">Нет доказательств, нет причины</span>
+   <span class="chip">Спрашивайте «почему», а не «кто»</span><span class="chip">Дело закрыто, когда нет рецидива</span>
+   <span class="chip">Если мероприятие нельзя проверить, его нельзя выполнить</span><span class="chip">Прошёл год. Повторится?</span>
+  </div>
+ </div>
+ <div class="big stamp f">Дело закрыто</div>
+ <div class="rule" style="font-size:22px">Спасибо за работу! Памятка придёт на почту. Заполните, пожалуйста, анкету обратной связи.</div>
+</section>
+
+</div>
+<div id="nav"><button id="pv">←</button><span id="cnt"></span><button id="nxs">→</button><button id="mn">≡ слайды</button></div>
+<div id="menu"><ol id="list"></ol></div>
+
+<script>
+(function(){
+const st=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+const K=()=>st.getBoundingClientRect().width/1600;
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function show(n,all){slides[i].classList.remove('active');i=Math.max(0,Math.min(slides.length-1,n));const s=slides[i];s.classList.add('active');
+ s.querySelectorAll('.f').forEach(f=>f.classList.toggle('on',!!all));
+ if(s.id==='uliki'){document.getElementById('sus').classList.toggle('free',!!all);document.getElementById('bar').style.width=all?'8%':'100%'}
+ document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));
+ const fn=window['init_'+s.id];if(fn)fn();}
+function next(){const f=[...slides[i].querySelectorAll('.f:not(.on)')];if(f.length){reveal(f[0]);return}show(i+1)}
+function prev(){show(i-1,true)}
+function reveal(el){el.classList.add('on');if(el.dataset.m)document.getElementById('bar').style.width=el.dataset.m+'%';
+ if(el.dataset.free)document.getElementById('sus').classList.add('free')}
+window.__showAll=n=>show(n,true);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+ if(e.key==='m'||e.key==='M'||e.key==='ь'||e.key==='Ь')toggleMenu();if(e.key==='Escape')document.getElementById('menu').classList.remove('on')});
+document.getElementById('pv').onclick=prev;document.getElementById('nxs').onclick=next;document.getElementById('cover').onclick=next;
+function toggleMenu(){document.getElementById('menu').classList.toggle('on')}
+document.getElementById('mn').onclick=toggleMenu;
+slides.forEach((s,k)=>{const li=document.createElement('li');li.textContent=s.dataset.title;li.onclick=()=>{toggleMenu();show(k)};document.getElementById('list').appendChild(li)});
+document.getElementById('menu').onclick=e=>{if(e.target.id==='menu')toggleMenu()};
+function say(id,t){const m=document.getElementById(id);m.textContent=t;m.classList.add('on');clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('on'),2400)}
+const shake=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
+
+/* ===== Доска версий ===== */
+const ZONES=[{k:'per',t:'Персонал'},{k:'teh',t:'Техника'},{k:'mat',t:'Материалы'},{k:'met',t:'Методы'},{k:'izm',t:'Контроль'},{k:'sre',t:'Среда'}];
+const NOTES=[
+ {t:'Невнимательно осмотрел место',z:'per'},{t:'Не знает требований к хранению кабеля',z:'per'},
+ {t:'Нет закреплённой техники для тяжёлых МТР',z:'teh',key:1},{t:'Тяжёлые крупногабаритные катушки',z:'mat'},
+ {t:'Схема складирования не учитывает батареи',z:'met',key:1},{t:'Нет порядка срочной заявки на технику',z:'met'},
+ {t:'Нет разметки запретных зон',z:'izm'},{t:'Мало места, батареи вдоль стен',z:'sre'},
+ {t:'Кладовщик безответственный',z:'no',why:'это поиск виноватого, а не причина'},{t:'Человеческий фактор',z:'no',why:'анализ остановили слишком рано'}];
+const HINT={per:'Это про людей',teh:'Это про технику',mat:'Это про сами МТР',met:'Это про порядок и регламенты',izm:'Это про контроль и разметку',sre:'Это про условия на складе',no:'Это не причина'};
+let built=false;window.init_doska=function(){if(!built){built=true;build3()}};
+function build3(){
+ const cork=document.getElementById('cork'),svg=cork.querySelector('svg.fish');svg.innerHTML='';
+ cork.querySelectorAll('.zone').forEach(z=>z.remove());
+ const NS='http://www.w3.org/2000/svg',line=(x1,y1,x2,y2,w)=>{const l=document.createElementNS(NS,'line');
+  [['x1',x1],['y1',y1],['x2',x2],['y2',y2],['stroke','#fff'],['stroke-width',w],['stroke-linecap','round'],['opacity','.85']].forEach(([a,b])=>l.setAttribute(a,b));svg.appendChild(l)};
+ const SP=300;line(40,SP,1180,SP,9);
+ const XS=[60,420,780],DX=130;
+ ZONES.forEach((z,k)=>{const up=k<3,x=XS[k%3],cx=x+150;
+  if(up)line(cx,160,cx+DX,SP,5);else line(cx,440,cx+DX,SP,5);
+  const d=document.createElement('div');d.className='zone';d.dataset.k=z.k;d.style.left=x+'px';
+  if(up){d.style.top='22px'}else{d.style.top='446px'}
+  d.innerHTML='<h4>'+z.t+'</h4>';cork.appendChild(d)});
+ const tr=document.createElement('div');tr.className='zone trash';tr.dataset.k='no';tr.style.left='1170px';tr.style.top='400px';tr.style.width='290px';
+ tr.innerHTML='<h4>НЕ ПРИЧИНА</h4>';cork.appendChild(tr);
+ const pile=document.getElementById('pile');pile.innerHTML='';
+ NOTES.map(n=>({n,r:Math.random()})).sort((a,b)=>a.r-b.r).forEach(({n})=>{const e=document.createElement('div');e.className='note';e.textContent=n.t;
+  e.style.setProperty('--r',(Math.random()*6-3)+'deg');e._n=n;drag(e);pile.appendChild(e)});
+ document.getElementById('thread').innerHTML='';
+}
+function drag(e){
+ e.addEventListener('pointerdown',ev=>{if(e.classList.contains('pl'))return;ev.preventDefault();
+  const k=K(),r=e.getBoundingClientRect(),sr=st.getBoundingClientRect();const ox=(ev.clientX-r.left)/k,oy=(ev.clientY-r.top)/k;
+  const ph=document.createElement('div');ph.style.width=r.width/k+'px';ph.style.height=r.height/k+'px';e.parentNode.insertBefore(ph,e);
+  document.getElementById('doska').appendChild(e);e.style.position='absolute';e.style.zIndex=30;e.style.width=r.width/k+'px';
+  function mv(m){e.style.left=((m.clientX-sr.left)/k-ox)+'px';e.style.top=((m.clientY-sr.top)/k-oy)+'px';
+   document.querySelectorAll('#doska .zone').forEach(z=>{const b=z.getBoundingClientRect();z.classList.toggle('hov',m.clientX>b.left&&m.clientX<b.right&&m.clientY>b.top&&m.clientY<b.bottom)})}
+  mv(ev);
+  function up(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);
+   const z=document.querySelector('#doska .zone.hov');document.querySelectorAll('#doska .hov').forEach(x=>x.classList.remove('hov'));
+   e.style.position='';e.style.left='';e.style.top='';e.style.zIndex='';e.style.width='';
+   if(z&&z.dataset.k===e._n.z){ph.remove();e.classList.add('pl');e.style.setProperty('--r','0deg');z.appendChild(e);
+     say('msg3',e._n.z==='no'?'Верно: '+e._n.why:'Верно! Версия приобщена к делу')}
+   else{ph.replaceWith(e);if(z){shake(e);say('msg3','Не совсем. '+HINT[e._n.z])}}}
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)})}
+document.getElementById('b3reset').onclick=build3;
+document.getElementById('b3vote').onclick=()=>{
+ const keys=[...document.querySelectorAll('#doska .note')].filter(n=>n._n.key);
+ if(keys.some(n=>!n.classList.contains('pl'))){say('msg3','Сначала разложите версии по костям');return}
+ const th=document.getElementById('thread');th.innerHTML='';const sr=st.getBoundingClientRect(),k=K();
+ const hd=document.querySelector('#doska .head').getBoundingClientRect();const hx=(hd.left-sr.left)/k,hy=(hd.top-sr.top+hd.height/2)/k;
+ keys.forEach((n,j)=>{n.classList.add('pick');const b=n.getBoundingClientRect();const x=(b.right-sr.left)/k,y=(b.top-sr.top+b.height/2)/k;
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');const mx=(x+hx)/2,my=(y+hy)/2+(y<hy?-60:60);
+  p.setAttribute('d',`M${x} ${y} Q${mx} ${my} ${hx} ${hy}`);p.setAttribute('stroke','#d0261b');p.setAttribute('stroke-width','5');p.setAttribute('fill','none');
+  p.setAttribute('stroke-dasharray',2000);p.setAttribute('stroke-dashoffset',2000);p.style.transition='stroke-dashoffset 1.2s '+j*0.5+'s';th.appendChild(p);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>p.setAttribute('stroke-dashoffset',0)))});
+ say('msg3','Две сильные версии. Допросим обе!')};
+
+/* ===== Допрос ===== */
+const WHY=[
+ {q:'Почему катушка стоит у батареи?',o:[{t:'При приёмке её поставили на первое свободное место',ok:1},{t:'Кладовщик не подумал',w:'Это «кто», а не «почему». Ищем факт'},{t:'Наверное, так быстрее',w:'Это догадка. Отвечаем фактами'}]},
+ {q:'Почему поставили именно туда?',o:[{t:'Из-за низкой культуры складирования',w:'Общие слова. Что за ними стоит?'},{t:'Место при приёмке кладовщик выбирает сам, где свободно',ok:1},{t:'Потому что было неудобно',w:'Неудобно что именно? Нужен факт'}]},
+ {q:'Почему можно поставить к батарее?',o:[{t:'Начальник склада не проконтролировал',w:'Снова поиск виноватого'},{t:'Батареи стоят неудачно',w:'Батареи не переставить. Что в наших силах?'},{t:'В схеме складирования зоны у батарей не запрещены и не размечены',ok:1}]},
+ {q:'Почему зоны не обозначены?',o:[{t:'Схему составляли по стеллажам и проходам, требования к хранению кабеля у отопления в неё не перенесли',ok:1},{t:'Никто не обратил внимания',w:'Почему не обратили? Копаем в порядок работы'},{t:'Так сложилось',w:'«Так сложилось» не причина'}]}];
+let wk=-1;window.init_dopros=function(){if(wk<0){wk=0;document.getElementById('proto').innerHTML='<h3>ПРОТОКОЛ ДОПРОСА · ДЕЛО № 1054</h3>';ask4()}};
+function ask4(){const o=document.getElementById('opts');const w=WHY[wk];
+ o.innerHTML='<div class="sm">ВОПРОС '+(wk+1)+' ИЗ '+WHY.length+'</div><div class="qh">'+w.q+'</div>';
+ w.o.forEach(x=>{const d=document.createElement('div');d.className='op';d.textContent=x.t;d.onclick=()=>pick4(d,x);o.appendChild(d)})}
+function pick4(d,x){if(!x.ok){d.classList.add('bad');shake(d);if(!d.querySelector('small'))d.insertAdjacentHTML('beforeend','<small>✗ '+x.w+'</small>');return}
+ const p=document.getElementById('proto');const ln=document.createElement('div');ln.className='ln';
+ ln.innerHTML='<span class="qq">— '+WHY[wk].q+'</span><span class="aa typing"></span>';p.appendChild(ln);
+ const aa=ln.querySelector('.aa');let c=0;const s='— '+x.t+'.';document.getElementById('opts').innerHTML='';
+ const tm=setInterval(()=>{aa.textContent=s.slice(0,++c);if(c>=s.length){clearInterval(tm);aa.classList.remove('typing');wk++;
+  if(wk<WHY.length)ask4();else{const f=document.getElementById('fin');f.style.display='inline-block';f.classList.add('slam');
+   document.getElementById('opts').innerHTML='<div class="qh">Проверка «поэтому»</div><div class="op good">Требования не перенесли в схему → поэтому зоны не обозначены → поэтому ставят куда угодно → поэтому катушка у батареи. Читается гладко: причина найдена.</div>'}}},20)}
+
+/* ===== Универсальный «вопрос с кнопками» ===== */
+function quiz(cfg){let k=-1,sc=0;const $=id=>document.getElementById(id);
+ function load(){const q=cfg.items[k];$(cfg.no).textContent=cfg.label+' № '+(k+1)+' ИЗ '+cfg.items.length;$(cfg.t).textContent=q.t;
+  const s=$(cfg.st);s.style.opacity=0;s.className='st stamp';$(cfg.why).style.display='none';$(cfg.nx).style.display='none';
+  const a=$(cfg.ans);a.style.display='flex';if(cfg.opts){a.innerHTML='';(q.o||cfg.opts).forEach((o,j)=>{const b=document.createElement('button');b.className='btn';b.textContent=o;b.onclick=()=>ans(j);a.appendChild(b)})}
+  if(cfg.sc)$(cfg.sc).textContent=cfg.scl+sc}
+ function ans(j){const q=cfg.items[k];const ok=j===q.a;if(ok)sc++;const s=$(cfg.st);s.textContent=q.lab;s.className='st stamp '+(q.c||'red')+' slam';
+  $(cfg.why).innerHTML=(ok?'✅ Верно. ':'❌ '+(cfg.wrong||'Не совсем.')+' ')+q.w;$(cfg.why).style.display='block';$(cfg.ans).style.display='none';
+  if(cfg.sc)$(cfg.sc).textContent=cfg.scl+sc;if(k<cfg.items.length-1)$(cfg.nx).style.display='block';else if(cfg.end)$(cfg.why).innerHTML+='<br><b style="color:var(--gold)">'+cfg.end+'</b>'}
+ if(!cfg.opts)$(cfg.ans).querySelectorAll('.btn').forEach(b=>b.onclick=()=>ans(+b.dataset.a));
+ $(cfg.nx).onclick=()=>{k++;load()};
+ return ()=>{if(k<0){k=0;load()}}}
+window.init_quiz=quiz({label:'ВОПРОС',no:'noq',t:'tq',st:'stq',ans:'ansq',why:'whyq',nx:'nxq',opts:['И коррекция, и КРД','Только КРД','Только коррекция'],
+ items:[
+ {t:'Замеры температуры и влажности на складе не внесены в журнал. Прибор данные не хранит, восстановить их неоткуда.',a:1,lab:'Только КРД',c:'green',w:'Исправить уже нечего: данных нет, коррекция невозможна. А причину, почему не записали, устранить нужно.'},
+ {t:'По разовому договору сделали уникальное изделие с отступлением от чертежа. Изделие доработали, таких заказов больше не будет.',a:2,lab:'Только коррекция',c:'green',w:'Дефект исправлен, повториться ему негде. КРД может не понадобиться, но решение записываем: «КРД не требуется, потому что…».'},
+ {t:'В графе КРД написано: «КРД не требуется, нарушение устранено». Так можно?',o:['Да, раз устранено','Нет: нужно обоснование','Да, если прошёл месяц'],a:1,lab:'Нужно обоснование',c:'red',w:'Устранили само нарушение, а не причину. Отказаться от КРД можно, только если повторение почти невозможно или КРД несопоставимо дороже нарушения. И это надо объяснить.'}]});
+window.init_exp=quiz({label:'МЕРОПРИЯТИЕ',no:'no5',t:'t5',st:'st5',ans:'ans5',why:'why5',nx:'nx5',sc:'sc5',scl:'Раскрыто ложных следов: ',wrong:'Повторится.',
+ end:'Итог: ни одно мероприятие проверку не прошло. Закрываем дело правильно →',
+ items:[
+ {t:'Заключить договор с подрядной организацией',a:1,lab:'Коррекция',w:'Нужна, нарушение устранит сейчас. Но почему договора не было? Через год истечёт следующий, и всё повторится.'},
+ {t:'Ознакомить работников с требованиями ОСТО 16.01.06',a:1,lab:'Мимо причины',w:'Причина в договоре, а не в незнании требований.'},
+ {t:'При проведении АПК проверять раздельное накопление отходов',a:1,lab:'Мероприятие в квадрате',w:'Это и так обязанность проверяющих. Что изменится?'},
+ {t:'Получить доступ к системе закупок услуг для сотрудника',a:1,lab:'Почти КРД',c:'gold',w:'Бьёт в причину, но на уровне одного человека. Уйдёт сотрудник, проблема вернётся.'},
+ {t:'Провести анализ по данному нарушению',a:1,lab:'Матрёшка',w:'Анализ делают до плана. Мероприятие только откладывает решение.'},
+ {t:'Внимательнее отнестись к проверкам требований',a:1,lab:'Поди туда, не знаю куда',w:'Нет действия, срока и свидетельства. Выполнение не проверить.'}]});
+
+/* ===== Конструктор КРД ===== */
+const KON=[
+ {k:'act',lb:'Что делаем',o:[
+  {t:'Усилить контроль за сроками договоров',w:'Поди туда, не знаю куда: что покажем через месяц?'},
+  {t:'Разработать план мероприятий по договорам на вывоз отходов',w:'Матрёшка: решение снова откладывается'},
+  {t:'Получить доступ к системе закупок для сотрудника',w:'На уровне одного человека. Уйдёт, и всё вернётся'},
+  {t:'Включить договоры на вывоз отходов по всем складам в план закупок: заявка на новый договор не позднее чем за 60 дней до окончания действующего',ok:1}]},
+ {k:'who',lb:'Кто отвечает',o:[{t:'Все работники склада',w:'Когда отвечают все, не отвечает никто'},{t:'Ответственное лицо',w:'Какое именно? Нужна должность'},{t:'Руководитель, который ведёт план закупок филиала',ok:1}]},
+ {k:'when',lb:'Срок',o:[{t:'Постоянно',w:'«Постоянно» нельзя проверить'},{t:'По мере необходимости',w:'Это не срок'},{t:'До 1 февраля',ok:1}]},
+ {k:'proof',lb:'Свидетельство',o:[{t:'Устный доклад руководителю',w:'Слова к делу не подошьёшь'},{t:'Отметка «выполнено» в плане',w:'Формально: что именно выполнено?'},{t:'Утверждённый график закупок с датами подачи заявок',ok:1}]}];
+const CHK=[{t:'Связана с найденной причиной',need:['act']},{t:'Конкретна: что, кто, срок',need:['act','who','when']},{t:'Есть свидетельство выполнения',need:['proof']},{t:'Не дублирует обязанности',need:['act']},{t:'Через год не повторится',need:['act','who','when','proof']}];
+let konB=false,got={};window.init_kon=function(){if(!konB){konB=true;buildK()}};
+function buildK(){const R=document.getElementById('rows');R.innerHTML='';got={};
+ KON.forEach(r=>{const d=document.createElement('div');d.className='row';d.innerHTML='<div class="lb"><span>'+r.lb.toUpperCase()+'</span><i></i></div><div class="chs"></div>';
+  const cs=d.querySelector('.chs');r.o.map(o=>({o,s:Math.random()})).sort((a,b)=>a.s-b.s).forEach(({o})=>{const c=document.createElement('div');c.className='ch';c.textContent=o.t;
+   c.onclick=()=>{if(d.classList.contains('done'))return;if(!o.ok){c.classList.add('bad');shake(c);d.querySelector('.lb i').textContent='✗ '+o.w;return}
+    c.classList.remove('bad');c.classList.add('good');d.classList.add('done');d.querySelector('.lb i').textContent='';got[r.k]=o.t;upd()};cs.appendChild(c)});R.appendChild(d)});
+ const ch=document.getElementById('chk');ch.innerHTML='<h3>ЧЕК-ЛИСТ</h3>'+CHK.map(c=>'<div><b>✓</b><span>'+c.t+'</span></div>').join('');upd()}
+function upd(){const ds=document.querySelectorAll('#chk div');CHK.forEach((c,j)=>ds[j].classList.toggle('on',c.need.every(n=>got[n])));
+ const f=(k,ph)=>got[k]?got[k]:'<span class="em">'+ph+'</span>';
+ document.getElementById('kres').innerHTML='<b>КРД:</b> '+f('act','что делаем…')+'.<br><b>Отв.:</b> '+f('who','кто…')+'.<br><b>Срок:</b> '+f('when','когда…')+'.<br><b>Свидетельство:</b> '+f('proof','чем подтвердим…')+'.';
+ const all=KON.every(r=>got[r.k]);const fin=document.getElementById('fin2');fin.style.display=all?'inline-block':'none';if(all){fin.classList.remove('slam');void fin.offsetWidth;fin.classList.add('slam');say('msgk','Через год договор закончится без замены? Нет. Дело закрыто!')}}
+
+show((parseInt(location.hash.slice(1))||1)-1);
+})();
+</script>
+</body></html>
