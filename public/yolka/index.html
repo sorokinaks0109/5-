@@ -218,6 +218,7 @@
     padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:#081c2f;color:var(--text);
     font-size:14px;cursor:pointer;
   }
+  .date-in{margin-top:8px}
   .chip.on{background:var(--gold);border-color:var(--gold);color:#2b1d00;font-weight:700}
   .err{display:none;margin-top:10px;padding:9px 11px;border-radius:10px;font-size:13px;line-height:1.4;
     background:rgba(255,107,91,.12);border:1px solid rgba(255,107,91,.55);color:#ffd4cf}
@@ -490,17 +491,44 @@
   veil.addEventListener("click", closeSheet);
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && sheet.classList.contains("open")) closeSheet(); });
 
-  function chipsHTML(list, cur, name){
-    return `<div class="chips" data-chips="${name}">` + list.map(c=>`<button type="button" class="chip ${c.v===cur?"on":""}" data-v="${c.v}">${c.l}</button>`).join("") + `</div>`;
+  // кнопки сроков + «своя дата» с календарём; min/max — допустимые границы
+  function chipsHTML(list, cur, name, min, max){
+    const custom = !!cur && !list.some(c=>c.v===cur);
+    return `<div class="chips" data-chips="${name}">` +
+      list.map(c=>`<button type="button" class="chip ${c.v===cur?"on":""}" data-v="${c.v}">${c.l}</button>`).join("") +
+      `<button type="button" class="chip ${custom?"on":""}" data-custom>📅 ${custom ? esc(dueLabel(cur)) : "своя дата"}</button>` +
+      `</div><input type="date" class="date-in ${custom?"":"hidden"}" data-date="${name}" min="${min}" max="${max}" value="${custom?cur:""}" aria-label="Своя дата">`;
   }
   function wireChips(name, onPick){
     const box = sheet.querySelector(`[data-chips="${name}"]`);
+    const inp = sheet.querySelector(`[data-date="${name}"]`);
+    const customBtn = box.querySelector("[data-custom]");
+    const reset = ()=>{ customBtn.textContent = "📅 своя дата"; inp.classList.add("hidden"); inp.value = ""; };
     box.addEventListener("click", e=>{
       const c = e.target.closest(".chip"); if(!c) return;
+      const err = sheet.querySelector(".err"); if(err) err.classList.remove("show");
+      if(c.hasAttribute("data-custom")){
+        inp.classList.remove("hidden");
+        try{ inp.focus(); if(inp.showPicker) inp.showPicker(); }catch(_){}
+        return;
+      }
       const was = c.classList.contains("on");
       box.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+      reset();
       if(!was) c.classList.add("on");
       onPick(was ? "" : c.dataset.v);
+    });
+    inp.addEventListener("change", ()=>{
+      const v = inp.value;
+      if(!v) return;
+      if(v < inp.min || v > inp.max){
+        showErr(`Выбери дату с ${ddmm(inp.min)} по ${ddmm(inp.max)}.`);
+        inp.value = ""; return;
+      }
+      box.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+      customBtn.classList.add("on");
+      customBtn.textContent = "📅 " + dueLabel(v);
+      onPick(v);
     });
   }
   function shake(inp){ inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); inp.focus(); }
@@ -515,8 +543,8 @@
       <p class="s">Одна цель, которую закроешь до Нового года. Рабочая или личная.</p>
       <label for="fGoal">Цель</label>
       <input id="fGoal" maxlength="80" placeholder="Например: купить и упаковать все подарки" value="${esc(S.goal)}">
-      <label>К какому сроку</label>
-      ${chipsHTML(goalChips(), due, "due")}
+      <label>К какому сроку (до Нового года)</label>
+      ${chipsHTML(goalChips(), due, "due", iso(today()), goalChips().slice(-1)[0].v)}
       <label for="fCrit">Как поймёшь, что получилось? <span style="color:var(--gold)">— звезда загорится в полную силу</span></label>
       <input id="fCrit" maxlength="80" placeholder="Например: все подарки подписаны и лежат под ёлкой" value="${esc(S.crit)}">
       <div class="err" role="alert"></div>
@@ -552,7 +580,7 @@
       <label for="fToy">Действие</label>
       <input id="fToy" maxlength="60" placeholder="Например: составить список подарков и бюджет" value="${esc(t.text)}">
       <label>Срок — без него игрушка не светится</label>
-      ${chipsHTML(toyChips(), due, "due")}
+      ${chipsHTML(toyChips(), due, "due", iso(today()), S.goalDue || goalChips().slice(-1)[0].v)}
       <div class="err" role="alert"></div>
       <div class="row2">
         ${S.toys[i] ? `<button class="btn ghost" type="button" id="rmToy">Снять</button>` : `<button class="btn ghost" type="button" data-close>Отмена</button>`}
