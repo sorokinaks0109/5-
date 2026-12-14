@@ -195,6 +195,26 @@ svg text:not([font-family]){font-family:Inter,"Segoe UI",Arial,sans-serif}
 .form .r.on .box svg{stroke-dashoffset:0}
 .form .r{opacity:.35;transition:opacity .3s}.form .r.on{opacity:1}
 
+/* устав */
+.mand{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.mand .t{padding:22px 18px;text-align:center;font-size:21px;line-height:1.25;min-height:190px}
+.mand .t .i{width:62px;height:62px;margin:0 auto 12px;color:var(--red)}
+.std{font:18px var(--mono);color:#ffffff99;letter-spacing:.06em}
+.flow{display:flex;align-items:stretch;gap:0}
+.flow .op{flex:1;padding:22px 20px;font-size:23px;line-height:1.3;cursor:default;border:0;box-shadow:0 12px 26px #0008;position:relative}
+.flow .op b{display:block;font:22px var(--mono);color:var(--blue);margin-bottom:8px}
+.flow .op .d{position:absolute;right:12px;top:-18px;background:var(--gold);color:#2A2622;font:700 18px var(--mono);padding:4px 10px;border-radius:14px}
+.flow .op .who{margin-top:12px;font-size:18px;color:#6b5a3e}
+.flow .ar{align-self:center;color:var(--gold);font-size:42px;padding:0 6px}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.q3 .card{font-size:24px}
+.q3 .big{font:46px var(--mono);color:var(--red);line-height:1;margin-bottom:10px}
+.planf{display:grid;grid-template-columns:300px 1fr;font-size:21px;line-height:1.3}
+.planf div{padding:11px 16px;border-bottom:1px dashed #0002}
+.planf .k{font:18px var(--mono);color:#6b5a3e;text-transform:uppercase;letter-spacing:.04em}
+.srok{display:flex;flex-direction:column;gap:14px}
+.srok div{background:#0000002e;border:1px solid #ffffff22;border-radius:8px;padding:14px 18px;color:#fff;font-size:21px;line-height:1.3}
+.srok b{font:34px var(--mono);color:var(--gold);display:block}
 /* конструктор */
 #kon .rows{position:absolute;left:70px;top:128px;width:960px;display:flex;flex-direction:column;gap:14px}
 #kon .row{background:#0000002e;border:1px solid #ffffff1a;border-radius:10px;padding:12px 16px}
@@ -263,6 +283,10 @@ body.idle #nav{opacity:0;pointer-events:none}
   <symbol id="i-finger" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0v3"/><path d="M9 10a3 3 0 0 1 6 0v4a7 7 0 0 1-2 5"/><path d="M12 10v5a7 7 0 0 1-3 5"/><path d="M6 14c0 2 .3 3.5 1 5"/><path d="M18 16c-.3 2-1 3.5-2 5"/></symbol>
   <symbol id="i-user-x" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 4-6 7-6s5 1 6 3M16 13l5 5M21 13l-5 5"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M8 11h2l1-2 2 4 1-2h2"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l8-8"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3.5a2.5 2.5 0 0 1 0 5H8M8 14.5h6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.3-5.5 6.5-5.5s5.7 1.7 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.5.8 2.6 2.5 3 5.2"/></symbol>
   <symbol id="i-clip" viewBox="0 0 24 24"><path d="M8 12l6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l7-7"/></symbol>
  </defs>
 </svg>
@@ -507,6 +531,91 @@ body.idle #nav{opacity:0;pointer-events:none}
  <button class="btn nxt" id="nxq">Следующий вопрос →</button>
 </section>
 
+<!-- У1 -->
+<section class="slide" data-title="Устав: когда КРД обязательно">
+ <div class="hd"><h2>Устав следствия</h2><span class="tag">СК-00.03.07 «Управление корректирующими действиями»</span></div>
+ <div class="body">
+  <p class="lead f">Цель процесса по нашему стандарту: <b>устранить причины несоответствий, чтобы они не повторялись.</b> КРД обязательно, если несоответствие:</p>
+  <div class="mand" style="margin-top:34px">
+   <div class="t paper f"><svg class="i"><use href="#i-heart"/></svg>угрожает жизни, здоровью и безопасности людей</div>
+   <div class="t paper f"><svg class="i"><use href="#i-leaf"/></svg>угрожает окружающей среде</div>
+   <div class="t paper f"><svg class="i"><use href="#i-coin"/></svg>влечёт за собой издержки</div>
+   <div class="t paper f"><svg class="i"><use href="#i-users"/></svg>ведёт к невыполнению требований потребителей</div>
+   <div class="t paper f"><svg class="i"><use href="#i-refresh"/></svg>носит систематический характер</div>
+  </div>
+  <div class="card paper f" style="margin-top:34px;border-left:12px solid var(--gold);font-size:25px"><h3 style="color:#8a6a10">Можно не делать, если анализ причин показал</h3>повторение ничтожно маловероятно <b>или</b> КРД несопоставимо дороже самого нарушения. Решение подтверждаем записями анализа.</div>
+ </div>
+</section>
+
+<!-- У2 -->
+<section class="slide" id="must" data-title="🎮 Обязательно ли КРД?">
+ <div class="hd"><h2>Обязательно ли КРД?</h2><span class="tag">ответ в чат</span></div>
+ <div class="score" id="scm"></div>
+ <div class="qcard paper clip"><div class="no" id="nom"></div><div class="t" id="tm"></div><div class="st stamp" id="stm"></div></div>
+ <div class="ansrow" id="ansm"></div>
+ <div class="why" id="whym"></div>
+ <button class="btn nxt" id="nxm">Следующая ситуация →</button>
+</section>
+
+<!-- У3 -->
+<section class="slide" data-title="Устав: путь плана КРД">
+ <div class="hd"><h2>Путь плана КРД</h2><span class="tag">по стандарту · 8 рабочих дней</span></div>
+ <div class="body">
+  <div class="flow">
+   <div class="op paper f"><span class="d">2 р.д.</span><b>01 АНАЛИЗ</b>Анализируем несоответствие, ищем корневую причину и где ещё такое может быть.<div class="who">Ответственный за разработку КРД</div></div><div class="ar f">→</div>
+   <div class="op paper f"><span class="d">3 р.д.</span><b>02 ПЛАН КРД</b>На каждую причину своё мероприятие: коррекция и КРД.<div class="who">Ответственный за разработку КРД</div></div><div class="ar f">→</div>
+   <div class="op paper f"><span class="d">2 р.д.</span><b>03 СОГЛАСОВАНИЕ</b>«Согласовано» или «Не согласовано» с конкретными замечаниями.<div class="who">Ответственный за согласование</div></div><div class="ar f">→</div>
+   <div class="op paper f"><span class="d">1 р.д.</span><b>04 УТВЕРЖДЕНИЕ</b>Утверждаем и рассылаем план исполнителям.<div class="who">Ответственный за утверждение</div></div>
+  </div>
+  <svg viewBox="0 0 1460 120" style="width:100%;margin-top:6px" class="f"><defs><marker id="ar3" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6 0 12z" fill="#ff9a8a"/></marker></defs>
+   <path d="M930 10 C 900 100, 560 100, 520 18" stroke="#ff9a8a" stroke-width="3" stroke-dasharray="9 7" fill="none" marker-end="url(#ar3)"/>
+   <text x="560" y="110" font-family="Caveat" font-weight="600" font-size="34" fill="#ff9a8a">не согласовано: на доработку</text></svg>
+  <div class="grid f" style="grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:6px">
+   <div class="chip" style="border-radius:10px">Проверки АПК → план в <b>ЭСРН</b></div>
+   <div class="chip" style="border-radius:10px">Внутренний аудит → <b>СЭД АИСМ</b></div>
+   <div class="chip" style="border-radius:10px">Результативность процессов → <b>СЭД ИСМ</b></div>
+  </div>
+ </div>
+</section>
+
+<!-- У4 -->
+<section class="slide" data-title="Устав: три вопроса анализа">
+ <div class="hd"><h2>Три вопроса анализа</h2><span class="tag">операция 01 по стандарту</span></div>
+ <div class="body">
+  <div class="q3">
+   <div class="card paper pin f"><div class="big">1</div><h3>Что случилось?</h3>Анализируем само несоответствие: факты, место, масштаб.</div>
+   <div class="card paper pin f"><div class="big">2</div><h3>Почему?</h3>Ищем корневую причину. Инструменты по М-00.05-10: Исикава, «5 почему».<div class="ex">Сложное несоответствие: зовём коллег из других подразделений.</div></div>
+   <div class="card paper pin f"><div class="big">3</div><h3>Где ещё?</h3>Есть ли такое же нарушение или может ли оно возникнуть в другом месте.<div class="ex">Если да: в план идут мероприятия для системного устранения.</div></div>
+  </div>
+  <div class="card paper f" style="margin-top:30px;border-left:12px solid var(--red);font-size:25px"><h3 class="c-red">Проверка корневой причины: два контрольных вопроса</h3>1. Причина влияет на возникновение несоответствия? &nbsp; 2. Были ли её фактические проявления именно в этом случае?<div class="pen" style="margin-top:8px;font-size:32px">дело № 1054: схема не учитывает батареи → влияет? да → проявилась? да. И проверяем все сектора с батареями</div></div>
+ </div>
+</section>
+
+<!-- У5 -->
+<section class="slide" data-title="Устав: план КРД и сроки">
+ <div class="hd"><h2>План КРД</h2><span class="tag">шаблон Ш-00.03.07-01 · дело № 1054</span></div>
+ <div class="body" style="flex-direction:row;gap:34px;align-items:center">
+  <div class="paper clip" style="flex:1.7;padding:24px 26px">
+   <h3 style="font:22px var(--mono);letter-spacing:.08em;border-bottom:2px solid #0003;padding-bottom:8px;margin-bottom:4px">ОБЯЗАТЕЛЬНЫЕ ГРАФЫ</h3>
+   <div class="planf">
+    <div class="k f" data-d="400">Несоответствие</div><div class="f" data-d="250">Катушка с кабелем хранится вплотную к батарее, сектор А-5</div>
+    <div class="k f" data-d="400">Корневая причина</div><div class="f" data-d="250">Требования к хранению кабеля у отопления не перенесены в схему складирования</div>
+    <div class="k f" data-d="400">Метод</div><div class="f" data-d="250">Диаграмма Исикавы, «5 почему»</div>
+    <div class="k f" data-d="400">Коррекция</div><div class="f" data-d="250">Переместить катушку от батареи</div>
+    <div class="k f" data-d="400">КРД</div><div class="f" data-d="250">Внести запретные зоны у отопительных приборов в схемы складирования всех складов и разметить их на полу</div>
+    <div class="k f" data-d="400">Ответственный</div><div class="f" data-d="250">[должность]</div>
+    <div class="k f" data-d="400">Срок</div><div class="f" data-d="250">[дата]</div>
+   </div>
+  </div>
+  <div class="srok" style="flex:1">
+   <div class="f"><b>≤ 1 месяца</b>коррекция</div>
+   <div class="f"><b>≤ 3 месяцев</b>текущие КРД, меры оперативного характера</div>
+   <div class="f"><b>&gt; 6 месяцев</b>перспективные КРД</div>
+   <div class="f pen w" style="background:none;border:0;padding:0;font-size:34px;transform:rotate(-2deg)">сроки реальные, без запаса «на всякий случай»</div>
+  </div>
+ </div>
+</section>
+
 <!-- 15 -->
 <section class="slide" data-title="Материалы дела № 1076">
  <div class="hd"><h2>Материалы дела № 1076</h2><span class="tag">склад № 1076 · сектор В-17</span></div>
@@ -605,13 +714,13 @@ body.idle #nav{opacity:0;pointer-events:none}
   <svg viewBox="0 0 1460 600" style="width:100%">
    <defs><marker id="ar2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6 0 12z" fill="#e9b949"/></marker></defs>
    <g class="f"><rect x="0" y="210" width="300" height="140" rx="4" fill="#F3E8CF"/><text x="150" y="268" text-anchor="middle" font-family="PT Mono" font-size="24" fill="#1F5FA8">КРД ВЫПОЛНЕНО</text><text x="150" y="305" text-anchor="middle" font-size="21" fill="#5a4c3a">есть свидетельство</text></g>
-   <g class="f"><path d="M305 280h80" stroke="#e9b949" stroke-width="4" marker-end="url(#ar2)"/><rect x="395" y="210" width="320" height="140" rx="4" fill="#F3E8CF"/><text x="555" y="262" text-anchor="middle" font-family="PT Mono" font-size="24" fill="#1F5FA8">ЖДЁМ</text><text x="555" y="298" text-anchor="middle" font-size="21" fill="#5a4c3a">до следующей проверки,</text><text x="555" y="326" text-anchor="middle" font-size="21" fill="#5a4c3a">не в день выполнения</text></g>
-   <g class="f"><path d="M720 280h80" stroke="#e9b949" stroke-width="4" marker-end="url(#ar2)"/><polygon points="960,170 1120,280 960,390 800,280" fill="#F3E8CF"/><text x="960" y="268" text-anchor="middle" font-family="PT Mono" font-size="22" fill="#2A2622">ПОВТОРИЛОСЬ?</text><text x="960" y="300" text-anchor="middle" font-size="19" fill="#5a4c3a">здесь и на соседних</text><text x="960" y="324" text-anchor="middle" font-size="19" fill="#5a4c3a">складах</text></g>
-   <g class="f"><path d="M1060 210 L 1170 100" stroke="#9fe0a4" stroke-width="4" marker-end="url(#ar2)"/><text x="1080" y="150" font-family="Caveat" font-weight="600" font-size="34" fill="#9fe0a4">нет</text><rect x="1180" y="40" width="280" height="130" rx="4" fill="#E3F2E4"/><text x="1320" y="95" text-anchor="middle" font-family="PT Mono" font-size="24" fill="#2E7D32">ДЕЛО ЗАКРЫТО</text><text x="1320" y="130" text-anchor="middle" font-size="20" fill="#2A2622">проверяющий подтвердил</text></g>
-   <g class="f"><path d="M1060 350 L 1170 460" stroke="#ff9a8a" stroke-width="4" marker-end="url(#ar2)"/><text x="1080" y="440" font-family="Caveat" font-weight="600" font-size="34" fill="#ff9a8a">да</text><rect x="1180" y="390" width="280" height="160" rx="4" fill="#FBE3E1"/><text x="1320" y="440" text-anchor="middle" font-family="PT Mono" font-size="22" fill="#B3261E">ОТКРЫВАЕМ ЗАНОВО</text><text x="1320" y="478" text-anchor="middle" font-size="19" fill="#2A2622">причина неверная</text><text x="1320" y="506" text-anchor="middle" font-size="19" fill="#2A2622">или сделали формально</text>
+   <g class="f"><path d="M305 280h80" stroke="#e9b949" stroke-width="4" marker-end="url(#ar2)"/><rect x="395" y="210" width="320" height="140" rx="4" fill="#F3E8CF"/><text x="555" y="262" text-anchor="middle" font-family="PT Mono" font-size="22" fill="#1F5FA8">ВНУТРЕННИЙ АУДИТ</text><text x="555" y="298" text-anchor="middle" font-size="21" fill="#5a4c3a">проверяет результативность,</text><text x="555" y="326" text-anchor="middle" font-size="21" fill="#5a4c3a">не в день выполнения</text></g>
+   <g class="f"><path d="M720 280h80" stroke="#e9b949" stroke-width="4" marker-end="url(#ar2)"/><polygon points="960,170 1120,280 960,390 800,280" fill="#F3E8CF"/><text x="960" y="268" text-anchor="middle" font-family="PT Mono" font-size="22" fill="#2A2622">ПОВТОРИЛОСЬ?</text><text x="960" y="300" text-anchor="middle" font-size="19" fill="#5a4c3a">такое же нарушение</text><text x="960" y="324" text-anchor="middle" font-size="19" fill="#5a4c3a">в том же процессе</text></g>
+   <g class="f"><path d="M1060 210 L 1170 100" stroke="#9fe0a4" stroke-width="4" marker-end="url(#ar2)"/><text x="1080" y="150" font-family="Caveat" font-weight="600" font-size="34" fill="#9fe0a4">нет</text><rect x="1180" y="40" width="280" height="130" rx="4" fill="#E3F2E4"/><text x="1320" y="84" text-anchor="middle" font-family="PT Mono" font-size="21" fill="#2E7D32">РЕЗУЛЬТАТИВНО 100%</text><text x="1320" y="122" text-anchor="middle" font-size="19" fill="#2A2622">удачное решение</text><text x="1320" y="148" text-anchor="middle" font-size="19" fill="#2A2622">закрепляем в НМД</text></g>
+   <g class="f"><path d="M1060 350 L 1170 460" stroke="#ff9a8a" stroke-width="4" marker-end="url(#ar2)"/><text x="1080" y="440" font-family="Caveat" font-weight="600" font-size="34" fill="#ff9a8a">да</text><rect x="1180" y="390" width="280" height="160" rx="4" fill="#FBE3E1"/><text x="1320" y="432" text-anchor="middle" font-family="PT Mono" font-size="19" fill="#B3261E">НЕРЕЗУЛЬТАТИВНО 0%</text><text x="1320" y="470" text-anchor="middle" font-size="19" fill="#2A2622">руководитель заново</text><text x="1320" y="496" text-anchor="middle" font-size="19" fill="#2A2622">организует анализ</text><text x="1320" y="522" text-anchor="middle" font-size="19" fill="#2A2622">и новый план КРД</text>
     <path d="M1180 530 C 700 640, 300 600, 150 360" stroke="#ff9a8a" stroke-width="3" stroke-dasharray="10 8" fill="none" marker-end="url(#ar2)"/></g>
   </svg>
-  <p class="lead f" style="margin-top:6px;font-size:27px"><b>Кто отмечает:</b> ответственный за КРД записывает результат, проверяющий подтверждает на следующей проверке.</p>
+  <p class="lead f" style="margin-top:6px;font-size:27px">Решение о повторных КРД принимает внутренний аудитор. По итогам анализа результативности актуализируем риски и возможности.</p>
  </div>
 </section>
 
@@ -806,6 +915,12 @@ window.init_quiz=quiz({label:'ВОПРОС',no:'noq',t:'tq',st:'stq',ans:'ansq',
  {t:'Замеры температуры и влажности на складе не внесены в журнал. Прибор данные не хранит, восстановить их неоткуда.',a:1,lab:'Только КРД',c:'green',w:'Исправить уже нечего: данных нет, коррекция невозможна. А причину, почему не записали, устранить нужно.'},
  {t:'По разовому договору сделали уникальное изделие с отступлением от чертежа. Изделие доработали, таких заказов больше не будет.',a:2,lab:'Только коррекция',c:'green',w:'Дефект исправлен, повториться ему негде. КРД может не понадобиться, но решение записываем: «КРД не требуется, потому что…».'},
  {t:'В графе КРД написано: «КРД не требуется, нарушение устранено». Так можно?',o:['Да, раз устранено','Нет: нужно обоснование','Да, если прошёл месяц'],a:1,lab:'Нужно обоснование',c:'red',w:'Устранили само нарушение, а не причину. Отказаться от КРД можно, только если повторение почти невозможно или КРД несопоставимо дороже нарушения. И это надо объяснить.'}]});
+window.init_must=quiz({label:'СИТУАЦИЯ',no:'nom',t:'tm',st:'stm',ans:'ansm',why:'whym',nx:'nxm',sc:'scm',scl:'Верно: ',opts:['КРД обязательно','Можно не делать, обосновав'],
+ items:[
+ {t:'Грузчик поскользнулся на обледеневшем пандусе и ушиб руку.',a:0,lab:'Обязательно',c:'red',w:'Угроза жизни, здоровью и безопасности людей. КРД обязательно.'},
+ {t:'При заправке погрузчика на площадке пролили дизельное топливо.',a:0,lab:'Обязательно',c:'red',w:'Угроза окружающей среде. КРД обязательно.'},
+ {t:'Третий квартал подряд МТР приходят на склад с неполным комплектом документов.',a:0,lab:'Обязательно',c:'red',w:'Систематический характер. КРД обязательно.'},
+ {t:'Склад через месяц выводят из эксплуатации и сносят. На двери выцвела табличка с телефоном ответственного.',a:1,lab:'Можно не делать',c:'green',w:'Повторение ничтожно маловероятно: склада не будет. Табличку можно обновить, а отказ от КРД записываем с обоснованием.'}]});
 window.init_exp=quiz({label:'МЕРОПРИЯТИЕ',no:'no5',t:'t5',st:'st5',ans:'ans5',why:'why5',nx:'nx5',sc:'sc5',scl:'Раскрыто ложных следов: ',wrong:'Повторится.',
  end:'Итог: ни одно мероприятие проверку не прошло. Закрываем дело правильно →',
  items:[
