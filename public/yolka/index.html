@@ -2,958 +2,837 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ёлка целей — Практика Регулярного Менеджмента: Целеполагание</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Наряди ёлку целей</title>
+<meta name="description" content="Звезда — цель, игрушки — действия. «Подумать» на ёлке не держится. 2 минуты.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎄 Наряди ёлку целей">
+<meta property="og:description" content="Звезда — цель, игрушки — действия. «Подумать» на ёлке не держится. 2 минуты.">
+<meta property="og:image" content="https://sorokinaks0109.github.io/5-/yolka/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#031627">
 <style>
   :root{
-    --bg:#071624;
-    --card:#102a41;
-    --card2:#153450;
-    --green:#2fbf71;
-    --green-dark:#1f8f54;
-    --green-light:#7be3a8;
-    --red:#e74c3c;
-    --yellow:#f1c40f;
-    --purple:#b36be0;
-    --blue:#3fa3ea;
+    --bg:#031627;
+    --panel:#0d2740;
+    --line:#1d4162;
     --text:#eaf4ff;
     --muted:#9db4c9;
-    --line:#1d4162;
+    --green:#2fbf71;
+    --green-light:#7be3a8;
+    --gold:#ffd35c;
+    --red:#ff6b5b;
   }
-  *{box-sizing:border-box}
-  html,body{height:100%}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  html{background:#031627}
   body{
-    margin:0;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    background:radial-gradient(1200px 700px at 50% -10%, #143a5c 0%, var(--bg) 60%);
-    background-color:var(--bg);
+    background:linear-gradient(180deg,#021526 0%,#04223a 100%) fixed;
     color:var(--text);
-    min-height:100vh;
     overflow-x:hidden;
   }
+  button{font-family:inherit}
 
-  /* ---------- СНЕГ ---------- */
-  #snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-  .snowflake{
-    position:absolute;top:-10px;
-    color:#fff;opacity:.85;
-    font-size:14px;line-height:1;
-    animation:fall linear infinite;
-    text-shadow:0 0 6px rgba(255,255,255,.6);
-    will-change:transform;
-  }
-  @keyframes fall{
-    0%{transform:translate3d(0,-10vh,0) rotate(0deg)}
-    100%{transform:translate3d(var(--drift,20px),110vh,0) rotate(360deg)}
-  }
+  /* ---------- снег ---------- */
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+  .flake{position:absolute;top:-12px;color:#fff;line-height:1;animation:fall linear infinite;will-change:transform}
+  @keyframes fall{to{transform:translate3d(var(--drift,20px),110vh,0) rotate(360deg)}}
 
-  .wrap{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:18px 14px 90px}
+  .wrap{max-width:460px;margin:0 auto;padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
 
-  /* ---------- ШАПКА ---------- */
-  header{text-align:center;padding:6px 0 10px}
-  .badge{
-    display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
-    padding:5px 12px;border-radius:999px;
-    background:rgba(47,191,113,.12);border:1px solid rgba(47,191,113,.45);
-    color:var(--green-light);margin-bottom:8px;
-  }
-  h1{font-size:22px;margin:6px 0 6px;line-height:1.25}
-  .sub{color:var(--muted);font-size:14px;line-height:1.45;max-width:560px;margin:0 auto}
+  header{text-align:center;margin:4px 0 10px}
+  h1{font-size:21px;margin:0 0 4px}
+  .sub{font-size:13px;color:var(--muted);margin:0}
 
-  /* ---------- ПРОГРЕСС ---------- */
-  .steps{display:flex;gap:6px;justify-content:center;margin:14px 0 18px;flex-wrap:wrap}
-  .pill{
-    font-size:12px;padding:6px 11px;border-radius:999px;
-    background:var(--card);border:1px solid var(--line);color:var(--muted);
-    transition:all .2s ease;
-  }
-  .pill.active{
-    background:linear-gradient(180deg,#35d07f,var(--green-dark));
-    border-color:var(--green);color:#062417;font-weight:700;
-    box-shadow:0 0 16px rgba(47,191,113,.45);
-  }
-  .pill.done{border-color:var(--green);color:var(--green-light)}
+  /* ---------- шкала ---------- */
+  .meter{margin:10px 2px 8px}
+  .meter-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:5px}
+  .meter-top b{color:var(--gold);font-size:15px}
+  .bar{height:10px;border-radius:99px;background:#0b2136;border:1px solid var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#f39c12,#ffd35c,#fff3b0);
+    box-shadow:0 0 12px rgba(255,211,92,.7);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 
-  /* ---------- КАРТОЧКИ ---------- */
-  .card{
-    background:linear-gradient(180deg,var(--card2),var(--card));
+  /* ---------- подсказка ---------- */
+  .hint{
+    min-height:44px;margin:0 0 8px;padding:10px 12px;border-radius:12px;
+    background:rgba(13,39,64,.9);border:1px solid var(--line);
+    font-size:14px;line-height:1.4;text-align:center;
+  }
+  .hint.warn{border-color:rgba(255,107,91,.7);background:rgba(90,25,25,.55)}
+  .hint.win{border-color:rgba(255,211,92,.8);background:rgba(80,60,10,.45)}
+
+  /* ---------- сцена с ёлкой ---------- */
+  .stage{
+    position:relative;width:100%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;
+    background:#031627 url("elka.jpg") center/cover no-repeat;
     border:1px solid var(--line);
-    border-radius:16px;
-    padding:16px;
-    margin:0 0 14px;
-    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    box-shadow:0 14px 40px rgba(0,0,0,.45);
+    user-select:none;
   }
-  .card h2{font-size:17px;margin:0 0 4px}
-  .hint{color:var(--muted);font-size:13px;line-height:1.45;margin:0 0 12px}
-  label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px;letter-spacing:.02em}
-  label .req{color:var(--green-light)}
-  input{
-    width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
-    background:#0c2136;color:var(--text);font-size:16px;outline:none;
-    font-family:inherit;transition:border-color .15s ease, box-shadow .15s ease;
-    color-scheme:dark;
+  .stage::before{ /* затемнение: ёлка «разгорается» по мере прогресса */
+    content:"";position:absolute;inset:0;background:#020d18;
+    opacity:var(--dark,.5);transition:opacity .8s ease;pointer-events:none;
   }
-  input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(47,191,113,.15)}
-  input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(231,76,60,.18)}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media (max-width:520px){.row{grid-template-columns:1fr}}
+  .stage.lit::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(60% 45% at 50% 55%,rgba(255,211,92,.18),transparent 70%);
+    animation:breath 3s ease-in-out infinite;
+  }
+  @keyframes breath{50%{opacity:.4}}
+  .pos{position:absolute;transform:translate(-50%,-50%);z-index:2}
+
+  /* звезда */
+  .star{
+    width:64px;height:64px;border:0;background:none;padding:0;cursor:pointer;
+    font-size:46px;line-height:64px;color:#55606b;
+    filter:grayscale(1) brightness(.7);transition:filter .5s ease,transform .2s ease;
+  }
+  .star span{display:block}
+  .star.half{filter:none;color:#c9a443;opacity:.8}
+  .star.full{color:#ffd35c;filter:drop-shadow(0 0 14px rgba(255,211,92,1)) drop-shadow(0 0 30px rgba(255,211,92,.7))}
+  .star.full span{animation:twinkle 2.2s ease-in-out infinite}
+  @keyframes twinkle{50%{transform:scale(1.12)}}
+  .star:active{transform:translate(-50%,-50%) scale(.92)}
+
+  /* пустые места под игрушки */
+  .slot{
+    width:46px;height:46px;border-radius:50%;cursor:pointer;
+    border:2px dashed rgba(255,255,255,.75);background:rgba(3,22,39,.45);
+    color:#fff;font-size:24px;font-weight:300;line-height:1;
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.1);border-color:var(--gold)}}
+  .slot.locked{animation:none;opacity:.35}
+
+  /* игрушки */
+  .toy{
+    width:44px;height:44px;border-radius:50%;cursor:pointer;padding:0;
+    border:1px solid rgba(255,255,255,.45);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+  }
+  .toy::before{ /* ниточка */
+    content:"";position:absolute;left:50%;top:-14px;width:2px;height:14px;background:rgba(255,230,160,.8);
+  }
+  .toy.c0{--c1:#ffb3a8;--c2:#e74c3c;--c3:#8e2318}
+  .toy.c1{--c1:#fff2a8;--c2:#f1c40f;--c3:#9a7b07}
+  .toy.c2{--c1:#b9dcff;--c2:#3f8fea;--c3:#1b4f8a}
+  .toy.c3{--c1:#e7c6ff;--c2:#a259d9;--c3:#5c2585}
+  .toy{background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2) 58%,var(--c3))}
+  .toy.dim{filter:saturate(.25) brightness(.6)}
+  .toy.on{box-shadow:0 0 14px var(--c2),0 0 28px var(--c2);animation:glow 2.4s ease-in-out infinite}
+  @keyframes glow{50%{box-shadow:0 0 8px var(--c2),0 0 16px var(--c2)}}
+  .toy.hang{animation:hang .7s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes hang{from{transform:translate(-50%,-160%) scale(.4);opacity:0}}
+  .toy.bad{background:radial-gradient(circle at 35% 30%,#d9d9d9,#8a8f96 60%,#4a4f55)}
+  .toy.falling{animation:wobble .6s ease-in-out, drop .9s .6s cubic-bezier(.5,0,.9,.5) forwards;pointer-events:none}
+  @keyframes wobble{
+    20%{transform:translate(-50%,-50%) rotate(18deg)}
+    45%{transform:translate(-50%,-50%) rotate(-16deg)}
+    70%{transform:translate(-50%,-50%) rotate(10deg)}
+    100%{transform:translate(-50%,-50%) rotate(0)}
+  }
+  @keyframes drop{to{transform:translate(-50%,600px) rotate(220deg);opacity:0}}
+  .crack{font-size:34px;animation:crack .9s ease-out forwards;pointer-events:none}
+  @keyframes crack{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}30%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+  .tip{
+    position:absolute;z-index:3;transform:translate(-50%,0);
+    font-size:11px;line-height:1.25;max-width:120px;text-align:center;white-space:normal;
+    padding:3px 7px;border-radius:8px;background:rgba(2,13,24,.85);color:#fff;pointer-events:none;
+  }
+  .finger{position:absolute;z-index:4;font-size:30px;pointer-events:none;animation:tap 1.2s ease-in-out infinite}
+  @keyframes tap{50%{transform:translate(-6px,-8px)}}
+
+  /* гирлянда */
+  .bulb{
+    position:absolute;z-index:1;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);
+    background:#fff6c8;box-shadow:0 0 6px 2px rgba(255,220,120,.9);opacity:0;
+  }
+  .stage.lit .bulb{animation:bulbOn .4s forwards, blink 1.6s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + .4s)}
+  @keyframes bulbOn{to{opacity:1}}
+  @keyframes blink{50%{opacity:.35}}
+
+  .banner{
+    position:absolute;left:50%;top:50%;z-index:6;transform:translate(-50%,-50%) scale(.6);opacity:0;
+    padding:12px 18px;border-radius:14px;text-align:center;white-space:nowrap;
+    background:rgba(3,22,39,.9);border:1px solid var(--gold);
+    font-size:20px;font-weight:800;color:var(--gold);box-shadow:0 0 30px rgba(255,211,92,.5);
+    pointer-events:none;
+  }
+  .banner.show{animation:banner 2.6s ease forwards}
+  @keyframes banner{15%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+
+  /* ---------- список под ёлкой ---------- */
+  .list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  .item{
+    display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+    padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(13,39,64,.85);
+    color:var(--text);font-size:14px;line-height:1.35;
+  }
+  .item .ic{font-size:18px;line-height:1.2}
+  .item .t{flex:1;overflow-wrap:anywhere}
+  .item .d{font-size:12px;color:var(--muted)}
+  .item.empty{color:var(--muted);border-style:dashed}
+  .item .warnline{color:#ffb4a8}
 
   .btn{
-    display:inline-block;width:100%;padding:13px 16px;border-radius:12px;border:0;
-    background:linear-gradient(180deg,#35d07f,var(--green-dark));color:#062417;
-    font-weight:700;font-size:16px;cursor:pointer;margin-top:14px;font-family:inherit;
-    transition:transform .08s ease, filter .15s ease, box-shadow .2s ease;
-    box-shadow:0 6px 18px rgba(47,191,113,.25);
+    display:block;width:100%;margin-top:10px;padding:14px 16px;border-radius:14px;border:0;cursor:pointer;
+    font-size:16px;font-weight:800;color:#2b1d00;
+    background:linear-gradient(180deg,#ffe48a,#f5b82e);box-shadow:0 6px 22px rgba(245,184,46,.35);
   }
+  .btn.green{color:#062417;background:linear-gradient(180deg,#4fe093,#1f8f54);box-shadow:0 6px 18px rgba(47,191,113,.3)}
+  .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none;font-weight:600}
+  .btn.danger{background:#5c1d1d;color:#fff;box-shadow:none}
   .btn:active{transform:scale(.985)}
-  .btn:hover{filter:brightness(1.06)}
-  .btn.secondary{
-    background:#1d3d5c;color:var(--text);border:1px solid var(--line);
-    font-weight:600;box-shadow:none;
-  }
-  .btn.danger{background:#5c1d1d;border-color:#8a2b2b;color:#fff}
-  .nav{display:grid;grid-template-columns:1fr 2fr;gap:8px}
-  .nav .btn{margin-top:14px}
+  .hidden{display:none !important}
+  .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:16px;line-height:1.5}
 
-  .x{
-    border:1px solid var(--line);background:transparent;color:var(--muted);
-    border-radius:8px;font-size:12px;padding:4px 8px;cursor:pointer;font-family:inherit;
+  /* ---------- нижняя шторка ---------- */
+  .veil{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+  .veil.open{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:21;
+    max-width:520px;margin:0 auto;max-height:92vh;overflow:auto;
+    padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#143450,#0d2740);border:1px solid var(--line);border-bottom:0;
+    border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5);
+    transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
   }
-  .x:hover{border-color:var(--red);color:#fff}
+  .sheet.open{transform:none}
+  .sheet h2{font-size:18px;margin:0 0 4px}
+  .sheet p.s{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.4}
+  .sheet label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+  .sheet input{
+    width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#081c2f;color:var(--text);
+    font-size:16px;font-family:inherit;outline:none;
+  }
+  .sheet input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,211,92,.15)}
+  .sheet input.shake{animation:shake .35s;border-color:var(--red)}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:#081c2f;color:var(--text);
+    font-size:14px;cursor:pointer;
+  }
+  .chip.on{background:var(--gold);border-color:var(--gold);color:#2b1d00;font-weight:700}
+  .err{display:none;margin-top:10px;padding:9px 11px;border-radius:10px;font-size:13px;line-height:1.4;
+    background:rgba(255,107,91,.12);border:1px solid rgba(255,107,91,.55);color:#ffd4cf}
+  .err.show{display:block}
+  .row2{display:grid;grid-template-columns:1fr 2fr;gap:8px}
 
-  .msg{
-    display:none;margin-top:12px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.45;
-    background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.5);color:#ffd4cf;
-  }
-  .msg.show{display:block}
-
-  .branch{
-    margin-top:10px;padding:12px;border:1px dashed var(--line);
-    border-radius:12px;background:rgba(14,36,56,.7);
-  }
-  .btitle{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    font-size:13px;color:var(--muted);margin-bottom:6px;
-  }
-  .btitle .name{color:var(--text);font-weight:600;overflow-wrap:anywhere}
-  .task{
-    margin-top:8px;padding:10px;border-radius:10px;
-    background:#0f2840;border:1px solid #1b3d5c;
-  }
-  .task-grid{display:grid;grid-template-columns:1fr 150px auto;gap:6px;align-items:center}
-  @media (max-width:520px){.task-grid{grid-template-columns:1fr auto}.task-grid .due{grid-column:1/2}}
-  .task .top{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
-  .tag{
-    font-size:12px;padding:6px 10px;border-radius:999px;font-family:inherit;
-    border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;user-select:none;
-    transition:all .15s ease;
-  }
-  .tag:hover{border-color:var(--green)}
-  .tag.on{color:#062417;font-weight:700}
-  .tag.p-red.on{background:var(--red);border-color:var(--red);color:#fff}
-  .tag.p-yellow.on{background:var(--yellow);border-color:var(--yellow)}
-  .tag.p-green.on{background:var(--green);border-color:var(--green)}
-  .tag.risk.on{background:var(--purple);border-color:var(--purple);color:#fff}
-  .tag.dep.on{background:var(--blue);border-color:var(--blue);color:#fff}
-  .tag.hard.on{background:#f39c12;border-color:#f39c12}
-  .task-text{font-size:14px;margin-bottom:8px;overflow-wrap:anywhere}
-
-  .small{font-size:12px;color:var(--muted);line-height:1.4}
-  .note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}
-
-  /* ---------- ЁЛКА ---------- */
-  .tree-stage{
-    position:relative;
-    display:flex;flex-direction:column;align-items:center;
-    padding:16px 10px 12px;
-    border-radius:16px;
-    background:radial-gradient(600px 300px at 50% 0%, rgba(47,191,113,.08), transparent 70%), #0a1e31;
-    border:1px solid var(--line);
-    margin:6px 0 14px;
-    overflow:hidden;
-  }
-  .tree{position:relative;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center}
-  .star{
-    font-size:30px;line-height:1;position:relative;z-index:3;
-    filter:drop-shadow(0 0 10px rgba(241,196,15,.9));
-    margin-bottom:2px;
-    animation:twinkle 2.4s ease-in-out infinite;
-  }
-  @keyframes twinkle{
-    0%,100%{transform:scale(1);opacity:1}
-    50%{transform:scale(1.12);opacity:.85}
-  }
-  .tier-label{
-    position:relative;z-index:2;
-    max-width:96%;margin:2px auto 4px;
-    font-size:11px;line-height:1.3;color:var(--green-light);text-align:center;
-    background:rgba(10,30,49,.88);padding:2px 9px;border-radius:10px;
-    border:1px solid rgba(47,191,113,.25);
-    overflow-wrap:anywhere;
-  }
-  .tier{position:relative;margin-top:-14px}
-  .tier:first-of-type{margin-top:0}
-  .tier svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
-  .orn-row{
-    position:absolute;left:8%;right:8%;bottom:14%;
-    display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;
-  }
-  .orn{
-    width:26px;height:26px;border-radius:50%;padding:0;
-    display:flex;align-items:center;justify-content:center;
-    font-size:13px;font-weight:800;color:#062417;font-family:inherit;
-    border:1px solid rgba(255,255,255,.5);cursor:pointer;
-    transition:transform .2s ease;
-  }
-  .orn:hover,.orn:focus-visible{transform:scale(1.15)}
-  .orn.sel{transform:scale(1.2);outline:2px solid #fff;outline-offset:2px}
-  .orn.red{background:radial-gradient(circle at 35% 30%, #ff9b8f, var(--red) 60%, #a93226);color:#fff}
-  .orn.yellow{background:radial-gradient(circle at 35% 30%, #fff2a8, var(--yellow) 60%, #b7950b)}
-  .orn.green{background:radial-gradient(circle at 35% 30%, #9cf0c0, var(--green) 60%, var(--green-dark))}
-  /* риск — фиолетовое свечение, зависимость — синяя пунктирная «гирлянда»: можно вместе */
-  .orn.risk{box-shadow:0 0 0 2px var(--purple), 0 0 12px rgba(179,107,224,.8)}
-  .orn.dep{outline:2px dashed var(--blue);outline-offset:3px}
-  .orn.dep.sel{outline:2px solid #fff}
-
-  .trunk{
-    width:26px;height:40px;
-    background:linear-gradient(90deg,#5e3b1a,#8a5a2b 40%,#5e3b1a);
-    border-radius:0 0 6px 6px;
-    margin-top:-6px;
-    box-shadow:0 6px 10px rgba(0,0,0,.4);
-  }
-  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:10px;font-size:11px;color:var(--muted)}
-  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-  .orn-info{
-    width:100%;max-width:420px;margin-top:10px;font-size:13px;line-height:1.45;
-    padding:10px 12px;border-radius:10px;background:#0f2840;border:1px solid #1b3d5c;
-    overflow-wrap:anywhere;
-  }
-  .tree-goal{
-    margin-top:10px;text-align:center;font-size:13px;color:var(--green-light);
-    max-width:420px;width:100%;line-height:1.4;padding:8px 12px;border-radius:10px;
-    background:rgba(47,191,113,.08);border:1px solid rgba(47,191,113,.25);
-    overflow-wrap:anywhere;
-  }
-  .tree-goal b{color:#fff}
-
-  /* ---------- ИТОГ ---------- */
-  .result{
-    white-space:pre-wrap;background:#0a1e31;border:1px solid var(--line);
-    border-radius:12px;padding:12px;font-size:13px;line-height:1.55;
-    font-family:ui-monospace,Menlo,Consolas,monospace;
-    color:#d7e9fb;max-height:340px;overflow:auto;overflow-wrap:anywhere;
-  }
-  .copybar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  @media (max-width:520px){.copybar{grid-template-columns:1fr}}
-  .hidden{display:none}
-  .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:16px;line-height:1.5}
-  .footer b{color:var(--green-light)}
-
-  .prm-box{
-    background:rgba(47,191,113,.07);
-    border:1px solid rgba(47,191,113,.25);
-    border-radius:10px;padding:10px 12px;margin-top:12px;
-    font-size:12.5px;line-height:1.5;color:#c7e6d5;
-  }
-  .prm-box b{color:var(--green-light)}
+  /* ---------- открытка ---------- */
+  .card-img{width:100%;border-radius:14px;display:block;border:1px solid var(--line)}
+  .copied{font-size:13px;color:var(--green-light);text-align:center;margin-top:8px;min-height:18px}
 
   @media (prefers-reduced-motion: reduce){
     #snow{display:none}
-    .star{animation:none}
-    *{transition:none !important}
+    *,*::before,*::after{animation-duration:.01s !important;animation-iteration-count:1 !important;transition:none !important}
   }
 </style>
 </head>
 <body>
-
 <div id="snow" aria-hidden="true"></div>
 
 <div class="wrap">
-
   <header>
-    <div class="badge">Практика Регулярного Менеджмента · Целеполагание</div>
-    <h1>🎄 Собери свою новогоднюю ёлку целей</h1>
-    <p class="sub">Ствол — главная цель. Ветви — подцели. Игрушки — конкретные задачи.<br>
-    Пройди 5 шагов, собери ёлку и поделись итогом в комментариях канала.</p>
+    <h1>🎄 Наряди ёлку целей</h1>
+    <p class="sub">Звезда — цель до Нового года. Игрушки — 3 действия. 2 минуты.</p>
   </header>
 
-  <div class="steps" id="steps">
-    <span class="pill active">1. Ствол</span>
-    <span class="pill">2. Ветви</span>
-    <span class="pill">3. Игрушки</span>
-    <span class="pill">4. Украшения</span>
-    <span class="pill">5. Итог</span>
+  <div class="meter">
+    <div class="meter-top"><span>Ёлка горит</span><b id="pct">0%</b></div>
+    <div class="bar"><i id="barFill"></i></div>
   </div>
 
-  <!-- ШАГ 1 -->
-  <section class="card" id="step1">
-    <h2>Шаг 1. Ствол — главная цель</h2>
-    <p class="hint">Одна главная цель до Нового года. Конкретно и измеримо. Сразу добавь критерий «как пойму, что достигнуто» и дедлайн.</p>
+  <div class="hint" id="hint" aria-live="polite"></div>
 
-    <label for="mainGoal">Главная цель <span class="req">*</span></label>
-    <input id="mainGoal" placeholder="Например: купить и упаковать все подарки до 27 декабря" maxlength="140">
-
-    <label for="mainCriteria">Критерий достижения <span class="req">*</span></label>
-    <input id="mainCriteria" placeholder="Например: все подарки подписаны и лежат под ёлкой" maxlength="140">
-
-    <div class="row">
-      <div>
-        <label for="mainDeadline">Дедлайн <span class="req">*</span></label>
-        <input id="mainDeadline" type="date">
-      </div>
-      <div>
-        <label for="treeName">Как назовём ёлку (коротко)</label>
-        <input id="treeName" placeholder="Например: Ёлка подарков" maxlength="40">
-      </div>
-    </div>
-
-    <div class="prm-box">
-      <b>ПРМ · Целеполагание:</b> цель без критерия и дедлайна — это мечта. Ствол должен быть измеримым, иначе ветви и игрушки повиснут в воздухе.
-    </div>
-
-    <div class="msg" id="err1" role="alert"></div>
-    <button class="btn" id="toStep2" type="button">Дальше: собираем ветви →</button>
-  </section>
-
-  <!-- ШАГ 2 -->
-  <section class="card hidden" id="step2">
-    <h2>Шаг 2. Ветви — подцели</h2>
-    <p class="hint">3–5 крупных направлений, без которых главная цель не закроется. Каждая ветвь — направление, а не «всё сделать».</p>
-    <div id="branches"></div>
-    <button class="btn secondary" id="addBranch" type="button">+ Добавить ветвь</button>
-    <div class="prm-box">
-      <b>ПРМ · Декомпозиция:</b> ветвь — это направление, а не задача. Если ветвь можно закрыть одним действием — это задача, а не ветвь. Если для ветви нельзя назвать критерий закрытия — она слишком крупная.
-    </div>
-    <div class="msg" id="err2" role="alert"></div>
-    <div class="nav">
-      <button class="btn secondary" type="button" data-back="0">← Назад</button>
-      <button class="btn" id="toStep3" type="button">Дальше: вешаем игрушки →</button>
-    </div>
-  </section>
-
-  <!-- ШАГ 3 -->
-  <section class="card hidden" id="step3">
-    <h2>Шаг 3. Игрушки — задачи</h2>
-    <p class="hint">На каждую ветвь — 2–5 задач: действие и срок. Плохо: «подумать про подарки». Хорошо: «написать список из 10 идей» со сроком на сегодня.</p>
-    <div id="tasksWrap"></div>
-    <div class="prm-box">
-      <b>ПРМ · Регулярный менеджмент:</b> задача = действие + срок. Формулировка «подумать» не закрывается — её нельзя проверить. Срок задачи — не позже дедлайна главной цели.
-    </div>
-    <div class="msg" id="err3" role="alert"></div>
-    <div class="nav">
-      <button class="btn secondary" type="button" data-back="1">← Назад</button>
-      <button class="btn" id="toStep4" type="button">Дальше: украшения и риски →</button>
-    </div>
-  </section>
-
-  <!-- ШАГ 4 -->
-  <section class="card hidden" id="step4">
-    <h2>Шаг 4. Украшения и риски</h2>
-    <p class="hint">Отметь приоритет (цвет), риск (блестящий шар) и зависимость (гирлянда). Выбери одну самую сложную задачу ⭐ — она автоматически становится риском. Для каждого риска напиши страховку, для каждой зависимости — от кого зависишь.</p>
-    <div id="decorWrap"></div>
-    <div class="prm-box">
-      <b>ПРМ · Приоритеты, риски и зависимости:</b> красный — без этой задачи цель не закроется; жёлтый — важно, но срок можно сдвинуть; зелёный — можно упростить или поручить. Риск без страховки — это не риск, а сюрприз. Зависимость без имени — это не зависимость, а надежда.
-    </div>
-    <div class="msg" id="err4" role="alert"></div>
-    <div class="nav">
-      <button class="btn secondary" type="button" data-back="2">← Назад</button>
-      <button class="btn" id="toStep5" type="button">Собрать ёлку →</button>
-    </div>
-  </section>
-
-  <!-- ШАГ 5 -->
-  <section class="card hidden" id="step5">
-    <h2>Шаг 5. Твоя ёлка готова 🎄</h2>
-    <p class="hint">Нажми на игрушку, чтобы увидеть задачу. Скопируй итог и вставь его в комментарии к посту в канале. Обменяйся лайфхаками с другими.</p>
-
-    <div class="tree-stage">
-      <div class="tree" id="treeVisual"></div>
-      <div class="legend">
-        <span><i style="background:var(--red)"></i>высокий</span>
-        <span><i style="background:var(--yellow)"></i>средний</span>
-        <span><i style="background:var(--green)"></i>низкий</span>
-        <span><i style="background:var(--purple);box-shadow:0 0 6px var(--purple)"></i>риск</span>
-        <span><i style="border:2px dashed var(--blue)"></i>зависимость</span>
-        <span>⭐ самая сложная</span>
-      </div>
-      <div class="orn-info" id="ornInfo">Нажми на игрушку — здесь появится задача.</div>
-      <div class="tree-goal" id="treeGoal"></div>
-    </div>
-
-    <label>Итог для комментария</label>
-    <div class="result" id="resultText"></div>
-
-    <div class="copybar">
-      <button class="btn" id="copyBtn" type="button">Скопировать итог</button>
-      <button class="btn secondary" id="restartBtn" type="button">Собрать заново</button>
-    </div>
-    <p class="note" id="copyNote" aria-live="polite"></p>
-
-    <button class="btn secondary" type="button" data-back="3">← Вернуться к украшениям</button>
-
-    <div class="card" style="margin-top:14px;background:rgba(14,36,56,.7)">
-      <h2 style="font-size:15px">Что написать в комментариях</h2>
-      <p class="small">
-        1) Главная цель и дедлайн.<br>
-        2) Ветви.<br>
-        3) Самая сложная задача и твоя страховка.<br>
-        4) Один лайфхак: что помогает тебе всё успевать.
-      </p>
-    </div>
-
-    <div class="prm-box">
-      <b>ПРМ · Целеполагание замкнуто:</b> ствол → ветви → игрушки → риски → страховки. Это и есть регулярный менеджмент: цель превращается в задачи, задачи — в сроки, сроки — в результат.
-    </div>
-  </section>
-
-  <div class="footer">
-    Игра для Telegram-канала · оффлайн-версия: бумага и стикеры<br>
-    <b>Практика Регулярного Менеджмента · Целеполагание</b>
+  <div class="stage" id="stage">
+    <div id="garland"></div>
+    <button class="pos star" id="star" type="button" aria-label="Звезда: главная цель" style="left:50%;top:10.5%"><span>★</span></button>
+    <div id="toys"></div>
+    <div class="banner" id="banner">✨ Ёлка горит! ✨</div>
   </div>
+
+  <div class="list" id="list"></div>
+
+  <button class="btn" id="cardBtn" type="button">🎁 Забрать открытку</button>
+  <button class="btn green hidden" id="bonusBtn" type="button">🛡 Бонус: повесить шар-страховку</button>
+  <button class="btn ghost" id="restartBtn" type="button">Собрать заново</button>
+
+  <div class="foot">Практика Регулярного Менеджмента · Целеполагание<br>Цель без срока — мечта. «Подумать» — не задача.</div>
 </div>
 
+<!-- шторка -->
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+
 <script>
-/* ================= СНЕГ ================= */
-(function snow(){
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const container = document.getElementById("snow");
-  const flakes = ["❄","❅","❆","•","*"];
-  const count = window.innerWidth < 520 ? 28 : 46;
-  for(let i=0;i<count;i++){
-    const el = document.createElement("div");
-    el.className = "snowflake";
-    el.textContent = flakes[Math.floor(Math.random()*flakes.length)];
-    el.style.fontSize = (8 + Math.random()*16) + "px";
-    el.style.left = Math.random()*100 + "vw";
-    el.style.opacity = 0.35 + Math.random()*0.55;
-    const dur = 6 + Math.random()*10;
-    el.style.animationDuration = dur + "s";
-    el.style.animationDelay = (-Math.random()*dur) + "s";
-    el.style.setProperty("--drift", (Math.random()*80-40) + "px");
-    container.appendChild(el);
-  }
-})();
-
-/* ================= ЛОГИКА ИГРЫ ================= */
 (function(){
-  const STORAGE_KEY = "yolka-celei-v2";
-  const MIN_BRANCHES = 3, MAX_BRANCHES = 5;
-  const MIN_TASKS = 2, MAX_TASKS = 5;
+  /* ================= снег ================= */
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function snow(count){
+    if(reduce) return;
+    const box = document.getElementById("snow");
+    for(let i=0;i<count;i++){
+      const f = document.createElement("div");
+      f.className = "flake";
+      f.textContent = ["❄","❅","❆","•"][i%4];
+      f.style.left = Math.random()*100 + "vw";
+      f.style.fontSize = (7 + Math.random()*13) + "px";
+      f.style.opacity = .3 + Math.random()*.6;
+      const d = 7 + Math.random()*9;
+      f.style.animationDuration = d + "s";
+      f.style.animationDelay = (-Math.random()*d) + "s";
+      f.style.setProperty("--drift", (Math.random()*80-40) + "px");
+      box.appendChild(f);
+    }
+  }
+  snow(innerWidth < 520 ? 22 : 36);
 
-  function emptyState(){
-    return {
-      step: 0,
-      mainGoal: "", mainCriteria: "", mainDeadline: "", treeName: "",
-      branches: [],   // {id, title}
-      tasks: [],      // {id, branchId, text, due, priority, risk, insurance, dep, depWho}
-      hardestId: null,
-      nextId: 1
-    };
+  /* ================= настройки ================= */
+  const KEY = "yolka-naryadi-v1";
+  // координаты в процентах от картинки elka.jpg (768×1024)
+  const STAR = {x:50, y:10.5};
+  const DEMO = {x:60, y:35};
+  const SLOTS = [{x:39, y:47}, {x:63, y:60}, {x:36, y:72}];
+  const BONUS = {x:59, y:81};
+  const SWAGS = [ // гирлянда: уровень, левый и правый край, число лампочек
+    {y:26, l:41, r:59, n:7}, {y:41, l:31, r:69, n:11}, {y:56, l:26, r:74, n:13}, {y:71, l:20, r:80, n:15}, {y:83, l:19, r:81, n:15}
+  ];
+  // слова, с которыми задачу нельзя проверить
+  const VAGUE = [
+    "подумать","подумаю","обдумать","продумать","думать","думаю","поразмышлять","размышлять",
+    "разобраться","разберусь","разбираться",
+    "постараться","постараюсь","стараться","стараюсь",
+    "попробовать","попробую","попытаться","попытаюсь","пытаться",
+    "заняться","займусь","поработать","поработаю","работать над",
+    "по возможности","если получится","если будет время","как-нибудь","когда-нибудь",
+    "надо бы","хорошо бы","хотелось бы","желательно"
+  ];
+  const VAGUE_RE = new RegExp("(^|[^а-яёa-z])(" + VAGUE.map(w=>w.replace(/[-]/g,"\\-")).join("|") + ")(?=$|[^а-яёa-z])", "i");
+  const DEMO_TEXT = "Подумать про подарки";
+
+  /* ================= состояние ================= */
+  function blank(){ return {demoDone:false, goal:"", goalDue:"", crit:"", toys:[null,null,null], ins:"", won:false}; }
+  let S = blank();
+  try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(blank(), JSON.parse(raw)); }catch(e){}
+  if(!Array.isArray(S.toys) || S.toys.length!==3) S.toys = [null,null,null];
+  const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  /* ================= даты ================= */
+  function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function today(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
+  function addDays(n){ const d=today(); d.setDate(d.getDate()+n); return d; }
+  function ddmm(s){ if(!s) return ""; const [y,m,d]=s.split("-"); return d+"."+m; }
+  function goalChips(){
+    const t = today(), y = t.getFullYear();
+    let list = [20,27,31].map(d=>new Date(y,11,d)).filter(d=>d>=t).map(d=>({v:iso(d), l:"до "+ddmm(iso(d))}));
+    if(!list.length) list = [3,7,14].map(n=>({v:iso(addDays(n)), l:"до "+ddmm(iso(addDays(n)))}));
+    return list;
+  }
+  function toyChips(){
+    const max = S.goalDue || goalChips().slice(-1)[0].v;
+    const seen = new Set(), out = [];
+    [{v:iso(today()), l:"сегодня"}, {v:iso(addDays(1)), l:"завтра"}].concat(goalChips()).forEach(c=>{
+      if(c.v<=max && !seen.has(c.v)){ seen.add(c.v); out.push(c); }
+    });
+    return out;
+  }
+  const dueLabel = v => { if(!v) return ""; if(v===iso(today())) return "сегодня"; if(v===iso(addDays(1))) return "завтра"; return "до "+ddmm(v); };
+
+  /* ================= правила и очки ================= */
+  function vagueWord(text){ const m = (text||"").match(VAGUE_RE); return m ? m[2] : null; }
+  function starLevel(){ if(!S.goal) return 0; if(!S.goalDue) return 1; return S.crit ? 3 : 2; }
+  function toyLit(t){ return !!(t && t.due && (!S.goalDue || t.due<=S.goalDue)); }
+  function score(){
+    let p = [0,10,25,40][starLevel()];
+    S.toys.forEach(t=>{ if(t) p += toyLit(t) ? 20 : 8; });
+    return p;
   }
 
-  let state = load();
+  /* ================= отрисовка ================= */
+  function setHint(html, kind){
+    const h = $("hint"); h.innerHTML = html; h.className = "hint" + (kind?" "+kind:"");
+  }
+  function place(el, p){ el.style.left = p.x+"%"; el.style.top = p.y+"%"; }
 
-  const $ = (id) => document.getElementById(id);
-  const steps = ["step1","step2","step3","step4","step5"];
-  const pills = document.querySelectorAll("#steps .pill");
-
-  /* ---------- сохранение ---------- */
-  function load(){
-    try{
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if(raw){
-        const s = JSON.parse(raw);
-        if(s && Array.isArray(s.branches) && Array.isArray(s.tasks)) return Object.assign(emptyState(), s);
+  function buildGarland(){
+    const g = $("garland"); let k = 0;
+    SWAGS.forEach(s=>{
+      for(let i=0;i<s.n;i++){
+        const t = i/(s.n-1);
+        const b = document.createElement("i");
+        b.className = "bulb";
+        b.style.left = (s.l + (s.r-s.l)*t) + "%";
+        b.style.top = (s.y + 3.2*Math.sin(Math.PI*t)) + "%";
+        b.style.setProperty("--d", (k++*0.05)+"s");
+        g.appendChild(b);
       }
-    }catch(e){ /* приватный режим или битые данные — начинаем с нуля */ }
-    return emptyState();
-  }
-  function save(){
-    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
-  }
-  function newId(){ return state.nextId++; }
-
-  /* ---------- даты ---------- */
-  function todayISO(){
-    const d = new Date();
-    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-  }
-  const MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-  function ruDate(iso){
-    if(!iso) return "";
-    const [y,m,d] = iso.split("-").map(Number);
-    if(!y||!m||!d) return iso;
-    const sameYear = y === new Date().getFullYear();
-    return d + " " + MONTHS[m-1] + (sameYear ? "" : " " + y);
-  }
-  function plural(n, one, few, many){
-    const n10 = n % 10, n100 = n % 100;
-    if(n10===1 && n100!==11) return one;
-    if(n10>=2 && n10<=4 && (n100<12 || n100>14)) return few;
-    return many;
-  }
-
-  /* ---------- сообщения вместо alert ---------- */
-  function showErr(step, text){
-    const el = $("err"+(step+1));
-    el.textContent = text;
-    el.classList.add("show");
-    el.scrollIntoView({block:"center",behavior:"smooth"});
-  }
-  function clearErr(){
-    document.querySelectorAll(".msg").forEach(m=>{ m.classList.remove("show"); m.textContent=""; });
-    document.querySelectorAll("input.bad").forEach(i=>i.classList.remove("bad"));
-  }
-  function markBad(el){ if(el) el.classList.add("bad"); }
-
-  function showStep(n){
-    clearErr();
-    state.step = n;
-    save();
-    steps.forEach((id,i)=> $(id).classList.toggle("hidden", i!==n));
-    pills.forEach((p,i)=>{
-      p.classList.toggle("active", i===n);
-      p.classList.toggle("done", i<n);
     });
-    if(n===1) renderBranches();
-    if(n===2) renderTasks();
-    if(n===3) renderDecor();
-    if(n===4) renderResult();
-    window.scrollTo({top:0,behavior:"smooth"});
   }
+  buildGarland();
 
-  document.querySelectorAll("[data-back]").forEach(b=>{
-    b.addEventListener("click", ()=> showStep(+b.dataset.back));
-  });
+  function render(){
+    const sc = score();
+    $("pct").textContent = sc + "%";
+    $("barFill").style.width = sc + "%";
+    const stage = $("stage");
+    stage.style.setProperty("--dark", (0.55 - 0.55*sc/100).toFixed(2));
+    const full = sc===100;
+    stage.classList.toggle("lit", full);
 
-  /* ---------- ШАГ 1 ---------- */
-  const step1Fields = ["mainGoal","mainCriteria","mainDeadline","treeName"];
-  step1Fields.forEach(id=>{
-    $(id).value = state[id] || "";
-    $(id).addEventListener("input", e=>{ state[id] = e.target.value; e.target.classList.remove("bad"); save(); });
-  });
-  $("mainDeadline").min = todayISO();
+    // звезда
+    const lvl = starLevel();
+    $("star").className = "pos star" + (lvl>=3 ? " full" : lvl>=1 ? " half" : "");
 
-  $("toStep2").addEventListener("click", ()=>{
-    clearErr();
-    state.mainGoal = $("mainGoal").value.trim();
-    state.mainCriteria = $("mainCriteria").value.trim();
-    state.mainDeadline = $("mainDeadline").value;
-    state.treeName = $("treeName").value.trim();
-    const problems = [];
-    if(!state.mainGoal){ problems.push("главную цель — это ствол ёлки"); markBad($("mainGoal")); }
-    if(!state.mainCriteria){ problems.push("критерий: как поймёшь, что цель достигнута"); markBad($("mainCriteria")); }
-    if(!state.mainDeadline){ problems.push("дедлайн"); markBad($("mainDeadline")); }
-    if(problems.length){ showErr(0, "Заполни " + problems.join(", ") + ". Цель без критерия и дедлайна — мечта."); return; }
-    if(state.mainDeadline < todayISO()){
-      markBad($("mainDeadline"));
-      showErr(0, "Дедлайн уже прошёл. Выбери дату не раньше сегодняшней."); return;
+    // игрушки
+    const box = $("toys"); box.innerHTML = "";
+    if(!S.demoDone){
+      const d = document.createElement("button");
+      d.type = "button"; d.className = "pos toy bad"; d.id = "demoToy";
+      d.setAttribute("aria-label", "Игрушка: " + DEMO_TEXT);
+      d.textContent = "🤔";
+      place(d, DEMO); box.appendChild(d);
+      const tip = document.createElement("div"); tip.className = "tip"; tip.textContent = "«" + DEMO_TEXT + "»";
+      tip.style.left = DEMO.x+"%"; tip.style.top = (DEMO.y+4)+"%"; box.appendChild(tip);
+      const f = document.createElement("div"); f.className = "finger"; f.textContent = "👆";
+      f.style.left = (DEMO.x+3)+"%"; f.style.top = (DEMO.y+9)+"%"; box.appendChild(f);
     }
-    if(state.branches.length===0){
-      for(let i=0;i<MIN_BRANCHES;i++) state.branches.push({id:newId(), title:""});
-    }
-    showStep(1);
-  });
-
-  /* ---------- ШАГ 2 ---------- */
-  function renderBranches(){
-    const wrap = $("branches");
-    wrap.innerHTML = "";
-    state.branches.forEach((b, i)=>{
-      const div = document.createElement("div");
-      div.className = "branch";
-      const canRemove = state.branches.length > MIN_BRANCHES;
-      div.innerHTML = `
-        <div class="btitle"><span>Ветвь ${i+1}</span>
-          ${canRemove ? `<button class="x" type="button" data-delbranch="${b.id}">✕ убрать</button>` : `<span class="small">направление</span>`}
-        </div>
-        <input data-branch="${b.id}" placeholder="Например: список получателей и бюджет" maxlength="80" value="${escapeHtml(b.title)}">
-      `;
-      wrap.appendChild(div);
-    });
-    $("addBranch").classList.toggle("hidden", state.branches.length >= MAX_BRANCHES);
-  }
-  $("branches").addEventListener("input", e=>{
-    const id = +e.target.dataset.branch;
-    const b = state.branches.find(x=>x.id===id);
-    if(b){ b.title = e.target.value; e.target.classList.remove("bad"); save(); }
-  });
-  $("branches").addEventListener("click", e=>{
-    const btn = e.target.closest("[data-delbranch]");
-    if(!btn) return;
-    const id = +btn.dataset.delbranch;
-    const b = state.branches.find(x=>x.id===id);
-    const nTasks = state.tasks.filter(t=>t.branchId===id).length;
-    if(nTasks && !btn.dataset.armed){
-      btn.dataset.armed = "1";
-      btn.textContent = `Удалить вместе с ${nTasks} ${plural(nTasks,"задачей","задачами","задачами")}?`;
-      return;
-    }
-    state.branches = state.branches.filter(x=>x!==b);
-    state.tasks = state.tasks.filter(t=>t.branchId!==id);
-    if(!state.tasks.some(t=>t.id===state.hardestId)) state.hardestId = null;
-    save();
-    renderBranches();
-  });
-
-  $("addBranch").addEventListener("click", ()=>{
-    if(state.branches.length>=MAX_BRANCHES) return;
-    state.branches.push({id:newId(), title:""});
-    save();
-    renderBranches();
-    const inputs = $("branches").querySelectorAll("input");
-    inputs[inputs.length-1].focus();
-  });
-
-  $("toStep3").addEventListener("click", ()=>{
-    clearErr();
-    state.branches.forEach(b=> b.title = b.title.trim());
-    const empty = state.branches.filter(b=>!b.title);
-    if(empty.length){
-      empty.forEach(b=> markBad($("branches").querySelector(`input[data-branch="${b.id}"]`)));
-      const hint = state.branches.length > MIN_BRANCHES ? " Лишнюю ветвь можно убрать кнопкой «✕ убрать»." : "";
-      showErr(1, "Заполни все ветви — нужно минимум " + MIN_BRANCHES + "." + hint);
-      return;
-    }
-    const titles = state.branches.map(b=>b.title.toLowerCase());
-    if(new Set(titles).size !== titles.length){ showErr(1, "Две ветви называются одинаково. Объедини их или переименуй."); return; }
-    save();
-    showStep(2);
-  });
-
-  /* ---------- ШАГ 3 ---------- */
-  function renderTasks(){
-    const wrap = $("tasksWrap");
-    wrap.innerHTML = "";
-    const minDue = todayISO(), maxDue = state.mainDeadline || "";
-    state.branches.forEach((b)=>{
-      const div = document.createElement("div");
-      div.className = "branch";
-      const list = state.tasks.filter(t=>t.branchId===b.id);
-      let html = `<div class="btitle"><span class="name">🌿 ${escapeHtml(b.title)}</span><span class="small">${list.length} ${plural(list.length,"задача","задачи","задач")}</span></div>`;
-      list.forEach((t)=>{
-        html += `
-          <div class="task task-grid">
-            <input data-task="${t.id}" data-field="text" placeholder="Действие: что сделать" maxlength="120" value="${escapeHtml(t.text)}" aria-label="Задача">
-            <input class="due" data-task="${t.id}" data-field="due" type="date" min="${minDue}" ${maxDue?`max="${maxDue}"`:""} value="${escapeHtml(t.due)}" aria-label="Срок">
-            <button class="x" type="button" data-deltask="${t.id}" aria-label="Удалить задачу">✕</button>
-          </div>
-        `;
-      });
-      if(list.length < MAX_TASKS){
-        html += `<button class="btn secondary" type="button" data-addtask="${b.id}" style="margin-top:10px">+ Задача в эту ветвь</button>`;
+    SLOTS.forEach((p,i)=>{
+      const t = S.toys[i];
+      const el = document.createElement("button");
+      el.type = "button"; el.dataset.slot = i;
+      if(t){
+        el.className = "pos toy c"+i + (toyLit(t) ? " on" : " dim");
+        el.textContent = toyLit(t) ? "" : "💤";
+        el.setAttribute("aria-label", "Игрушка: " + t.text);
       } else {
-        html += `<p class="note">На одной ветви — максимум ${MAX_TASKS} игрушек.</p>`;
+        el.className = "pos slot" + (S.demoDone ? "" : " locked");
+        el.textContent = "+";
+        el.setAttribute("aria-label", "Повесить игрушку " + (i+1));
       }
-      div.innerHTML = html;
-      wrap.appendChild(div);
+      place(el, p); box.appendChild(el);
     });
-  }
-  $("tasksWrap").addEventListener("input", e=>{
-    const id = +e.target.dataset.task;
-    const t = state.tasks.find(x=>x.id===id);
-    if(t){ t[e.target.dataset.field] = e.target.value; e.target.classList.remove("bad"); save(); }
-  });
-  $("tasksWrap").addEventListener("click", e=>{
-    const add = e.target.closest("[data-addtask]");
-    const del = e.target.closest("[data-deltask]");
-    if(add){
-      const bid = +add.dataset.addtask;
-      if(state.tasks.filter(t=>t.branchId===bid).length >= MAX_TASKS) return;
-      const t = {id:newId(), branchId:bid, text:"", due:"", priority:"yellow", risk:false, insurance:"", dep:false, depWho:""};
-      // новые задачи ставим после задач своей ветви, чтобы порядок в итоге совпадал с ёлкой
-      state.tasks.push(t);
-      state.tasks.sort((a,b)=> branchOrder(a.branchId) - branchOrder(b.branchId));
-      save();
-      renderTasks();
-      const inp = $("tasksWrap").querySelector(`input[data-task="${t.id}"][data-field="text"]`);
-      if(inp) inp.focus();
-    } else if(del){
-      const id = +del.dataset.deltask;
-      state.tasks = state.tasks.filter(t=>t.id!==id);
-      if(state.hardestId===id) state.hardestId = null;
-      save();
-      renderTasks();
+    if(S.ins){
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "pos toy c3 on"; b.dataset.bonus = "1"; b.textContent = "🛡";
+      b.setAttribute("aria-label", "Шар-страховка");
+      place(b, BONUS); box.appendChild(b);
     }
-  });
-  function branchOrder(bid){ return state.branches.findIndex(b=>b.id===bid); }
 
-  $("toStep4").addEventListener("click", ()=>{
-    clearErr();
-    // полностью пустые задачи просто выбрасываем
-    state.tasks = state.tasks.filter(t=> t.text.trim() || t.due);
-    state.tasks.forEach(t=> t.text = t.text.trim());
-    renderTasks();
-    const wrap = $("tasksWrap");
-    const problems = [];
-    let bad = false;
-    state.tasks.forEach(t=>{
-      if(!t.text){ bad = true; markBad(wrap.querySelector(`input[data-task="${t.id}"][data-field="text"]`)); }
-      if(!t.due || t.due < todayISO() || (state.mainDeadline && t.due > state.mainDeadline)){
-        bad = true; markBad(wrap.querySelector(`input[data-task="${t.id}"][data-field="due"]`));
-      }
-    });
-    if(bad) problems.push("у каждой задачи должно быть действие и срок — не раньше сегодня и не позже дедлайна цели (" + ruDate(state.mainDeadline) + ")");
-    const short = state.branches.filter(b=> state.tasks.filter(t=>t.branchId===b.id).length < MIN_TASKS);
-    if(short.length) problems.push("на каждой ветви нужно минимум " + MIN_TASKS + " задачи — не хватает на: " + short.map(b=>"«"+b.title+"»").join(", "));
-    if(problems.length){ save(); showErr(2, problems.map(p=>p[0].toUpperCase()+p.slice(1)).join(". ") + "."); return; }
-    if(!state.tasks.some(t=>t.id===state.hardestId)) state.hardestId = null;
-    save();
-    showStep(3);
-  });
+    renderList();
 
-  /* ---------- ШАГ 4 ---------- */
-  const PRIO = {red:"высокий", yellow:"средний", green:"низкий"};
-  function priorityLabel(p){ return PRIO[p] || PRIO.yellow; }
+    // кнопки
+    $("bonusBtn").classList.toggle("hidden", !full || !!S.ins);
+    $("cardBtn").classList.toggle("hidden", !full);
 
-  function renderDecor(){
-    const wrap = $("decorWrap");
-    wrap.innerHTML = "";
-    state.tasks.forEach((t)=>{
-      const b = state.branches.find(x=>x.id===t.branchId);
-      const isHard = state.hardestId===t.id;
-      const div = document.createElement("div");
-      div.className = "task";
-      div.innerHTML = `
-        <div class="small" style="margin-bottom:4px">🌿 ${escapeHtml(b ? b.title : "")} · срок ${escapeHtml(ruDate(t.due))}</div>
-        <div class="task-text">${escapeHtml(t.text)}</div>
-        <div class="top">
-          <button type="button" class="tag p-red ${t.priority==='red'?'on':''}" data-prio="red" data-id="${t.id}" aria-pressed="${t.priority==='red'}">🔴 высокий</button>
-          <button type="button" class="tag p-yellow ${t.priority==='yellow'?'on':''}" data-prio="yellow" data-id="${t.id}" aria-pressed="${t.priority==='yellow'}">🟡 средний</button>
-          <button type="button" class="tag p-green ${t.priority==='green'?'on':''}" data-prio="green" data-id="${t.id}" aria-pressed="${t.priority==='green'}">🟢 низкий</button>
-        </div>
-        <div class="top">
-          <button type="button" class="tag risk ${t.risk?'on':''}" data-risk="${t.id}" aria-pressed="${t.risk}">✨ риск</button>
-          <button type="button" class="tag dep ${t.dep?'on':''}" data-dep="${t.id}" aria-pressed="${t.dep}">🔗 зависимость</button>
-          <button type="button" class="tag hard ${isHard?'on':''}" data-hard="${t.id}" aria-pressed="${isHard}">⭐ самая сложная</button>
-        </div>
-        ${t.risk ? `<label>Страховка: что сделаешь, если не успеешь <span class="req">*</span></label>
-          <input data-ins="${t.id}" placeholder="Например: закажу заранее, резервный вариант — подарочная карта" maxlength="140" value="${escapeHtml(t.insurance)}">` : ""}
-        ${t.dep ? `<label>От кого зависишь <span class="req">*</span></label>
-          <input data-who="${t.id}" placeholder="Например: коллега Анна — должна прислать список" maxlength="140" value="${escapeHtml(t.depWho)}">` : ""}
-      `;
-      wrap.appendChild(div);
-    });
-  }
-  function findTask(id){ return state.tasks.find(t=>t.id===+id); }
-  $("decorWrap").addEventListener("click", e=>{
-    const el = e.target.closest("button");
-    if(!el) return;
-    let t;
-    if(el.dataset.prio){ t = findTask(el.dataset.id); t.priority = el.dataset.prio; }
-    else if(el.dataset.risk){
-      t = findTask(el.dataset.risk);
-      if(t.risk && state.hardestId===t.id){
-        showErr(3, "Самая сложная задача — всегда риск. Чтобы снять риск, сначала выбери другую задачу как самую сложную.");
-        return;
-      }
-      t.risk = !t.risk;
+    // подсказка: следующий шаг
+    if(!S.demoDone) setHint("На ёлке уже висит игрушка «" + DEMO_TEXT + "». <b>Нажми на неё</b> 👇");
+    else if(lvl===0) setHint("Начни со звезды: <b>нажми на макушку ⭐</b> и напиши цель до Нового года.");
+    else if(lvl===1) setHint("Звезда не горит: у цели нет срока. Нажми на ⭐ и выбери дату.", "warn");
+    else if(S.toys.some(t=>t && !toyLit(t))){
+      const t = S.toys.find(t=>t && !toyLit(t));
+      setHint(t.due ? "Игрушка «"+esc(t.text)+"» не светится: её срок позже цели. Нажми на неё и поправь срок." :
+        "Игрушка «"+esc(t.text)+"» не светится: у неё нет срока. Нажми на неё 💤", "warn");
     }
-    else if(el.dataset.dep){ t = findTask(el.dataset.dep); t.dep = !t.dep; }
-    else if(el.dataset.hard){
-      t = findTask(el.dataset.hard);
-      if(state.hardestId===t.id){ state.hardestId = null; }
-      else { state.hardestId = t.id; t.risk = true; }
+    else if(S.toys.some(t=>!t)){
+      const left = S.toys.filter(t=>!t).length;
+      setHint("Повесь " + (left===3?"3 игрушки":left===2?"ещё 2 игрушки":"последнюю игрушку") + ": нажми на <b>+</b> на ветке. Одна игрушка — одно действие со сроком.");
     }
-    else return;
-    clearErr();
-    save();
-    const y = window.scrollY;
-    renderDecor();
-    window.scrollTo(0, y);
-  });
-  $("decorWrap").addEventListener("input", e=>{
-    const el = e.target;
-    if(el.dataset.ins){ findTask(el.dataset.ins).insurance = el.value; }
-    else if(el.dataset.who){ findTask(el.dataset.who).depWho = el.value; }
-    el.classList.remove("bad");
-    save();
-  });
+    else if(lvl===2) setHint("Почти! Звезда светит вполсилы: допиши, <b>как поймёшь, что цель достигнута</b>. Нажми на ⭐", "warn");
+    else setHint("✨ Ёлка горит! Забери открытку и выложи её в комментарии к посту.", "win");
+  }
 
-  $("toStep5").addEventListener("click", ()=>{
-    clearErr();
-    const wrap = $("decorWrap");
-    const problems = [];
-    let noIns = 0, noWho = 0;
-    state.tasks.forEach(t=>{
-      t.insurance = (t.insurance||"").trim();
-      t.depWho = (t.depWho||"").trim();
-      if(t.risk && !t.insurance){ noIns++; markBad(wrap.querySelector(`input[data-ins="${t.id}"]`)); }
-      if(t.dep && !t.depWho){ noWho++; markBad(wrap.querySelector(`input[data-who="${t.id}"]`)); }
+  function renderList(){
+    const L = $("list"); L.innerHTML = "";
+    const add = (ic, html, cls, act) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "item" + (cls?" "+cls:"");
+      b.innerHTML = `<span class="ic">${ic}</span><span class="t">${html}</span>`;
+      b.addEventListener("click", act); L.appendChild(b);
+    };
+    if(!S.demoDone) return;
+    if(S.goal){
+      add("⭐", `<b>${esc(S.goal)}</b> <span class="d">${esc(dueLabel(S.goalDue)||"")}</span>` +
+        (S.crit ? `<br><span class="d">🎯 ${esc(S.crit)}</span>` : `<br><span class="d warnline">🎯 как пойму, что получилось — не написано</span>`),
+        "", openStar);
+    } else add("⭐", "Цель — нажми, чтобы зажечь звезду", "empty", openStar);
+    S.toys.forEach((t,i)=>{
+      if(t) add("🎁", `${esc(t.text)} <span class="d">${esc(dueLabel(t.due)) || "<span class='warnline'>без срока</span>"}</span>`, "", ()=>openToy(i));
+      else add("🎁", "Игрушка " + (i+1) + " — действие со сроком", "empty", ()=>openToy(i));
     });
-    if(!state.hardestId) problems.push("Отметь ⭐ одну самую сложную задачу");
-    if(noIns) problems.push("Напиши страховку для каждого риска — риск без страховки это сюрприз");
-    if(noWho) problems.push("Напиши, от кого зависишь — зависимость без имени это надежда");
-    if(problems.length){ save(); showErr(3, problems.join(". ") + "."); return; }
-    save();
-    showStep(4);
-  });
-
-  /* ---------- ШАГ 5: ЁЛКА ---------- */
-  // SVG пушистого яруса; idx — номер яруса, чтобы id градиента не повторялся
-  function firTierSVG(idx){
-    return `
-      <svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="fir${idx}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3fd98a"/>
-            <stop offset="55%" stop-color="#1f8f54"/>
-            <stop offset="100%" stop-color="#0f5a33"/>
-          </linearGradient>
-        </defs>
-        <path d="M200 0 C 260 28, 320 58, 394 104 C 340 114, 300 118, 260 120 C 240 126, 220 128, 200 128 C 180 128, 160 126, 140 120 C 100 118, 60 114, 6 104 C 80 58, 140 28, 200 0 Z"
-              fill="url(#fir${idx})" stroke="#0c3d22" stroke-width="1.5"/>
-        <path d="M200 8 C 250 32, 300 60, 352 92" stroke="rgba(255,255,255,.12)" stroke-width="2" fill="none"/>
-        <path d="M200 8 C 150 32, 100 60, 48 92" stroke="rgba(255,255,255,.08)" stroke-width="2" fill="none"/>
-      </svg>
-    `;
+    if(S.ins) add("🛡", `Страховка: ${esc(S.ins)}`, "", openBonus);
   }
 
-  function taskInfoHTML(t){
-    const b = state.branches.find(x=>x.id===t.branchId);
-    let s = `<b>${escapeHtml(t.text)}</b><br><span class="small">🌿 ${escapeHtml(b?b.title:"")} · срок ${escapeHtml(ruDate(t.due))} · приоритет ${priorityLabel(t.priority)}</span>`;
-    if(state.hardestId===t.id) s += `<br>⭐ самая сложная задача`;
-    if(t.risk) s += `<br>✨ страховка: ${escapeHtml(t.insurance)}`;
-    if(t.dep) s += `<br>🔗 зависит от: ${escapeHtml(t.depWho)}`;
-    return s;
+  /* ================= шторка ================= */
+  const sheet = $("sheet"), veil = $("veil");
+  let lastFocus = null;
+  function openSheet(html, onReady){
+    lastFocus = document.activeElement;
+    sheet.innerHTML = html;
+    veil.classList.add("open"); sheet.classList.add("open");
+    sheet.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click", closeSheet));
+    if(onReady) onReady();
+    const first = sheet.querySelector("input");
+    setTimeout(()=>{ if(first) first.focus(); }, 320);
   }
+  function closeSheet(){
+    veil.classList.remove("open"); sheet.classList.remove("open");
+    if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  veil.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape" && sheet.classList.contains("open")) closeSheet(); });
 
-  function renderTree(){
-    const tree = $("treeVisual");
-    tree.innerHTML = "";
-
-    const star = document.createElement("div");
-    star.className = "star";
-    star.textContent = "⭐";
-    tree.appendChild(star);
-
-    // ярусы сверху вниз, каждый шире предыдущего: от 60% до 100% ширины ёлки
-    const n = state.branches.length;
-    state.branches.forEach((b, bi)=>{
-      const pct = n>1 ? 60 + bi*(40/(n-1)) : 100;
-
-      const lbl = document.createElement("div");
-      lbl.className = "tier-label";
-      lbl.textContent = "🌿 " + b.title;
-      tree.appendChild(lbl);
-
-      const tier = document.createElement("div");
-      tier.className = "tier";
-      tier.style.width = pct + "%";
-      tier.innerHTML = firTierSVG(bi);
-
-      const row = document.createElement("div");
-      row.className = "orn-row";
-      state.tasks.filter(t=>t.branchId===b.id).forEach(t=>{
-        const o = document.createElement("button");
-        o.type = "button";
-        o.className = "orn " + t.priority + (t.risk?" risk":"") + (t.dep?" dep":"");
-        o.textContent = state.hardestId===t.id ? "★" : t.priority==="red" ? "!" : t.priority==="yellow" ? "•" : "✓";
-        o.setAttribute("aria-label", t.text);
-        o.dataset.id = t.id;
-        row.appendChild(o);
-      });
-      tier.appendChild(row);
-      tree.appendChild(tier);
+  function chipsHTML(list, cur, name){
+    return `<div class="chips" data-chips="${name}">` + list.map(c=>`<button type="button" class="chip ${c.v===cur?"on":""}" data-v="${c.v}">${c.l}</button>`).join("") + `</div>`;
+  }
+  function wireChips(name, onPick){
+    const box = sheet.querySelector(`[data-chips="${name}"]`);
+    box.addEventListener("click", e=>{
+      const c = e.target.closest(".chip"); if(!c) return;
+      const was = c.classList.contains("on");
+      box.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+      if(!was) c.classList.add("on");
+      onPick(was ? "" : c.dataset.v);
     });
-
-    const trunk = document.createElement("div");
-    trunk.className = "trunk";
-    tree.appendChild(trunk);
-
-    $("ornInfo").textContent = "Нажми на игрушку — здесь появится задача.";
-    $("treeGoal").innerHTML = `<b>Ствол:</b> ${escapeHtml(state.mainGoal)}` +
-      `<br><span class="small">критерий: ${escapeHtml(state.mainCriteria)} · дедлайн: ${escapeHtml(ruDate(state.mainDeadline))}</span>`;
   }
-  $("treeVisual").addEventListener("click", e=>{
-    const o = e.target.closest(".orn");
-    if(!o) return;
-    $("treeVisual").querySelectorAll(".orn.sel").forEach(x=>x.classList.remove("sel"));
-    o.classList.add("sel");
-    const t = findTask(o.dataset.id);
-    if(t) $("ornInfo").innerHTML = taskInfoHTML(t);
-  });
+  function shake(inp){ inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); inp.focus(); }
+  function showErr(text){ const e = sheet.querySelector(".err"); e.innerHTML = text; e.classList.add("show"); }
 
-  function renderResult(){
-    renderTree();
-
-    const lines = [];
-    lines.push("🎄 " + (state.treeName || "Моя новогодняя ёлка"));
-    lines.push("Ствол (главная цель): " + state.mainGoal);
-    lines.push("Критерий: " + state.mainCriteria);
-    lines.push("Дедлайн: " + ruDate(state.mainDeadline));
-    lines.push("");
-    lines.push("Ветви и игрушки:");
-    state.branches.forEach((b,i)=>{
-      lines.push(`${i+1}) ${b.title}`);
-      state.tasks.filter(t=>t.branchId===b.id).forEach(t=>{
-        let s = `   • [${priorityLabel(t.priority)}] ${t.text} — до ${ruDate(t.due)}`;
-        if(t.risk) s += ` | страховка: ${t.insurance}`;
-        if(t.dep) s += ` | зависит от: ${t.depWho}`;
-        lines.push(s);
+  /* ----- звезда ----- */
+  function openStar(){
+    if(!S.demoDone){ pokeDemo(); return; }
+    let due = S.goalDue;
+    openSheet(`
+      <h2 id="sheetTitle">⭐ Звезда — твоя цель</h2>
+      <p class="s">Одна цель, которую закроешь до Нового года. Рабочая или личная.</p>
+      <label for="fGoal">Цель</label>
+      <input id="fGoal" maxlength="80" placeholder="Например: купить и упаковать все подарки" value="${esc(S.goal)}">
+      <label>К какому сроку</label>
+      ${chipsHTML(goalChips(), due, "due")}
+      <label for="fCrit">Как поймёшь, что получилось? <span style="color:var(--gold)">— звезда загорится в полную силу</span></label>
+      <input id="fCrit" maxlength="80" placeholder="Например: все подарки подписаны и лежат под ёлкой" value="${esc(S.crit)}">
+      <div class="err" role="alert"></div>
+      <div class="row2">
+        <button class="btn ghost" type="button" data-close>Отмена</button>
+        <button class="btn" type="button" id="okStar">Зажечь звезду</button>
+      </div>
+    `, ()=>{
+      wireChips("due", v=> due = v);
+      $("okStar").addEventListener("click", ()=>{
+        const goal = $("fGoal").value.trim(), crit = $("fCrit").value.trim();
+        if(!goal){ shake($("fGoal")); return; }
+        const w = vagueWord(goal) || vagueWord(crit);
+        if(w){ showErr(`«${esc(w)}» — звезда от такого не загорится: это нельзя проверить. Напиши результат, который будет видно: «купить», «сдать», «закрыть», «пробежать 5 км».`); return; }
+        S.goal = goal; S.goalDue = due; S.crit = crit;
+        save(); closeSheet(); render(); checkWin();
       });
     });
-    lines.push("");
-    const hardest = findTask(state.hardestId);
-    if(hardest){
-      lines.push("⭐ Самая сложная задача: " + hardest.text + " — до " + ruDate(hardest.due));
-      lines.push("Моя страховка: " + hardest.insurance);
-    }
-    lines.push("");
-    lines.push("Мой лайфхак: …");
-    lines.push("");
-    lines.push("#ёлкацелей #ПРМ #целеполагание #успетьдоновогогода");
+  }
+  $("star").addEventListener("click", openStar);
 
-    $("resultText").textContent = lines.join("\n");
+  /* ----- игрушка ----- */
+  const pendingText = {}; // текст упавшей игрушки — чтобы не набирать заново
+  function openToy(i){
+    if(!S.demoDone){ pokeDemo(); return; }
+    if(!S.goal){ setHint("Сначала звезда: <b>нажми на макушку ⭐</b>. Игрушки вешаем под цель.", "warn"); $("star").focus(); return; }
+    const t = S.toys[i] || {text: pendingText[i] || "", due:""};
+    delete pendingText[i];
+    let due = t.due;
+    openSheet(`
+      <h2 id="sheetTitle">🎁 Игрушка ${i+1} — одно действие</h2>
+      <p class="s">Что конкретно сделаешь для цели «${esc(S.goal)}»? Начни с глагола: написать, купить, позвонить, отправить.</p>
+      <label for="fToy">Действие</label>
+      <input id="fToy" maxlength="60" placeholder="Например: составить список подарков и бюджет" value="${esc(t.text)}">
+      <label>Срок — без него игрушка не светится</label>
+      ${chipsHTML(toyChips(), due, "due")}
+      <div class="err" role="alert"></div>
+      <div class="row2">
+        ${S.toys[i] ? `<button class="btn ghost" type="button" id="rmToy">Снять</button>` : `<button class="btn ghost" type="button" data-close>Отмена</button>`}
+        <button class="btn" type="button" id="okToy">Повесить</button>
+      </div>
+    `, ()=>{
+      wireChips("due", v=> due = v);
+      const rm = $("rmToy");
+      if(rm) rm.addEventListener("click", ()=>{ S.toys[i] = null; S.won = false; save(); closeSheet(); render(); });
+      $("okToy").addEventListener("click", ()=>{
+        const text = $("fToy").value.trim();
+        if(!text){ shake($("fToy")); return; }
+        const w = vagueWord(text);
+        closeSheet();
+        if(w){ dropToy(i, text, w); return; }
+        S.toys[i] = {text, due};
+        save(); render();
+        const el = $("toys").querySelector(`[data-slot="${i}"]`);
+        if(el){ el.classList.add("hang"); }
+        checkWin();
+      });
+    });
   }
 
-  $("copyBtn").addEventListener("click", async ()=>{
-    const text = $("resultText").textContent;
-    const ok = "Скопировано! Допиши свой лайфхак и вставь в комментарии к посту в канале.";
-    try{
-      await navigator.clipboard.writeText(text);
-      $("copyNote").textContent = ok;
-    }catch(e){
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly","");
-      ta.style.position = "fixed"; ta.style.top = "-1000px";
-      document.body.appendChild(ta);
-      ta.select(); ta.setSelectionRange(0, text.length);
-      let copied = false;
-      try{ copied = document.execCommand("copy"); }catch(err){}
-      document.body.removeChild(ta);
-      $("copyNote").textContent = copied ? ok : "Не удалось скопировать автоматически — выдели текст выше вручную.";
-    }
+  // игрушка с «подумать» раскачивается и падает
+  function dropToy(i, text, word){
+    S.toys[i] = null; save(); render();
+    const p = SLOTS[i];
+    const el = document.createElement("div");
+    el.className = "pos toy bad falling"; el.textContent = "🤔";
+    place(el, p); $("toys").appendChild(el);
+    setTimeout(()=>{
+      const c = document.createElement("div"); c.className = "pos crack"; c.textContent = "💥";
+      place(c, {x:p.x, y:Math.min(p.y+14, 92)}); $("toys").appendChild(c);
+      setTimeout(()=>{ el.remove(); c.remove(); }, 900);
+    }, 1050);
+    setHint(`💥 «${esc(word)}» на ёлке не держится — это нельзя проверить. Замени на действие: написать, купить, позвонить, отправить. <b>Нажми на + ещё раз</b>.`, "warn");
+    pendingText[i] = text;
+  }
+
+  /* ----- демо-игрушка ----- */
+  function pokeDemo(){ setHint("Сначала <b>нажми на игрушку «" + DEMO_TEXT + "»</b> — посмотрим, удержится ли она 👇"); }
+  function dropDemo(){
+    const d = $("demoToy"); if(!d) return;
+    d.classList.add("falling");
+    $("toys").querySelectorAll(".tip,.finger").forEach(x=>x.remove());
+    setTimeout(()=>{
+      const c = document.createElement("div"); c.className = "pos crack"; c.textContent = "💥";
+      place(c, {x:DEMO.x, y:DEMO.y+14}); $("toys").appendChild(c);
+    }, 1050);
+    setTimeout(()=>{
+      S.demoDone = true; save(); render();
+      setHint("💥 «Подумать» на ёлке не держится: это нельзя проверить. Вешаем только действия со сроком. <b>Теперь нажми на звезду ⭐</b>", "warn");
+    }, 1700);
+  }
+
+  $("toys").addEventListener("click", e=>{
+    const el = e.target.closest("button"); if(!el) return;
+    if(el.id==="demoToy") return dropDemo();
+    if(el.dataset.bonus) return openBonus();
+    if(el.dataset.slot!=null) return openToy(+el.dataset.slot);
   });
 
-  // «Собрать заново» — двойное нажатие вместо confirm()
-  let restartTimer = null;
-  $("restartBtn").addEventListener("click", ()=>{
-    const btn = $("restartBtn");
-    if(!btn.classList.contains("danger")){
-      btn.classList.add("danger");
-      btn.textContent = "Точно? Нажми ещё раз — всё сотрётся";
-      clearTimeout(restartTimer);
-      restartTimer = setTimeout(()=>{ btn.classList.remove("danger"); btn.textContent = "Собрать заново"; }, 4000);
+  /* ----- бонус: шар-страховка ----- */
+  function openBonus(){
+    openSheet(`
+      <h2 id="sheetTitle">🛡 Шар-страховка</h2>
+      <p class="s">Что сделаешь, если главное не успеешь? Риск без страховки — это не риск, а сюрприз.</p>
+      <label for="fIns">Если не успею, то…</label>
+      <input id="fIns" maxlength="80" placeholder="Например: подарю сертификат, закажу с доставкой" value="${esc(S.ins)}">
+      <div class="err" role="alert"></div>
+      <div class="row2">
+        ${S.ins ? `<button class="btn ghost" type="button" id="rmIns">Снять</button>` : `<button class="btn ghost" type="button" data-close>Отмена</button>`}
+        <button class="btn green" type="button" id="okIns">Повесить</button>
+      </div>
+    `, ()=>{
+      const rm = $("rmIns");
+      if(rm) rm.addEventListener("click", ()=>{ S.ins = ""; save(); closeSheet(); render(); });
+      $("okIns").addEventListener("click", ()=>{
+        const v = $("fIns").value.trim();
+        if(!v){ shake($("fIns")); return; }
+        const w = vagueWord(v);
+        if(w){ showErr(`«${esc(w)}» — это не страховка. Напиши, что именно сделаешь.`); return; }
+        S.ins = v; save(); closeSheet(); render();
+      });
+    });
+  }
+  $("bonusBtn").addEventListener("click", openBonus);
+
+  /* ----- победа ----- */
+  function checkWin(){
+    if(score()===100 && !S.won){
+      S.won = true; save();
+      const b = $("banner"); b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
+      snow(innerWidth < 520 ? 18 : 28);
+      if(navigator.vibrate) try{ navigator.vibrate([30,40,30]); }catch(e){}
+    }
+  }
+
+  /* ================= открытка ================= */
+  function resultText(){
+    const L = ["🎄 Моя ёлка целей", "⭐ Цель: " + S.goal + " — " + dueLabel(S.goalDue)];
+    if(S.crit) L.push("🎯 Как пойму: " + S.crit);
+    S.toys.forEach(t=>{ if(t) L.push("🎁 " + t.text + " — " + (dueLabel(t.due)||"без срока")); });
+    if(S.ins) L.push("🛡 Страховка: " + S.ins);
+    L.push("", "#ёлкацелей #ПРМ #целеполагание");
+    return L.join("\n");
+  }
+
+  let treeImg = null;
+  function loadTree(){
+    return new Promise((res, rej)=>{
+      if(treeImg) return res(treeImg);
+      const im = new Image();
+      im.onload = ()=>{ treeImg = im; res(im); };
+      im.onerror = rej;
+      im.src = "elka.jpg";
+    });
+  }
+
+  function wrap(ctx, text, maxW){
+    const words = String(text).split(/\s+/), lines = []; let line = "";
+    words.forEach(w=>{
+      const test = line ? line + " " + w : w;
+      if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; } else line = test;
+    });
+    if(line) lines.push(line);
+    return lines;
+  }
+
+  async function drawCard(){
+    const im = await loadTree();
+    const W = 1080, H = 1350, pad = 70, maxW = W - pad*2;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    const F = (w,s)=> `${w} ${s}px -apple-system, "Segoe UI", Roboto, Arial, sans-serif`;
+
+    // блоки текста
+    const blocks = [];
+    blocks.push({font:F(800,46), color:"#ffffff", lh:56, lines:null, text:"⭐ " + S.goal});
+    blocks.push({font:F(600,32), color:"#ffd35c", lh:42, text:"срок: " + dueLabel(S.goalDue), gap:4});
+    if(S.crit) blocks.push({font:F(400,32), color:"#c8dcec", lh:42, text:"🎯 " + S.crit, gap:6});
+    S.toys.forEach(t=>{ if(t) blocks.push({font:F(500,34), color:"#eaf4ff", lh:44, text:"🎁 " + t.text + "  ·  " + dueLabel(t.due), gap:14}); });
+    if(S.ins) blocks.push({font:F(500,32), color:"#e7c6ff", lh:42, text:"🛡 Если не успею: " + S.ins, gap:14});
+    let textH = 0;
+    blocks.forEach(b=>{ ctx.font = b.font; b.lines = wrap(ctx, b.text, maxW); textH += (b.gap||0) + b.lines.length*b.lh; });
+
+    // фон
+    const bg = ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#021526"); bg.addColorStop(1,"#04223a");
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+
+    // ёлка: подгоняем высоту под объём текста
+    const sy = 0.04*im.height, sh = 0.86*im.height, sw = im.width;
+    const treeH = Math.max(480, Math.min(840, H - textH - 180));
+    const treeW = treeH * sw/sh, tx = (W-treeW)/2, ty = 0;
+    ctx.drawImage(im, 0, sy, sw, sh, tx, ty, treeW, treeH);
+    // продлеваем края картинки, чтобы не было видно границ
+    ctx.drawImage(im, 0, sy, 3, sh, 0, ty, tx+2, treeH);
+    ctx.drawImage(im, sw-3, sy, 3, sh, tx+treeW-2, ty, W-tx-treeW+2, treeH);
+    // нижний край плавно уходит в фон под текстом
+    const gb = ctx.createLinearGradient(0,ty+treeH-170,0,ty+treeH);
+    gb.addColorStop(0,"rgba(4,33,56,0)"); gb.addColorStop(1,"rgba(4,33,56,1)");
+    ctx.fillStyle = gb; ctx.fillRect(0,ty+treeH-170,W,172);
+    ctx.fillStyle = "#042138"; ctx.fillRect(0,ty+treeH,W,H-ty-treeH);
+
+    const P = p => ({x: tx + p.x/100*treeW, y: ty + (p.y/100*im.height - sy)/sh*treeH});
+    const k = treeH/820;
+
+    // гирлянда
+    SWAGS.forEach(s=>{
+      for(let i=0;i<s.n;i++){
+        const t = i/(s.n-1), q = P({x:s.l+(s.r-s.l)*t, y:s.y+3.2*Math.sin(Math.PI*t)});
+        ctx.save(); ctx.shadowColor = "rgba(255,220,120,.95)"; ctx.shadowBlur = 14*k;
+        ctx.fillStyle = "#fff6c8"; ctx.beginPath(); ctx.arc(q.x,q.y,5*k,0,Math.PI*2); ctx.fill(); ctx.restore();
+      }
+    });
+    // игрушки
+    const cols = [["#ffb3a8","#e74c3c","#8e2318"],["#fff2a8","#f1c40f","#9a7b07"],["#b9dcff","#3f8fea","#1b4f8a"],["#e7c6ff","#a259d9","#5c2585"]];
+    const ball = (p, c, r)=>{
+      const q = P(p);
+      ctx.strokeStyle = "rgba(255,230,160,.85)"; ctx.lineWidth = 2.5*k;
+      ctx.beginPath(); ctx.moveTo(q.x, q.y-r-16*k); ctx.lineTo(q.x, q.y-r); ctx.stroke();
+      ctx.save(); ctx.shadowColor = c[1]; ctx.shadowBlur = 34*k;
+      const g = ctx.createRadialGradient(q.x-r*.35, q.y-r*.4, r*.1, q.x, q.y, r);
+      g.addColorStop(0,c[0]); g.addColorStop(.6,c[1]); g.addColorStop(1,c[2]);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x,q.y,r,0,Math.PI*2); ctx.fill(); ctx.restore();
+    };
+    S.toys.forEach((t,i)=>{ if(t) ball(SLOTS[i], cols[i], 30*k); });
+    if(S.ins) ball(BONUS, cols[3], 26*k);
+    // звезда
+    const sq = P(STAR);
+    ctx.save(); ctx.translate(sq.x, sq.y);
+    ctx.shadowColor = "rgba(255,211,92,1)"; ctx.shadowBlur = 50*k;
+    ctx.fillStyle = "#ffd35c"; ctx.beginPath();
+    for(let i=0;i<10;i++){ const r = (i%2? 20:48)*k, a = -Math.PI/2 + i*Math.PI/5; ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r); }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+
+    // текст
+    let y = ty + treeH + 26;
+    ctx.textBaseline = "top";
+    blocks.forEach(b=>{
+      y += b.gap||0; ctx.font = b.font; ctx.fillStyle = b.color;
+      b.lines.forEach(l=>{ ctx.fillText(l, pad, y); y += b.lh; });
+    });
+    // подвал
+    ctx.font = F(600,26); ctx.fillStyle = "#7be3a8";
+    ctx.fillText("#ёлкацелей", pad, H-70);
+    ctx.font = F(400,24); ctx.fillStyle = "#9db4c9";
+    const r = "Практика регулярного менеджмента";
+    ctx.fillText(r, W - pad - ctx.measureText(r).width, H-68);
+    return cv;
+  }
+
+  $("cardBtn").addEventListener("click", async ()=>{
+    let cv;
+    try{ cv = await drawCard(); }
+    catch(e){
+      openSheet(`<h2 id="sheetTitle">Открытка не нарисовалась</h2><p class="s">Скопируй текст и вставь в комментарии.</p>
+        <button class="btn" type="button" id="cpOnly">Скопировать текст</button><div class="copied" id="copied"></div>
+        <button class="btn ghost" type="button" data-close>Закрыть</button>`, ()=> $("cpOnly").addEventListener("click", copyText));
       return;
     }
-    clearTimeout(restartTimer);
-    btn.classList.remove("danger");
-    btn.textContent = "Собрать заново";
-    state = emptyState();
-    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
-    step1Fields.forEach(id=> $(id).value = "");
-    $("copyNote").textContent = "";
-    showStep(0);
+    const url = cv.toDataURL("image/jpeg", .9);
+    const canShare = !!(navigator.canShare && window.File);
+    openSheet(`
+      <h2 id="sheetTitle">🎁 Твоя открытка</h2>
+      <p class="s">Нажми на картинку и удерживай → «Сохранить». Потом выложи её в комментарии к посту вместе с текстом.</p>
+      <img class="card-img" id="cardImg" src="${url}" alt="Открытка: моя ёлка целей">
+      <button class="btn" type="button" id="shareBtn">${canShare ? "Поделиться / сохранить картинку" : "Скачать картинку"}</button>
+      <button class="btn green" type="button" id="copyBtn">Скопировать текст для комментария</button>
+      <div class="copied" id="copied" aria-live="polite"></div>
+      <button class="btn ghost" type="button" data-close>Вернуться к ёлке</button>
+    `, ()=>{
+      $("copyBtn").addEventListener("click", copyText);
+      $("shareBtn").addEventListener("click", ()=>{
+        cv.toBlob(async blob=>{
+          const file = new File([blob], "elka-celei.jpg", {type:"image/jpeg"});
+          if(navigator.canShare && navigator.canShare({files:[file]})){
+            try{ await navigator.share({files:[file], text: resultText()}); return; }catch(e){ if(e && e.name==="AbortError") return; }
+          }
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob); a.download = "elka-celei.jpg";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+          $("copied").textContent = "Если картинка не скачалась — нажми на неё и удерживай.";
+        }, "image/jpeg", .9);
+      });
+    });
   });
 
-  /* helpers */
-  function escapeHtml(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  async function copyText(){
+    const text = resultText(), note = $("copied");
+    let ok = false;
+    try{ await navigator.clipboard.writeText(text); ok = true; }
+    catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      try{ ok = document.execCommand("copy"); }catch(err){}
+      ta.remove();
+    }
+    if(note) note.textContent = ok ? "Скопировано! Вставь в комментарии к посту 🎄" : "Не получилось скопировать — перепиши вручную 🙈";
+  }
 
-  // восстанавливаем шаг, на котором человек остановился
-  showStep(Math.min(Math.max(+state.step||0,0),4));
+  /* ----- заново ----- */
+  let rt = null;
+  $("restartBtn").addEventListener("click", ()=>{
+    const b = $("restartBtn");
+    if(!b.classList.contains("danger")){
+      b.classList.add("danger"); b.textContent = "Точно? Нажми ещё раз — ёлка очистится";
+      clearTimeout(rt); rt = setTimeout(()=>{ b.classList.remove("danger"); b.textContent = "Собрать заново"; }, 4000);
+      return;
+    }
+    clearTimeout(rt); b.classList.remove("danger"); b.textContent = "Собрать заново";
+    S = blank(); try{ localStorage.removeItem(KEY); }catch(e){}
+    render(); scrollTo({top:0, behavior:"smooth"});
+  });
+
+  render();
 })();
 </script>
 </body>
