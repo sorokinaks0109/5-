@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 os.environ.setdefault("FAL_KEY", "proxy-injected")
 import fal_client
 from PIL import Image
+from obvodka import obvodka
 
 H = os.path.dirname(os.path.abspath(__file__))
 STYLE = ("Isometric 3D illustration of a single object, centered, on a plain white background, soft shadows, "
@@ -30,7 +31,7 @@ ITEMS = {
     "grafik":   "a small bar chart board with bars going down from left to right and a green arrow pointing down",
     "standart": "an official document sheet with a round blue seal and a ribbon, approved",
     "filialy":  "three small office buildings with many windows and flat roofs, connected by dotted lines on the ground",
-    "kubok":    "a shiny gold trophy cup with a blue ribbon",
+    "kubok":    "a shiny gold trophy cup with a blue ribbon, the whole cup fully visible with empty margin around it",
     "gruzovik": "a blue delivery truck standing and waiting, with a small hourglass next to it",
     "telefon":  "a classic desk telephone ringing, the handset jumping above it",
     "beseda":   "two office colleagues sitting at a desk talking, one of them taking notes in a notebook, cartoon 3D characters",
@@ -51,6 +52,7 @@ def one(name):
         im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 16 else 0).getbbox())
         im.thumbnail((640, 640), Image.LANCZOS)
         im.save(out, optimize=True)
+        obvodka(out)   # ровная белая обводка
         return name, f"ok {im.size} {os.path.getsize(out)//1024} КБ"
     except Exception as e:
         return name, "ОШИБКА " + str(e)[:200]
