@@ -21,10 +21,14 @@ const SEC = Number(process.argv[2] || 123);
   const webm = path.join(tmp, fs.readdirSync(tmp).find(f => f.endsWith('.webm')));
   // ищем первый кадр без пурпурной заливки (в YUV у пурпура V около 230)
   const log = execSync(`ffmpeg -hide_banner -t 15 -i "${webm}" -vf "scale=8:8,showinfo" -f null - 2>&1`).toString();
-  let start = null;
+  // сначала белые кадры загрузки, потом пурпур, потом сам ролик: берём первый кадр после пурпура
+  let start = null, seen = false;
   for (const line of log.split('\n')) {
     const m = line.match(/pts_time:([\d.]+).*?mean:\[(\d+) (\d+) (\d+)\]/);
-    if (m && Number(m[4]) < 190) { start = Number(m[1]); break; }
+    if (!m) continue;
+    const magenta = Number(m[4]) > 200 && Number(m[3]) > 180;
+    if (magenta) seen = true;
+    else if (seen) { start = Number(m[1]); break; }
   }
   if (start === null) throw new Error('не нашли начало ролика в записи');
   const out = path.resolve(H, '..', 'Ролик_8_шагов_без_звука.mp4');

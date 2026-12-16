@@ -33,7 +33,9 @@ html,body{height:100%;background:#021a30;overflow:hidden;font-family:'Manrope','
 @keyframes sh{0%,100%{translate:0;rotate:0deg}25%{translate:-9px 3px;rotate:-4deg}75%{translate:9px -3px;rotate:4deg}}
 .on.bob{animation:bob .5s ease-in-out infinite alternate}
 @keyframes bob{to{translate:0 -6px}}
-img.st{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 18px #0007)}
+img.st{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 18px #0007);animation:breathe 4.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes breathe{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
+#cam{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:800px 400px;z-index:5}
 .miss{background:#ffffff22;border:3px dashed #ffffff66;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#fff;font:700 22px 'Manrope'}
 .card{background:var(--paper);color:var(--navy);font-weight:800;line-height:1.18;padding:16px 26px 16px 34px;border-radius:14px;box-shadow:0 14px 30px #0006;position:relative;overflow:hidden}
 .card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--c,var(--sky))}
@@ -289,6 +291,12 @@ const params=new URLSearchParams(location.search);if(params.has('rec'))document.
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R=s=>s.split(',').map(p=>p.split('-').map(Number));
 const els=$$('.el').map(e=>({e,r:R(e.dataset.t)}));
+const cam=document.createElement('div');cam.id='cam';cv.insertBefore(cam,cv.firstChild);els.forEach(({e})=>cam.appendChild(e));
+$$('img.st').forEach((im,k)=>im.style.setProperty('--bd',(-(k*0.73)%4.2)+'s'));
+// границы сцен по звуку: в каждой сцене камера медленно наезжает и чуть смещается
+const SC=[0,6.19,15.79,31.43,45.21,63.58,72.32,89.79,99.44,109.04,117.38,123];
+function camera(){let i=0;while(i<SC.length-2&&T>=SC[i+1])i++;const q=Math.min(1,(T-SC[i])/(SC[i+1]-SC[i]));const e=q*q*(3-2*q);
+ const dx=(i%2?-1:1)*8*e,dy=-6*e;cam.style.transform=`translate(${dx}px,${dy}px) scale(${1+0.03*e})`}
 $$('img.st').forEach(im=>{const src=im.dataset.src;im.onerror=()=>{const d=document.createElement('div');d.className='miss';d.style.cssText='width:100%;height:100%';d.textContent=src.split('/').pop();im.replaceWith(d)};im.src=src});
 const inR=(t,rs)=>rs.some(([a,b])=>t>=a&&t<b);
 const cl=x=>x<0?0:x>1?1:x, L=(a,b,q)=>a+(b-a)*q;
@@ -300,7 +308,7 @@ let t=0;const P=(a,b)=>cl((t-a)/(b-a));
    Если фраза длиннее анимации, картинка доигрывает и ждёт на паузе; если короче, анимация ускоряется. */
 const SYNC=[[0,0],[6.19,6.2],[15.79,17.2],[18.01,18.4],[20.75,22.6],[24.41,25.9],[25.19,26],[26.45,26.3],[30.39,29.6],
  [31.43,31.2],[33.77,32.2],[35.37,33.8],[36.41,34.3],[37.69,35.2],[39.05,39],[40.87,41.4],[44.23,44],
- [45.21,45.2],[47.47,45.5],[51.33,52.2],[53.33,53.9],[55.73,55.6],[58.23,57.3],[60.03,59],[62.49,60.4],
+ [45.21,45.2],[45.9,45.5],[51.33,52.2],[53.33,53.9],[55.73,55.6],[58.23,57.3],[60.03,59],[62.49,60.4],
  [63.58,62.2],[65.4,63.6],[67.56,65],[68.46,66.4],[70.22,68.4],
  [72.32,72.2],[78.4,76.8],[81.78,79],[84.78,81.3],[88.26,82.4],
  [89.79,85.2],[95.85,90.6],
@@ -308,7 +316,10 @@ const SYNC=[[0,0],[6.19,6.2],[15.79,17.2],[18.01,18.4],[20.75,22.6],[24.41,25.9]
  [109.04,104.2],[111.48,106.4],[112.32,107.6],[114.12,108.8],[115.52,110],
  [117.38,114.4],[119.64,116.8],[123,122]];
 function mapT(x){for(let i=1;i<SYNC.length;i++){const [T0,a0]=SYNC[i-1],[T1,a1]=SYNC[i];if(x<T1||i===SYNC.length-1){const dT=T1-T0,dA=a1-a0,u=x-T0;
- return dT>=dA?a0+Math.min(u,dA-0.002):a0+u*dA/dT}}return x}
+ if(dT<=dA)return a0+u*dA/dT;
+ // голос длиннее: стартуем с обычной скорости и плавно тормозим (без стоп-кадра)
+ const r=dA/dT;if(r>=.5){const v1=2*r-1;return a0+u+(v1-1)*u*u/(2*dT)}
+ const L=2*dA,w=Math.min(u,L);return Math.min(a0+w-w*w/(2*L),a0+dA-0.002)}}return x}
 let T=0;
 const A=[];   // покадровые анимации, считаются от t (перемотка работает)
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -408,7 +419,7 @@ const nodes=STEPS.map((s,k)=>{const n=document.createElement('div');n.className=
  n.innerHTML=`<b>${k+1}</b><span>${s[0]}</span>`;tr.appendChild(n);return n});
 
 let playing=false,last=0;
-function render(){t=mapT(T);els.forEach(({e,r})=>e.classList.toggle('on',inR(t,r)));
+function render(){t=mapT(T);camera();els.forEach(({e,r})=>e.classList.toggle('on',inR(t,r)));
  A.forEach(f=>f());
  tr.classList.toggle('on',t>=16.4);
  let cur=-1;STEPS.forEach((s,k)=>{if(t>=s[1])cur=k});const fin=t>=114;
