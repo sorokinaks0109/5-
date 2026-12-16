@@ -193,7 +193,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="prog"><i></i></div>
  <div class="top"><div class="kicker">Добро пожаловать</div><h2>Почему одни и те же нарушения возвращаются?</h2></div>
  <div class="body" style="width:720px;right:auto">
-  <p class="lead f">Каждый год проверки находят нарушения, по каждому пишут КРД, а через год половину находят снова. Сегодня разберёмся, <b>почему так происходит и что с этим делать.</b></p>
+  <p class="lead f">Каждый год проверки находят нарушения, по каждому пишут КРД, а через год те же нарушения находят снова. Сегодня разберёмся, <b>почему так происходит и что с этим делать.</b></p>
   <div class="f" style="margin-top:40px"><div class="kicker" style="color:var(--blue);margin-bottom:18px">Вы научитесь</div>
   <ul class="dots">
    <li>отличать коррекцию от корректирующего действия</li>
@@ -233,7 +233,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 <section class="slide sec" data-title="Раздел 1: Зачем это нужно">
  <div class="panel"></div><div class="num">01</div>
  <div class="txt"><span class="pill">Раздел 1</span><h2>Зачем это нужно</h2>
-  <ul class="dots f"><li>сколько нарушений возвращается</li><li>пример с нашего склада</li></ul></div>
+  <ul class="dots f"><li>сколько нарушений возвращается</li><li>разбор ситуации на складе</li></ul></div>
  <img class="ill f zoom" src="assets/sec1.png" alt="">
 </section>
 
@@ -258,15 +258,16 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 </section>
 
 <!-- 7 Видео -->
-<section class="slide" id="cam" data-title="Пример с площадки">
+<section class="slide" id="cam" data-title="Реконструкция ситуации">
  <div class="prog"><i></i></div>
- <div class="top"><div class="kicker">01 · Зачем это нужно</div><h2>Пример с площадки: склад, сектор А-5</h2></div>
+ <div class="top"><div class="kicker">01 · Зачем это нужно</div><h2>Реконструкция ситуации на складе</h2></div>
  <div class="vid"><video id="cv" src="media/cctv-priemka.mp4" poster="media/cctv-priemka.jpg" muted playsinline></video>
   <div class="osd rec"><i></i>REC</div><div class="osd ts" id="cts">09:14:07</div><div class="osd cam">КАМЕРА 3 · СЕКТОР А-5</div></div>
+ <div style="position:absolute;left:80px;top:778px;font-size:15px;color:#8A9AAD">Смоделированная ситуация. Видео создано для обучения и не является записью реальных событий.</div>
  <div class="side">
-  <button class="tab act" data-v="media/cctv-priemka.mp4|media/cctv-priemka.jpg|09:14:07"><b>Запись 1 · 09:14</b><span>Приёмка катушки</span></button>
-  <button class="tab" data-v="media/cctv-sdvinut.mp4|media/cctv-sdvinut.jpg|14:40:12"><b>Запись 2 · 14:40</b><span>Тот же день</span></button>
-  <button class="tab" data-v="media/cctv-recidiv.mp4|media/cctv-recidiv.jpg|09:02:31"><b>Запись 3 · через месяц</b><span>Новая катушка</span></button>
+  <button class="tab act" data-v="media/cctv-priemka.mp4|media/cctv-priemka.jpg|09:14:07"><b>Эпизод 1 · 09:14</b><span>Приёмка барабана с проводом</span></button>
+  <button class="tab" data-v="media/cctv-sdvinut.mp4|media/cctv-sdvinut.jpg|14:40:12"><b>Эпизод 2 · 14:40</b><span>Тот же день</span></button>
+  <button class="tab" data-v="media/cctv-recidiv.mp4|media/cctv-recidiv.jpg|09:02:31"><b>Эпизод 3 · через месяц</b><span>Новый барабан</span></button>
   <div class="q f"><b>Вопрос группе:</b> что видите? Почему так происходит и кто в этом виноват?</div>
  </div>
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
@@ -297,15 +298,15 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="body" style="top:190px">
   <div class="vs">
    <div class="card f" style="--c:var(--orange);--cb:#FFF0E6"><span class="tag">Коррекция</span><h3>Убираем само нарушение</h3>
-    <div class="row"><span>Когда</span>Сразу, во время выявления</div>
+    <div class="row"><span>Когда</span>По возможности сразу, при выявлении</div>
     <div class="row"><span>Что меняет</span>Устраняет несоответствие, а не его причину</div>
-    <div class="row"><span>Срок</span>Не больше 1 месяца</div>
-    <div class="row"><span>Пример</span>Переместить катушку от батареи</div></div>
+    <div class="row"><span>Срок</span>В плане КРД не больше 1 месяца</div>
+    <div class="row"><span>Пример</span>Отодвинуть барабан с проводом от батареи</div></div>
    <div class="card f" style="--c:var(--blue);--cb:var(--sky)"><span class="tag">Корректирующее действие</span><h3>Убираем причину</h3>
     <div class="row"><span>Когда</span>После анализа корневой причины</div>
-    <div class="row"><span>Что меняет</span>Порядок работы: регламент, схему, договор, систему</div>
+    <div class="row"><span>Что меняет</span>Порядок работы: регламент, схему, договор, систему. Цель: исключить повтор или свести его к минимуму</div>
     <div class="row"><span>Срок</span>Текущие до 3 месяцев, перспективные больше 6</div>
-    <div class="row"><span>Пример</span>Внести запретные зоны у батарей в схему складирования и разметить их</div></div>
+    <div class="row"><span>Пример</span>Обозначить в схеме складирования зону 1 м у отопительных приборов и разметить её на полу</div></div>
   </div>
  </div>
  <div class="foot"><span>Сроки по СК-00.03.07 «Управление корректирующими действиями»</span><span class="pg"></span></div>
@@ -426,10 +427,10 @@ window.init_cam=function(){const t=document.querySelector('#cam .tab');if(!t.cla
 
 /* кольцо понятий */
 const TM=[
- {t:'Несоответствие',c:'#D9432F',d:'Невыполнение требования.',ex:'Катушка с кабелем хранится вплотную к батарее отопления.'},
- {t:'Коррекция',c:'#F36F21',d:'Действие для устранения выявленного несоответствия. Предпринимается сразу и направлено на само несоответствие, а не на его причину.',ex:'Переместить катушку от батареи.'},
- {t:'Корректирующее действие',s:'КРД',c:'#0B5CAD',d:'Действие для устранения причины несоответствия, чтобы оно не повторилось.',ex:'Внести запретные зоны у батарей в схему складирования и разметить их на полу.'},
- {t:'Корневая причина',s:'Корневая\nпричина',c:'#0A2A57',d:'Исходные события, действия или условия, которые прямо или косвенно привели к несоответствию.',ex:'Требования к хранению кабеля у отопления не перенесли в схему складирования.'}];
+ {t:'Несоответствие',c:'#D9432F',d:'Невыполнение требования.',ex:'Барабан с обмоточным проводом стоит вплотную к батарее. А по М-03.06.05.01-02 его хранят не ближе 1 м от отопительных батарей.'},
+ {t:'Коррекция',c:'#F36F21',d:'Действие для устранения выявленного несоответствия. Предпринимается при выявлении и направлено на само несоответствие, а не на его причину.',ex:'Отодвинуть барабан от батареи.'},
+ {t:'Корневая причина',s:'Корневая\nпричина',c:'#0A2A57',d:'Исходные события, действия или условия, которые прямо или косвенно привели к несоответствию.',ex:'Требование «не ближе 1 м от батарей» не перенесли в схему складирования: у батарей нет ни запрета, ни разметки.'},
+ {t:'Корректирующее действие',s:'КРД',c:'#0B5CAD',d:'Действие для устранения причины несоответствия, чтобы предотвратить его повторение или свести повторы к минимуму.',ex:'Обозначить в схеме складирования зону 1 м у отопительных приборов и разметить её на полу.'}];
 let tsel=0;
 function arc(cx,cy,r1,r2,a0,a1){const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x0,y0]=p(r2,a0),[x1,y1]=p(r2,a1),[x2,y2]=p(r1,a1),[x3,y3]=p(r1,a0),l=a1-a0>Math.PI?1:0;
  return `M${x0} ${y0}A${r2} ${r2} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r1} ${r1} 0 ${l} 0 ${x3} ${y3}Z`}
@@ -441,7 +442,7 @@ window.init_terms=function(){const sv=document.getElementById('ring');sv.innerHT
  TM.forEach((m,k)=>{const a0=-Math.PI/2+k*Math.PI/2+g,a1=a0+Math.PI/2-2*g,am=(a0+a1)/2;
   const p=el('path',{d:arc(300,300,150,285,a0,a1),class:'seg',fill:'#EAF2FB'},sv);p.onclick=()=>pick(k);
   (m.s||m.t).split('\n').forEach((s,j,arr)=>el('text',{x:300+218*Math.cos(am),y:300+218*Math.sin(am)+7+(j-(arr.length-1)/2)*24,'text-anchor':'middle','font-size':20,class:'lb',fill:'#0A2A57'},sv,s))});
- el('circle',{cx:300,cy:300,r:130,fill:'#fff'},sv);el('text',{x:300,y:292,'text-anchor':'middle','font-size':22,'font-weight':800,fill:'#0A2A57'},sv,'Управление');el('text',{x:300,y:322,'text-anchor':'middle','font-size':22,'font-weight':800,fill:'#0A2A57'},sv,'КРД');
+ el('circle',{cx:300,cy:300,r:130,fill:'#fff'},sv);el('text',{x:300,y:318,'text-anchor':'middle','font-size':64,'font-weight':800,fill:'#0B5CAD'},sv,'4');el('text',{x:300,y:352,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#5D6E82'},sv,'понятия');
  pick(0)};
 
 /* практика */
