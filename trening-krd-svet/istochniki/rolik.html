@@ -8,13 +8,29 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#071a38;overflow:hidden;font-family:'Manrope','Segoe UI',Arial,sans-serif}
 #cv{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;transform-origin:center;
- background:radial-gradient(900px 600px at 50% 40%,#1466C4 0%,#0B4EA2 55%,#083B7C 100%)}
+ background:
+  linear-gradient(#ffffff14 1px,transparent 1px) 0 0/100px 100px,
+  linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/100px 100px,
+  linear-gradient(#ffffff08 1px,transparent 1px) 0 0/20px 20px,
+  linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/20px 20px,
+  radial-gradient(1000px 650px at 50% 42%,#1767C2 0%,#0D4F9F 55%,#0A3D7D 100%)}
 /* бумажная фактура */
 #cv:before{content:'';position:absolute;inset:0;opacity:.35;mix-blend-mode:soft-light;pointer-events:none;z-index:1;
  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .deco{position:absolute;z-index:2;pointer-events:none}
-.stripes{background:repeating-linear-gradient(135deg,#ffffff 0 10px,transparent 10px 24px);opacity:.9}
-.torn{fill:#F3F1EA;filter:drop-shadow(0 6px 10px #0004)}
+.bp{stroke:#fff;fill:none;stroke-width:2;opacity:.26}
+.bp.thin{stroke-width:1.2;opacity:.22}
+.bp-t{fill:#fff;opacity:.3;font:600 18px 'Manrope'}
+.stampbox{right:26px;bottom:24px;border:1.5px solid #ffffff59;color:#ffffffb0;font:600 13px 'Manrope';display:grid;grid-template-columns:auto auto;background:#0A3D7D99}
+.stampbox div{padding:6px 12px;border:1px solid #ffffff33}
+.stampbox .h{grid-column:1/3;font-size:15px;color:#fff;letter-spacing:.04em}
+#snow{position:absolute;inset:0;z-index:3;pointer-events:none}
+#snow i{position:absolute;top:-20px;border-radius:50%;background:#fff;opacity:.75;animation:snow linear infinite}
+@keyframes snow{to{transform:translate(var(--dx),960px)}}
+#snow.heavy i{animation-duration:var(--d2)!important}
+.tape{position:relative}
+.tape:before,.tape:after{content:'';position:absolute;top:-14px;width:84px;height:28px;background:#F4E9C8d9;box-shadow:0 2px 4px #0003;z-index:2}
+.tape:before{left:-20px;transform:rotate(-24deg)}.tape:after{right:-20px;transform:rotate(20deg)}
 .el{position:absolute;z-index:5;opacity:0;transition:opacity .45s,transform .6s cubic-bezier(.2,1.4,.4,1);will-change:transform}
 .el.on{opacity:1}
 /* виды появления */
@@ -56,14 +72,23 @@ img.st{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shado
 body.rec #ui{display:none}
 </style></head><body>
 <div id="cv">
- <!-- декор: полоски и рваная бумага -->
- <div class="deco stripes" style="left:-60px;top:-60px;width:330px;height:260px;transform:rotate(-8deg)"></div>
- <div class="deco stripes" style="right:-80px;bottom:-70px;width:380px;height:280px;transform:rotate(6deg)"></div>
- <svg class="deco" style="right:-20px;top:-30px;width:520px;height:220px" viewBox="0 0 520 220"><path class="torn" d="M20 0 H520 V170 L500 160 L470 176 L440 158 L410 172 L380 150 L350 168 L320 152 L290 170 L250 146 L215 166 L180 140 L150 158 L120 132 L90 150 L60 118 L40 128 L28 84 Z"/></svg>
- <svg class="deco" style="left:-30px;bottom:-20px;width:460px;height:200px" viewBox="0 0 460 200"><path class="torn" d="M0 60 L30 52 L60 70 L95 46 L130 64 L165 40 L200 58 L240 36 L270 54 L305 30 L340 50 L380 26 L410 44 L440 22 L460 30 V200 H0 Z"/></svg>
+ <!-- декор: чертёж склада, штамп, снег -->
+ <svg class="deco" style="left:0;top:0;width:1600px;height:900px" viewBox="0 0 1600 900">
+  <path class="bp" d="M260 520 L800 230 L1340 520"/>
+  <path class="bp" d="M300 520 V840 H1300 V520"/>
+  <path class="bp thin" d="M380 477 V840 M500 413 V840 M620 348 V840 M740 284 V840 M860 284 V840 M980 348 V840 M1100 413 V840 M1220 477 V840"/>
+  <path class="bp thin" d="M380 477 L500 520 L620 348 L740 520 L860 284 L980 520 L1100 413 L1220 520"/>
+  <path class="bp thin" d="M300 520 H1300"/>
+  <path class="bp thin" d="M260 880 H1340 M260 870 V890 M1340 870 V890"/><text class="bp-t" x="760" y="872">L = 24 000</text>
+  <path class="bp thin" d="M1400 230 V520 M1390 230 H1410 M1390 520 H1410"/><text class="bp-t" x="1412" y="380">h = 3 200</text>
+  <circle class="bp thin" cx="800" cy="300" r="46"/><path class="bp thin" d="M832 268 L900 200 H1020"/><text class="bp-t" x="908" y="192">узел А</text>
+  <text class="bp-t" x="70" y="60" style="font-size:16px;letter-spacing:.2em">РАЗРЕЗ 1–1 · СКЛАД · КРОВЛЯ</text>
+ </svg>
+ <div class="deco stampbox"><div class="h">КОРРЕКЦИЯ И КРД</div><div>ООО «Газпромнефть-Снабжение»</div><div>Лист 01</div><div>Обучение</div><div>Масштаб 1:1</div></div>
+ <div id="snow"></div>
 
  <!-- сцена 0: заголовок -->
- <div class="el pop" data-t="0.3-4.8" style="left:330px;top:300px;--r0:-14deg;--r:-3deg"><div class="lab" style="font-size:78px;padding:26px 46px">Коррекция или КРД?</div></div>
+ <div class="el pop tape" data-t="0.3-4.8" style="left:330px;top:300px;--r0:-14deg;--r:-3deg"><div class="lab" style="font-size:78px;padding:26px 46px">Коррекция или КРД?</div></div>
  <div class="el fromL" data-t="1.1-4.8" style="left:520px;top:470px;--r:2deg"><div class="tag" style="background:var(--orange);font-size:30px">история одной крыши</div></div>
  <div class="el pop float" data-t="0.8-4.8" style="left:1150px;top:150px;width:200px;height:200px;--r:12deg"><img class="st" data-src="rolik/bulb.png" alt=""></div>
  <div class="el pop" data-t="1.4-4.8" style="left:200px;top:120px;width:210px;height:210px;--r:-10deg"><img class="st" data-src="rolik/roof.png" alt=""></div>
@@ -74,44 +99,44 @@ body.rec #ui{display:none}
  <div class="el pop" data-t="7-46.5" id="sk" style="left:150px;top:330px;width:330px;height:520px;--r:0deg"><img class="st" data-src="rolik/storekeeper.png" alt=""></div>
 
  <!-- сцена 1: несоответствие -->
- <div class="el fromR" data-t="8-11.8" style="left:1080px;top:380px;--r:3deg"><div class="lab" style="font-size:42px">Течёт крыша склада</div></div>
+ <div class="el tape fromR" data-t="8-11.8" style="left:1080px;top:380px;--r:3deg"><div class="lab" style="font-size:42px">Течёт крыша склада</div></div>
  <div class="el pop" data-t="9-11.8" style="left:1130px;top:500px;--r0:20deg;--r:-4deg"><div class="tag" style="background:var(--red);font-size:30px">Несоответствие</div></div>
 
  <!-- сцена 2: ведро -->
  <div class="el fromB" data-t="12.4-19" style="left:690px;top:640px;width:220px;height:220px"><img class="st" data-src="rolik/bucket.png" alt=""></div>
  <div class="splash" data-sp="13-19"></div>
- <div class="el fromR" data-t="13.4-18.8" style="left:1060px;top:360px;--r:-2deg"><div class="lab" style="font-size:42px">Подставили ведро</div></div>
+ <div class="el tape fromR" data-t="13.4-18.8" style="left:1060px;top:360px;--r:-2deg"><div class="lab" style="font-size:42px">Подставили ведро</div></div>
  <div class="el pop" data-t="15.2-18.8" style="left:1050px;top:480px;--r0:-30deg;--r:-8deg"><div class="stamp" style="font-size:30px">Не коррекция<br>и не КРД</div></div>
  <div class="el fromR" data-t="16.6-18.8" style="left:1080px;top:640px;--r:2deg"><div class="lab" style="font-size:26px;font-weight:700">временная мера: крыша всё равно течёт</div></div>
 
  <!-- сцена 3: коррекция -->
  <div class="el pop" data-t="19.4-21.2" style="left:880px;top:60px;width:220px;height:220px;--r0:60deg;--r:-35deg"><img class="st" data-src="rolik/hammer.png" alt=""></div>
- <div class="el fromR" data-t="21.4-25.8" style="left:1080px;top:380px;--r:-2deg"><div class="lab" style="font-size:42px">Залатали дыру</div></div>
+ <div class="el tape fromR" data-t="21.4-25.8" style="left:1080px;top:380px;--r:-2deg"><div class="lab" style="font-size:42px">Залатали дыру</div></div>
  <div class="el pop" data-t="22.4-25.8" style="left:1120px;top:500px;--r0:20deg;--r:3deg"><div class="tag" style="background:var(--orange);font-size:30px">Коррекция</div></div>
  <div class="el fromR" data-t="23.4-25.8" style="left:1080px;top:600px;--r:-1deg"><div class="lab" style="font-size:26px;font-weight:700">убрали само нарушение. Течи нет</div></div>
 
  <!-- сцена 4: через месяц -->
  <div class="el pop" data-t="26-31" style="left:1180px;top:110px;width:220px;height:240px;--r:8deg"><img class="st" data-src="rolik/calendar.png" alt=""></div>
  <div class="el fromR" data-t="26.5-31" style="left:1130px;top:380px;--r:-3deg"><div class="tag" style="background:var(--navy);font-size:30px">через месяц</div></div>
- <div class="el pop" data-t="28.4-31" style="left:1090px;top:480px;--r0:-20deg;--r:-5deg"><div class="lab" style="font-size:52px;color:var(--red)">Снова течёт!</div></div>
+ <div class="el tape pop" data-t="28.4-31" style="left:1090px;top:480px;--r0:-20deg;--r:-5deg"><div class="lab" style="font-size:52px;color:var(--red)">Снова течёт!</div></div>
 
  <!-- сцена 5: причина -->
- <div class="el pop" data-t="31-38.8" style="left:1180px;top:110px;--r0:30deg;--r:6deg"><div class="lab" style="font-size:64px">Почему?</div></div>
+ <div class="el tape pop" data-t="31-38.8" style="left:1180px;top:110px;--r0:30deg;--r:6deg"><div class="lab" style="font-size:64px">Почему?</div></div>
  <div class="el pop" data-t="31.6-38.8" style="left:560px;top:-10px;width:200px;height:150px;--r:-6deg"><img class="st" data-src="rolik/snow.png" alt=""></div>
  <div class="el fromR cross shake" id="crow" data-t="32.4-40.6" style="left:690px;top:20px;width:300px;height:200px;--r:-28deg"><img class="st" data-src="rolik/crowbar.png" alt=""></div>
- <div class="el fromR" data-t="34-38.8" style="left:1060px;top:320px;--r:2deg"><div class="lab" style="font-size:34px">Снег сбивают ломом<br>и пробивают кровлю</div></div>
+ <div class="el tape fromR" data-t="34-38.8" style="left:1060px;top:320px;--r:2deg"><div class="lab" style="font-size:34px">Снег сбивают ломом<br>и пробивают кровлю</div></div>
  <div class="el pop" data-t="35.6-38.8" style="left:1100px;top:480px;--r0:20deg;--r:-3deg"><div class="tag" style="background:var(--navy);font-size:30px">Корневая причина</div></div>
 
  <!-- сцена 6: КРД -->
  <div class="el pop float" data-t="40.6-46.5" style="left:1180px;top:60px;width:200px;height:300px;--r:10deg"><img class="st" data-src="rolik/shovel.png" alt=""></div>
  <div class="el pop" data-t="41.4-46.5" style="left:1380px;top:200px;width:200px;height:240px;--r:-6deg"><img class="st" data-src="rolik/doc.png" alt=""></div>
- <div class="el fromR" data-t="42.2-46.5" style="left:1030px;top:440px;--r:-2deg"><div class="lab" style="font-size:34px">Меняем инвентарь<br>и порядок уборки снега</div></div>
+ <div class="el tape fromR" data-t="42.2-46.5" style="left:1030px;top:440px;--r:-2deg"><div class="lab" style="font-size:34px">Меняем инвентарь<br>и порядок уборки снега</div></div>
  <div class="el pop" data-t="43.2-46.5" style="left:1110px;top:590px;--r0:-20deg;--r:3deg"><div class="tag" style="background:#1673D1;font-size:34px">КРД</div></div>
  <div class="el fromR" data-t="44.2-46.5" style="left:1040px;top:680px;--r:1deg"><div class="lab" style="font-size:26px;font-weight:700">убрали причину: дыр больше нет</div></div>
 
  <!-- сцена 7: итог -->
- <div class="el fromL" data-t="47-53" style="left:170px;top:230px;--r:-3deg"><div class="lab" style="font-size:48px;padding:26px 36px"><span style="color:var(--orange)">Коррекция</span> убирает нарушение</div></div>
- <div class="el fromR" data-t="48-53" style="left:400px;top:400px;--r:2deg"><div class="lab" style="font-size:48px;padding:26px 36px"><span style="color:#1673D1">КРД</span> убирает причину</div></div>
+ <div class="el tape fromL" data-t="47-53" style="left:170px;top:230px;--r:-3deg"><div class="lab" style="font-size:48px;padding:26px 36px"><span style="color:var(--orange)">Коррекция</span> убирает нарушение</div></div>
+ <div class="el tape fromR" data-t="48-53" style="left:400px;top:400px;--r:2deg"><div class="lab" style="font-size:48px;padding:26px 36px"><span style="color:#1673D1">КРД</span> убирает причину</div></div>
  <div class="el pop" data-t="49.4-53" style="left:520px;top:600px;--r0:-25deg;--r:-4deg"><div class="tag" style="background:var(--orange);font-size:34px">Прошёл год. Повторится?</div></div>
  <div class="el pop float" data-t="47.6-53" style="left:1190px;top:470px;width:260px;height:260px;--r:10deg"><img class="st" data-src="rolik/bucket.png" alt=""></div>
  <div class="el pop" data-t="48.4-53" style="left:1240px;top:150px;width:240px;height:260px;--r:-8deg"><img class="st" data-src="rolik/doc.png" alt=""></div>
@@ -139,6 +164,7 @@ function render(){els.forEach(({e,r})=>e.classList.toggle('on',inR(t,r)));
  drops.classList.toggle('on',inR(t,dR));sp.classList.toggle('on',inR(t,sR));
  const patched=inR(t,[[20.4,27.5],[42,53]]);const want=patched?'p':'r';if(roofimg.tagName==='IMG'&&roofState!==want){roofState=want;roofimg.src=patched?PATCH:ROOF}
  crow.classList.toggle('x',inR(t,[[39.6,40.6]]));
+ snowEl.classList.toggle('heavy',inR(t,[[31,39.6]]));
  document.querySelector('#bar i').style.width=(t/DUR*100)+'%';
  const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');document.getElementById('tm').textContent=f(t)+' / '+f(DUR)}
 function loop(now){if(!playing)return;t+=(now-last)/1000;last=now;if(t>=DUR){t=DUR;playing=false;render();upd();parent.postMessage({rolik:'end'},'*');return}render();requestAnimationFrame(loop)}
@@ -155,6 +181,9 @@ addEventListener('message',e=>{const m=e.data||{};if(m.rolik==='play'){seek(0);p
 window.__seek=x=>{pause();seek(x)};window.__play=()=>{seek(0);play()};
 // озвучка, если есть файл rolik/voice.mp3
 const VO='rolik/voice.mp3';if(VO.startsWith('data:audio'))vo.src=VO;else if(!VO.startsWith('data:'))fetch(VO,{method:'HEAD'}).then(r=>{if(r.ok)vo.src=VO}).catch(()=>{});
+(function(){const sn=document.getElementById('snow');for(let k=0;k<70;k++){const i=document.createElement('i');const z=2+Math.random()*5;
+ i.style.cssText=`left:${Math.random()*1600}px;width:${z}px;height:${z}px;opacity:${.35+Math.random()*.5};animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*18}s;--dx:${(Math.random()*120-40)}px;--d2:${3+Math.random()*2}s`;sn.appendChild(i)}})();
+const snowEl=document.getElementById('snow');
 render();upd();if(!params.has('noauto')&&window===parent)setTimeout(play,400);
 })();
 </script>
