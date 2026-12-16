@@ -4,7 +4,7 @@
 <style>
 @font-face{font-family:'Manrope';font-weight:400 800;src:url(fonts/manrope-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Manrope';font-weight:400 800;src:url(fonts/manrope-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
-:root{--blue:#00478D;--sky:#0094DF;--cyan:#00A8B5;--navy:#042746;--red:#D23B2E;--orange:#F08A24;--ink:#1d2733;--paper:#fff}
+:root{--blue:#00478D;--sky:#0094DF;--cyan:#00A8B5;--navy:#042746;--red:#D23B2E;--orange:#F08A24;--green:#3E9E4A;--ink:#1d2733;--paper:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#021a30;overflow:hidden;font-family:'Manrope','Segoe UI',Arial,sans-serif}
 #cv{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;transform-origin:center;
@@ -13,56 +13,100 @@ html,body{height:100%;background:#021a30;overflow:hidden;font-family:'Manrope','
   radial-gradient(900px 600px at 28% 30%,#0a66b8 0%,transparent 70%),
   radial-gradient(900px 700px at 85% 80%,#007f93 0%,transparent 70%),
   linear-gradient(160deg,#00478D 0%,#05345f 55%,#042746 100%)}
-/* световые полосы */
 #cv:before{content:'';position:absolute;inset:-200px;z-index:1;pointer-events:none;opacity:.12;
  background:repeating-linear-gradient(115deg,transparent 0 180px,#fff 180px 182px,transparent 182px 420px);animation:drift 30s linear infinite}
 @keyframes drift{to{transform:translateX(420px)}}
 .el{position:absolute;z-index:5;opacity:0;transition:opacity .45s,transform .6s cubic-bezier(.2,1.4,.4,1);will-change:transform}
 .el.on{opacity:1}
+.full{left:0;top:0;width:1600px;height:900px;pointer-events:none}
 .pop{transform:scale(.3) rotate(var(--r0,-20deg))}.pop.on{transform:scale(1) rotate(var(--r,0deg))}
-.fromL{transform:translateX(-800px) rotate(-10deg)}.fromL.on{transform:translateX(0) rotate(var(--r,0deg))}
-.fromR{transform:translateX(800px) rotate(10deg)}.fromR.on{transform:translateX(0) rotate(var(--r,0deg))}
-.fromT{transform:translateY(-700px)}.fromT.on{transform:translateY(0) rotate(var(--r,0deg))}
-.fromB{transform:translateY(700px)}.fromB.on{transform:translateY(0) rotate(var(--r,0deg))}
+.fromL{transform:translateX(-900px) rotate(-10deg)}.fromL.on{transform:translateX(0) rotate(var(--r,0deg))}
+.fromR{transform:translateX(900px) rotate(10deg)}.fromR.on{transform:translateX(0) rotate(var(--r,0deg))}
+.fromT{transform:translateY(-800px)}.fromT.on{transform:translateY(0) rotate(var(--r,0deg))}
+.fromB{transform:translateY(800px)}.fromB.on{transform:translateY(0) rotate(var(--r,0deg))}
+.flip{transform:perspective(900px) rotateY(95deg)}.flip.on{transform:perspective(900px) rotateY(0) rotate(var(--r,0deg))}
+.drop{transform:translateY(-500px) scale(.6)}.drop.on{transform:none;transition:opacity .2s,transform .7s cubic-bezier(.3,1.6,.5,1)}
 .slam{transform:scale(2.6) rotate(var(--r0,-30deg));opacity:0}.slam.on{transform:scale(1) rotate(var(--r,-8deg));transition:opacity .15s,transform .28s cubic-bezier(.5,0,.8,.4)}
 .on.float{animation:fl 3.2s ease-in-out infinite .7s}
 @keyframes fl{0%,100%{translate:0 0}50%{translate:0 -12px}}
-.on.shake{animation:sh .18s 8}
-@keyframes sh{0%,100%{translate:0}25%{translate:-10px 3px}75%{translate:10px -3px}}
+.on.shake{animation:sh .16s 14}
+@keyframes sh{0%,100%{translate:0;rotate:0deg}25%{translate:-9px 3px;rotate:-4deg}75%{translate:9px -3px;rotate:4deg}}
+.on.bob{animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -6px}}
 img.st{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 18px #0007)}
 .miss{background:#ffffff22;border:3px dashed #ffffff66;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#fff;font:700 22px 'Manrope'}
-/* карточки и плашки */
-.card{background:var(--paper);color:var(--navy);font-weight:800;line-height:1.18;padding:18px 28px 18px 34px;border-radius:14px;box-shadow:0 14px 30px #0006;position:relative;overflow:hidden}
+.card{background:var(--paper);color:var(--navy);font-weight:800;line-height:1.18;padding:16px 26px 16px 34px;border-radius:14px;box-shadow:0 14px 30px #0006;position:relative;overflow:hidden}
 .card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--c,var(--sky))}
-.card small{display:block;font-weight:600;font-size:.62em;color:#4A5B70;margin-top:6px}
-.tag{color:#fff;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:12px 26px;border-radius:40px;box-shadow:0 10px 22px #0005;white-space:nowrap}
-.stamp{color:var(--red);border:7px solid var(--red);border-radius:14px;padding:8px 24px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#fffffff0;text-align:center;line-height:1.1;white-space:nowrap}
-.stamp.blue{color:var(--blue);border-color:var(--blue)}
-.q{width:118px;height:118px;border-radius:50%;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:25px;box-shadow:0 10px 24px #0006;border:5px solid var(--sky)}
-.why{background:#fff;color:var(--blue);font-weight:800;font-size:28px;padding:8px 22px;border-radius:30px;box-shadow:0 8px 18px #0005;white-space:nowrap}
-.why b{color:var(--sky)}
-.strike{position:relative}.strike:after{content:'';position:absolute;left:-8px;right:-8px;top:50%;height:6px;background:var(--red);border-radius:3px;transform:rotate(-6deg) scaleX(0);transform-origin:left;transition:transform .4s}
-.strike.x:after{transform:rotate(-6deg) scaleX(1)}
-.note{width:150px;height:110px;padding:12px;font-weight:800;font-size:21px;color:var(--navy);box-shadow:0 8px 16px #0005;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
-/* шаг: заголовок сцены */
+.card small{display:block;font-weight:600;font-size:.6em;color:#4A5B70;margin-top:6px}
+.tag{color:#fff;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:11px 24px;border-radius:40px;box-shadow:0 10px 22px #0005;white-space:nowrap}
+.stamp{color:var(--red);border:7px solid var(--red);border-radius:14px;padding:6px 22px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#fffffff0;text-align:center;line-height:1.1;white-space:nowrap}
+.stamp.blue{color:var(--blue);border-color:var(--blue)}.stamp.green{color:var(--green);border-color:var(--green)}
+.strike{position:relative}.strike:after{content:'';position:absolute;left:-8px;right:-8px;top:50%;height:6px;background:var(--red);border-radius:3px;transform:rotate(-5deg) scaleX(0);transform-origin:left;transition:transform .4s}
+.strike.x:after{transform:rotate(-5deg) scaleX(1)}
+.gh{opacity:0}
+.tw{white-space:pre-line}
+/* заголовок шага */
 .sh{display:flex;align-items:center;gap:18px}
 .sh i{font-style:normal;width:84px;height:84px;border-radius:50%;background:#fff;color:var(--c);font-weight:800;font-size:48px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px #0006;border:6px solid var(--c)}
 .sh span{color:#fff;font-weight:800;font-size:44px;text-shadow:0 4px 16px #0008;line-height:1.05}
 .sh span em{display:block;font-style:normal;font-size:20px;letter-spacing:.2em;opacity:.8;text-transform:uppercase}
+/* заголовок ролика */
+#ttl{font-size:92px;font-weight:800;color:#fff;text-shadow:0 8px 26px #0008;white-space:nowrap}
+#ttl b{display:inline-block;font-weight:800}
+/* бумажки-заявки */
+.doc{width:96px;height:124px;background:#fff;border-radius:8px;box-shadow:0 10px 18px #0006;padding:16px 14px;position:relative}
+.doc i{display:block;height:7px;border-radius:4px;background:#C9D6E6;margin-bottom:10px}
+.doc i:nth-child(1){background:var(--sky);width:60%}.doc i:nth-child(4){width:70%}
+.doc.bad{outline:6px solid var(--red)}
+.doc .x{position:absolute;right:-16px;top:-16px;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.2);transition:.3s cubic-bezier(.2,1.6,.4,1)}
+.doc .ok{background:var(--green)}
+.doc.mark .x{opacity:1;transform:scale(1)}
+/* 5W1H */
+.qb{position:absolute;left:0;top:0;width:230px;height:58px;border-radius:30px;background:#fff;color:var(--blue);font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px #0006;border:4px solid var(--sky);white-space:nowrap}
+.ans{position:absolute;left:350px;color:#fff;font-weight:700;font-size:28px;white-space:nowrap;text-shadow:0 3px 10px #0007}
+/* столбики Парето */
+.hb{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:14px;margin-bottom:16px;color:#fff;font-weight:700;font-size:22px}
+.hb div{height:42px;border-radius:0 10px 10px 0;background:var(--c);display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-weight:800;font-size:24px;width:0;overflow:hidden}
+/* SMART */
+.sm{width:190px;height:200px;border-radius:18px;background:#fff;box-shadow:0 14px 28px #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;border-top:10px solid var(--c)}
+.sm b{font-size:84px;line-height:1;color:var(--c)}
+.sm span{font-weight:700;font-size:19px;color:var(--navy);line-height:1.15;padding:0 10px}
+/* рыба */
+#fishw{transform-origin:0 0}
+.fl{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round}
+.fl.thin{stroke-width:5;stroke:#BFE6FF}
+.ftx{fill:#fff;font:800 30px 'Manrope'}
+.cz{position:absolute;background:#FFE37A;color:var(--navy);font-weight:800;font-size:19px;padding:8px 12px;box-shadow:0 6px 12px #0005;line-height:1.1;width:190px;text-align:center}
+.why{display:flex;align-items:center;gap:14px}
+.why i{font-style:normal;flex:none;width:66px;height:66px;border-radius:50%;background:var(--sky);color:#fff;font-weight:800;font-size:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px #0006;line-height:1}
+.why .card{font-size:28px;padding:12px 22px 12px 30px;min-width:120px}
+/* стикеры идей */
+.note{position:absolute;left:0;top:0;width:180px;height:110px;padding:10px;font-weight:800;font-size:21px;color:var(--navy);box-shadow:0 8px 16px #0005;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;transform-origin:0 0}
+.note.red{outline:6px solid var(--red)}
+#board{width:1080px;height:470px;border-radius:20px;background:#F4F8FC;box-shadow:0 20px 40px #0007;border:10px solid #DCE6F0;
+ background-image:linear-gradient(#e3ebf4 1px,transparent 1px),linear-gradient(90deg,#e3ebf4 1px,transparent 1px);background-size:40px 40px}
+.cnt{background:var(--orange);color:#fff;font-weight:800;font-size:30px;padding:10px 24px;border-radius:30px;box-shadow:0 8px 18px #0006}
 /* матрица */
-#mx{width:560px;height:440px}
-#mx .ax{position:absolute;inset:0;border-left:5px solid #fff;border-bottom:5px solid #fff}
-#mx .ax:before{content:'';position:absolute;left:-14px;top:-18px;border:12px solid transparent;border-bottom:18px solid #fff;border-top:0}
-#mx .ax:after{content:'';position:absolute;right:-18px;bottom:-14px;border:12px solid transparent;border-left:18px solid #fff;border-right:0}
-#mx .qd{position:absolute;width:50%;height:50%;border:2px dashed #ffffff55}
-#mx .qd.best{background:#00A8B533;border:3px solid var(--cyan);transition:background .4s}
-#mx .lx{position:absolute;color:#fff;font-weight:700;font-size:22px;opacity:.9}
-.dot{position:absolute;width:34px;height:34px;border-radius:50%;background:#fff;border:6px solid var(--sky);box-shadow:0 6px 12px #0006}
-.dot.win{background:var(--orange);border-color:#fff;width:46px;height:46px}
-/* столбики */
-.bars{display:flex;align-items:flex-end;gap:26px;height:300px}
-.bars div{width:96px;border-radius:10px 10px 0 0;background:var(--c);position:relative;transition:height 1.2s cubic-bezier(.2,1,.3,1);height:0}
-.bars div b{position:absolute;top:-46px;left:50%;transform:translateX(-50%);color:#fff;font-size:30px;white-space:nowrap}
+#mx{width:900px;height:570px}
+#mx .qd{position:absolute;width:450px;height:285px;border:2px dashed #ffffff60;background:#ffffff0d}
+#mx .qd.best{background:#00A8B52e;border:4px solid var(--cyan)}
+#mx .qd span{position:absolute;left:16px;bottom:12px;color:#ffffffd0;font-weight:700;font-size:19px}
+#mx .qd.best span{color:#fff;font-weight:800}
+#mx .ax{position:absolute;color:#fff;font-weight:800;font-size:22px}
+/* план */
+.tb{display:grid;grid-template-columns:420px 250px 270px 210px;font-size:22px;font-weight:700;color:var(--navy)}
+.tb>div{padding:14px 16px;background:#fff;border-bottom:2px solid #D5DEE9;display:flex;align-items:center;min-height:74px;line-height:1.15}
+.tb.h>div{background:var(--navy);color:#fff;font-weight:800;min-height:56px;font-size:20px;text-transform:uppercase;letter-spacing:.04em}
+.gant{position:relative;height:30px;width:100%;background:repeating-linear-gradient(90deg,#EEF4FA 0 59px,#D5DEE9 59px 60px);border-radius:6px}
+.gant i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--c);width:0}
+/* график */
+.ch-ax{stroke:#ffffffb0;stroke-width:3}
+.ch-g{stroke:#ffffff26;stroke-width:1.5}
+.ch-t{fill:#ffffffc0;font:700 20px 'Manrope'}
+/* шаг 8: стрелки */
+.chev{width:350px;height:96px;display:flex;align-items:center;padding:0 34px 0 46px;color:#fff;font-weight:800;font-size:21px;line-height:1.15;
+ clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,12% 50%);background:var(--c)}
+.chev:first-child{clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
 /* дорожка 8 шагов */
 #track{position:absolute;left:0;right:0;bottom:0;height:140px;z-index:8;background:linear-gradient(transparent,#021a30cc 40%);opacity:0;transform:translateY(140px);transition:opacity .6s,transform .7s cubic-bezier(.2,1.2,.4,1)}
 #track.on{opacity:1;transform:none}
@@ -86,154 +130,291 @@ body.rec #ui{display:none}
 </style></head><body>
 <div id="cv">
 
- <!-- 0. Заголовок (0–5) -->
- <div class="el fromL" data-t="0.3-5" style="left:150px;top:250px;--r:-2deg"><div class="card" style="--c:var(--sky);font-size:80px;padding:30px 50px 30px 56px">8 шагов решения проблем</div></div>
- <div class="el pop" data-t="1.2-5" style="left:420px;top:450px;--r0:12deg;--r:2deg"><div class="tag" style="background:var(--cyan);font-size:34px">история одной заявки</div></div>
- <div class="el pop float" data-t="0.8-5" style="left:1270px;top:470px;width:220px;height:300px;--r:10deg"><img class="st" data-src="rolik/lampa.png" alt=""></div>
- <div class="el fromB" data-t="1.6-5" style="left:110px;top:560px;width:200px;height:300px;--r:-6deg"><img class="st" data-src="rolik/zayavki.png" alt=""></div>
+ <!-- 0. Заголовок (0–6): буквы падают -->
+ <div class="el" data-t="0.2-6" style="left:150px;top:250px"><div id="ttl">8 шагов решения проблем</div></div>
+ <div class="el pop" data-t="1.8-6" style="left:420px;top:410px;--r0:12deg;--r:-2deg"><div class="tag" style="background:var(--cyan);font-size:36px">история одной заявки</div></div>
+ <div class="el pop float" data-t="1.2-6" style="left:1260px;top:470px;width:220px;height:300px;--r:10deg"><img class="st" data-src="rolik/lampa.png" alt=""></div>
+ <div class="el fromB" data-t="2.2-6" style="left:120px;top:520px;width:200px;height:300px;--r:-6deg"><img class="st" data-src="rolik/zayavki.png" alt=""></div>
 
- <!-- 1. Проблема (5–12) -->
- <div class="el fromL" data-t="5.2-12" style="left:150px;top:200px;width:240px;height:600px"><img class="st" data-src="rolik/klerk.png" alt=""></div>
- <div class="el fromT" data-t="5.6-12" style="left:500px;top:150px;width:340px;height:540px;--r:2deg"><img class="st" data-src="rolik/zayavki.png" alt=""></div>
- <div class="el slam" data-t="7-12" style="left:470px;top:380px;--r0:-30deg;--r:-10deg"><div class="stamp" style="font-size:46px">На доработку</div></div>
- <div class="el fromR" data-t="7.8-12" style="left:960px;top:200px;--r:2deg"><div class="card" style="--c:var(--red);font-size:44px">Заявки на закупку<br>возвращаются</div></div>
- <div class="el pop" data-t="8.6-12" style="left:1000px;top:380px;--r0:20deg;--r:-3deg"><div class="tag" style="background:var(--red);font-size:34px">каждая третья</div></div>
- <div class="el pop shake" data-t="9.6-12" style="left:1250px;top:470px;width:200px;height:240px;--r:8deg"><img class="st" data-src="rolik/chasy.png" alt=""></div>
- <div class="el fromR" data-t="10-12" style="left:940px;top:520px;--r:-1deg"><div class="card" style="--c:var(--orange);font-size:28px">сроки поставки<br>срываются</div></div>
+ <!-- 1. Проблема (6–17): заявка-бумеранг, каждая третья, грузовик и телефон -->
+ <div class="el fromL" data-t="6.2-17" style="left:80px;top:170px;width:240px;height:600px"><img class="st" data-src="rolik/klerk.png" alt=""></div>
+ <div class="el pop" data-t="6.6-10.4" style="left:1150px;top:120px;width:230px;height:220px;--r:4deg"><img class="st" data-src="rolik/papki.png" alt=""></div>
+ <div class="el fromR" data-t="6.6-10.4" style="left:1130px;top:340px;--r:-2deg"><div class="card" style="--c:var(--blue);font-size:30px">Отдел закупок</div></div>
+ <div class="el" data-t="7-10.4" id="boom" style="left:0;top:0"><div class="doc" id="bdoc"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="el slam" data-t="8.5-10.4" id="bst" style="left:0;top:0;--r0:-30deg;--r:-12deg"><div class="stamp" style="font-size:30px">На доработку</div></div>
+ <div class="el" data-t="10.5-17" style="left:440px;top:160px"><div id="grid9" style="display:grid;grid-template-columns:repeat(3,96px);gap:34px 40px"></div></div>
+ <div class="el pop" data-t="12.6-17" style="left:450px;top:680px;--r0:14deg;--r:-2deg"><div class="tag" style="background:var(--red);font-size:30px">каждая третья</div></div>
+ <div class="el fromR bob" data-t="13.6-17" style="left:880px;top:330px;width:360px;height:300px"><img class="st" data-src="rolik/gruzovik.png" alt=""></div>
+ <div class="el pop shake" data-t="14.4-17" style="left:1300px;top:110px;width:220px;height:220px;--r:6deg"><img class="st" data-src="rolik/telefon.png" alt=""></div>
+ <div class="el fromR" data-t="14.8-17" style="left:1180px;top:560px;--r:-2deg"><div class="card" style="--c:var(--orange);font-size:30px">сроки поставки<br>срываются</div></div>
 
- <!-- 2. Шаг 1 (12–18) -->
- <div class="el fromL" data-t="12.2-18" style="left:70px;top:46px;--c:var(--blue)"><div class="sh" style="--c:var(--blue)"><i>1</i><span><em>шаг</em>Определение проблемы</span></div></div>
- <div class="el pop" data-t="12.8-18" style="left:640px;top:230px;width:300px;height:440px;--r:-4deg"><img class="st" data-src="rolik/planshet.png" alt=""></div>
- <div class="el pop" data-t="13.4-18" style="left:430px;top:230px;--r0:-40deg"><div class="q">Что?</div></div>
- <div class="el pop" data-t="13.8-18" style="left:960px;top:200px;--r0:40deg"><div class="q">Где?</div></div>
- <div class="el pop" data-t="14.2-18" style="left:400px;top:470px;--r0:-40deg"><div class="q" style="font-size:22px">Когда?</div></div>
- <div class="el pop" data-t="14.6-18" style="left:990px;top:440px;--r0:40deg"><div class="q" style="font-size:21px">Сколько?</div></div>
- <div class="el fromR" data-t="15.2-18" style="left:1150px;top:250px;--r:2deg"><div class="card" style="--c:var(--blue);font-size:34px">Описываем<br>по фактам</div></div>
- <div class="el pop" data-t="16.2-18" style="left:1170px;top:430px;--r0:20deg;--r:-4deg"><div class="tag strike" id="vse" style="background:#ffffff26;font-size:28px;border:2px solid #fff">«все виноваты»</div></div>
+ <!-- 2. Шаг 1 (17–31): 5W1H на орбите -> таблица -> формулировка -->
+ <div class="el fromL" data-t="17.2-31" style="left:70px;top:46px"><div class="sh" style="--c:var(--blue)"><i>1</i><span><em>шаг</em>Определение проблемы</span></div></div>
+ <div class="el" data-t="17.4-31" id="clipw" style="left:0;top:0;width:260px;height:380px;transform-origin:0 0"><img class="st" data-src="rolik/planshet.png" alt=""></div>
+ <div class="el pop" data-t="18.4-31" style="left:1130px;top:60px;--r0:20deg;--r:-4deg"><div class="tag strike" id="vse" style="background:#ffffff26;font-size:26px;border:2px solid #fff">«все плохо работают»</div></div>
+ <div class="el full" data-t="17.6-31" id="w5"></div>
+ <div class="el fromB" data-t="26-31" style="left:80px;top:600px;width:1180px"><div class="card" style="--c:var(--blue);font-size:30px"><div class="tw" id="form" data-full="С начала года каждую третью заявку на закупку возвращают на доработку, из-за этого срываются сроки поставки."></div></div></div>
 
- <!-- 3. Шаг 2 (18–24) -->
- <div class="el fromL" data-t="18.2-24" style="left:70px;top:46px"><div class="sh" style="--c:var(--blue)"><i>2</i><span><em>шаг</em>Сбор информации</span></div></div>
- <div class="el fromB" data-t="18.6-24" style="left:230px;top:300px;width:440px;height:420px"><img class="st" data-src="rolik/papki.png" alt=""></div>
- <div class="el pop float" data-t="19.2-24" style="left:520px;top:180px;width:330px;height:360px;--r0:-60deg;--r:-12deg"><img class="st" data-src="rolik/lupa.png" alt=""></div>
- <div class="el pop" data-t="19.6-24" style="left:960px;top:190px;--r0:10deg;--r:-2deg"><div class="card" style="--c:var(--blue);font-size:130px;padding:6px 40px 6px 46px"><span id="cnt">0</span><small style="font-size:30px;margin:-6px 0 14px">возвратов подняли</small></div></div>
- <div class="el fromR" data-t="21.4-24" style="left:960px;top:500px;--r:1deg"><div class="card" style="--c:var(--sky);font-size:32px">по каждому<br>записали причину</div></div>
-
- <!-- 4. Шаг 3 (24–31) -->
- <div class="el fromL" data-t="24.2-31" style="left:70px;top:46px"><div class="sh" style="--c:var(--blue)"><i>3</i><span><em>шаг</em>Поиск корневых причин</span></div></div>
- <div class="el fromL" data-t="24.6-31" style="left:90px;top:230px;width:560px;height:360px;--r:-4deg"><img class="st" data-src="rolik/ryba.png" alt=""></div>
- <div class="el fromR" data-t="25-28.6" style="left:760px;top:180px;--r:-3deg"><div class="why"><b>1</b> Почему?</div></div>
- <div class="el fromR" data-t="25.5-28.6" style="left:820px;top:255px;--r:2deg"><div class="why"><b>2</b> Почему?</div></div>
- <div class="el fromR" data-t="26-28.6" style="left:880px;top:330px;--r:-2deg"><div class="why"><b>3</b> Почему?</div></div>
- <div class="el fromR" data-t="26.5-28.6" style="left:940px;top:405px;--r:3deg"><div class="why"><b>4</b> Почему?</div></div>
- <div class="el fromR" data-t="27-28.6" style="left:1000px;top:480px;--r:-1deg"><div class="why"><b>5</b> Почему?</div></div>
- <div class="el pop" data-t="28.6-31" style="left:760px;top:220px;--r0:-14deg;--r:-2deg"><div class="card" style="--c:var(--cyan);font-size:40px;max-width:720px">Нет единого шаблона заявки<small style="font-size:26px">каждый филиал заполняет по-своему</small></div></div>
- <div class="el pop" data-t="29.4-31" style="left:820px;top:440px;--r0:20deg;--r:3deg"><div class="tag" style="background:var(--cyan);font-size:34px">корневая причина</div></div>
-
- <!-- 5. Шаг 4 (31–36) -->
- <div class="el fromL" data-t="31.2-36" style="left:70px;top:46px"><div class="sh" style="--c:var(--sky)"><i>4</i><span><em>шаг</em>Генерация решений</span></div></div>
- <div class="el pop float" data-t="31.4-36" style="left:120px;top:230px;width:230px;height:330px;--r:-8deg"><img class="st" data-src="rolik/lampa.png" alt=""></div>
- <div class="el pop" data-t="31.8-36" style="left:420px;top:200px;--r0:-50deg;--r:-6deg"><div class="note" style="background:#FFE37A">единый шаблон</div></div>
- <div class="el pop" data-t="32.1-36" style="left:600px;top:250px;--r0:50deg;--r:5deg"><div class="note" style="background:#8FD3F5">пример заполнения</div></div>
- <div class="el pop" data-t="32.4-36" style="left:780px;top:190px;--r0:-50deg;--r:-3deg"><div class="note" style="background:#FFB27A">чек-лист</div></div>
- <div class="el pop" data-t="32.7-36" style="left:960px;top:240px;--r0:50deg;--r:6deg"><div class="note" style="background:#B6E6C0">обучить новичков</div></div>
- <div class="el pop" data-t="33-36" style="left:480px;top:390px;--r0:-50deg;--r:4deg"><div class="note" style="background:#F7B6C8">список ошибок</div></div>
- <div class="el pop" data-t="33.3-36" style="left:660px;top:420px;--r0:50deg;--r:-5deg"><div class="note" style="background:#FFE37A">подсказки в системе</div></div>
- <div class="el pop" data-t="33.6-36" style="left:840px;top:380px;--r0:-50deg;--r:3deg"><div class="note" style="background:#8FD3F5">новая ИТ-система</div></div>
- <div class="el pop" data-t="33.9-36" style="left:1020px;top:410px;--r0:50deg;--r:-4deg"><div class="note" style="background:#FFB27A">ещё одна проверка</div></div>
- <div class="el fromR" data-t="34.2-36" style="left:1200px;top:240px;--r:2deg"><div class="card" style="--c:var(--sky);font-size:52px">15 идей</div></div>
- <div class="el pop" data-t="34.6-36" style="left:1190px;top:380px;--r0:20deg;--r:-3deg"><div class="tag" style="background:var(--sky);font-size:28px">без критики</div></div>
-
- <!-- 6. Шаг 5 (36–42) -->
- <div class="el fromL" data-t="36.2-42" style="left:70px;top:46px"><div class="sh" style="--c:var(--sky)"><i>5</i><span><em>шаг</em>Выбор решения</span></div></div>
- <div class="el pop" id="mx" data-t="36.4-42" style="left:180px;top:200px;--r0:0deg">
-  <div class="qd" style="left:0;top:0"></div><div class="qd best" style="right:0;top:0;width:50%" id="best"></div>
-  <div class="qd" style="left:0;bottom:0"></div><div class="qd" style="right:0;bottom:0"></div>
-  <div class="ax"></div>
-  <div class="lx" style="left:-6px;top:-50px">эффект</div><div class="lx" style="right:-10px;bottom:-46px">мало ресурсов →</div>
-  <div class="dot" style="left:70px;top:290px"></div><div class="dot" style="left:150px;top:80px"></div><div class="dot" style="left:340px;top:330px"></div>
-  <div class="dot" style="left:420px;top:150px"></div><div class="dot win" id="win" style="left:440px;top:60px"></div>
+ <!-- 3. Шаг 2 (31–45): лупа, счётчик, интервью, Парето; затем SMART -->
+ <div class="el fromL" data-t="31.2-45" style="left:70px;top:46px"><div class="sh" style="--c:var(--blue)"><i>2</i><span><em>шаг</em>Сбор информации и цель</span></div></div>
+ <div class="el fromB" data-t="31.4-38.6" style="left:60px;top:270px;width:440px;height:420px"><img class="st" data-src="rolik/papki.png" alt=""></div>
+ <div class="el" data-t="31.6-38.6" id="lupaw" style="left:0;top:0;width:250px;height:280px"><img class="st" data-src="rolik/lupa.png" alt=""></div>
+ <div class="el pop" data-t="32-38.6" style="left:560px;top:150px;--r0:10deg;--r:-2deg"><div class="card" style="--c:var(--blue);font-size:96px;padding:4px 34px 4px 42px"><span id="cnt">0</span><small style="font-size:24px;margin:-4px 0 12px">возвратов из учётной системы</small></div></div>
+ <div class="el pop" data-t="33.8-38.6" style="left:1210px;top:100px;width:280px;height:250px;--r:4deg"><img class="st" data-src="rolik/beseda.png" alt=""></div>
+ <div class="el fromR" data-t="34.3-38.6" style="left:1060px;top:360px;--r:-2deg"><div class="tag" style="background:var(--sky);font-size:24px">поговорили с инициаторами</div></div>
+ <div class="el" data-t="35.2-38.6" style="left:560px;top:450px;width:930px" id="pareto">
+  <div class="hb" style="--c:var(--red)"><span>ошибки в заполнении</span><div data-w="500">46</div></div>
+  <div class="hb" style="--c:var(--orange)"><span>нет техтребований</span><div data-w="326">30</div></div>
+  <div class="hb" style="--c:var(--sky)"><span>неверный код МТР</span><div data-w="283">26</div></div>
+  <div class="hb" style="--c:#7f93a8"><span>прочее</span><div data-w="196">18</div></div>
  </div>
- <div class="el fromR" data-t="38.4-42" style="left:880px;top:220px;--r:-2deg"><div class="card" style="--c:var(--orange);font-size:34px">Много эффекта<br>за мало ресурсов</div></div>
- <div class="el pop" data-t="39.6-42" style="left:880px;top:420px;--r0:-14deg;--r:2deg"><div class="card" style="--c:var(--cyan);font-size:40px">Единый шаблон<br>с примером</div></div>
+ <div class="el flip" data-t="39-45" style="left:110px;top:160px;--r:-2deg"><div class="sm" style="--c:var(--blue)"><b>S</b><span>конкретная</span></div></div>
+ <div class="el flip" data-t="39.35-45" style="left:320px;top:160px;--r:1deg"><div class="sm" style="--c:var(--sky)"><b>M</b><span>измеримая</span></div></div>
+ <div class="el flip" data-t="39.7-45" style="left:530px;top:160px;--r:-1deg"><div class="sm" style="--c:var(--cyan)"><b>A</b><span>достижимая</span></div></div>
+ <div class="el flip" data-t="40.05-45" style="left:740px;top:160px;--r:2deg"><div class="sm" style="--c:var(--orange)"><b>R</b><span>значимая</span></div></div>
+ <div class="el flip" data-t="40.4-45" style="left:950px;top:160px;--r:-2deg"><div class="sm" style="--c:var(--green)"><b>T</b><span>ограниченная во времени</span></div></div>
+ <div class="el fromR" data-t="40.6-45" style="left:1200px;top:110px;width:300px;height:300px;--r:-6deg"><img class="st" data-src="rolik/mishen.png" alt=""></div>
+ <div class="el fromB" data-t="41.4-45" style="left:110px;top:430px;width:1300px"><div class="card" style="--c:var(--green);font-size:40px"><div class="tw" id="goal" data-full="Цель: снизить долю возвратов с 33% до 10% к концу квартала"></div></div></div>
+ <div class="el pop" data-t="43.6-45" style="left:110px;top:580px;--r0:-10deg;--r:-1deg"><div class="tag" style="background:var(--green);font-size:24px">формулируем позитивно</div></div>
 
- <!-- 7. Шаги 6–7 (42–49) -->
- <div class="el fromL" data-t="42.2-45.6" style="left:70px;top:46px"><div class="sh" style="--c:var(--cyan)"><i>6</i><span><em>шаг</em>План мероприятий</span></div></div>
- <div class="el pop" data-t="42.4-45.6" style="left:200px;top:220px;width:440px;height:440px;--r:-6deg"><img class="st" data-src="rolik/kalendar.png" alt=""></div>
- <div class="el fromR" data-t="42.8-45.6" style="left:780px;top:240px;--r:1deg"><div class="card" style="--c:var(--cyan);font-size:44px">Что делаем?</div></div>
- <div class="el fromR" data-t="43.4-45.6" style="left:860px;top:360px;--r:-2deg"><div class="card" style="--c:var(--cyan);font-size:44px">Кто отвечает?</div></div>
- <div class="el fromR" data-t="44-45.6" style="left:940px;top:480px;--r:2deg"><div class="card" style="--c:var(--cyan);font-size:44px">К какому сроку?</div></div>
- <div class="el fromL" data-t="45.6-49" style="left:70px;top:46px"><div class="sh" style="--c:var(--cyan)"><i>7</i><span><em>шаг</em>Реализация и отслеживание</span></div></div>
- <div class="el pop" data-t="45.8-49" style="left:120px;top:250px;width:300px;height:360px;--r:-6deg"><img class="st" data-src="rolik/grafik.png" alt=""></div>
- <div class="el fromB" data-t="46-49" style="left:520px;top:300px"><div class="bars" id="bars"><div style="--c:var(--red)" data-h="270"><b>1 из 3</b></div><div style="--c:var(--orange)" data-h="170"><b>1 из 5</b></div><div style="--c:var(--cyan)" data-h="90"><b>1 из 10</b></div></div></div>
- <div class="el fromR" data-t="46.8-49" style="left:1000px;top:250px;--r:2deg"><div class="tag" style="background:var(--blue);font-size:30px">через месяц</div></div>
- <div class="el fromR" data-t="47.4-49" style="left:960px;top:360px;--r:-1deg"><div class="card" style="--c:var(--cyan);font-size:36px">Возвратов<br>в три раза меньше</div></div>
+ <!-- 4. Шаг 3 (45–62): рыба рисуется, затем лесенка «почему» -->
+ <div class="el fromL" data-t="45.2-62" style="left:70px;top:46px"><div class="sh" style="--c:var(--blue)"><i>3</i><span><em>шаг</em>Поиск корневых причин</span></div></div>
+ <div class="el" data-t="45.3-62" style="left:0;top:0"><div id="fishw" style="position:absolute;left:0;top:0;width:1320px;height:560px">
+  <svg width="1320" height="560" viewBox="0 0 1320 560" style="position:absolute;left:0;top:0;overflow:visible">
+   <path class="fl" id="sp" pathLength="1" d="M70 280 H1000"/>
+   <path class="fl thin bone" pathLength="1" d="M330 280 L210 70"/><path class="fl thin bone" pathLength="1" d="M600 280 L480 70"/><path class="fl thin bone" pathLength="1" d="M870 280 L750 70"/>
+   <path class="fl thin bone" pathLength="1" d="M330 280 L210 490"/><path class="fl thin bone" pathLength="1" d="M600 280 L480 490"/><path class="fl thin bone" pathLength="1" d="M870 280 L750 490"/>
+   <g class="blab"><text class="ftx" x="120" y="52">Люди</text></g><g class="blab"><text class="ftx" x="400" y="52">Методы</text></g><g class="blab"><text class="ftx" x="660" y="52">Материалы</text></g>
+   <g class="blab"><text class="ftx" x="90" y="532">Оборудование</text></g><g class="blab"><text class="ftx" x="390" y="532">Измерения</text></g><g class="blab"><text class="ftx" x="700" y="532">Среда</text></g>
+   <g id="fhead"><rect x="1000" y="205" width="300" height="150" rx="20" fill="#fff"/><text x="1150" y="272" text-anchor="middle" style="fill:#042746;font:800 30px Manrope">Возвраты</text><text x="1150" y="310" text-anchor="middle" style="fill:#042746;font:800 30px Manrope">заявок</text></g>
+  </svg>
+  <div class="cz" style="left:250px;top:150px;transform:rotate(-4deg)">не знают требований</div>
+  <div class="cz" style="left:520px;top:120px;transform:rotate(3deg);background:#8FD3F5">нет единого шаблона</div>
+  <div class="cz" style="left:790px;top:150px;transform:rotate(-2deg);background:#FFB27A">неполные техтребования</div>
+  <div class="cz" style="left:520px;top:350px;transform:rotate(-3deg);background:#B6E6C0">причины возврата не фиксируют</div>
+ </div></div>
+ <div class="el fromR" data-t="52.2-62" style="left:700px;top:140px"><div class="why"><i>?</i><div class="card" style="--c:var(--sky)"><div class="tw" data-full="В заявке ошибки"></div></div></div></div>
+ <div class="el fromR" data-t="53.9-62" style="left:740px;top:244px"><div class="why"><i>?</i><div class="card" style="--c:var(--sky)"><div class="tw" data-full="Инициатор не знает требований"></div></div></div></div>
+ <div class="el fromR" data-t="55.6-62" style="left:780px;top:348px"><div class="why"><i>?</i><div class="card" style="--c:var(--sky)"><div class="tw" data-full="Требования в разных документах"></div></div></div></div>
+ <div class="el fromR" data-t="57.3-62" style="left:820px;top:452px"><div class="why"><i>?</i><div class="card" style="--c:var(--sky)"><div class="tw" data-full="Их никто не свёл вместе"></div></div></div></div>
+ <div class="el fromR" data-t="59-62" style="left:860px;top:556px"><div class="why"><i style="background:var(--cyan)">?</i><div class="card" id="root" style="--c:var(--cyan);font-size:32px"><div class="tw" data-full="Нет единого шаблона заявки"></div></div></div></div>
+ <div class="el pop" data-t="60.4-62" style="left:110px;top:560px;--r0:-18deg;--r:-3deg"><div class="tag" style="background:var(--cyan);font-size:32px">корневая причина</div></div>
 
- <!-- 8. Шаг 8 (49–55) -->
- <div class="el fromL" data-t="49.2-55" style="left:70px;top:46px"><div class="sh" style="--c:var(--cyan)"><i>8</i><span><em>шаг</em>Стандартизация и тиражирование</span></div></div>
- <div class="el fromB" data-t="49.4-55" style="left:200px;top:200px;width:300px;height:520px;--r:-4deg"><img class="st" data-src="rolik/standart.png" alt=""></div>
- <div class="el slam" data-t="50.4-55" style="left:250px;top:430px;--r0:-30deg;--r:-12deg"><div class="stamp blue" style="font-size:44px">Стандарт</div></div>
- <div class="el fromR" data-t="50.8-55" style="left:640px;top:230px;--r:1deg"><div class="card" style="--c:var(--cyan);font-size:36px">Шаблон утверждён,<br>новичков учат по нему</div></div>
- <div class="el pop" data-t="52.2-55" style="left:1060px;top:390px;width:420px;height:300px;--r:4deg"><img class="st" data-src="rolik/filialy.png" alt=""></div>
- <div class="el pop" data-t="52.8-55" style="left:640px;top:470px;--r0:-20deg;--r:-3deg"><div class="tag" style="background:var(--cyan);font-size:30px">передаём в другие филиалы</div></div>
+ <!-- 5. Шаг 4 (62–72): команда, стикеры падают на доску -->
+ <div class="el fromL" data-t="62.2-72.2" style="left:70px;top:46px"><div class="sh" style="--c:var(--sky)"><i>4</i><span><em>шаг</em>Генерация решений</span></div></div>
+ <div class="el fromL" data-t="62.4-72.2" style="left:30px;top:250px;width:390px;height:440px"><img class="st" data-src="rolik/komanda.png" alt=""></div>
+ <div class="el pop" data-t="62.6-72.2" style="left:450px;top:130px;--r0:0deg"><div id="board"></div></div>
+ <div class="el pop" data-t="63-72.2" style="left:1300px;top:40px;--r0:20deg;--r:3deg"><div class="cnt">идей: <span id="ni">0</span></div></div>
+ <div class="el fromR" data-t="63.6-72.2" style="left:450px;top:640px;--r:-1deg"><div class="tag" style="background:var(--sky);font-size:22px">сначала количество</div></div>
+ <div class="el fromR" data-t="65-72.2" style="left:790px;top:640px;--r:1deg"><div class="tag" style="background:var(--sky);font-size:22px">никакой критики</div></div>
+ <div class="el fromR" data-t="66.4-72.2" style="left:1090px;top:640px;--r:-1deg"><div class="tag" style="background:var(--sky);font-size:22px">записываем слово в слово</div></div>
+ <div class="el full" data-t="63-85" id="notes" style="z-index:7"></div>
 
- <!-- 9. Итог (55–60) -->
- <div class="el fromL" data-t="55.2-60" style="left:130px;top:170px;--r:-2deg"><div class="card" style="--c:var(--red);font-size:54px;padding:24px 40px 24px 48px">Не тушим пожар,</div></div>
- <div class="el fromR" data-t="56-60" style="left:330px;top:320px;--r:1deg"><div class="card" style="--c:var(--cyan);font-size:54px;padding:24px 40px 24px 48px">а убираем причину</div></div>
- <div class="el pop" data-t="57-60" style="left:330px;top:500px;--r0:-14deg;--r:-2deg"><div class="tag" style="background:var(--sky);font-size:32px">8 шагов, чтобы проблема не вернулась</div></div>
- <div class="el pop float" data-t="56.4-60" style="left:1200px;top:180px;width:260px;height:400px;--r:8deg"><img class="st" data-src="rolik/kubok.png" alt=""></div>
+ <!-- 6. Шаг 5 (72–85): стикеры разлетаются по матрице -->
+ <div class="el fromL" data-t="72.2-85" style="left:70px;top:46px"><div class="sh" style="--c:var(--sky)"><i>5</i><span><em>шаг</em>Выбор решения</span></div></div>
+ <div class="el pop" data-t="72.3-85" style="left:140px;top:130px;--r0:0deg"><div id="mx">
+  <div class="qd" style="left:0;top:0"><span>трудоёмко, высокий эффект</span></div>
+  <div class="qd best" style="left:450px;top:0"><span>ПРИОРИТЕТ: легко, высокий эффект</span></div>
+  <div class="qd" style="left:0;top:285px"><span>трудоёмко, низкий эффект</span></div>
+  <div class="qd" style="left:450px;top:285px"><span>легко, низкий эффект</span></div>
+  <div class="ax" style="left:-62px;top:250px;transform:rotate(-90deg)">эффект ↑</div>
+  <div class="ax" style="left:250px;top:578px">ресурсы: сложно → просто</div>
+ </div></div>
+ <div class="el fromR" data-t="76.8-85" style="left:1090px;top:150px;--r:-1deg"><div class="card" style="--c:var(--red);font-size:24px">Новая ИТ-система<small style="font-size:20px">год работы и большой бюджет</small></div></div>
+ <div class="el fromR" data-t="79-85" style="left:1090px;top:300px;--r:1deg"><div class="card" style="--c:var(--orange);font-size:24px">Ещё одна проверка<small style="font-size:20px">много времени, мало толку</small></div></div>
+ <div class="el pop" data-t="81.3-85" style="left:1090px;top:450px;--r0:-12deg;--r:-1deg"><div class="card" style="--c:var(--cyan);font-size:30px">Единый шаблон<br>с примером<small style="font-size:20px">неделя работы, большой эффект</small></div></div>
+ <div class="el slam" data-t="82.4-85" style="left:1150px;top:640px;--r0:-25deg;--r:-6deg"><div class="stamp blue" style="font-size:30px">приоритет</div></div>
 
- <!-- дорожка 8 шагов -->
+ <!-- 7. Шаг 6 (85–94): строки плана и полоски сроков -->
+ <div class="el fromL" data-t="85.2-94" style="left:70px;top:46px"><div class="sh" style="--c:var(--cyan)"><i>6</i><span><em>шаг</em>План мероприятий</span></div></div>
+ <div class="el fromT" data-t="85.4-94" style="left:80px;top:160px"><div class="tb h"><div>Мероприятие</div><div>Кто</div><div>Срок · 4 недели</div><div>Результат</div></div></div>
+ <div class="el fromR" data-t="86-94" style="left:80px;top:216px"><div class="tb"><div>Разработать шаблон с примером</div><div>руководитель группы</div><div><div class="gant" style="--c:var(--cyan)"><i data-a="0" data-b="2" data-s="86.6"></i></div></div><div>возвраты −50%</div></div></div>
+ <div class="el fromR" data-t="87.2-94" style="left:80px;top:290px"><div class="tb"><div>Свести требования в одну памятку</div><div>методолог</div><div><div class="gant" style="--c:var(--sky)"><i data-a="0" data-b="1" data-s="87.8"></i></div></div><div>меньше ошибок</div></div></div>
+ <div class="el fromR" data-t="88.4-94" style="left:80px;top:364px"><div class="tb"><div>Обучить инициаторов</div><div>тренер</div><div><div class="gant" style="--c:var(--blue)"><i data-a="2" data-b="4" data-s="89"></i></div></div><div>все работают по шаблону</div></div></div>
+ <div class="el pop float" data-t="85.6-94" style="left:1300px;top:150px;width:260px;height:260px;--r:6deg"><img class="st" data-src="rolik/kalendar.png" alt=""></div>
+ <div class="el fromB" data-t="90.6-94" style="left:80px;top:500px;--r:-1deg"><div class="card" style="--c:var(--orange);font-size:30px">Если нужны деньги, затраты согласуем с заказчиком до старта</div></div>
+
+ <!-- 8. Шаг 7 (94–104): график рисуется по неделям -->
+ <div class="el fromL" data-t="94.2-104" style="left:70px;top:46px"><div class="sh" style="--c:var(--cyan)"><i>7</i><span><em>шаг</em>Реализация и отслеживание</span></div></div>
+ <div class="el pop" data-t="94.4-104" style="left:80px;top:140px;--r0:0deg">
+  <svg width="940" height="600" viewBox="0 0 940 600" style="overflow:visible">
+   <g id="grid"></g>
+   <line class="ch-ax" x1="80" y1="40" x2="80" y2="500"/><line class="ch-ax" x1="80" y1="500" x2="900" y2="500"/>
+   <line x1="80" y1="390" x2="900" y2="390" stroke="#3FD6C4" stroke-width="4" stroke-dasharray="14 10"/>
+   <text x="92" y="380" style="fill:#3FD6C4;font:800 22px Manrope">цель 10%</text>
+   <text class="ch-t" x="80" y="24">доля возвратов, %</text>
+   <polyline id="pl" fill="none" stroke="#FFB347" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" points=""/>
+   <g id="pdot"><circle r="13" fill="#fff" stroke="#FFB347" stroke-width="6"/><text id="pval" x="18" y="-18" style="fill:#fff;font:800 26px Manrope"></text></g>
+   <g id="meet"></g>
+  </svg>
+ </div>
+ <div class="el fromR" data-t="100.4-104" style="left:1080px;top:170px;--r:-1deg"><div class="card" style="--c:var(--red);font-size:28px">Было<small style="font-size:40px;color:var(--red);font-weight:800;margin-top:2px">1 из 3</small></div></div>
+ <div class="el fromR" data-t="101.1-104" style="left:1290px;top:170px;--r:1deg"><div class="card" style="--c:var(--cyan);font-size:28px">Стало<small style="font-size:40px;color:#00808b;font-weight:800;margin-top:2px">1 из 10</small></div></div>
+ <div class="el slam" data-t="102.2-104" style="left:1110px;top:380px;--r0:-25deg;--r:-6deg"><div class="stamp green" style="font-size:36px">цель достигнута</div></div>
+
+ <!-- 9. Шаг 8 (104–114): стрелки этапов, стандарт, портал, филиалы -->
+ <div class="el fromL" data-t="104.2-114" style="left:70px;top:46px"><div class="sh" style="--c:var(--cyan)"><i>8</i><span><em>шаг</em>Стандартизация и тиражирование</span></div></div>
+ <div class="el fromL" data-t="104.6-114" style="left:70px;top:160px"><div class="chev" style="--c:var(--blue)">проверили результат</div></div>
+ <div class="el fromL" data-t="105.2-114" style="left:420px;top:160px"><div class="chev" style="--c:#0a6dbe">исправили недочёты</div></div>
+ <div class="el fromL" data-t="105.8-114" style="left:770px;top:160px"><div class="chev" style="--c:var(--sky)">нашли, где ещё применить</div></div>
+ <div class="el fromL" data-t="106.4-114" style="left:1120px;top:160px"><div class="chev" style="--c:var(--cyan)">внесли в стандарт и обучили</div></div>
+ <div class="el fromT" data-t="107.4-114" style="left:110px;top:300px;width:230px;height:410px;--r:-4deg"><img class="st" data-src="rolik/standart.png" alt=""></div>
+ <div class="el slam" data-t="108.2-114" style="left:80px;top:520px;--r0:-30deg;--r:-12deg"><div class="stamp blue" style="font-size:36px">Стандарт</div></div>
+ <div class="el pop" data-t="108.8-114" style="left:450px;top:320px;width:400px;height:320px;--r:-3deg"><img class="st" data-src="rolik/noutbuk.png" alt=""></div>
+ <div class="el fromB" data-t="109.3-114" style="left:500px;top:650px;--r:1deg"><div class="tag" style="background:var(--sky);font-size:24px">портал знаний</div></div>
+ <div class="el full" data-t="110-114" style="z-index:4"><svg width="1600" height="900"><g id="net" stroke="#BFE6FF" stroke-width="5" stroke-dasharray="1 0" fill="none">
+  <path pathLength="1" d="M1190 470 L1430 370"/><path pathLength="1" d="M1190 470 L1430 620"/><path pathLength="1" d="M1190 470 L990 640"/></g></svg></div>
+ <div class="el pop" data-t="109.6-114" style="left:1040px;top:380px;width:300px;height:200px"><img class="st" data-src="rolik/filialy.png" alt=""></div>
+ <div class="el pop" data-t="110.8-114" style="left:1360px;top:300px;width:150px;height:110px"><img class="st" data-src="rolik/filialy.png" alt=""></div>
+ <div class="el pop" data-t="111.2-114" style="left:1360px;top:570px;width:150px;height:110px"><img class="st" data-src="rolik/filialy.png" alt=""></div>
+ <div class="el pop" data-t="111.6-114" style="left:900px;top:600px;width:150px;height:110px"><img class="st" data-src="rolik/filialy.png" alt=""></div>
+ <div class="el fromR" data-t="112-114" style="left:1080px;top:280px;--r:-2deg"><div class="tag" style="background:var(--cyan);font-size:24px">другие филиалы</div></div>
+
+ <!-- 10. Итог (114–122) -->
+ <div class="el fromL" data-t="114.4-122" style="left:130px;top:170px;--r:-2deg"><div class="card" style="--c:var(--red);font-size:58px;padding:24px 40px 24px 48px">Не тушим пожар,</div></div>
+ <div class="el fromR" data-t="115.4-122" style="left:330px;top:330px;--r:1deg"><div class="card" style="--c:var(--cyan);font-size:58px;padding:24px 40px 24px 48px">а убираем причину</div></div>
+ <div class="el pop" data-t="116.8-122" style="left:330px;top:520px;--r0:-14deg;--r:-2deg"><div class="tag" style="background:var(--sky);font-size:32px">8 шагов, чтобы проблема не вернулась</div></div>
+ <div class="el pop float" data-t="115.8-122" style="left:1200px;top:170px;width:260px;height:400px;--r:8deg"><img class="st" data-src="rolik/kubok.png" alt=""></div>
+
  <div id="track"><div class="ln"><i></i></div></div>
-
- <div id="ui"><button id="pp">❚❚</button><button id="rs">↺</button><div id="bar"><i></i></div><div id="tm">0:00 / 1:00</div></div>
+ <div id="ui"><button id="pp">❚❚</button><button id="rs">↺</button><div id="bar"><i></i></div><div id="tm">0:00 / 2:02</div></div>
 </div>
 <audio id="vo" preload="auto"></audio>
 <script>
 (function(){
-const cv=document.getElementById('cv'),DUR=60;
+const cv=document.getElementById('cv'),DUR=122;
 function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);cv.style.transform=`translate(-50%,-50%) scale(${k})`}
 addEventListener('resize',fit);fit();
 const params=new URLSearchParams(location.search);if(params.has('rec'))document.body.classList.add('rec');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R=s=>s.split(',').map(p=>p.split('-').map(Number));
-const els=[...document.querySelectorAll('.el')].map(e=>({e,r:R(e.dataset.t)}));
-document.querySelectorAll('img.st').forEach(im=>{const src=im.dataset.src;im.onerror=()=>{const d=document.createElement('div');d.className='miss';d.style.cssText='width:100%;height:100%';d.textContent=src.split('/').pop();im.replaceWith(d)};im.src=src});
+const els=$$('.el').map(e=>({e,r:R(e.dataset.t)}));
+$$('img.st').forEach(im=>{const src=im.dataset.src;im.onerror=()=>{const d=document.createElement('div');d.className='miss';d.style.cssText='width:100%;height:100%';d.textContent=src.split('/').pop();im.replaceWith(d)};im.src=src});
 const inR=(t,rs)=>rs.some(([a,b])=>t>=a&&t<b);
-// дорожка: шаги и их интервалы
-const STEPS=[['Определение проблемы',12,18,'var(--blue)'],['Сбор информации',18,24,'var(--blue)'],['Поиск корневых причин',24,31,'var(--blue)'],
- ['Генерация решений',31,36,'var(--sky)'],['Выбор решения',36,42,'var(--sky)'],['План мероприятий',42,45.6,'var(--cyan)'],
- ['Реализация и отслеживание',45.6,49,'var(--cyan)'],['Стандартизация и тиражирование',49,55,'var(--cyan)']];
-const tr=document.getElementById('track'),ln=tr.querySelector('.ln i');
+const cl=x=>x<0?0:x>1?1:x, L=(a,b,q)=>a+(b-a)*q;
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+let t=0;const P=(a,b)=>cl((t-a)/(b-a));
+const A=[];   // покадровые анимации, считаются от t (перемотка работает)
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function tw(el,p){const f=el.dataset.full,n=Math.round(f.length*cl(p));if(el._n===n)return;el._n=n;el.innerHTML=esc(f.slice(0,n))+'<span class="gh">'+esc(f.slice(n))+'</span>'}
+
+/* 0. буквы заголовка */
+const ttl=$('#ttl');ttl.innerHTML=[...ttl.textContent].map(c=>`<b>${c===' '?'&nbsp;':c}</b>`).join('');
+const letters=[...ttl.children];
+A.push(()=>letters.forEach((b,i)=>{const p=P(.3+i*.045,.3+i*.045+.55);b.style.transform=`translateY(${(1-eb(p))*-160}px) rotate(${(1-p)*(i%2?14:-14)}deg)`;b.style.opacity=p>0?1:0}));
+
+/* 1. заявка-бумеранг и сетка «каждая третья» */
+const boom=$('#boom'),bst=$('#bst');
+A.push(()=>{let x,y,r;const a=[300,420],b=[990,230];
+ if(t<8.4){const q=eio(P(7,8.4));x=L(a[0],b[0],q);y=L(a[1],b[1],q)-Math.sin(q*Math.PI)*160;r=q*20}
+ else if(t<8.9){x=b[0];y=b[1];r=20}
+ else{const q=eio(P(8.9,10.2));x=L(b[0],a[0],q);y=L(b[1],a[1],q)-Math.sin(q*Math.PI)*120;r=20+q*340}
+ boom.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;
+ bst.style.left=(x-60)+'px';bst.style.top=(y+40)+'px'});
+const g9=$('#grid9');for(let k=0;k<9;k++){const d=document.createElement('div');d.className='doc'+(k%3==2?' bad':'');d.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i><span class="x '+(k%3==2?'':'ok')+'">'+(k%3==2?'✕':'✓')+'</span>';g9.appendChild(d)}
+const docs9=[...g9.children];
+A.push(()=>docs9.forEach((d,k)=>{const p=P(10.6+k*.13,10.6+k*.13+.4);d.style.transform=`scale(${eb(p)}) rotate(${(k%2?4:-4)}deg)`;d.style.opacity=p>0?1:0;
+ d.classList.toggle('mark',t>=11.9+Math.floor(k/3)*.25);d.classList.toggle('bad',k%3==2&&t>=11.9+Math.floor(k/3)*.25)}));
+
+/* 2. 5W1H: орбита -> таблица */
+const W=[['Что?','заявки возвращают на доработку'],['Где?','во всех филиалах'],['Когда?','с начала года'],['Кто?','инициаторы и закупщики'],['Сколько?','каждую третью'],['Почему важно?','срываются поставки']];
+const w5=$('#w5');const qb=W.map(([q,a],i)=>{const b=document.createElement('div');b.className='qb';b.textContent=q;w5.appendChild(b);
+ const s=document.createElement('div');s.className='ans tw';s.dataset.full=a;s.style.top=(150+i*72+10)+'px';w5.appendChild(s);return [b,s]});
+const clipw=$('#clipw'),vse=$('#vse');
+A.push(()=>{const m=eio(P(22.6,23.6));
+ clipw.style.transform=`translate(${L(670,1250,m)}px,${L(230,240,m)}px) scale(${L(1,.8,m)})`;
+ qb.forEach(([b,s],i)=>{const ang=i*Math.PI/3+(t-17.6)*.9;const ox=800+Math.cos(ang)*360-115,oy=420+Math.sin(ang)*210-29;
+  const q=eio(P(22.6+i*.08,23.6+i*.08));const tx=90,ty=150+i*72;
+  const pin=eb(P(17.8+i*.2,18.3+i*.2));
+  b.style.transform=`translate(${L(ox,tx,q)}px,${L(oy,ty,q)}px) scale(${pin})`;b.style.opacity=pin>0?1:0;
+  tw(s,P(23.9+i*.35,24.7+i*.35))});
+ vse.classList.toggle('x',t>=19.8)});
+A.push(()=>tw($('#form'),P(26.3,29.6)));
+
+/* 3. лупа, счётчик, Парето */
+const lupaw=$('#lupaw');
+A.push(()=>{const q=P(31.6,35);const x=150+Math.sin(q*Math.PI*2)*160,y=300+Math.cos(q*Math.PI*4)*60-60*q;lupaw.style.transform=`translate(${x}px,${y}px) rotate(${-14+Math.sin(q*9)*10}deg)`;
+ $('#cnt').textContent=Math.round(120*eo(P(32.2,34)))});
+const pb=$$('#pareto .hb div');
+A.push(()=>pb.forEach((d,k)=>{const q=eo(P(35.4+k*.4,36.4+k*.4));d.style.width=(q*d.dataset.w)+'px'}));
+A.push(()=>tw($('#goal'),P(41.7,44)));
+
+/* 4. рыба рисуется, затем уменьшается; лесенка «почему» */
+const fishw=$('#fishw'),sp=$('#sp'),bones=$$('.bone'),blab=$$('.blab'),fhead=$('#fhead'),cz=$$('.cz');
+A.push(()=>{sp.style.strokeDasharray=1;sp.style.strokeDashoffset=1-eo(P(45.5,46.6));
+ fhead.style.opacity=P(46.4,46.8);
+ bones.forEach((b,k)=>{b.style.strokeDasharray=1;b.style.strokeDashoffset=1-eo(P(46.6+k*.2,47.2+k*.2))});
+ blab.forEach((g,k)=>g.style.opacity=P(47+k*.2,47.4+k*.2));
+ cz.forEach((c,k)=>{const p=P(48.2+k*.45,48.6+k*.45);c.style.opacity=p>0?1:0;c.style.scale=eb(p)});
+ const m=eio(P(50.8,51.8));fishw.style.transform=`translate(${L(110,40,m)}px,${L(140,170,m)}px) scale(${L(1,.47,m)})`});
+const whys=$$('.why .tw');const wst=[52.5,54.2,55.9,57.6,59.3];
+A.push(()=>whys.forEach((w,k)=>tw(w,P(wst[k],wst[k]+.8))));
+const root=$('#root');A.push(()=>{const p=t>=60.2?(Math.sin((t-60.2)*6)+1)/2:0;root.style.boxShadow=t>=60.2?`0 0 0 ${6+p*14}px #00A8B566,0 14px 30px #0006`:''});
+
+/* 5–6. стикеры идей: дождь на доску, потом по квадрантам матрицы */
+const N=[['единый шаблон','#FFE37A',[610,180],1],['пример заполнения','#8FD3F5',[750,180]],['чек-лист','#FFB27A',[890,180]],['обучить новичков','#B6E6C0',[750,280]],['список ошибок','#F7B6C8',[750,470]],
+ ['подсказки в системе','#FFE37A',[610,280]],['новая ИТ-система','#8FD3F5',[170,180],2],['ещё одна проверка','#FFB27A',[610,470],3],['памятка','#B6E6C0',null],['горячая линия','#F7B6C8',[170,470]],
+ ['автопроверка кодов','#FFE37A',[310,180]],['видео-инструкция','#8FD3F5',null],['наставник','#FFB27A',[310,470]],['справочник НСИ','#B6E6C0',[170,280]],['рейтинг филиалов','#F7B6C8',null]];
+const notesEl=$('#notes');const nn=N.map(([s,c],k)=>{const d=document.createElement('div');d.className='note';d.textContent=s;d.style.background=c;notesEl.appendChild(d);return d});
+A.push(()=>{$('#ni').textContent=Math.min(15,Math.floor(Math.max(0,(t-63)/.36)));
+ nn.forEach((d,k)=>{const c=k%5,r=Math.floor(k/5);const gx=480+c*205,gy=170+r*145,rot=((k*37)%9-4)*1.2;
+  const pf=P(63+k*.36,63+k*.36+.65);let x=gx,y=gy-(1-eb(pf))*700,s=1,o=pf>0?1:0,rr=rot;
+  const tgt=N[k][2];
+  if(!tgt){const f=P(72.3,72.9);o*=1-f;s=1-.6*f}
+  else{const q=eio(P(72.6+k*.05,74.2+k*.05));x=L(gx,tgt[0],q);y=L(y,tgt[1],q);s=L(1,.7,q);rr=L(rot,0,q)}
+  if(N[k][3]===1&&t>=81.3){const z=eb(P(81.3,81.9));s=.7+.25*z;d.style.boxShadow=`0 0 0 ${6+4*Math.sin(t*6)}px #F08A24,0 8px 16px #0005`;d.style.zIndex=3}else d.style.boxShadow='';
+  d.classList.toggle('red',(N[k][3]===2&&t>=76.8)||(N[k][3]===3&&t>=79));
+  d.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${rr}deg)`;d.style.opacity=o})});
+
+/* 7. полоски сроков */
+const gb=$$('.gant i');A.push(()=>gb.forEach(i=>{const q=eo(P(+i.dataset.s,+i.dataset.s+.9));const a=+i.dataset.a,b=+i.dataset.b;i.style.left=(a*25)+'%';i.style.width=(q*(b-a)*25)+'%'}));
+
+/* 8. график */
+const D=[33,33,30,24,18,14,11,10,9],X=w=>80+w*102,Y=v=>500-v*11;
+const grid=$('#grid');[0,10,20,30,40].forEach(v=>{grid.insertAdjacentHTML('beforeend',`<line class="ch-g" x1="80" x2="900" y1="${Y(v)}" y2="${Y(v)}"/><text class="ch-t" x="66" y="${Y(v)+7}" text-anchor="end">${v}</text>`)});
+for(let w=0;w<=8;w+=2)grid.insertAdjacentHTML('beforeend',`<text class="ch-t" x="${X(w)}" y="530" text-anchor="middle">${w?'нед. '+w:'старт'}</text>`);
+const meet=$('#meet');[2,4,6,8].forEach(w=>meet.insertAdjacentHTML('beforeend',`<g data-w="${w}" style="opacity:0"><rect x="${X(w)-52}" y="545" width="104" height="30" rx="15" fill="#00A8B5"/><text x="${X(w)}" y="567" text-anchor="middle" style="fill:#fff;font:800 16px Manrope">сверка</text></g>`));
+const pl=$('#pl'),pdot=$('#pdot'),pval=$('#pval'),mg=[...meet.children];
+A.push(()=>{const s=8*eio(P(94.8,100.2));const pts=[];for(let w=0;w<=Math.floor(s);w++)pts.push([X(w),Y(D[w])]);
+ const f=s-Math.floor(s),w0=Math.floor(s);let ex=X(w0),ey=Y(D[w0]),v=D[w0];if(w0<8&&f>0){v=L(D[w0],D[w0+1],f);ex=L(X(w0),X(w0+1),f);ey=Y(v);pts.push([ex,ey])}
+ pl.setAttribute('points',pts.map(p=>p.join(',')).join(' '));pdot.setAttribute('transform',`translate(${ex},${ey})`);pval.textContent=Math.round(v)+'%';
+ pdot.style.opacity=t>=94.8?1:0;mg.forEach(g=>g.style.opacity=s>=+g.dataset.w?1:0)});
+
+/* 9. линии к филиалам */
+const net=$$('#net path');A.push(()=>net.forEach((p,k)=>{p.style.strokeDasharray=1;p.style.strokeDashoffset=1-eo(P(110.2+k*.4,110.9+k*.4))}));
+
+/* дорожка 8 шагов */
+const STEPS=[['Определение проблемы',17,31,'var(--blue)'],['Сбор информации',31,45,'var(--blue)'],['Поиск корневых причин',45,62,'var(--blue)'],
+ ['Генерация решений',62,72,'var(--sky)'],['Выбор решения',72,85,'var(--sky)'],['План мероприятий',85,94,'var(--cyan)'],
+ ['Реализация и отслеживание',94,104,'var(--cyan)'],['Стандартизация и тиражирование',104,114,'var(--cyan)']];
+const tr=$('#track'),ln=tr.querySelector('.ln i');
 const nodes=STEPS.map((s,k)=>{const n=document.createElement('div');n.className='n';n.style.left=(150+k*1300/7)+'px';n.style.setProperty('--c',s[3]);
  n.innerHTML=`<b>${k+1}</b><span>${s[0]}</span>`;tr.appendChild(n);return n});
-const cnt=document.getElementById('cnt'),vse=document.getElementById('vse'),bars=[...document.querySelectorAll('#bars div')],win=document.getElementById('win');
-let t=0,playing=false,last=0;
+
+let playing=false,last=0;
 function render(){els.forEach(({e,r})=>e.classList.toggle('on',inR(t,r)));
- tr.classList.toggle('on',t>=11.4);
- let cur=-1;STEPS.forEach((s,k)=>{if(t>=s[1])cur=k});
- const fin=t>=55;
- nodes.forEach((n,k)=>{const lit=fin?(t-55.2)/0.35>=k:false;
-  n.classList.toggle('act',!fin&&k===cur&&t<STEPS[k][2]);n.classList.toggle('done',fin?lit:k<cur)});
+ A.forEach(f=>f());
+ tr.classList.toggle('on',t>=16.4);
+ let cur=-1;STEPS.forEach((s,k)=>{if(t>=s[1])cur=k});const fin=t>=114;
+ nodes.forEach((n,k)=>{const lit=fin&&(t-114.2)/.35>=k;n.classList.toggle('act',!fin&&k===cur);n.classList.toggle('done',fin?lit:k<cur)});
  ln.style.width=(fin?100:Math.max(0,cur)/7*100)+'%';
- cnt.textContent=Math.round(120*Math.max(0,Math.min(1,(t-19.8)/1.4)));
- vse.classList.toggle('x',t>=16.9);
- bars.forEach((b,k)=>b.style.height=(t>=46.4+k*.5?b.dataset.h:0)+'px');
- win.style.transform=t>=39.2?'scale(1.3)':'';
- document.querySelector('#bar i').style.width=(t/DUR*100)+'%';
- const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');document.getElementById('tm').textContent=f(t)+' / '+f(DUR)}
+ $('#bar i').style.width=(t/DUR*100)+'%';
+ const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');$('#tm').textContent=f(t)+' / '+f(DUR)}
 function loop(now){if(!playing)return;t+=(now-last)/1000;last=now;if(t>=DUR){t=DUR;playing=false;render();upd();parent.postMessage({rolik:'end'},'*');return}render();requestAnimationFrame(loop)}
-const vo=document.getElementById('vo');
+const vo=$('#vo');let hasVo=false;
 function play(){if(t>=DUR)t=0;playing=true;last=performance.now();requestAnimationFrame(loop);if(hasVo){vo.currentTime=t;vo.play().catch(()=>{})}upd()}
 function pause(){playing=false;vo.pause();upd()}
-function upd(){document.getElementById('pp').textContent=playing?'❚❚':'▶'}
-function seek(x){t=Math.max(0,Math.min(DUR,x));const all=[...els.map(o=>o.e),tr,...nodes,...nodes.map(n=>n.firstChild),ln,...bars];all.forEach(e=>e.style.transition='none');render();void cv.offsetWidth;all.forEach(e=>e.style.transition='')}
-document.getElementById('pp').onclick=()=>playing?pause():play();
-document.getElementById('rs').onclick=()=>{seek(0);play()};
-document.getElementById('bar').onclick=e=>{const b=e.currentTarget.getBoundingClientRect();seek((e.clientX-b.left)/b.width*DUR);if(hasVo)vo.currentTime=t};
+function upd(){$('#pp').textContent=playing?'❚❚':'▶'}
+function seek(x){t=Math.max(0,Math.min(DUR,x));const all=[...els.map(o=>o.e),tr,...nodes,...nodes.map(n=>n.firstChild),ln];all.forEach(e=>e.style.transition='none');render();void cv.offsetWidth;all.forEach(e=>e.style.transition='');if(hasVo)vo.currentTime=t}
+$('#pp').onclick=()=>playing?pause():play();
+$('#rs').onclick=()=>{seek(0);play()};
+$('#bar').onclick=e=>{const b=e.currentTarget.getBoundingClientRect();seek((e.clientX-b.left)/b.width*DUR)};
 cv.addEventListener('click',e=>{if(e.target.closest('#ui'))return;playing?pause():play()});
 addEventListener('message',e=>{const m=e.data||{};if(m.rolik==='play'){seek(0);play()}if(m.rolik==='pause')pause()});
 window.__seek=x=>{pause();seek(x)};window.__play=()=>{seek(0);play()};
 // озвучка, если рядом есть rolik/voice.mp3
-let hasVo=false;vo.addEventListener('canplay',()=>{hasVo=true},{once:true});vo.onerror=()=>{hasVo=false};vo.src='rolik/voice.mp3';
+vo.addEventListener('canplay',()=>{hasVo=true},{once:true});vo.onerror=()=>{hasVo=false};vo.src='rolik/voice.mp3';
 render();upd();if(!params.has('noauto')&&window===parent)setTimeout(play,400);
 })();
 </script>

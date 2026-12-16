@@ -31,6 +31,12 @@ ITEMS = {
     "standart": "an official document sheet with a round blue seal and a ribbon, approved",
     "filialy":  "three small office buildings with many windows and flat roofs, connected by dotted lines on the ground",
     "kubok":    "a shiny gold trophy cup with a blue ribbon",
+    "gruzovik": "a blue delivery truck standing and waiting, with a small hourglass next to it",
+    "telefon":  "a classic desk telephone ringing, the handset jumping above it",
+    "beseda":   "two office colleagues sitting at a desk talking, one of them taking notes in a notebook, cartoon 3D characters",
+    "mishen":   "a round target with an arrow stuck exactly in the bullseye",
+    "komanda":  "a small team of four office colleagues standing together and discussing ideas, cartoon 3D characters, full body",
+    "noutbuk":  "an open laptop with a screen showing a grid of colourful blank document icons, like a knowledge library",
 }
 
 def one(name):
