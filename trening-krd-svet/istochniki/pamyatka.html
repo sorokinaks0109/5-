@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Памятка: корректирующие действия</title>
+<style>
+@font-face{font-family:'Manrope';font-weight:400 800;src:url(fonts/manrope-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:400 800;src:url(fonts/manrope-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2264-2265}
+@page{size:A4;margin:0}
+:root{--blue:#0B5CAD;--navy:#0A2A57;--sky:#EEF5FC;--sky2:#D4E6F8;--orange:#F36F21;--ink:#14263B;--muted:#5D6E82;--line:#E2EBF5;--ok:#1E9E62;--bad:#D9432F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope','Segoe UI',Arial,sans-serif;color:var(--ink);font-size:8.6pt;line-height:1.32;background:#fff}
+.page{width:210mm;height:297mm;padding:8mm 9mm 7mm;display:flex;flex-direction:column;gap:3mm;overflow:hidden}
+.hdr{background:linear-gradient(125deg,#0B5CAD,#0A3570);color:#fff;border-radius:4mm;padding:4.5mm 6mm;display:flex;align-items:center;gap:5mm;position:relative;overflow:hidden}
+.hdr .t{flex:1}
+.hdr small{font-size:7pt;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:700}
+.hdr h1{font-size:19pt;line-height:1.05;font-weight:800;margin:1.5mm 0}
+.hdr .q{display:inline-block;background:var(--orange);border-radius:20px;padding:1.2mm 4mm;font-weight:800;font-size:9pt}
+.hdr img{height:30mm;filter:drop-shadow(0 4px 8px #0004)}
+h2{font-size:10pt;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:2mm;margin-bottom:1.6mm}
+h2 b{background:var(--blue);color:#fff;border-radius:50%;width:5.2mm;height:5.2mm;display:inline-flex;align-items:center;justify-content:center;font-size:8pt}
+.c4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2mm}
+.tile{border:1px solid var(--line);border-radius:3mm;padding:2.4mm 2.8mm;border-top:3px solid var(--c);background:#fff}
+.tile .k{font-size:7pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.tile p{margin-top:.8mm}
+.tile .ex{margin-top:1.2mm;color:var(--muted);font-size:7.8pt;border-top:1px dashed var(--line);padding-top:1mm}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.box{border:1px solid var(--line);border-radius:3mm;padding:2.8mm 3.2mm;background:#fff}
+.box.sky{background:var(--sky);border-color:var(--sky)}
+ul{list-style:none}
+ul li{position:relative;padding-left:3.6mm;margin-bottom:.9mm}
+ul li:before{content:'';position:absolute;left:.6mm;top:1.5mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--orange)}
+ul.ok li:before{content:'✓';background:none;color:var(--ok);font-weight:800;top:0;left:0;width:auto;height:auto}
+.flow{display:flex;gap:1.4mm;margin-top:1mm}
+.flow div{flex:1;background:#fff;border:1px solid var(--line);border-radius:2.4mm;padding:1.6mm;text-align:center;position:relative}
+.flow b{display:block;color:var(--blue);font-size:8.4pt}
+.flow i{font-style:normal;display:inline-block;background:var(--orange);color:#fff;border-radius:10px;padding:0 1.6mm;font-weight:800;font-size:7pt;margin-top:.6mm}
+.note{font-size:7.6pt;color:var(--muted);margin-top:1.2mm}
+.tag{display:inline-block;border-radius:2mm;padding:.6mm 2mm;font-weight:700;font-size:7.8pt;margin:0 1mm 1mm 0}
+.t-bad{background:#FDECE9;color:#8A2A1D}.t-ok{background:#E8F7EF;color:#14583A}.t-sky{background:var(--sky);color:var(--navy)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm;margin-top:1.2mm}
+.three div{background:var(--sky);border-radius:2.4mm;padding:1.6mm 2mm}
+.three b{color:var(--navy);display:block}
+.srok{display:flex;gap:1.6mm;margin-top:1.4mm}
+.srok div{flex:1;border-radius:2.4mm;padding:1.4mm 1.8mm;background:var(--sky);text-align:center}
+.srok b{display:block;font-size:11pt;color:var(--blue);font-weight:800}.srok .or b{color:var(--orange)}
+.eff{display:flex;align-items:center;gap:1.4mm;margin-top:1.2mm;font-weight:700;font-size:8pt}
+.eff span{background:#fff;border:1px solid var(--line);border-radius:2mm;padding:1.2mm 1.8mm}
+.eff .a{color:var(--muted)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:2mm;font-size:7.4pt;color:var(--muted)}
+.foot b{color:var(--blue)}
+</style></head><body><div class="page">
+
+<div class="hdr"><div class="t"><small>ООО «Газпромнефть-Снабжение» · памятка участника</small><h1>Корректирующие действия:<br>устраняем причины</h1><span class="q">Прошёл год. Нарушение повторится?</span></div><img src="assets/hero.png" alt=""></div>
+
+<div><h2><b>1</b>Четыре понятия на одном примере</h2>
+<div class="c4">
+ <div class="tile" style="--c:#D9432F"><div class="k">Несоответствие</div><p>Невыполнение требования.</p><div class="ex">Барабан с обмоточным проводом вплотную к батарее (требование: не ближе 1 м).</div></div>
+ <div class="tile" style="--c:#F36F21"><div class="k">Коррекция</div><p>Устраняет само несоответствие, по возможности сразу.</p><div class="ex">Отодвинуть барабан от батареи.</div></div>
+ <div class="tile" style="--c:#0A2A57"><div class="k">Корневая причина</div><p>Исходные условия, которые привели к нарушению.</p><div class="ex">Требование не перенесли в схему складирования.</div></div>
+ <div class="tile" style="--c:#0B5CAD"><div class="k">КРД</div><p>Устраняет причину: исключает повтор или сводит его к минимуму.</p><div class="ex">Зона 1 м у батарей в схеме и разметка на полу.</div></div>
+</div>
+<p class="note">Ведро под течью крыши: ни коррекция, ни КРД, а временная мера. Исправить, заменить, переложить: коррекция. Изменить порядок работы (регламент, схему, договор, систему): КРД.</p></div>
+
+<div class="row">
+ <div class="box"><h2><b>2</b>Когда КРД обязательно</h2>
+  <ul><li>угроза жизни, здоровью и безопасности людей</li><li>угроза окружающей среде</li><li>издержки</li><li>невыполнение требований потребителей</li><li>систематический характер (повторы)</li></ul>
+  <p class="note"><b style="color:var(--navy)">Можно не делать</b>, если анализ показал: повтор ничтожно маловероятен или КРД несопоставимо дороже нарушения. Решение записываем.</p></div>
+ <div class="box sky"><h2><b>3</b>Путь плана КРД: 8 рабочих дней</h2>
+  <div class="flow"><div><b>Анализ</b><i>2 р.д.</i></div><div><b>План</b><i>3 р.д.</i></div><div><b>Согласование</b><i>2 р.д.</i></div><div><b>Утверждение</b><i>1 р.д.</i></div></div>
+  <p class="note">«Не согласовано» только с конкретными замечаниями, план уходит на доработку.</p>
+  <p class="note"><b style="color:var(--navy)">Где оформлять:</b> АПК: ЭСРН · внутренний аудит: СЭД АИСМ · результативность процессов: СЭД ИСМ.</p></div>
+</div>
+
+<div class="box"><h2><b>4</b>Анализ причин: три вопроса</h2>
+ <div class="three"><div><b>Что случилось?</b>факты, место, масштаб</div><div><b>Почему?</b>Исикава, «5 почему» (М-00.05-10)</div><div><b>Где ещё?</b>такое же нарушение в других местах: системные меры</div></div>
+ <p class="note"><b style="color:var(--navy)">Корень проверяем:</b> причина влияет на несоответствие? Была ли она именно в этом случае? · <b style="color:var(--navy)">«Человеческий фактор» не причина:</b> не знал (инструкция, обучение), не мог (условия, техника), не захотел (контроль, последствия).</p>
+</div>
+
+<div class="row">
+ <div class="box"><h2><b>5</b>Ложные следы</h2>
+  <span class="tag t-bad">Поди туда, не знаю куда: «усилить», «обеспечить»</span><span class="tag t-bad">Матрёшка: «разработать план», «провести анализ»</span><span class="tag t-bad">Мероприятие в квадрате: обычные обязанности</span><span class="tag t-bad">Мимо причины</span>
+  <h2 style="margin-top:1.6mm"><b>6</b>Чек-лист КРД</h2>
+  <ul class="ok"><li>связано с найденной причиной</li><li>конкретно: что, кто, срок</li><li>есть свидетельство выполнения</li><li>не дублирует обязанности</li><li>через год не повторится</li></ul></div>
+ <div class="box"><h2><b>7</b>План КРД (Ш-00.03.07-01)</h2>
+  <span class="tag t-sky">несоответствие</span><span class="tag t-sky">корневая причина</span><span class="tag t-sky">метод</span><span class="tag t-sky">коррекция</span><span class="tag t-sky">КРД</span><span class="tag t-sky">ответственный</span><span class="tag t-sky">срок</span>
+  <div class="srok"><div class="or"><b>≤ 1 мес</b>коррекция</div><div><b>≤ 3 мес</b>текущие КРД</div><div><b>&gt; 6 мес</b>перспективные</div></div>
+  <h2 style="margin-top:2mm"><b>8</b>Результативность</h2>
+  <div class="eff"><span>КРД выполнено</span><span class="a">→</span><span>внутренний аудит</span><span class="a">→</span><span class="t-ok" style="border:0">не повторилось: 100%</span><span class="t-bad" style="border:0">повторилось: 0%</span></div>
+  <p class="note">0%: руководитель заново организует анализ и новый план. Хорошее решение закрепляем в НМД.</p></div>
+</div>
+
+<div class="foot"><span>Основа: <b>СК-00.03.07</b> «Управление корректирующими действиями» · <b>М-00.05-10</b> · <b>М-03.06.05.01-02</b> «Требования к условиям хранения МТР»</span><span><b>Прошёл год. Повторится?</b></span></div>
+</div></body></html>
