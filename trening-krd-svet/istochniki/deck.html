@@ -281,6 +281,13 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <img class="ill f zoom" src="assets/sec2.png" alt="">
 </section>
 
+<!-- 8b Ролик -->
+<section class="slide" id="film" data-title="Ролик: история одной крыши">
+ <div class="prog"><i></i></div>
+ <div class="top" style="top:40px"><div class="kicker">02 · Ключевые понятия</div><h2 style="font-size:38px">Коррекция или КРД: история одной крыши</h2></div>
+ <iframe id="filmf" src="rolik.html" style="position:absolute;left:176px;top:150px;width:1248px;height:702px;border:0;border-radius:22px;box-shadow:var(--sh);background:#0B4EA2" allow="autoplay"></iframe>
+</section>
+
 <!-- 9 Понятия -->
 <section class="slide" id="terms" data-title="Четыре понятия">
  <div class="prog"><i></i></div>
@@ -375,6 +382,7 @@ function show(n,all){clearTimeout(autoT);slides[i].classList.remove('active');i=
  document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));
  document.querySelectorAll('video').forEach(v=>{if(s.contains(v)){v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
  const fn=window['init_'+s.id];if(fn)fn(!!all);
+ const ff=document.getElementById('filmf');if(ff&&ff.contentWindow)ff.contentWindow.postMessage({rolik:s.id==='film'?'play':'pause'},'*');
  if(!all)auto()}
 function next(){const f=pend(slides[i]);if(f.length){clearTimeout(autoT);f[0].classList.add('on');auto();return}show(i+1)}
 function prev(){show(i-1,true)}
