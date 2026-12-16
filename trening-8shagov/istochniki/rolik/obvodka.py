@@ -5,7 +5,7 @@ birefnet при удалении фона местами съедает белы
 import sys
 from PIL import Image, ImageFilter, ImageDraw
 
-R = 11  # толщина обводки, px (на картинке до 640 px)
+R = 16  # толщина обводки, px (на картинке до 640 px)
 
 def obvodka(path):
     im = Image.open(path).convert("RGBA")
