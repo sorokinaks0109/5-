@@ -387,6 +387,7 @@ function show(n,all){clearTimeout(autoT);slides[i].classList.remove('active');i=
 function next(){const f=pend(slides[i]);if(f.length){clearTimeout(autoT);f[0].classList.add('on');auto();return}show(i+1)}
 function prev(){show(i-1,true)}
 window.__showAll=n=>show(n,true);
+document.getElementById('filmf').addEventListener('load',function(){if(slides[i].id==='film')this.contentWindow.postMessage({rolik:'play'},'*')});
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}});
 document.getElementById('pv').onclick=prev;document.getElementById('nx').onclick=next;document.getElementById('go').onclick=()=>show(1);
 let idleT;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)};

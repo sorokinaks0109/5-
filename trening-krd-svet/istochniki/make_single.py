@@ -11,7 +11,8 @@ def rep(m):
     return 'data:%s;base64,%s' % (MIME[os.path.splitext(p)[1].lower()], base64.b64encode(open(p, 'rb').read()).decode())
 ro = open(os.path.join(H, 'rolik.html'), encoding='utf-8').read()
 ro = re.sub(r'((?:fonts|rolik)/[\w.\-]+)', rep, ro)
-s = s.replace('src="rolik.html"', 'src="data:text/html;base64,%s"' % base64.b64encode(ro.encode('utf-8')).decode())
+import html as _h
+s = s.replace('src="rolik.html"', 'srcdoc="%s"' % _h.escape(ro, quote=True))
 s = re.sub(r'((?:fonts|media|assets)/[\w.\-]+)', rep, s)
 out = os.path.join(H, '..', 'Тренинг_КРД.html')
 open(out, 'w', encoding='utf-8').write(s)
