@@ -22,13 +22,25 @@ if(B){for(let k=0;k<15;k++){const b=document.createElement('div');const r=Math.f
 function buildWall(on){if(!B)return;[...B.children].forEach(b=>{if(on){b.style.left=b.dataset.x;b.style.top=b.dataset.y;b.style.transform='none'}})}
 
 function frags(s){return [...s.querySelectorAll('.f')]}
+/* Ролики. В собранном файле видео вшито в <script type="text/plain" id="vd-имя"> (base64):
+   при первом показе превращаем его в blob-ссылку. Без вшивки берём файл из slaidy/video. */
+const vurl={};
+function vidSrc(v){const name=v.closest('.slide').dataset.video;if(vurl[name])return vurl[name];
+  const box=document.getElementById('vd-'+name);
+  if(box){const b=atob(box.textContent.trim()),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);
+    vurl[name]=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));box.textContent=''}
+  else vurl[name]=v.dataset.file;
+  return vurl[name]}
+function stopVideos(){document.querySelectorAll('.slide video').forEach(v=>{if(!v.paused)v.pause()})}
+function startVideo(s){const v=s.querySelector('video');if(!v)return;if(!v.src)v.src=vidSrc(v);
+  try{v.currentTime=0}catch(e){}const p=v.play();if(p)p.catch(()=>{})}
 let auto=[];
 function stopAuto(){auto.forEach(clearTimeout);auto=[]}
 function reveal(f){f.classList.add('on');if(f.hasAttribute('data-bricks'))buildWall(true)}
 function autoReveal(s){stopAuto();const fs=frags(s);const step=+(s.dataset.step||1100);const first=+(s.dataset.first||700);
   fs.forEach((f,k)=>auto.push(setTimeout(()=>reveal(f),first+k*step)))}
 function show(n,allFrags){
-  stopAuto();
+  stopAuto();stopVideos();
   slides[i].classList.remove('active');
   i=Math.max(0,Math.min(slides.length-1,n));const s=slides[i];
   frags(s).forEach(f=>f.classList.toggle('on',!!allFrags));
@@ -39,6 +51,7 @@ function show(n,allFrags){
   document.getElementById('pr').style.width=((i+1)/slides.length*100)+'%';
   history.replaceState(null,'','#'+(i+1));
   if(!allFrags)autoReveal(s);
+  startVideo(s);
   [...document.querySelectorAll('#list li')].forEach((li,k)=>li.style.fontWeight=k===i?'700':'');
 }
 function next(){const h=frags(slides[i]).filter(f=>!f.classList.contains('on'));
@@ -47,19 +60,21 @@ function next(){const h=frags(slides[i]).filter(f=>!f.classList.contains('on'));
 function prev(){if(i>0)show(i-1,true)}
 document.addEventListener('keydown',e=>{
   if(document.getElementById('menu').classList.contains('open')){if(e.key==='Escape'||e.key==='m'||e.key==='ь')toggleMenu();return}
+  const v=slides[i].querySelector('video');
+  if(v&&(e.key===' '||e.key==='k'||e.key==='л')){e.preventDefault();v.paused?v.play():v.pause();return}
   if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
   else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
   else if(e.key==='f'||e.key==='а')full();else if(e.key==='m'||e.key==='ь')toggleMenu();
 });
 addEventListener('message',e=>{if(e.data&&e.data.deck==='next')next();if(e.data&&e.data.deck==='prev')prev()});
-stage.addEventListener('click',e=>{if(e.target.closest('iframe,button,a,input'))return;if(slides[i].dataset.ex)return;next()});
+stage.addEventListener('click',e=>{if(e.target.closest('iframe,button,a,input,video'))return;if(slides[i].dataset.ex)return;next()});
 function full(){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()}
 function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
 document.getElementById('bPrev').onclick=prev;document.getElementById('bNext').onclick=next;
 document.getElementById('bFull').onclick=full;document.getElementById('bMenu').onclick=toggleMenu;
 const L=document.getElementById('list');
-slides.forEach((s,k)=>{const li=document.createElement('li');li.textContent=(s.dataset.ex?'🎮 ':'')+s.dataset.title;if(s.dataset.ex)li.className='ex';li.onclick=()=>{toggleMenu();show(k,false)};L.appendChild(li)});
+slides.forEach((s,k)=>{const li=document.createElement('li');li.textContent=(s.dataset.ex?'🎮 ':s.dataset.video?'🎬 ':'')+s.dataset.title;if(s.dataset.ex)li.className='ex';li.onclick=()=>{toggleMenu();show(k,false)};L.appendChild(li)});
 document.getElementById('menu').addEventListener('click',e=>{if(e.target.id==='menu')toggleMenu()});
 show((parseInt(location.hash.slice(1))||1)-1,false);
 })();

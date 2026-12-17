@@ -78,3 +78,7 @@ html,body{background:#1d2733}
 .titlebg{background:#fff url(slaidy/fon.jpg) left top/62% auto no-repeat}
 
 .card.col{display:block}
+
+/* слайды-ролики: видео 1600×900 на весь слайд */
+.slide.vslide{background:#000}
+.slide.vslide video{position:absolute;left:0;top:0;width:1600px;height:900px;display:block;background:#000;object-fit:contain}
