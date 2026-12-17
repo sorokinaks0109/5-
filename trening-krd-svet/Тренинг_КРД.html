@@ -204,7 +204,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 .opt{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 20px;font-size:19px;line-height:1.35;cursor:pointer;box-shadow:var(--sh);transition:.2s;font-family:var(--f);text-align:left;color:var(--ink)}
 .opt:hover{border-color:var(--blue)}
 .opt.bad{background:#FDECE9;border-color:var(--bad)}.opt small{display:block;color:var(--bad);font-size:15px;margin-top:6px;font-weight:600}
-.opt.good{background:#E8F7EF;border-color:var(--ok);cursor:default}
+.opt.good{background:#E8F7EF;border-color:var(--ok);cursor:default}.opt.back{background:#FFF3EA;border-color:var(--orange)}.opt b{display:block;margin-bottom:2px}.opt u{text-decoration:none;color:var(--orange);font-weight:800}
 /* где ещё */
 .gde{position:absolute;left:720px;right:80px;top:190px}
 .glist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -237,7 +237,8 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 .big2{font-size:36px;font-weight:800;color:var(--blue);min-width:150px;white-space:nowrap}.big2.or{color:var(--orange)}
 .srok2 p{font-size:18px;color:var(--muted)}
 /* конструктор */
-.konrows{position:absolute;left:80px;top:180px;width:920px;display:flex;flex-direction:column;gap:12px}
+.kcase{position:absolute;left:80px;right:80px;top:168px;display:flex;gap:14px}.kcase div{flex:1;background:var(--sky);border-radius:14px;padding:10px 18px;font-size:18px;line-height:1.3;color:var(--ink)}.kcase b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:2px}
+.konrows{position:absolute;left:80px;top:262px;width:920px;display:flex;flex-direction:column;gap:12px}
 .krow{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 6px 14px rgba(11,92,173,.06)}
 .krow .lb{display:flex;justify-content:space-between;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
 .krow .lb i{font-style:normal;color:var(--bad);letter-spacing:0;text-transform:none;font-size:14px;font-weight:600}
@@ -247,7 +248,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 .kch.bad{background:#FDECE9;border-color:var(--bad)}
 .kch.good{background:#E8F7EF;border-color:var(--ok)}
 .krow.done .kch:not(.good){display:none}
-.konside{position:absolute;left:1030px;right:80px;top:180px;display:flex;flex-direction:column;gap:16px}
+.konside{position:absolute;left:1030px;right:80px;top:262px;display:flex;flex-direction:column;gap:16px}
 #konchk{padding:20px 24px}
 #konchk h4{font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--orange);margin-bottom:10px}
 #konchk div{display:flex;gap:10px;align-items:center;font-size:17px;color:#8A9AAD;margin-bottom:8px}
@@ -255,12 +256,23 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 #konchk div.on{color:var(--ink)}#konchk div.on b{background:var(--ok);border-color:var(--ok)}
 .konres{padding:18px 22px;font-size:16.5px;line-height:1.45;min-height:200px}
 .konres .em{color:#AEBBCB}
-.konstamp{position:absolute;left:300px;top:640px;background:var(--ok);color:#fff;font-weight:800;font-size:26px;padding:14px 30px;border-radius:40px;box-shadow:0 12px 26px rgba(30,158,98,.35);transform:scale(.5);opacity:0;transition:.4s cubic-bezier(.2,1.4,.4,1)}
+.konstamp{position:absolute;left:300px;top:718px;background:var(--ok);color:#fff;font-weight:800;font-size:26px;padding:14px 30px;border-radius:40px;box-shadow:0 12px 26px rgba(30,158,98,.35);transform:scale(.5);opacity:0;transition:.4s cubic-bezier(.2,1.4,.4,1)}
 .konstamp.on{transform:scale(1);opacity:1}
-#nav{position:fixed;right:24px;bottom:18px;display:flex;gap:10px;align-items:center;z-index:50;opacity:.5;transition:.25s}
-#nav:hover{opacity:1}body.idle #nav{opacity:0;pointer-events:none}
-#nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 16px rgba(243,111,33,.35)}
-#nav span{font:700 14px var(--f);color:var(--blue);background:#fff;border-radius:20px;padding:8px 12px}
+#nav{position:fixed;right:24px;bottom:18px;display:flex;gap:6px;align-items:center;z-index:50;opacity:.55;transition:.25s;background:#fff;border-radius:40px;padding:6px;box-shadow:0 8px 24px rgba(11,53,112,.18)}
+#nav:hover{opacity:1}body.idle #nav{opacity:0;pointer-events:none}body.idle.tocon #nav{opacity:1}
+#nav button{width:42px;height:42px;border-radius:50%;border:0;background:var(--orange);color:#fff;font:700 22px/1 var(--f);cursor:pointer;display:flex;align-items:center;justify-content:center}#nav #tocb{background:var(--sky);color:var(--navy);font-size:20px}
+#nav span{font:700 15px var(--f);color:var(--navy);padding:0 8px;min-width:62px;text-align:center}
+.foot .pg{display:none}
+#toc{position:fixed;inset:0;z-index:60;background:rgba(10,42,87,.55);display:none;align-items:center;justify-content:center;font-family:var(--f)}
+#toc.on{display:flex}
+#toc .box{background:#fff;border-radius:24px;width:min(1100px,94vw);max-height:88vh;overflow:auto;padding:28px 34px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+#toc .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#toc .hd b{font-size:24px;color:var(--navy)}#toc .hd button{border:0;background:var(--sky);color:var(--navy);width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+#toc .cols{columns:2 420px;column-gap:34px}
+#toc .grp{break-inside:avoid;margin-bottom:14px}
+#toc .gt{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin:6px 0 4px}
+#toc a{display:flex;gap:12px;padding:4px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:16px;cursor:pointer}
+#toc a:hover{background:var(--sky)}#toc a.cur{background:var(--navy);color:#fff}#toc a i{font-style:normal;color:var(--muted);min-width:24px;font-weight:700}#toc a.cur i{color:#ffffffaa}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
@@ -520,7 +532,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
   </div>
   <svg class="f" viewBox="0 0 1440 70" style="width:100%;display:block;margin-top:4px"><defs><marker id="arb" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6 0 12z" fill="#F36F21"/></marker></defs>
    <path d="M900 6 C 880 60, 560 60, 540 10" stroke="#F36F21" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-end="url(#arb)"/><text x="600" y="64" font-size="17" font-weight="700" fill="#F36F21">не согласовано: на доработку</text></svg>
-  <div class="chips3 f"><div><b>Проверки АПК</b>план в ЭСРН</div><div><b>Внутренний аудит</b>СЭД АИСМ</div><div><b>Результативность процессов</b>СЭД ИСМ</div></div>
+  <div class="chips3 f"><div><b>Проверки АПК</b>план в 1С</div><div><b>Внутренний аудит</b>СЭД АИСМ</div><div><b>Результативность процессов</b>СЭД ИСМ</div></div>
  </div>
  <div class="foot"><span>По СК-00.03.07 «Управление корректирующими действиями»</span><span class="pg"></span></div>
 </section>
@@ -687,6 +699,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 <section class="slide" id="kon" data-title="Практика: конструктор КРД">
  <div class="prog"><i></i></div>
  <div class="top"><div class="kicker">05 · Практика</div><h2>Конструктор КРД: доводим до системы</h2></div>
+ <div class="kcase"><div><b>Несоответствие</b>На площадке склада не соблюдается раздельное накопление отходов</div><div><b>Корневая причина</b>Договор на вывоз отходов закончился, а новый вовремя не заключили</div></div>
  <div class="konrows" id="konrows"></div>
  <div class="konside"><div class="card" id="konchk"></div><div class="card konres" id="konres"></div></div>
  <div class="konstamp" id="konst">Готово: КРД проходит чек-лист</div>
@@ -744,7 +757,8 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 </section>
 
 </div>
-<div id="nav"><button id="pv">‹</button><span id="cnt"></span><button id="nx">›</button></div>
+<div id="nav"><button id="tocb" title="Оглавление">☰</button><button id="pv">‹</button><span id="cnt"></span><button id="nx">›</button></div>
+<div id="toc"><div class="box"><div class="hd"><b>Оглавление</b><button id="tocx">✕</button></div><div class="cols" id="toclist"></div></div></div>
 
 <script>
 (function(){
@@ -769,8 +783,16 @@ function next(){const f=pend(slides[i]);if(f.length){clearTimeout(autoT);f[0].cl
 function prev(){show(i-1,true)}
 window.__showAll=n=>show(n,true);
 document.getElementById('filmp').onclick=function(){this.style.display='none';document.getElementById('filmv').play()};
-addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}});
-document.getElementById('pv').onclick=prev;document.getElementById('nx').onclick=next;document.getElementById('go').onclick=()=>show(1);
+addEventListener('keydown',e=>{if(toc.classList.contains('on'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}});
+document.getElementById('pv').onclick=prev;
+const toc=document.getElementById('toc');
+function tocOpen(){const L=document.getElementById('toclist');let h='',g='';slides.forEach((s,k)=>{const t=s.dataset.title||('Слайд '+(k+1));
+ if(k===0||s.classList.contains('sec')){if(g)h+='</div>';g=1;h+='<div class="grp"><div class="gt">'+(k===0?'Начало':t)+'</div>'}
+ h+='<a data-k="'+k+'"'+(k===i?' class="cur"':'')+'><i>'+(k+1)+'</i>'+t+'</a>'});L.innerHTML=h+'</div>';toc.classList.add('on')}
+document.getElementById('toclist').onclick=e=>{const a=e.target.closest('a');if(a){toc.classList.remove('on');show(+a.dataset.k)}};
+document.getElementById('tocb').onclick=tocOpen;document.getElementById('tocx').onclick=()=>toc.classList.remove('on');
+toc.onclick=e=>{if(e.target===toc)toc.classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape')toc.classList.remove('on');if(e.key==='t'||e.key==='е')toc.classList.contains('on')?toc.classList.remove('on'):tocOpen()});document.getElementById('nx').onclick=next;document.getElementById('go').onclick=()=>show(1);
 let idleT;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)};
 ['pointermove','pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
 document.querySelectorAll('img.ill').forEach(im=>{const bad=()=>im.classList.add('miss');im.addEventListener('error',bad);if(im.complete&&!im.naturalWidth)bad()});
@@ -933,7 +955,7 @@ function w5ask(){const o=document.getElementById('w5o'),w=W5[wk];o.innerHTML='<d
 function w5pick(b,x){if(!x.ok){b.classList.add('bad');if(!b.querySelector('small'))b.insertAdjacentHTML('beforeend','<small>'+x.w+'</small>');return}
  const p=document.getElementById('w5p');p.insertAdjacentHTML('beforeend','<div class="ln"><span class="qq">'+W5[wk].q+'</span><span class="aa">'+x.t+'</span></div>');wk++;
  if(wk<W5.length)w5ask();else{p.insertAdjacentHTML('beforeend','<span class="root">Корневая причина</span>');
-  document.getElementById('w5o').innerHTML='<div class="qh">Проверяем двумя вопросами</div><div class="opt good"><b>Влияет на несоответствие?</b> Да: без зоны в схеме барабан ставят куда угодно.</div><div class="opt good"><b>Проявилась в этом случае?</b> Да: барабан поставили именно по такой схеме.</div>'}}
+  document.getElementById('w5o').innerHTML='<div class="qh">Проверяем найденный корень</div><div class="opt good"><b>Влияет на несоответствие?</b> Да: без зоны в схеме барабан ставят куда угодно.</div><div class="opt good"><b>Проявилась в этом случае?</b> Да: барабан поставили именно по такой схеме.</div><div class="opt good back"><b>Читаем обратно со словом «поэтому»</b>Требование не перенесли в схему, <u>поэтому</u> в ней нет зоны у батарей, <u>поэтому</u> место выбирают где свободно, <u>поэтому</u> барабан встал к батарее. Звучит гладко, значит, цепочка верная.</div>'}}
 
 /* ===== конструктор ===== */
 const KN=[
