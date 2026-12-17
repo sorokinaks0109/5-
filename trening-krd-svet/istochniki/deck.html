@@ -383,6 +383,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="prog"><i></i></div>
  <div class="top"><div class="kicker">01 · Зачем это нужно</div><h2>Реконструкция ситуации на складе</h2></div>
  <div class="vid"><video id="cv" src="media/cctv-priemka.mp4" poster="media/cctv-priemka.jpg" muted playsinline></video>
+  <button class="btn fp camp" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;padding:18px 40px;z-index:3">▶ Смотреть эпизод</button>
   <div class="osd rec"><i></i>REC</div><div class="osd ts" id="cts">09:14:07</div><div class="osd cam">КАМЕРА 3 · СЕКТОР А-5</div></div>
  <div style="position:absolute;left:80px;top:778px;font-size:15px;color:#8A9AAD">Смоделированная ситуация. Видео создано для обучения и не является записью реальных событий.</div>
  <div class="side">
@@ -792,15 +793,17 @@ function show(n,all){clearTimeout(autoT);slides[i].classList.remove('active');i=
  const pr=s.querySelector('.prog i');if(pr)pr.style.width=(i/(slides.length-1)*100)+'%';
  const pg=s.querySelector('.foot .pg');if(pg)pg.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
  document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));
- document.querySelectorAll('video:not(.fv)').forEach(v=>{if(s.contains(v)){v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
+ document.querySelectorAll('video:not(.fv)').forEach(v=>{v.pause();if(s.contains(v))v.currentTime=0});
  const fn=window['init_'+s.id];if(fn)fn(!!all);
  document.querySelectorAll('video.fv').forEach(v=>{if(!s.contains(v))v.pause()});
- {const fv=s.querySelector('video.fv'),fp=s.querySelector('.fp');if(fv){fv.currentTime=0;if(!all){fp.style.display='none';const pr=fv.play();if(pr)pr.catch(()=>{fp.style.display='block'})}}}
+ {const fv=s.querySelector('video.fv'),fp=s.querySelector('.fp');if(fv){fv.pause();fv.currentTime=0;fp.style.display='block'}}
  if(!all)auto()}
 function next(){const f=pend(slides[i]);if(f.length){clearTimeout(autoT);f[0].classList.add('on');auto();return}show(i+1)}
 function prev(){show(i-1,true)}
 window.__showAll=n=>show(n,true);
-document.querySelectorAll('.fp').forEach(b=>b.onclick=function(){this.style.display='none';this.parentNode.querySelector('video').play()});
+document.querySelectorAll('.fp').forEach(b=>{const v=b.parentNode.querySelector('video');b.dataset.l=b.textContent;b.onclick=e=>{e.stopPropagation();b.style.display='none';const p=v.play();if(p)p.catch(()=>{b.style.display='block'})};
+ v.addEventListener('play',()=>b.style.display='none');v.addEventListener('ended',()=>{b.textContent='↻ Смотреть ещё раз';b.style.display='block'});v.addEventListener('emptied',()=>{b.textContent=b.dataset.l})});
+document.querySelectorAll('video.fv').forEach(v=>v.removeAttribute('autoplay'));
 addEventListener('keydown',e=>{if(toc.classList.contains('on'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}});
 document.getElementById('pv').onclick=prev;
 const toc=document.getElementById('toc');
@@ -852,8 +855,8 @@ window.init_stat=function(all){const sv=document.getElementById('chart');sv.inne
 (function(){const v=document.getElementById('cv'),t=document.getElementById('cts');let b=[9,14,7];
  v.addEventListener('timeupdate',()=>{const s=b[0]*3600+b[1]*60+b[2]+Math.floor(v.currentTime),f=n=>String(n).padStart(2,'0');t.textContent=f(Math.floor(s/3600))+':'+f(Math.floor(s/60)%60)+':'+f(s%60)});
  document.querySelectorAll('#cam .tab').forEach(bt=>bt.onclick=()=>{document.querySelectorAll('#cam .tab').forEach(x=>x.classList.remove('act'));bt.classList.add('act');
-  const [src,po,ts]=bt.dataset.v.split('|');v.src=src;v.poster=po;b=ts.split(':').map(Number);t.textContent=ts;v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})})})();
-window.init_cam=function(){const t=document.querySelector('#cam .tab');if(!t.classList.contains('act'))t.click()};
+  const [src,po,ts]=bt.dataset.v.split('|');v.src=src;v.poster=po;b=ts.split(':').map(Number);t.textContent=ts;v.currentTime=0;if(!bt._quiet){const p=v.play();if(p)p.catch(()=>{})}})})();
+window.init_cam=function(){const t=document.querySelector('#cam .tab');t._quiet=1;t.click();t._quiet=0;const c=document.querySelector('#cam .camp');c.textContent='▶ Смотреть эпизод';c.style.display='block'};
 
 /* кольцо понятий */
 const TM=[
