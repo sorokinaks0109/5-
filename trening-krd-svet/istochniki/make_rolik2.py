@@ -86,7 +86,7 @@ body.sc .lab{clip-path:none;background:#0A2A57f0;color:#fff;font-weight:700;bord
 body.sc .el{--r:0deg!important;--r0:0deg!important}
 body.sc .ph{padding:0;box-shadow:0 18px 34px #0007}
 body.sc .ph .cap{background:#0A2A57;color:#fff;font-weight:600;font-size:18px;text-align:left;padding:8px 14px}
-</style></head><body>
+</style></head><body class="sa">
 <div id="cv">
 '''
 
@@ -98,7 +98,7 @@ TAIL = r'''
 const cv=document.getElementById('cv'),DUR=%(dur)s;
 function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);cv.style.transform=`translate(-50%%,-50%%) scale(${k})`}
 addEventListener('resize',fit);fit();
-const params=new URLSearchParams(location.search);if(params.has('rec'))document.body.classList.add('rec');if(params.get('style'))document.body.classList.add('s'+params.get('style'));
+const params=new URLSearchParams(location.search);if(params.has('rec'))document.body.classList.add('rec');if(params.get('style'))document.body.className=(params.has('rec')?'rec ':'')+'s'+params.get('style');
 const R=s=>s.split(',').map(p=>p.split('-').map(Number));
 const els=[...document.querySelectorAll('.el')].map(e=>({e,r:R(e.dataset.t)}));
 const xs=[...document.querySelectorAll('[data-x]')].map(e=>({e,r:R(e.dataset.x)}));
@@ -244,7 +244,7 @@ s2 += tag('28.6-32.4', 1240, 140, 'Toyota AA', 'var(--orange)', 36, 'pop', 4)
 s2 += ph('32.6-49.2', 100, 120, 380, 430, I + 'to_ono.jpg', 'Тайити Оно', 'fromL', -3)
 s2 += lab('34.4-49.2', 540, 110, 'Идея станка на всё производство', 38, 'fromR', 1)
 s2 += ph('36.6-49.2', 560, 230, 560, 400, I + 'to_andon.jpg', 'Табло над линией: где проблема', 'pop', 2, 'kb')
-s2 += lab('39.4-49.2', 1140, 280, 'Что-то не так?<br><span style="color:var(--red)">Линию останавливают</span><br>и разбираются', 34, 'fromR', -2)
+s2 += lab('39.4-49.2', 1145, 280, 'Что-то не так?<br><span style="color:var(--red)">Линию<br>останавливают</span><br>и разбираются', 34, 'fromR', -2)
 s2 += lab('44.6-49.2', 330, 710, 'Правило: спроси <span style="color:var(--orange)">«почему?»</span> пять раз', 46, 'fromB', -1)
 # сцена 4: пример Оно, цепочка
 s2 += lab('49.4-77.2', 90, 50, 'Станок остановился', 44, 'fromL', -2)
@@ -279,6 +279,13 @@ def remap(body, A):
     return re.sub(r'(data-[tx])="([0-9.,\-]+)"', attr, body)
 s1 = remap(s1, A1)
 
-for name, title, dur, body in [('rolik_ishikawa.html', 'Исикава и рыбья кость', 58.4, s1), ('rolik_ono.html', 'Тоёда, Оно и пять почему', 84, s2)]:
+# ---- подгонка ролика 2 под озвучку (golos/ono.wav, 78 с)
+A2 = [(0, 0), (0.3, 0.3), (0.9, 1.0), (2.6, 3.1), (4.4, 6.0), (8.6, 8.85), (8.8, 8.9), (10.4, 11.2), (11.4, 12.5), (12.6, 14.2), (13.4, 14.8),
+      (16.2, 15.6), (20.2, 19.9), (20.4, 19.95), (20.8, 20.1), (23.4, 22.9), (24.6, 24.4), (27.2, 26.6), (28.6, 28.2), (32.4, 30.6), (32.6, 30.7),
+      (34.4, 34.55), (36.6, 36.8), (39.4, 38.6), (44.6, 41.6), (49.2, 47.4), (49.4, 47.5), (51.8, 50.0), (54.6, 53.7), (57.4, 56.25), (60.2, 59.1),
+      (63, 62.25), (65, 64.0), (69.2, 66.3), (69.8, 68.4), (71.6, 70.3), (77.2, 72.9), (77.4, 73.0), (78.2, 73.2), (79.8, 75.6), (84, 78.6)]
+s2 = remap(s2, A2)
+
+for name, title, dur, body in [('rolik_ishikawa.html', 'Исикава и рыбья кость', 58.4, s1), ('rolik_ono.html', 'Тоёда, Оно и пять почему', 78.6, s2)]:
     open(os.path.join(H, name), 'w', encoding='utf-8').write(HEAD % {'title': title} + body + TAIL % {'dur': dur})
     print(name, dur, 'с')

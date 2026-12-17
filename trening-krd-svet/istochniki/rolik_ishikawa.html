@@ -80,7 +80,7 @@ body.sc .lab{clip-path:none;background:#0A2A57f0;color:#fff;font-weight:700;bord
 body.sc .el{--r:0deg!important;--r0:0deg!important}
 body.sc .ph{padding:0;box-shadow:0 18px 34px #0007}
 body.sc .ph .cap{background:#0A2A57;color:#fff;font-weight:600;font-size:18px;text-align:left;padding:8px 14px}
-</style></head><body>
+</style></head><body class="sa">
 <div id="cv">
 <svg class="deco" style="left:0;top:0;width:1600px;height:900px" viewBox="0 0 1600 900"><path class="bp" d="M120 450 H1380 M1350 430 L1385 450 L1350 470"/><path class="bp thin" d="M300 150 L420 450 M560 150 L680 450 M820 150 L940 450 M300 750 L420 450 M560 750 L680 450 M820 750 L940 450"/><text class="bp-t" x="70" y="60" style="font-size:16px;letter-spacing:.2em">СХЕМА ПРИЧИН И СЛЕДСТВИЙ · ИСИКАВА</text></svg>
 <div class="deco stampbox"><div class="h">ДИАГРАММА ИСИКАВЫ</div><div>ООО «Газпромнефть-Снабжение»</div><div>Лист 02</div><div>История метода</div><div>Обучение</div></div>
@@ -148,7 +148,7 @@ body.sc .ph .cap{background:#0A2A57;color:#fff;font-weight:600;font-size:18px;te
 const cv=document.getElementById('cv'),DUR=58.4;
 function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);cv.style.transform=`translate(-50%,-50%) scale(${k})`}
 addEventListener('resize',fit);fit();
-const params=new URLSearchParams(location.search);if(params.has('rec'))document.body.classList.add('rec');if(params.get('style'))document.body.classList.add('s'+params.get('style'));
+const params=new URLSearchParams(location.search);if(params.has('rec'))document.body.classList.add('rec');if(params.get('style'))document.body.className=(params.has('rec')?'rec ':'')+'s'+params.get('style');
 const R=s=>s.split(',').map(p=>p.split('-').map(Number));
 const els=[...document.querySelectorAll('.el')].map(e=>({e,r:R(e.dataset.t)}));
 const xs=[...document.querySelectorAll('[data-x]')].map(e=>({e,r:R(e.dataset.x)}));
