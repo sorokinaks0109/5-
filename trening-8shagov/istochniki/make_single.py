@@ -6,6 +6,14 @@ H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, 'Тренинг_8_шагов.html')
 rd = lambda p: open(p, encoding='utf-8').read()
 b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
+# картинки ужимаем в WebP (качество 84, ширина до 1100 — больше на слайде не бывает) — на глаз разницы нет, файл в 2-3 раза легче
+from io import BytesIO
+from PIL import Image
+def webp(p, q=84, maxw=1100):
+    im = Image.open(p); im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
+    if im.width > maxw: im = im.resize((maxw, round(im.height * maxw / im.width)), Image.LANCZOS)
+    buf = BytesIO(); im.save(buf, 'WEBP', quality=q, method=6)
+    return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 # ссылки на анкету берём из nastroiki.js, чтобы не потерять
 nast = rd(os.path.join(R, 'nastroiki.js'))
@@ -28,7 +36,7 @@ def pic(m):
     name = m.group(2); p = os.path.join(kdir, name + '.jpg')
     if os.path.exists(p):
         used.append(name)
-        return m.group(1) + '><img alt="" src="data:image/jpeg;base64,' + b64(p) + '"></div>'
+        return m.group(1) + '><img alt="" src="' + (webp(p, 92, 1800) if name.startswith('a3') else webp(p)) + '"></div>'
     missing.append(name); return ''
 slides = re.sub(r'(<div class="picbox[^"]*"[^>]*?data-img="([a-z0-9-]+)"[^>]*?)\s*></div>', pic, slides)
 # упражнения: вшиваем как текст, открываем через srcdoc
@@ -45,7 +53,7 @@ vdir = os.path.join(R, 'slaidy', 'video'); vids = re.findall(r'data-video="([^"]
 for v in vids:
     mp4 = os.path.join(vdir, v + '.mp4'); jpg = os.path.join(vdir, v + '.jpg')
     if os.path.exists(jpg):
-        slides = slides.replace(f'data-poster="slaidy/video/{v}.jpg"', 'src="data:image/jpeg;base64,' + b64(jpg) + '"')
+        slides = slides.replace(f'data-poster="slaidy/video/{v}.jpg"', 'src="' + webp(jpg, 82) + '"')
     if os.path.exists(mp4):
         vbox += f'<script type="text/plain" id="vd-{v}">{b64(mp4)}</script>\n'
     else:
