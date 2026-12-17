@@ -65,6 +65,21 @@ img.st{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shado
 #bar i{position:absolute;left:0;top:0;bottom:0;background:var(--orange);border-radius:3px}
 #tm{color:#fff;font:600 14px 'Manrope';min-width:90px;text-align:right}
 body.rec #ui{display:none}
+/* --- строгие варианты надписей --- */
+body.sa .tape:before,body.sa .tape:after,body.sb .tape:before,body.sb .tape:after,body.sc .tape:before,body.sc .tape:after{display:none}
+body.sa .lab{clip-path:none;background:#0A2A57b3;color:#fff;font-weight:700;border:2px solid #ffffffcc;box-shadow:none;padding:14px 24px;position:relative;--red:#FF8C7A}
+body.sa .lab:before{content:'';position:absolute;left:-9px;top:-9px;right:-9px;bottom:-9px;pointer-events:none;
+ background:linear-gradient(#fff,#fff) 0 0/18px 2px,linear-gradient(#fff,#fff) 0 0/2px 18px,linear-gradient(#fff,#fff) 100% 100%/18px 2px,linear-gradient(#fff,#fff) 100% 100%/2px 18px;background-repeat:no-repeat}
+body.sa .el{--r:0deg!important;--r0:0deg!important}
+body.sa .ph{padding:8px;border:none;box-shadow:0 0 0 2px #ffffffcc,0 18px 34px #0006;background:#0A2A57}
+body.sa .ph .cap{color:#fff;font-weight:600;font-size:18px;padding:8px 4px 2px;text-align:left}
+body.sb .lab{clip-path:none;background:#fff;border-radius:12px;border-left:8px solid var(--orange);box-shadow:0 14px 30px #0006;padding:14px 24px}
+body.sb .el{--r:0deg!important;--r0:0deg!important}
+body.sb .ph{padding:10px 10px 0;border-radius:6px}
+body.sc .lab{clip-path:none;background:#0A2A57f0;color:#fff;font-weight:700;border-radius:0;box-shadow:0 14px 30px #0006;padding:14px 26px 12px;border-bottom:5px solid var(--orange);--red:#FF8C7A}
+body.sc .el{--r:0deg!important;--r0:0deg!important}
+body.sc .ph{padding:0;box-shadow:0 18px 34px #0007}
+body.sc .ph .cap{background:#0A2A57;color:#fff;font-weight:600;font-size:18px;text-align:left;padding:8px 14px}
 </style></head><body>
 <div id="cv">
 <svg class="deco" style="left:0;top:0;width:1600px;height:900px" viewBox="0 0 1600 900"><path class="bp" d="M120 450 H1380 M1350 430 L1385 450 L1350 470"/><path class="bp thin" d="M300 150 L420 450 M560 150 L680 450 M820 150 L940 450 M300 750 L420 450 M560 750 L680 450 M820 750 L940 450"/><text class="bp-t" x="70" y="60" style="font-size:16px;letter-spacing:.2em">СХЕМА ПРИЧИН И СЛЕДСТВИЙ · ИСИКАВА</text></svg>
@@ -84,14 +99,14 @@ body.rec #ui{display:none}
 <div class="el fade" data-t="13.50-26.90" style="left:120px;top:190px;width:1080px;height:576px">
 <svg class="el draw" data-t="13.69-26.90" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M20 240 H700" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M680 222 L705 240 L680 258" stroke="#fff" stroke-width="7" fill="none"/></svg>
 <div class="el pop" data-t="15.60-26.90" style="left:854px;top:258px;--r:0deg"><div class="tag" style="background:var(--orange);font-size:28px;letter-spacing:.02em;text-transform:none;padding:14px 22px">Качество<br>скачет</div></div>
-<svg class="el draw" data-t="21.10-26.90" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M180 40 L300 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-<div class="el pop" data-t="21.10-26.90" style="left:132px;top:-24px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Материалы</div></div>
-<svg class="el draw" data-t="21.97-26.90" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M440 40 L560 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-<div class="el pop" data-t="21.97-26.90" style="left:444px;top:-24px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Методы работы</div></div>
-<svg class="el draw" data-t="22.83-26.90" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M180 440 L300 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-<div class="el pop" data-t="22.83-26.90" style="left:132px;top:535px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Оборудование</div></div>
-<svg class="el draw" data-t="23.70-26.90" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M440 440 L560 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-<div class="el pop" data-t="23.70-26.90" style="left:444px;top:535px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Измерения</div></div>
+<svg class="el draw" data-t="20.95-26.90" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M180 40 L300 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="20.95-26.90" style="left:132px;top:-24px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Материалы</div></div>
+<svg class="el draw" data-t="21.85-26.90" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M180 440 L300 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="21.85-26.90" style="left:132px;top:535px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Оборудование</div></div>
+<svg class="el draw" data-t="22.65-26.90" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M440 40 L560 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="22.65-26.90" style="left:444px;top:-24px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Методы работы</div></div>
+<svg class="el draw" data-t="23.40-26.90" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M440 440 L560 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="23.40-26.90" style="left:444px;top:535px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Измерения</div></div>
 </div>
 <div class="el pop" data-t="24.80-26.90" style="left:1150px;top:640px;--r:-6deg;--r0:-36deg"><div class="stamp" style="font-size:40px">Рыбья кость</div></div>
 <div class="el fromL ph tape1 cont" data-t="26.90-33.60" style="left:90px;top:120px;width:620px;--r:-3deg;--r0:-21deg" ><div class="im" style="height:400px"><img src="rolik2/is_ris31.jpg" alt=""></div><div class="cap">Так схема выглядит в книге Исикавы</div></div>
@@ -133,7 +148,7 @@ body.rec #ui{display:none}
 const cv=document.getElementById('cv'),DUR=58.4;
 function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);cv.style.transform=`translate(-50%,-50%) scale(${k})`}
 addEventListener('resize',fit);fit();
-const params=new URLSearchParams(location.search);if(params.has('rec'))document.body.classList.add('rec');
+const params=new URLSearchParams(location.search);if(params.has('rec'))document.body.classList.add('rec');if(params.get('style'))document.body.classList.add('s'+params.get('style'));
 const R=s=>s.split(',').map(p=>p.split('-').map(Number));
 const els=[...document.querySelectorAll('.el')].map(e=>({e,r:R(e.dataset.t)}));
 const xs=[...document.querySelectorAll('[data-x]')].map(e=>({e,r:R(e.dataset.x)}));

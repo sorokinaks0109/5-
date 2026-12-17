@@ -71,6 +71,21 @@ img.st{display:block;width:100%%;height:100%%;object-fit:contain;filter:drop-sha
 #bar i{position:absolute;left:0;top:0;bottom:0;background:var(--orange);border-radius:3px}
 #tm{color:#fff;font:600 14px 'Manrope';min-width:90px;text-align:right}
 body.rec #ui{display:none}
+/* --- строгие варианты надписей --- */
+body.sa .tape:before,body.sa .tape:after,body.sb .tape:before,body.sb .tape:after,body.sc .tape:before,body.sc .tape:after{display:none}
+body.sa .lab{clip-path:none;background:#0A2A57b3;color:#fff;font-weight:700;border:2px solid #ffffffcc;box-shadow:none;padding:14px 24px;position:relative;--red:#FF8C7A}
+body.sa .lab:before{content:'';position:absolute;left:-9px;top:-9px;right:-9px;bottom:-9px;pointer-events:none;
+ background:linear-gradient(#fff,#fff) 0 0/18px 2px,linear-gradient(#fff,#fff) 0 0/2px 18px,linear-gradient(#fff,#fff) 100%% 100%%/18px 2px,linear-gradient(#fff,#fff) 100%% 100%%/2px 18px;background-repeat:no-repeat}
+body.sa .el{--r:0deg!important;--r0:0deg!important}
+body.sa .ph{padding:8px;border:none;box-shadow:0 0 0 2px #ffffffcc,0 18px 34px #0006;background:#0A2A57}
+body.sa .ph .cap{color:#fff;font-weight:600;font-size:18px;padding:8px 4px 2px;text-align:left}
+body.sb .lab{clip-path:none;background:#fff;border-radius:12px;border-left:8px solid var(--orange);box-shadow:0 14px 30px #0006;padding:14px 24px}
+body.sb .el{--r:0deg!important;--r0:0deg!important}
+body.sb .ph{padding:10px 10px 0;border-radius:6px}
+body.sc .lab{clip-path:none;background:#0A2A57f0;color:#fff;font-weight:700;border-radius:0;box-shadow:0 14px 30px #0006;padding:14px 26px 12px;border-bottom:5px solid var(--orange);--red:#FF8C7A}
+body.sc .el{--r:0deg!important;--r0:0deg!important}
+body.sc .ph{padding:0;box-shadow:0 18px 34px #0007}
+body.sc .ph .cap{background:#0A2A57;color:#fff;font-weight:600;font-size:18px;text-align:left;padding:8px 14px}
 </style></head><body>
 <div id="cv">
 '''
@@ -83,7 +98,7 @@ TAIL = r'''
 const cv=document.getElementById('cv'),DUR=%(dur)s;
 function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);cv.style.transform=`translate(-50%%,-50%%) scale(${k})`}
 addEventListener('resize',fit);fit();
-const params=new URLSearchParams(location.search);if(params.has('rec'))document.body.classList.add('rec');
+const params=new URLSearchParams(location.search);if(params.has('rec'))document.body.classList.add('rec');if(params.get('style'))document.body.classList.add('s'+params.get('style'));
 const R=s=>s.split(',').map(p=>p.split('-').map(Number));
 const els=[...document.querySelectorAll('.el')].map(e=>({e,r:R(e.dataset.t)}));
 const xs=[...document.querySelectorAll('[data-x]')].map(e=>({e,r:R(e.dataset.x)}));
@@ -173,8 +188,8 @@ for k, (w, x, y) in enumerate([('сырьё?', 1130, 130), ('станок?', 133
 # сцена 1: рисует схему
 s1 += lab('11.8-27', 110, 60, 'Тогда он рисует простую схему', 40, 'fromL', -1)
 s1 += fish(('13.2', '27'), 120, 190, 1.2, 'Качество<br>скачет',
-           [('Материалы', 'up', 300), ('Методы работы', 'up', 560), ('Оборудование', 'down', 300), ('Измерения', 'down', 560)],
-           ['13.4', '15.4', '19.4', '20.6', '21.8', '23'])
+           [('Материалы', 'up', 300), ('Оборудование', 'down', 300), ('Методы работы', 'up', 560), ('Измерения', 'down', 560)],
+           ['13.4', '15.4', '19.4', '20.72', '21.9', '23'])
 s1 += stamp('24.6-27', 1150, 640, 'Рыбья кость', 40, -6)
 # сцена 2: оригинал + большая рыба
 s1 += ph('27-35.4', 90, 120, 620, 400, I + 'is_ris31.jpg', 'Так схема выглядит в книге Исикавы', 'fromL', -3, 'cont')
@@ -252,7 +267,7 @@ s2 += tag('79.8-84', 700, 380, 'про наш барабан', 'var(--orange)', 
 
 # ---- подгонка ролика 1 под озвучку (golos/ishikawa.wav, 57,4 с): старое время -> время в записи
 import re
-A1 = [(0, 0), (2.6, 2.6), (4.4, 4.5), (6.6, 7.9), (8.6, 10.6), (11.6, 12.9), (11.8, 13.0), (13.2, 13.5), (15.4, 15.6), (19.4, 21.1), (23, 23.7),
+A1 = [(0, 0), (2.6, 2.6), (4.4, 4.5), (6.6, 7.9), (8.6, 10.6), (11.6, 12.9), (11.8, 13.0), (13.2, 13.5), (15.4, 15.6), (19.4, 20.95), (23, 23.4),
       (24.6, 24.8), (27, 26.9), (28.4, 27.8), (31, 31.2), (35.4, 33.6), (35.6, 33.8), (40.6, 39.2), (43.2, 41.4), (48.6, 43.9), (48.8, 44.0),
       (53, 48.4), (53.2, 48.5), (54.8, 51.2), (56.4, 52.4), (57.2, 53.2), (61.5, 55.6), (62.6, 55.8), (66, 58.4)]
 def remap(body, A):
