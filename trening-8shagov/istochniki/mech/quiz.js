@@ -17,6 +17,7 @@ function show(){
   opts.innerHTML='';
   q.opts.forEach((o,i)=>{const b=el('button','opt',q.optsHtml?q.optsHtml[i]:o);b.title=o;b.onclick=()=>answer(i);opts.appendChild(b)});
   drawProg();clearInterval(timerId);tm.textContent='';
+  if(D.cols1)opts.style.gridTemplateColumns='1fr';
   if(D.timer){left=D.timer;tm.textContent=left;timerId=setInterval(()=>{left--;tm.textContent=left;if(left<=0){clearInterval(timerId);answer(-1)}},1000)}
 }
 function answer(i){
@@ -33,6 +34,8 @@ function finish(){
   const f=$('#final');f.style.display='block';
   if(D.teams){const w=teams[0]===teams[1]?'Ничья!':`Победила команда ${teams[0]>teams[1]?'1':'2'}!`;
     f.innerHTML=`${w}<b>${teams[0]} : ${teams[1]}</b><button onclick="location.reload()">Сыграть ещё раз</button>`;return}
+  if(D.summary){f.style.textAlign='left';f.style.fontSize='21px';f.style.padding='24px 30px';
+    f.innerHTML=`<div style="font-size:18px;color:#777;margin-bottom:8px">Точных ответов: ${ok} из ${D.questions.length}. Таблица 5W1H собрана:</div><table class="w5">${D.questions.map(q=>`<tr><th>${q.k}</th><td>${q.opts[q.a]}</td></tr>`).join('')}</table><div class="sum">${D.summary}</div><button onclick="location.reload()" style="margin-top:12px">Пройти ещё раз</button>`;return}
   const p=ok/D.questions.length;
   f.innerHTML=`Правильных ответов<b>${ok} из ${D.questions.length}</b>${p>=.8?'Отличный результат!':p>=.5?'Хорошо, но есть что повторить.':'Есть повод вернуться к материалу.'}<br><br><button onclick="location.reload()">Пройти ещё раз</button>`;
 }

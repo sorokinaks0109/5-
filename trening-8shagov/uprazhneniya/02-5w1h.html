@@ -136,6 +136,10 @@ button:disabled{opacity:.4;cursor:default}
 .team{background:#fff;border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700}
 .team b{font-size:40px;margin-left:auto}
 .team button{font-size:16px;padding:8px 14px}
+.qtag{display:inline-block;background:#00478D;color:#fff;border-radius:8px;padding:2px 14px;margin-right:12px;font-weight:700}
+.w5{border-collapse:collapse;width:100%}.w5 th{width:170px;text-align:left;color:#00478D;padding:5px 10px;vertical-align:top}.w5 td{padding:5px 10px}.w5 tr{border-bottom:1px solid #e3e8ef}
+.final .sum b{font-size:inherit;display:inline;color:#2f7d2c}
+.sum{margin-top:12px;background:#eaf5e9;border-left:6px solid #48A044;padding:12px 16px;border-radius:6px;font-size:20px}
 .final{text-align:center;font-size:34px;background:#fff;padding:40px;border-radius:10px}
 .final b{font-size:80px;color:#48A044;display:block}
 /* меню */
@@ -271,53 +275,47 @@ button:disabled{opacity:.4;cursor:default}
 <script>if(location.search.indexOf('embed')>=0)document.documentElement.className='embed';
 document.addEventListener('keydown',function(e){if(window.parent===window)return;var k=e.key;
 if(k==='PageDown'||k==='PageUp'||(!window.OWN_ARROWS&&(k==='ArrowRight'||k==='ArrowLeft'))){window.parent.postMessage({deck:(k==='PageDown'||k==='ArrowRight')?'next':'prev'},'*')}});</script></head>
-<body><header><h1>5W1H: формулируем проблему</h1><span class="mech">Разложи факты</span><span class="slide">к слайду 25</span><a href="index.html">Все упражнения</a></header><main><div class="task">На какой вопрос 5W1H отвечает каждый факт? В конце соберётся формулировка проблемы.</div><div id="play" style="display:flex;flex-direction:column;gap:12px"><div class="bar"><div class="progress" id="prog" style="flex:1"></div><span class="score" id="score"></span></div><div class="casebox" id="case"></div><div class="act" id="act"></div><div class="bins" id="bins"></div><div class="why" id="why"></div><div class="bar"><button id="next" style="visibility:hidden">Дальше →</button></div></div><div class="final" id="final" style="display:none"></div></main><script>const DATA={"cols": 6, "keepOrder": false, "cardLabel": "Факт", "context": {"tag": "Шаг 1. Формулировка проблемы", "lbl": "Исходная жалоба начальника склада", "text": "«Склад медленно принимает МТР, нужны ещё люди». Разложите факты, которые собрала группа, по вопросам 5W1H."}, "bins": [{"k": "what", "t": "Что?", "d": "что наблюдаем", "color": "#00478D"}, {"k": "why", "t": "Почему? Зачем?", "d": "что будет, если не решать", "color": "#00478D"}, {"k": "where", "t": "Где?", "d": "где возникает, где нет", "color": "#00478D"}, {"k": "who", "t": "Кто?", "d": "кто вовлечён", "color": "#00478D"}, {"k": "when", "t": "Когда?", "d": "когда есть, когда нет", "color": "#00478D"}, {"k": "how", "t": "Как?", "d": "как действуем сейчас", "color": "#00478D"}], "items": [{"t": "Приёмка МТР занимает в среднем 5 дней при нормативе 2 дня", "a": "what", "e": "Проявление проблемы с цифрами: что именно мы наблюдаем."}, {"t": "Пока МТР не приняты, их нельзя выдать на объект: заказчик ждёт, растут запасы на площадке", "a": "why", "e": "Последствия: почему проблему нужно решать сейчас."}, {"t": "Только на центральном складе; на двух других складах норматив выполняется", "a": "where", "e": "Место и сравнение с похожим процессом, где проблемы нет."}, {"t": "Кладовщики, инженер входного контроля и МОЛ; решение зависит от начальника склада", "a": "who", "e": "Участники процесса и тот, от кого зависит решение."}, {"t": "С сентября, когда поставок стало на 40% больше; хуже всего в последнюю неделю месяца", "a": "when", "e": "Когда проблема появилась и когда проявляется сильнее."}, {"t": "Документы на приёмку передают на бумаге, акт подписывают по очереди три человека", "a": "how", "e": "Как устроен процесс сейчас и соответствует ли он стандарту."}], "summary": "<b>Формулировка проблемы.</b> С сентября на центральном складе приёмка МТР занимает в среднем 5 рабочих дней при нормативе 2, хуже всего в конце месяца; на двух других складах норматив выполняется. Пока МТР не приняты, их нельзя выдать на объект. В приёмке участвуют кладовщики, инженер ВК и МОЛ, документы передаются на бумаге, акт подписывают по очереди. <b>Основной вопрос:</b> как принимать МТР на центральном складе за 2 дня?", "lesson": "Сравните с исходной жалобой: «нужны ещё люди» это готовое решение, а не проблема."};
+<body><header><h1>5W1H: формулируем проблему</h1><span class="mech">Выбери точный ответ</span><span class="slide">к слайду 25</span><a href="index.html">Все упражнения</a></header><main><div class="task">Группа опросила сотрудников склада. На каждый вопрос 5W1H три ответа: какой годится для формулировки проблемы?</div><div class="teams" id="teams" style="display:none"><div class="team">Команда 1 <button data-team="0">+1</button><b id="t0">0</b></div><div class="team">Команда 2 <button data-team="1">+1</button><b id="t1">0</b></div></div><div id="play" style="display:flex;flex-direction:column;gap:16px"><div class="bar"><div class="progress" id="prog" style="flex:1"></div><div class="timer" id="tm"></div></div><div class="big" id="q"></div><div class="opts" id="opts"></div><div class="why" id="why"></div><div class="bar"><button id="next" disabled>Дальше →</button></div></div><div class="final" id="final" style="display:none"></div><span id="score"></span></main><script>const DATA={"timer": 0, "cols1": true, "questions": [{"k": "Что?", "q": "<span class=\"qtag\">Что?</span> Что именно происходит?", "opts": ["Склад работает медленно, нужны ещё люди", "Приёмка МТР занимает в среднем 5 рабочих дней при нормативе 2", "Кладовщики не успевают и задерживают приёмку"], "a": 1, "why": "Факт с цифрой и нормативом. «Нужны люди» — это уже решение, «кладовщики не успевают» — оценка людей без цифр."}, {"k": "Где?", "q": "<span class=\"qtag\">Где?</span> Где возникает проблема и где её нет?", "opts": ["Только на центральном складе; на двух других складах норматив выполняется", "На складе", "Везде у нас так"], "a": 0, "why": "Названо место и где проблемы нет. Сравнение со складами, где всё хорошо, потом подскажет причины."}, {"k": "Когда?", "q": "<span class=\"qtag\">Когда?</span> Когда появилась и когда сильнее?", "opts": ["Постоянно", "Недавно, раньше было лучше", "С сентября, когда поставок стало на 40% больше; хуже всего в последнюю неделю месяца"], "a": 2, "why": "Есть точка отсчёта и закономерность. «Постоянно» и «недавно» ничего не дают для поиска причин."}, {"k": "Кто?", "q": "<span class=\"qtag\">Кто?</span> Кто вовлечён и от кого зависит решение?", "opts": ["Начальник склада плохо организовал работу", "Кладовщики, инженер входного контроля и МОЛ; решение зависит от начальника склада", "Все сотрудники склада"], "a": 1, "why": "Перечисляем участников процесса, а не ищем виноватого. Обвинение на шаге 1 закрывает путь к настоящей причине."}, {"k": "Как?", "q": "<span class=\"qtag\">Как?</span> Как действуем сейчас?", "opts": ["Документы передают на бумаге, акт подписывают по очереди три человека", "Как придётся, каждый по-своему", "Надо перевести документы в электронный вид"], "a": 0, "why": "Описан процесс как он есть. «Перевести в электронный вид» — решение, ему место на шаге 4."}, {"k": "Почему?", "q": "<span class=\"qtag\">Почему? Зачем?</span> Почему решать нужно сейчас?", "opts": ["Потому что начальство недовольно", "Потому что это всем давно надоело", "Пока МТР не приняты, их нельзя выдать на объект: заказчик ждёт, растут запасы"], "a": 2, "why": "Названы последствия для заказчика и для запасов. Недовольство начальства — не последствие для процесса."}], "summary": "<b>Формулировка проблемы.</b> С сентября на центральном складе приёмка МТР занимает в среднем 5 рабочих дней при нормативе 2, хуже всего в конце месяца; на двух других складах норматив выполняется. Пока МТР не приняты, их нельзя выдать на объект. В приёмке участвуют кладовщики, инженер ВК и МОЛ, документы передаются на бумаге, акт подписывают по очереди. <b>Основной вопрос:</b> как принимать МТР на центральном складе за 2 дня?"};
 
 const D = DATA;
 const $ = s => document.querySelector(s);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e}
 const why=$('#why'), score=$('#score');
-function verdict(ok,n){const p=n?ok/n:0;return `<span class="rank">${p>=.85?'Отличный результат':p>=.6?'Хороший результат, есть что закрепить':'Стоит вернуться к материалу'}</span>`}
 
-/* Карточки по одной: выбрать одну из N корзин. Необязательно: кейсы (D.cases) или общий контекст (D.context). */
-const caseBox=$('#case'), act=$('#act'), bins=$('#bins'), next=$('#next'), prog=$('#prog');
-let list, n, ok, res, mist, done;
-bins.style.gridTemplateColumns=`repeat(${D.cols||D.bins.length},1fr)`;
-D.bins.forEach((b,k)=>{const x=el('button','bin',`${b.t}${b.d?`<small>${b.d}</small>`:''}`);x.style.setProperty('--c',b.color||'#00478D');x.dataset.k=b.k;x.onclick=()=>answer(b.k);bins.appendChild(x)});
-function start(){
-  list=[];
-  if(D.cases)D.cases.forEach(c=>shuffle(D.items.filter(it=>it.c===c.id)).forEach(it=>list.push(it)));
-  else list=D.keepOrder?D.items.slice():shuffle(D.items);
-  n=0;ok=0;res=[];mist=[];$('#play').style.display='flex';$('#final').style.display='none';show();
-}
-function drawProg(){prog.innerHTML=list.map((_,i)=>`<i class="${res[i]||(i===n?'cur':'')}"></i>`).join('');score.textContent=`Верно: ${ok} из ${list.length}`}
+let n=0, ok=0, res=[], timerId=null, left=0, done=false, teams=[0,0];
+const box=$('#q'), opts=$('#opts'), next=$('#next'), prog=$('#prog'), tm=$('#tm');
+function drawTeams(){if(!D.teams)return;$('#t0').textContent=teams[0];$('#t1').textContent=teams[1]}
+if(D.teams){$('#teams').style.display='grid';document.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>{teams[+b.dataset.team]++;drawTeams()})}
+function drawProg(){prog.innerHTML=D.questions.map((_,i)=>`<i class="${res[i]||(i===n?'cur':'')}"></i>`).join('')}
 function show(){
-  done=false;const it=list[n];
-  if(D.cases){const c=D.cases.find(x=>x.id===it.c);caseBox.style.setProperty('--c',c.color);
-    caseBox.innerHTML=`<div class="ctag">${c.tag}</div><div class="lbl">Несоответствие</div><div>${c.nc}</div><div class="lbl">Причина</div><div>${c.cause}</div>`}
-  else if(D.context){caseBox.innerHTML=`<div class="ctag">${D.context.tag}</div><div class="lbl">${D.context.lbl||'Ситуация'}</div><div>${D.context.text}</div>`}
-  else caseBox.style.display='none';
-  act.className='act';act.innerHTML=`<div><small>${D.cardLabel||'Карточка'} ${n+1} из ${list.length}</small>${it.t}</div>`;
-  [...bins.children].forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});
-  why.textContent='';next.style.visibility='hidden';drawProg();
+  done=false;why.textContent='';next.disabled=true;
+  const q=D.questions[n];
+  box.innerHTML=`<div style="font-size:18px;color:#777">Вопрос ${n+1} из ${D.questions.length}</div>${q.q}${q.img?`<img src="${q.img}" alt="">`:''}`;
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{const b=el('button','opt',q.optsHtml?q.optsHtml[i]:o);b.title=o;b.onclick=()=>answer(i);opts.appendChild(b)});
+  drawProg();clearInterval(timerId);tm.textContent='';
+  if(D.cols1)opts.style.gridTemplateColumns='1fr';
+  if(D.timer){left=D.timer;tm.textContent=left;timerId=setInterval(()=>{left--;tm.textContent=left;if(left<=0){clearInterval(timerId);answer(-1)}},1000)}
 }
-function answer(k){
-  if(done)return;done=true;const it=list[n],good=k===it.a,right=D.bins.find(b=>b.k===it.a);
-  [...bins.children].forEach(b=>{b.disabled=true;if(b.dataset.k===it.a)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('bad')});
-  act.classList.add(good?'right':'wrong');
-  if(good){ok++;res[n]='ok';why.textContent='Верно. '+it.e}
-  else{res[n]='bad';mist.push(it);why.textContent=`Правильный ответ: ${right.t}. `+it.e}
-  next.style.visibility='visible';next.textContent=n===list.length-1?'Итоги':'Дальше →';next.focus();drawProg();
+function answer(i){
+  if(done)return;done=true;clearInterval(timerId);
+  const q=D.questions[n];
+  [...opts.children].forEach((b,k)=>{b.disabled=true;b.style.opacity=1;if(k===q.a)b.classList.add('ok');else if(k===i)b.classList.add('bad')});
+  if(i===q.a){ok++;res[n]='ok';why.textContent='Верно! '+q.why+(D.teams?' Начислите балл команде.':'')}
+  else{res[n]='bad';why.textContent=(i<0?'Время вышло. ':'Неверно. ')+'Правильный ответ: '+q.opts[q.a]+'. '+q.why}
+  drawProg();next.disabled=false;next.textContent=n===D.questions.length-1?'Итог':'Дальше →';
 }
+next.onclick=()=>{n++;if(n<D.questions.length)show();else finish()};
 function finish(){
-  $('#play').style.display='none';const f=$('#final');f.style.display='block';
-  f.innerHTML=`Верных ответов<b>${ok} из ${list.length}</b>${verdict(ok,list.length)}`+
-   (D.summary?`<div class="summary">${D.summary}</div>`:'')+
-   (D.lesson?`<h3>${D.lesson}</h3>`:'')+
-   (mist.length?`<details><summary>Где ошиблись: ${mist.length}</summary><ul class="mist">${mist.map(m=>`<li><b>${D.bins.find(b=>b.k===m.a).t}:</b> ${m.t}</li>`).join('')}</ul></details>`:'')+
-   `<br><button onclick="start()">Пройти ещё раз</button>`;
+  clearInterval(timerId);tm.textContent='';$('#play').style.display='none';
+  const f=$('#final');f.style.display='block';
+  if(D.teams){const w=teams[0]===teams[1]?'Ничья!':`Победила команда ${teams[0]>teams[1]?'1':'2'}!`;
+    f.innerHTML=`${w}<b>${teams[0]} : ${teams[1]}</b><button onclick="location.reload()">Сыграть ещё раз</button>`;return}
+  if(D.summary){f.style.textAlign='left';f.style.fontSize='21px';f.style.padding='24px 30px';
+    f.innerHTML=`<div style="font-size:18px;color:#777;margin-bottom:8px">Точных ответов: ${ok} из ${D.questions.length}. Таблица 5W1H собрана:</div><table class="w5">${D.questions.map(q=>`<tr><th>${q.k}</th><td>${q.opts[q.a]}</td></tr>`).join('')}</table><div class="sum">${D.summary}</div><button onclick="location.reload()" style="margin-top:12px">Пройти ещё раз</button>`;return}
+  const p=ok/D.questions.length;
+  f.innerHTML=`Правильных ответов<b>${ok} из ${D.questions.length}</b>${p>=.8?'Отличный результат!':p>=.5?'Хорошо, но есть что повторить.':'Есть повод вернуться к материалу.'}<br><br><button onclick="location.reload()">Пройти ещё раз</button>`;
 }
-next.onclick=()=>{if(!done)return;n++;if(n<list.length)show();else finish()};
-start();
+show();
 </script></body></html>

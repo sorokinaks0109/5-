@@ -136,6 +136,10 @@ button:disabled{opacity:.4;cursor:default}
 .team{background:#fff;border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700}
 .team b{font-size:40px;margin-left:auto}
 .team button{font-size:16px;padding:8px 14px}
+.qtag{display:inline-block;background:#00478D;color:#fff;border-radius:8px;padding:2px 14px;margin-right:12px;font-weight:700}
+.w5{border-collapse:collapse;width:100%}.w5 th{width:170px;text-align:left;color:#00478D;padding:5px 10px;vertical-align:top}.w5 td{padding:5px 10px}.w5 tr{border-bottom:1px solid #e3e8ef}
+.final .sum b{font-size:inherit;display:inline;color:#2f7d2c}
+.sum{margin-top:12px;background:#eaf5e9;border-left:6px solid #48A044;padding:12px 16px;border-radius:6px;font-size:20px}
 .final{text-align:center;font-size:34px;background:#fff;padding:40px;border-radius:10px}
 .final b{font-size:80px;color:#48A044;display:block}
 /* меню */
@@ -291,6 +295,7 @@ function show(){
   opts.innerHTML='';
   q.opts.forEach((o,i)=>{const b=el('button','opt',q.optsHtml?q.optsHtml[i]:o);b.title=o;b.onclick=()=>answer(i);opts.appendChild(b)});
   drawProg();clearInterval(timerId);tm.textContent='';
+  if(D.cols1)opts.style.gridTemplateColumns='1fr';
   if(D.timer){left=D.timer;tm.textContent=left;timerId=setInterval(()=>{left--;tm.textContent=left;if(left<=0){clearInterval(timerId);answer(-1)}},1000)}
 }
 function answer(i){
@@ -307,6 +312,8 @@ function finish(){
   const f=$('#final');f.style.display='block';
   if(D.teams){const w=teams[0]===teams[1]?'Ничья!':`Победила команда ${teams[0]>teams[1]?'1':'2'}!`;
     f.innerHTML=`${w}<b>${teams[0]} : ${teams[1]}</b><button onclick="location.reload()">Сыграть ещё раз</button>`;return}
+  if(D.summary){f.style.textAlign='left';f.style.fontSize='21px';f.style.padding='24px 30px';
+    f.innerHTML=`<div style="font-size:18px;color:#777;margin-bottom:8px">Точных ответов: ${ok} из ${D.questions.length}. Таблица 5W1H собрана:</div><table class="w5">${D.questions.map(q=>`<tr><th>${q.k}</th><td>${q.opts[q.a]}</td></tr>`).join('')}</table><div class="sum">${D.summary}</div><button onclick="location.reload()" style="margin-top:12px">Пройти ещё раз</button>`;return}
   const p=ok/D.questions.length;
   f.innerHTML=`Правильных ответов<b>${ok} из ${D.questions.length}</b>${p>=.8?'Отличный результат!':p>=.5?'Хорошо, но есть что повторить.':'Есть повод вернуться к материалу.'}<br><br><button onclick="location.reload()">Пройти ещё раз</button>`;
 }

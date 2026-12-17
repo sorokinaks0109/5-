@@ -137,15 +137,17 @@ html,body{background:#1d2733}
 .picbox.a3fill{background:#fff;border:1px solid var(--line)}
 .picbox.a3fill img{object-fit:contain}
 /* ===== слайды-ролики: видео 1600×900 на весь слайд, запуск по кнопке ===== */
-.slide.vslide{background:#021a30}
-.slide.vslide video{position:absolute;left:0;top:0;width:1600px;height:900px;display:block;background:#000;object-fit:contain}
-.vposter{position:absolute;inset:0;z-index:2;cursor:pointer}
-.vposter .vpimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.38) blur(3px)}
-.vposter .vplay{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:170px;height:170px;border-radius:50%;border:0;background:var(--sky);color:#fff;font-size:70px;cursor:pointer;box-shadow:0 0 0 18px rgba(255,255,255,.18),0 20px 50px rgba(0,0,0,.45);transition:transform .2s}
-.vposter .vplay span{display:block;margin-left:12px}
+.slide.vslide{background:#fff}
+/* ролик не на весь экран: рамка 1152×648 под заголовком — так видео не растягивается и не «сыпется» на проекторе */
+.slide.vslide video,.vposter{position:absolute;left:224px;top:150px;width:1152px;height:648px;border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(0,40,90,.22)}
+.slide.vslide video{display:block;background:#000;object-fit:contain}
+.vposter{z-index:2;cursor:pointer;background:#021a30}
+.vposter .vpimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) blur(2px)}
+.vposter .vplay{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;border:0;background:var(--sky);color:#fff;font-size:62px;cursor:pointer;box-shadow:0 0 0 16px rgba(255,255,255,.18),0 20px 50px rgba(0,0,0,.45);transition:transform .2s}
+.vposter .vplay span{display:block;margin-left:10px}
 .vposter .vplay:hover{transform:translate(-50%,-50%) scale(1.06)}
-.vposter .vcap{position:absolute;left:0;right:0;top:62%;text-align:center;color:#fff;font-size:44px;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.5)}
-.vposter .vcap small{display:block;font-size:22px;font-weight:500;opacity:.85;margin-top:10px}
+.vposter .vcap{position:absolute;left:0;right:0;top:66%;text-align:center;color:#fff;font-size:34px;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.vposter .vcap small{display:block;font-size:22px;font-weight:500;opacity:.85;margin-top:8px}
 .slide.vslide.playing .vposter{display:none}
 
 .pie{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid var(--blue);background:conic-gradient(var(--blue) 0 var(--p),#fff 0);vertical-align:-4px;margin:0 6px 0 2px}
