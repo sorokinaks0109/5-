@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Исикава и рыбья кость</title>
+<style>
+@font-face{font-family:'Manrope';font-weight:400 800;src:url(fonts/manrope-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:400 800;src:url(fonts/manrope-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+:root{--blue:#0B4EA2;--navy:#0A2A57;--orange:#F36F21;--red:#D9432F;--paper:#FBFAF6;--ok:#1E9E62}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#071a38;overflow:hidden;font-family:'Manrope','Segoe UI',Arial,sans-serif}
+#cv{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;transform-origin:center;
+ background:
+  linear-gradient(#ffffff14 1px,transparent 1px) 0 0/100px 100px,
+  linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/100px 100px,
+  linear-gradient(#ffffff08 1px,transparent 1px) 0 0/20px 20px,
+  linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/20px 20px,
+  radial-gradient(1000px 650px at 50% 42%,#1767C2 0%,#0D4F9F 55%,#0A3D7D 100%)}
+#cv:before{content:'';position:absolute;inset:0;opacity:.35;mix-blend-mode:soft-light;pointer-events:none;z-index:1;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.deco{position:absolute;z-index:2;pointer-events:none}
+.bp{stroke:#fff;fill:none;stroke-width:2;opacity:.2}.bp.thin{stroke-width:1.2;opacity:.16}
+.bp-t{fill:#fff;opacity:.3;font:600 18px 'Manrope'}
+.stampbox{right:26px;bottom:24px;border:1.5px solid #ffffff59;color:#ffffffb0;font:600 13px 'Manrope';display:grid;grid-template-columns:auto auto;background:#0A3D7D99}
+.stampbox div{padding:6px 12px;border:1px solid #ffffff33}.stampbox .h{grid-column:1/3;font-size:15px;color:#fff;letter-spacing:.04em}
+.tape{position:relative}
+.tape:before,.tape:after{content:'';position:absolute;top:-14px;width:84px;height:28px;background:#F4E9C8d9;box-shadow:0 2px 4px #0003;z-index:3}
+.tape:before{left:-20px;transform:rotate(-24deg)}.tape:after{right:-20px;transform:rotate(20deg)}
+.tape1:before{left:50%;margin-left:-42px;transform:rotate(-3deg)}.tape1:after{display:none}
+.el{position:absolute;z-index:5;opacity:0;transition:opacity .45s,transform .7s cubic-bezier(.2,1.3,.4,1);will-change:transform}
+.el.on{opacity:1}
+.pop{transform:scale(.3) rotate(var(--r0,-20deg))}.pop.on{transform:scale(1) rotate(var(--r,0deg))}
+.fromL{transform:translateX(-800px) rotate(-12deg)}.fromL.on{transform:translateX(0) rotate(var(--r,0deg))}
+.fromR{transform:translateX(800px) rotate(12deg)}.fromR.on{transform:translateX(0) rotate(var(--r,0deg))}
+.fromT{transform:translateY(-700px) rotate(-6deg)}.fromT.on{transform:translateY(0) rotate(var(--r,0deg))}
+.fromB{transform:translateY(700px)}.fromB.on{transform:translateY(0) rotate(var(--r,0deg))}
+.fade{transform:rotate(var(--r,0deg))}
+.on.float{animation:fl 3.4s ease-in-out infinite .7s}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -10px}}
+img.st{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 16px #0006)}
+/* фото-полароид */
+.ph{background:#fff;padding:14px 14px 0;box-shadow:0 18px 34px #0007}
+.ph .im{overflow:hidden;background:#ddd}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.18) contrast(1.05)}
+.ph.col img{filter:none}
+.ph.cont img{object-fit:contain;background:#fff}
+.ph .cap{font:700 21px/1.25 'Manrope';color:var(--navy);padding:10px 4px 14px;text-align:center}
+.el.on.kb img{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+/* бумажные надписи */
+.lab{background:var(--paper);color:var(--navy);font-weight:800;padding:16px 26px;box-shadow:0 10px 22px #0005;line-height:1.15;
+ clip-path:polygon(0 4%,3% 0,20% 3%,40% 0,62% 4%,80% 1%,100% 3%,99% 30%,100% 60%,98% 100%,75% 97%,50% 100%,25% 96%,2% 100%,0 70%,1% 35%)}
+.lab small{display:block;font-size:.6em;font-weight:700;color:#4A5E78;margin-top:6px}
+.tag{color:#fff;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:12px 24px;border-radius:8px;box-shadow:0 10px 22px #0005}
+.stamp{color:var(--red);border:7px solid var(--red);border-radius:14px;padding:8px 22px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#fffffff2;text-align:center;line-height:1.1}
+.q{color:#fff;font-weight:800;font-size:40px;text-shadow:0 6px 14px #0006}
+/* рисуемые линии */
+.draw path,.draw line{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.3s ease}
+.draw.on path,.draw.on line{stroke-dashoffset:0}
+.cross:after{content:'';position:absolute;inset:-8px;background:linear-gradient(170deg,transparent 46%,var(--red) 46% 53%,transparent 53%);opacity:0;transition:opacity .3s}
+.cross.x:after{opacity:1}
+.hl{box-shadow:0 0 0 6px var(--orange),0 18px 34px #0007!important}
+#ui{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 20px;z-index:20;background:linear-gradient(transparent,#0008);opacity:0;transition:.3s}
+#cv:hover #ui{opacity:1}
+#ui button{width:40px;height:40px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:18px;cursor:pointer}
+#bar{flex:1;height:6px;background:#ffffff40;border-radius:3px;cursor:pointer;position:relative}
+#bar i{position:absolute;left:0;top:0;bottom:0;background:var(--orange);border-radius:3px}
+#tm{color:#fff;font:600 14px 'Manrope';min-width:90px;text-align:right}
+body.rec #ui{display:none}
+</style></head><body>
+<div id="cv">
+<svg class="deco" style="left:0;top:0;width:1600px;height:900px" viewBox="0 0 1600 900"><path class="bp" d="M120 450 H1380 M1350 430 L1385 450 L1350 470"/><path class="bp thin" d="M300 150 L420 450 M560 150 L680 450 M820 150 L940 450 M300 750 L420 450 M560 750 L680 450 M820 750 L940 450"/><text class="bp-t" x="70" y="60" style="font-size:16px;letter-spacing:.2em">СХЕМА ПРИЧИН И СЛЕДСТВИЙ · ИСИКАВА</text></svg>
+<div class="deco stampbox"><div class="h">ДИАГРАММА ИСИКАВЫ</div><div>ООО «Газпромнефть-Снабжение»</div><div>Лист 02</div><div>История метода</div><div>Обучение</div></div>
+<div class="el fromL" data-t="0.3-11.6" style="left:120px;top:70px;--r:-2deg;--r0:18deg"><div class="tag" style="background:var(--orange);font-size:40px">1943 · Япония</div></div>
+<div class="el fromL ph tape1 " data-t="0.9-11.6" style="left:120px;top:180px;width:380px;--r:-3deg;--r0:-21deg" ><div class="im" style="height:410px"><img src="rolik2/is_portret.jpg" alt=""></div><div class="cap">Каору Исикава, 1915–1989</div></div>
+<div class="el fromR tape" data-t="2.6-11.6" style="left:560px;top:200px;--r:2deg;--r0:-18deg;"><div class="lab" style="font-size:44px">Молодой инженер</div></div>
+<div class="el fromR tape" data-t="4.4-11.6" style="left:560px;top:320px;--r:-1deg;--r0:-21deg;"><div class="lab" style="font-size:36px">металлургический завод<br>Kawasaki Steel</div></div>
+<div class="el pop tape" data-t="6.6-11.6" style="left:560px;top:480px;--r:2deg;--r0:-18deg;"><div class="lab" style="font-size:40px">качество продукции<br><span style="color:var(--red)">всё время скачет</span></div></div>
+<div class="el pop float" data-t="8.6-11.6" style="left:1130px;top:130px;--r:8deg"><div class="q">сырьё?</div></div>
+<div class="el pop float" data-t="8.9-11.6" style="left:1330px;top:250px;--r:-8deg"><div class="q">станок?</div></div>
+<div class="el pop float" data-t="9.3-11.6" style="left:1120px;top:380px;--r:8deg"><div class="q">замер?</div></div>
+<div class="el pop float" data-t="9.6-11.6" style="left:1320px;top:520px;--r:-8deg"><div class="q">рабочий?</div></div>
+<div class="el pop float" data-t="10.0-11.6" style="left:1080px;top:640px;--r:8deg"><div class="q">метод?</div></div>
+<div class="el pop float" data-t="10.3-11.6" style="left:1340px;top:720px;--r:-8deg"><div class="q">печь?</div></div>
+<div class="el fromL tape" data-t="11.8-27" style="left:110px;top:60px;--r:-1deg;--r0:-21deg;"><div class="lab" style="font-size:40px">Тогда он рисует простую схему</div></div>
+<div class="el fade" data-t="13.2-27" style="left:120px;top:190px;width:1080px;height:576px">
+<svg class="el draw" data-t="13.4-27" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M20 240 H700" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M680 222 L705 240 L680 258" stroke="#fff" stroke-width="7" fill="none"/></svg>
+<div class="el pop" data-t="15.4-27" style="left:854px;top:258px;--r:0deg"><div class="tag" style="background:var(--orange);font-size:28px;letter-spacing:.02em;text-transform:none;padding:14px 22px">Качество<br>скачет</div></div>
+<svg class="el draw" data-t="19.4-27" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M180 40 L300 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="19.4-27" style="left:132px;top:-24px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Материалы</div></div>
+<svg class="el draw" data-t="20.6-27" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M440 40 L560 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="20.6-27" style="left:444px;top:-24px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Методы работы</div></div>
+<svg class="el draw" data-t="21.8-27" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M180 440 L300 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="21.8-27" style="left:132px;top:535px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Оборудование</div></div>
+<svg class="el draw" data-t="23-27" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M440 440 L560 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="23-27" style="left:444px;top:535px;--r:0deg"><div class="lab" style="font-size:26px;padding:10px 18px;white-space:nowrap">Измерения</div></div>
+</div>
+<div class="el pop" data-t="24.6-27" style="left:1150px;top:640px;--r:-6deg;--r0:-36deg"><div class="stamp" style="font-size:40px">Рыбья кость</div></div>
+<div class="el fromL ph tape1 cont" data-t="27-35.4" style="left:90px;top:120px;width:620px;--r:-3deg;--r0:-21deg" ><div class="im" style="height:400px"><img src="rolik2/is_ris31.jpg" alt=""></div><div class="cap">Так схема выглядит в книге Исикавы</div></div>
+<div class="el fromR ph tape1 cont kb" data-t="28.4-35.4" style="left:700px;top:90px;width:780px;--r:2deg;--r0:-16deg" ><div class="im" style="height:620px"><img src="rolik2/is_ris35.jpg" alt=""></div><div class="cap">На заводе рыба обрастает ветками</div></div>
+<div class="el pop tape" data-t="31-35.4" style="left:140px;top:610px;--r:-3deg;--r0:-23deg;"><div class="lab" style="font-size:34px">от размера детали</div></div>
+<div class="el pop tape" data-t="32.4-35.4" style="left:360px;top:720px;--r:2deg;--r0:-18deg;"><div class="lab" style="font-size:34px">до опыта рабочего</div></div>
+<div class="el fromL tape" data-t="35.6-48.6" style="left:100px;top:70px;--r:-1deg;--r0:-21deg;"><div class="lab" style="font-size:44px">Качеством занимается <span style="color:var(--orange)">каждый мастер</span></div></div>
+<div class="el pop ph tape1 kb" data-t="36.6-48.6" style="left:100px;top:200px;width:560px;--r:-3deg;--r0:-21deg" ><div class="im" style="height:400px"><img src="rolik2/is_sobranie.jpg" alt=""></div><div class="cap">Обсуждение плана цеха, Япония, 1964</div></div>
+<div class="el fromR ph tape1 col" data-t="40.6-48.6" style="left:740px;top:190px;width:300px;--r:4deg;--r0:-14deg" ><div class="im" style="height:450px"><img src="rolik2/is_guide.jpg" alt=""></div><div class="cap">Guide to Quality Control</div></div>
+<div class="el fromR ph tape1 cont" data-t="41.6-48.6" style="left:1080px;top:170px;width:420px;--r:-2deg;--r0:-20deg" ><div class="im" style="height:430px"><img src="rolik2/is_masteram.jpg" alt=""></div><div class="cap">«...foreman, group leader<br>and circle leader...»</div></div>
+<div class="el fromB tape" data-t="43.2-48.6" style="left:260px;top:715px;--r:1deg;--r0:-19deg;"><div class="lab" style="font-size:34px">для мастеров, бригадиров<br>и руководителей кружков качества</div></div>
+<div class="el pop ph tape1 col" data-t="48.8-53" style="left:560px;top:40px;width:420px;--r:-3deg;--r0:-21deg" ><div class="im" style="height:620px"><img src="rolik2/is_kniga88.jpg" alt=""></div><div class="cap">Москва, 1988</div></div>
+<div class="el fromR" data-t="49.6-53" style="left:1060px;top:300px;--r:3deg;--r0:23deg"><div class="tag" style="background:var(--orange);font-size:36px">Перевели и у нас</div></div>
+<div class="el fromL tape" data-t="53.2-66" style="left:110px;top:60px;--r:-1deg;--r0:-21deg;"><div class="lab" style="font-size:44px">Рыбья кость работает до сих пор</div></div>
+<div class="el pop cross" data-t="54.8-66" data-x="56.4-66" style="left:1080px;top:80px;--r:4deg;--r0:-20deg"><div class="stamp" style="font-size:40px">Кто виноват?</div></div>
+<div class="el fade" data-t="57.2-66" style="left:120px;top:220px;width:972px;height:518px">
+<svg class="el draw" data-t="57.4-66" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M20 240 H700" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M680 222 L705 240 L680 258" stroke="#fff" stroke-width="7" fill="none"/></svg>
+<div class="el pop" data-t="58.4-66" style="left:768px;top:229px;--r:0deg"><div class="tag" style="background:var(--orange);font-size:26px;letter-spacing:.02em;text-transform:none;padding:14px 22px">Проблема</div></div>
+<svg class="el draw" data-t="59-66" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M100 40 L220 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="59-66" style="left:32px;top:-21px;--r:0deg"><div class="lab" style="font-size:24px;padding:10px 18px;white-space:nowrap">Персонал</div></div>
+<svg class="el draw" data-t="59.5-66" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M300 40 L420 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="59.5-66" style="left:248px;top:-21px;--r:0deg"><div class="lab" style="font-size:24px;padding:10px 18px;white-space:nowrap">Материалы</div></div>
+<svg class="el draw" data-t="60-66" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M500 40 L620 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="60-66" style="left:464px;top:-21px;--r:0deg"><div class="lab" style="font-size:24px;padding:10px 18px;white-space:nowrap">Методы</div></div>
+<svg class="el draw" data-t="60.5-66" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M100 440 L220 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="60.5-66" style="left:32px;top:481px;--r:0deg"><div class="lab" style="font-size:24px;padding:10px 18px;white-space:nowrap">Техника</div></div>
+<svg class="el draw" data-t="61-66" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M300 440 L420 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="61-66" style="left:248px;top:481px;--r:0deg"><div class="lab" style="font-size:24px;padding:10px 18px;white-space:nowrap">Контроль</div></div>
+<svg class="el draw" data-t="61.5-66" style="left:0;top:0;width:100%;height:100%;overflow:visible" viewBox="0 0 900 480"><path d="M500 440 L620 240" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="el pop" data-t="61.5-66" style="left:464px;top:481px;--r:0deg"><div class="lab" style="font-size:24px;padding:10px 18px;white-space:nowrap">Среда</div></div>
+</div>
+<div class="el fromR tape" data-t="60.6-66" style="left:1060px;top:230px;--r:2deg;--r0:-18deg;"><div class="lab" style="font-size:36px">разложить проблему<br>по полочкам</div></div>
+<div class="el pop" data-t="62.6-66" style="left:1060px;top:600px;--r:-2deg;--r0:18deg"><div class="tag" style="background:var(--orange);font-size:36px">Давайте попробуем!</div></div>
+
+ <div id="ui"><button id="pp">❚❚</button><button id="rs">↺</button><div id="bar"><i></i></div><div id="tm"></div></div>
+</div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),DUR=66;
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);cv.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+const params=new URLSearchParams(location.search);if(params.has('rec'))document.body.classList.add('rec');
+const R=s=>s.split(',').map(p=>p.split('-').map(Number));
+const els=[...document.querySelectorAll('.el')].map(e=>({e,r:R(e.dataset.t)}));
+const xs=[...document.querySelectorAll('[data-x]')].map(e=>({e,r:R(e.dataset.x)}));
+const inR=(t,rs)=>rs.some(([a,b])=>t>=a&&t<b);
+let t=0,playing=false,last=0;
+function render(){els.forEach(({e,r})=>e.classList.toggle('on',inR(t,r)));xs.forEach(({e,r})=>e.classList.toggle('x',inR(t,r)));
+ document.querySelector('#bar i').style.width=(t/DUR*100)+'%';
+ const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');document.getElementById('tm').textContent=f(t)+' / '+f(DUR)}
+function loop(now){if(!playing)return;t+=(now-last)/1000;last=now;if(t>=DUR){t=DUR;playing=false;render();upd();return}render();requestAnimationFrame(loop)}
+function play(){if(t>=DUR)t=0;playing=true;last=performance.now();requestAnimationFrame(loop);upd()}
+function pause(){playing=false;upd()}
+function upd(){document.getElementById('pp').textContent=playing?'❚❚':'▶'}
+function seek(x){t=Math.max(0,Math.min(DUR,x));const all=document.querySelectorAll('.el,.el *');all.forEach(e=>e.style.transition='none');render();void cv.offsetWidth;all.forEach(e=>e.style.transition='')}
+document.getElementById('pp').onclick=()=>playing?pause():play();
+document.getElementById('rs').onclick=()=>{seek(0);play()};
+document.getElementById('bar').onclick=e=>{const b=e.currentTarget.getBoundingClientRect();seek((e.clientX-b.left)/b.width*DUR)};
+cv.addEventListener('click',e=>{if(e.target.closest('#ui'))return;playing?pause():play()});
+window.__seek=x=>{pause();seek(x)};window.__play=()=>{seek(0);play()};
+render();upd();if(!params.has('noauto'))setTimeout(play,400);
+})();
+</script>
+</body></html>

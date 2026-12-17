@@ -407,8 +407,8 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="prog"><i></i></div>
  <div class="top" style="top:40px"><div class="kicker">02 · Ключевые понятия</div><h2 style="font-size:38px">Коррекция или КРД: история одной крыши</h2></div>
  <div id="filmw" style="position:absolute;left:176px;top:150px;width:1248px;height:702px;border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:#0B4EA2">
-  <video id="filmv" src="media/rolik-final.mp4" poster="media/rolik-final.jpg" playsinline controls style="width:100%;height:100%;display:block;object-fit:cover"></video>
-  <button id="filmp" class="btn" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;padding:22px 46px;display:none">▶ Смотреть ролик</button>
+  <video id="filmv" class="fv" src="media/rolik-final.mp4" poster="media/rolik-final.jpg" playsinline controls style="width:100%;height:100%;display:block;object-fit:cover"></video>
+  <button id="filmp" class="btn fp" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;padding:22px 46px;display:none">▶ Смотреть ролик</button>
  </div>
 </section>
 
@@ -571,6 +571,15 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="foot"><span>По СК-00.03.07 «Управление корректирующими действиями»</span><span class="pg"></span></div>
 </section>
 
+<section class="slide" data-title="Ролик: Исикава и рыбья кость">
+ <div class="prog"><i></i></div>
+ <div class="top" style="top:40px"><div class="kicker">04 · Анализ причин · История метода</div><h2 style="font-size:38px">Каору Исикава и рыбья кость</h2></div>
+ <div style="position:absolute;left:176px;top:150px;width:1248px;height:702px;border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:#0B4EA2">
+  <video class="fv" src="media/rolik-ishikawa.mp4" poster="media/rolik-ishikawa.jpg" playsinline controls style="width:100%;height:100%;display:block;object-fit:cover"></video>
+  <button class="btn fp" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;padding:22px 46px;display:none">▶ Смотреть ролик</button>
+ </div>
+</section>
+
 <section class="slide" id="fish" data-title="Практика: диаграмма Исикавы">
  <div class="prog"><i></i></div>
  <div class="top"><div class="kicker">04 · Практика</div><h2>Диаграмма Исикавы: разложите версии</h2></div>
@@ -579,6 +588,15 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="pile2" id="fpile"></div>
  <svg class="fthread" id="fthread" viewBox="0 0 1600 900"></svg>
  <div class="toast" id="ftoast"></div>
+</section>
+
+<section class="slide" data-title="Ролик: Тоёда, Оно и 5 почему">
+ <div class="prog"><i></i></div>
+ <div class="top" style="top:40px"><div class="kicker">04 · Анализ причин · История метода</div><h2 style="font-size:38px">Тоёда, Оно и правило «пять почему»</h2></div>
+ <div style="position:absolute;left:176px;top:150px;width:1248px;height:702px;border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:#0B4EA2">
+  <video class="fv" src="media/rolik-5pochemu.mp4" poster="media/rolik-5pochemu.jpg" playsinline controls style="width:100%;height:100%;display:block;object-fit:cover"></video>
+  <button class="btn fp" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;padding:22px 46px;display:none">▶ Смотреть ролик</button>
+ </div>
 </section>
 
 <section class="slide" id="why5" data-title="Практика: 5 почему">
@@ -774,15 +792,15 @@ function show(n,all){clearTimeout(autoT);slides[i].classList.remove('active');i=
  const pr=s.querySelector('.prog i');if(pr)pr.style.width=(i/(slides.length-1)*100)+'%';
  const pg=s.querySelector('.foot .pg');if(pg)pg.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
  document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));
- document.querySelectorAll('video:not(#filmv)').forEach(v=>{if(s.contains(v)){v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
- if(s.id==='film'){const fv=document.getElementById('filmv');fv.currentTime=0}
+ document.querySelectorAll('video:not(.fv)').forEach(v=>{if(s.contains(v)){v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
  const fn=window['init_'+s.id];if(fn)fn(!!all);
- const fv=document.getElementById('filmv'),fp=document.getElementById('filmp');if(fv){if(s.id==='film'&&!all){fp.style.display='none';const pr=fv.play();if(pr)pr.catch(()=>{fp.style.display='block'})}else if(s.id!=='film')fv.pause()}
+ document.querySelectorAll('video.fv').forEach(v=>{if(!s.contains(v))v.pause()});
+ {const fv=s.querySelector('video.fv'),fp=s.querySelector('.fp');if(fv){fv.currentTime=0;if(!all){fp.style.display='none';const pr=fv.play();if(pr)pr.catch(()=>{fp.style.display='block'})}}}
  if(!all)auto()}
 function next(){const f=pend(slides[i]);if(f.length){clearTimeout(autoT);f[0].classList.add('on');auto();return}show(i+1)}
 function prev(){show(i-1,true)}
 window.__showAll=n=>show(n,true);
-document.getElementById('filmp').onclick=function(){this.style.display='none';document.getElementById('filmv').play()};
+document.querySelectorAll('.fp').forEach(b=>b.onclick=function(){this.style.display='none';this.parentNode.querySelector('video').play()});
 addEventListener('keydown',e=>{if(toc.classList.contains('on'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}});
 document.getElementById('pv').onclick=prev;
 const toc=document.getElementById('toc');
