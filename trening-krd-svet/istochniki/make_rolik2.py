@@ -250,6 +250,20 @@ s2 += ph('77.4-84', 160, 110, 380, 560, I + 'to_kniga_ono.jpg', 'Тайити О
 s2 += lab('78.2-84', 640, 220, 'Спросим «почему?» пять раз', 52, 'fromR', 1)
 s2 += tag('79.8-84', 700, 380, 'про наш барабан', 'var(--orange)', 40, 'pop', -3)
 
-for name, title, dur, body in [('rolik_ishikawa.html', 'Исикава и рыбья кость', 66, s1), ('rolik_ono.html', 'Тоёда, Оно и пять почему', 84, s2)]:
+# ---- подгонка ролика 1 под озвучку (golos/ishikawa.wav, 57,4 с): старое время -> время в записи
+import re
+A1 = [(0, 0), (2.6, 2.6), (4.4, 4.5), (6.6, 7.9), (8.6, 10.6), (11.6, 12.9), (11.8, 13.0), (13.2, 13.5), (15.4, 15.6), (19.4, 21.1), (23, 23.7),
+      (24.6, 24.8), (27, 26.9), (28.4, 27.8), (31, 31.2), (35.4, 33.6), (35.6, 33.8), (40.6, 39.2), (43.2, 41.4), (48.6, 43.9), (48.8, 44.0),
+      (53, 48.4), (53.2, 48.5), (54.8, 51.2), (56.4, 52.4), (57.2, 53.2), (61.5, 55.6), (62.6, 55.8), (66, 58.4)]
+def remap(body, A):
+    def f(x):
+        for (a0, b0), (a1, b1) in zip(A, A[1:]):
+            if a0 <= x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+        return A[-1][1]
+    def attr(m): return '%s="%s"' % (m.group(1), ','.join('-'.join('%.2f' % f(float(v)) for v in seg.split('-')) for seg in m.group(2).split(',')))
+    return re.sub(r'(data-[tx])="([0-9.,\-]+)"', attr, body)
+s1 = remap(s1, A1)
+
+for name, title, dur, body in [('rolik_ishikawa.html', 'Исикава и рыбья кость', 58.4, s1), ('rolik_ono.html', 'Тоёда, Оно и пять почему', 84, s2)]:
     open(os.path.join(H, name), 'w', encoding='utf-8').write(HEAD % {'title': title} + body + TAIL % {'dur': dur})
     print(name, dur, 'с')
