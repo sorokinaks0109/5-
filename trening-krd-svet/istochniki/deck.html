@@ -85,6 +85,20 @@ ul.dots li:before{content:'';position:absolute;left:4px;top:13px;width:10px;heig
 .vid .rec{left:18px;top:18px;display:flex;gap:8px;align-items:center}.vid .rec i{width:10px;height:10px;border-radius:50%;background:#ff4b3a;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
 .vid .ts{right:18px;top:18px}.vid .cam{left:18px;bottom:18px}
+.eff2{position:absolute;left:80px;right:80px;top:190px;display:flex;align-items:stretch;gap:14px}
+.estep{flex:1;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px 20px 84px;position:relative;box-shadow:var(--sh);min-height:132px}
+.estep i{position:absolute;left:22px;top:22px;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font:800 22px/46px var(--f);text-align:center;font-style:normal}
+.estep b{display:block;font-size:23px;color:var(--navy);line-height:1.25}.estep span{display:block;font-size:17px;color:var(--muted);margin-top:6px;line-height:1.35}
+.estep.q{flex:1.35;background:var(--navy);border-color:var(--navy)}.estep.q b{color:#fff;font-size:22px}.estep.q i{background:var(--orange)}
+.earr{align-self:center;font-size:34px;color:#9DB4CF;font-weight:800}
+.eres{position:absolute;left:80px;right:80px;top:370px;display:flex;gap:26px}
+.eout{flex:1;border-radius:24px;padding:30px 32px 28px 230px;position:relative;min-height:240px}
+.eout .lb{position:absolute;left:30px;top:26px;font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.eout .pc{position:absolute;left:30px;top:62px;font-size:68px;font-weight:800;letter-spacing:-.03em}
+.eout b{display:block;font-size:26px;margin-top:4px}.eout span{display:block;font-size:19px;margin-top:8px;line-height:1.4;color:var(--ink)}
+.eout em{display:inline-block;margin-top:14px;font-style:normal;font-weight:800;font-size:16px;color:var(--bad);background:#fff;border-radius:20px;padding:6px 14px}
+.eout.ok{background:#E8F7EF}.eout.ok .lb,.eout.ok .pc,.eout.ok b{color:#1E9E62}
+.eout.no{background:#FDECE9}.eout.no .lb,.eout.no .pc,.eout.no b{color:#D9432F}
 .side{position:absolute;left:1120px;right:80px;top:200px;display:flex;flex-direction:column;gap:16px}
 .hb text{font-family:var(--f)}
 .mx{position:absolute;left:80px;top:190px;width:960px;height:620px}
@@ -149,10 +163,13 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 
 /* ===== практика ===== */
 .quiz{position:absolute;left:80px;right:80px;top:200px}
-.quiz .qc{position:relative;padding:40px 46px;min-height:220px}
+.quiz .qc{position:relative;padding:40px 46px;min-height:220px;display:flex;flex-direction:column}
+.quiz .no{order:0}.quiz .ctx{order:1}.quiz .qt{order:2}.quiz .ans{order:3}.quiz .fb{order:4}
 .quiz .no{font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--orange);text-transform:uppercase}
 .quiz .qt{font-size:34px;font-weight:700;line-height:1.3;color:var(--navy);margin-top:14px;max-width:1150px}
-.quiz .ctx{font-size:19px;color:var(--muted);margin-top:12px}
+.quiz .ctx{margin-top:16px;background:#FFF3EA;border-left:6px solid var(--orange);border-radius:12px;padding:14px 20px;font-size:22px;line-height:1.35;font-weight:600;color:var(--navy);max-width:1250px}
+.quiz .ctx:empty{display:none}.quiz .ctx b{color:var(--orange)}
+.quiz .qt.ms{margin-top:20px}.quiz .qt.ms:before{content:'Мероприятие';display:block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:6px}
 .quiz .ans{display:flex;gap:18px;margin-top:30px}
 .quiz .ans .btn{background:#fff;color:var(--blue);border:2px solid var(--sky2);box-shadow:none}
 .quiz .ans .btn:hover{border-color:var(--blue)}
@@ -240,7 +257,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 .fakes h3{font-size:24px}
 .badge2{position:absolute;right:20px;top:18px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--bad);background:#FDECE9;padding:5px 10px;border-radius:12px}
 .ex2{margin-top:12px;font-size:18px;color:var(--orange);font-weight:700}
-.ctxbar{background:var(--sky);border-radius:16px;padding:14px 20px;font-size:19px;color:var(--ink);margin-bottom:16px}
+.ctxbar{background:#FFF3EA;border-left:6px solid var(--orange);border-radius:12px;padding:16px 22px;font-size:22px;line-height:1.35;font-weight:600;color:var(--navy);margin-bottom:18px}.ctxbar b{color:var(--orange)}
 /* чек-лист */
 .chk2{padding:20px 36px;max-width:1150px;margin:0 auto}
 .chk2 .r{display:flex;align-items:center;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:24px}
@@ -380,20 +397,20 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 </section>
 
 <!-- 6 Статистика -->
-<section class="slide" id="stat" data-title="КД есть, а нарушения возвращаются">
+<section class="slide" id="stat" data-title="КРД есть, а нарушения возвращаются">
  <div class="prog"><i></i></div>
- <div class="top"><div class="kicker">01 · Зачем это нужно</div><h2>КД пишем, а нарушения возвращаются</h2></div>
+ <div class="top"><div class="kicker">01 · Зачем это нужно</div><h2>КРД пишем, а нарушения возвращаются</h2></div>
  <div class="body" style="display:flex;gap:40px">
   <div class="card f" style="flex:1.5;padding:26px 30px 16px">
-   <h3 style="font-size:20px">Как сформулированы КД по итогам АПК</h3>
+   <h3 style="font-size:20px">Как сформулированы КРД по итогам АПК</h3>
    <svg id="chart" class="hb" viewBox="0 0 900 380" style="width:100%;display:block;margin-top:14px"></svg>
-   <div style="font-size:14px;color:#8A9AAD">1 661 КД по актам АПК 2023–2025 гг. Одно КД может попасть в несколько групп</div>
+   <div style="font-size:14px;color:#8A9AAD">1 661 КРД по актам АПК 2023–2025 гг. Одно КРД может попасть в несколько групп</div>
   </div>
   <div class="kpi" style="flex:1;justify-content:center">
    <div class="card f"><div class="n">1 800+</div><p>отклонений АПК за 2,5 года</p></div>
-   <div class="card f"><div class="n or">44%</div><p>КД сводятся к «усилить», «ознакомить», «обеспечить»</p></div>
+   <div class="card f"><div class="n or">44%</div><p>КРД сводятся к «усилить», «ознакомить», «обеспечить»</p></div>
    <div class="card f"><div class="n">15 мес.</div><p>одно и то же нарушение в одном подразделении</p></div>
-   <p class="lead f" style="font-size:22px">Значит, дело не в том, <b>есть ли КД</b>, а в том, <b>какое оно.</b></p>
+   <p class="lead f" style="font-size:22px">Значит, дело не в том, <b>есть ли КРД</b>, а в том, <b>какое оно.</b></p>
   </div>
  </div>
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
@@ -410,7 +427,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div style="position:absolute;left:80px;top:778px;font-size:15px;color:#8A9AAD">Ситуация смоделирована на основе реальных актов АПК.</div>
  <div class="side">
   <div class="card f" style="padding:22px 24px"><div class="kicker">Из акта АПК</div><p style="font-size:20px;margin-top:8px;color:var(--navy);font-weight:700">«Заблокирован путь к эвакуационному выходу (повторно)»</p>
-   <p style="font-size:17px;margin-top:10px;color:var(--muted)">КД в акте: «Обеспечить содержание эвакуационных путей свободными»</p></div>
+   <p style="font-size:17px;margin-top:10px;color:var(--muted)">КРД в акте: «Обеспечить содержание эвакуационных путей свободными»</p></div>
   <div class="q f"><b>Вопрос группе:</b> почему проход снова заставлен и кто в этом виноват?</div>
  </div>
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
@@ -488,7 +505,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="prog"><i></i></div>
  <div class="top"><div class="kicker">02 · Практика</div><h2>Коррекция или КРД?</h2></div>
  <div class="quiz">
-  <div class="card qc"><div class="badge" id="pqs"></div><div class="no" id="pqn"></div><div class="qt" id="pqt"></div><div class="ctx" id="pqc"></div>
+  <div class="card qc"><div class="badge" id="pqs"></div><div class="no" id="pqn"></div><div class="qt ms" id="pqt"></div><div class="ctx" id="pqc"></div>
    <div class="ans" id="pqa"></div><div class="fb" id="pqf"></div><button class="btn nx" id="pqx">Дальше →</button></div>
   <div class="bar" id="pqb"></div>
  </div>
@@ -800,8 +817,18 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 <section class="slide" id="eff" data-title="Как понять, что КРД сработало">
  <div class="prog"><i></i></div>
  <div class="top"><div class="kicker">06 · Результативность</div><h2>Как понять, что КРД сработало</h2></div>
- <div class="body" style="top:180px"><svg viewBox="0 0 1440 520" style="width:100%" id="effsvg"></svg>
-  <p class="lead f" style="font-size:22px;margin-top:6px">Решение о повторных КРД принимает внутренний аудитор. По итогам оценки актуализируем риски и возможности.</p></div>
+ <div class="eff2">
+  <div class="estep f"><i>1</i><b>КРД выполнено</b><span>есть свидетельство: документ, запись, приказ</span></div>
+  <div class="earr f">→</div>
+  <div class="estep f"><i>2</i><b>Внутренний аудит</b><span>проверяем не в день выполнения, а позже</span></div>
+  <div class="earr f">→</div>
+  <div class="estep q f"><i>?</i><b>Повторилось ли такое же нарушение в том же процессе?</b></div>
+ </div>
+ <div class="eres">
+  <div class="eout ok f wt"><div class="lb">Нет</div><div class="pc">100%</div><b>КРД результативно</b><span>Удачное решение закрепляем в НМД</span></div>
+  <div class="eout no f wt"><div class="lb">Да</div><div class="pc">0%</div><b>КРД нерезультативно</b><span>Руководитель заново организует анализ причин и новый план. Середины нет</span><em>↻ снова к анализу причин</em></div>
+ </div>
+ <p class="lead f" style="position:absolute;left:80px;right:80px;top:660px;font-size:22px">Решение о повторных КРД принимает внутренний аудитор. По итогам оценки актуализируем риски и возможности.</p>
  <div class="foot"><span>По СК-00.03.07 «Управление корректирующими действиями»</span><span class="pg"></span></div>
 </section>
 
@@ -935,7 +962,7 @@ const PQ=[
  {t:'Изъять неповеренные весы подрядчика и вернуть их владельцу',c:'Нарушение: на складе взвешивают на неповеренных весах подрядной организации',a:0,w:'Это коррекция. А причина в том, что сотрудник не знал, куда обратиться за своими весами.'},
  {t:'Рассмотреть возможность введения дополнительных площадей для хранения',c:'Нарушение: на стеллажах нет табличек с допустимой нагрузкой',a:2,w:'Ни то ни другое: мимо нарушения и мимо причины. Табличек как не было, так и нет.'}];
 const OP=['Коррекция','КРД','Ни то ни другое'];let pk=0,ps=[];
-function pq(){const q=PQ[pk],$=id=>document.getElementById(id);$('pqn').textContent='Ситуация '+(pk+1)+' из '+PQ.length;$('pqt').textContent=q.t;$('pqc').textContent=q.c;
+function pq(){const q=PQ[pk],$=id=>document.getElementById(id);$('pqn').textContent='Ситуация '+(pk+1)+' из '+PQ.length;$('pqt').textContent=q.t;$('pqc').innerHTML=q.c.replace(/^([^:]+:)/,'<b>$1</b>');
  const a=$('pqa');a.innerHTML='';OP.forEach((o,j)=>{const b=document.createElement('button');b.className='btn';b.textContent=o;b.onclick=()=>{if(ps[pk]!=null)return;const ok=j===q.a;ps[pk]=ok;
   b.classList.add(ok?'right':'wrong');a.children[q.a].classList.add('right');const f=$('pqf');f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'Верно. ':'Не совсем. ')+q.w;$('pqx').style.display=pk<PQ.length-1?'block':'none';bar();
   if(pk===PQ.length-1)$('pqs').textContent='Результат: '+ps.filter(Boolean).length+' из '+PQ.length};a.appendChild(b)});
@@ -950,21 +977,21 @@ function mkQuiz(id,items,opts,cfg){cfg=cfg||{};const root=document.getElementByI
  root.insertAdjacentHTML('beforeend','<div class="card qc"><div class="badge"></div><div class="no"></div><div class="qt"></div><div class="ctx"></div><div class="ans"></div><div class="fb"></div><button class="btn nx">Дальше →</button></div><div class="bar"></div>');
  const $=c=>root.querySelector(c);
  function bar(){$('.bar').innerHTML=items.map((_,j)=>'<i class="'+(res[j]===true?'ok':res[j]===false?'no':j===k?'cur':'')+'"></i>').join('')}
- function load(){const q=items[k];$('.no').textContent=(cfg.label||'Ситуация')+' '+(k+1)+' из '+items.length;$('.qt').textContent=q.t;$('.ctx').textContent=q.c||'';
+ function load(){const q=items[k];$('.no').textContent=(cfg.label||'Ситуация')+' '+(k+1)+' из '+items.length;$('.qt').textContent=q.t;$('.ctx').innerHTML=(q.c||'').replace(/^([^:]+:)/,'<b>$1</b>');
   const a=$('.ans');a.innerHTML='';(q.o||opts).forEach((o,j)=>{const b=document.createElement('button');b.className='btn';b.textContent=o;b.onclick=()=>{if(res[k]!=null)return;const ok=j===q.a;res[k]=ok;
    b.classList.add(ok?'right':'wrong');a.children[q.a].classList.add('right');const f=$('.fb');f.className='fb '+(ok?'ok':'no');f.innerHTML=(ok?'Верно. ':'Не совсем. ')+(q.lab?'<b>'+q.lab+'.</b> ':'')+q.w;
    $('.nx').style.display=k<items.length-1?'block':'none';bar();if(k===items.length-1){$('.badge').textContent='Результат: '+res.filter(Boolean).length+' из '+items.length;if(cfg.end)f.innerHTML+='<br><b>'+cfg.end+'</b>'}};a.appendChild(b)});
   $('.fb').className='fb';$('.nx').style.display='none';bar()}
  $('.nx').onclick=()=>{k++;load()};let b0=false;return ()=>{if(!b0){b0=true;load()}}}
 window.init_must=mkQuiz('must_q',[
- {t:'Нарушение условий хранения ТМЦ в одном подразделении фиксируют 15 месяцев подряд',a:0,lab:'Обязательно',w:'Систематический характер. Значит, прежние КД не сработали и нужен новый анализ.'},
+ {t:'Нарушение условий хранения ТМЦ в одном подразделении фиксируют 15 месяцев подряд',a:0,lab:'Обязательно',w:'Систематический характер. Значит, прежние КРД не сработали и нужен новый анализ.'},
  {t:'После огневых работ с кислородного баллона не сняли редуктор, баллон оставили в мастерской',a:0,lab:'Обязательно',w:'Угроза жизни, здоровью и безопасности людей.'},
  {t:'Показатель процесса не выходит на цель все четыре квартала года',a:0,lab:'Обязательно',w:'Систематический характер и издержки. Несоответствие оформляют по результативности процессов.'},
  {t:'Склад через месяц закрывают. На двери выцвела табличка с телефоном ответственного',a:1,lab:'Можно не делать',w:'Повтор ничтожно маловероятен. Табличку обновить можно, а отказ от КРД записываем с обоснованием.'}],
  ['КРД обязательно','Можно не делать, обосновав']);
 window.init_exp=mkQuiz('exp_q',[
  {t:'Освободить проход к эвакуационному выходу',a:0,lab:'Коррекция',w:'Нужна, но завтра снова придут три машины.'},
- {t:'Обеспечить содержание эвакуационных путей свободными',a:0,lab:'Мероприятие в квадрате',w:'Это и так обязанность. В реальном акте АПК это КД дословно совпало с коррекцией.'},
+ {t:'Обеспечить содержание эвакуационных путей свободными',a:0,lab:'Мероприятие в квадрате',w:'Это и так обязанность. В реальном акте АПК это КРД дословно совпало с коррекцией.'},
  {t:'Провести внеплановый инструктаж кладовщикам',a:0,lab:'Мимо причины',w:'Требование знают, инструктаж был дважды. Поддоны всё равно некуда ставить.'},
  {t:'Усилить контроль за состоянием проходов',a:0,lab:'Поди туда, не знаю куда',w:'Кто, как часто, чем подтвердим? Нет действия, срока и свидетельства.'},
  {t:'Подать потребность на расширение складских площадей',a:0,lab:'Матрёшка',w:'Решение откладывается на годы, а машины придут разом уже завтра.'},
@@ -1048,7 +1075,7 @@ function kUpd(){const ds=document.querySelectorAll('#konchk div');KC.forEach((c,
  document.getElementById('konst').classList.toggle('on',KN.every(r=>kg[r.k]))}
 
 /* ===== результативность ===== */
-window.init_eff=function(all){const sv=document.getElementById('effsvg');sv.innerHTML='';
+window.init_eff_old=function(all){const sv=document.getElementById('effsvg');sv.innerHTML='';
  const d=el('defs',{},sv),m=el('marker',{id:'ae',markerWidth:12,markerHeight:12,refX:10,refY:6,orient:'auto'},d);el('path',{d:'M0 0L12 6 0 12z',fill:'#8AA6C4'},m);
  const box=(x,y,w,h,fill,stroke,t1,t2,c1,delay)=>{const g=el('g',{opacity:all?1:0},sv);g.style.transition='opacity .5s '+delay+'s';
   el('rect',{x,y,width:w,height:h,rx:18,fill,stroke,'stroke-width':2},g);el('text',{x:x+w/2,y:y+h/2-6,'text-anchor':'middle','font-size':21,'font-weight':800,fill:c1},g,t1);
