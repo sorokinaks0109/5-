@@ -135,7 +135,7 @@ vh = '''<section class="slide" id="voices" data-title="Факты: что гов
  <div class="voices">
 '''
 for k, (role, img, txt, top, r) in enumerate(V):
-    vh += ('  <div class="vc" style="left:%dpx"><img class="f" data-ord="0" src="assets/%s.webp" alt=""><span class="role">%s</span>'
+    vh += ('  <div class="vc" style="left:%dpx"><img src="assets/%s.webp" alt=""><span class="role">%s</span>'
            '<div class="bub f wt" data-ord="%d" style="top:%dpx;--r:%sdeg">%s</div></div>\n' % (10 + k * 295, img, role, k + 1, top, r, txt))
 vh += ' </div>\n ' + FOOT + '\n</section>\n\n'
 R('<section class="slide" id="fish" data-title="Практика: диаграмма Исикавы">', vh + '<section class="slide" id="fish" data-title="Практика: диаграмма Исикавы">')
