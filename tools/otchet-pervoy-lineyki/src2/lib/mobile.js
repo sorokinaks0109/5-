@@ -6,17 +6,32 @@
   const M = () => root.Model;
   const V = () => root.View;
 
+  // Новый стиль (декабрь 2026): шрифт Manrope берётся из страницы, где собирают файл (там он встроен)
+  const THEME = [
+    'body{font-family:"Manrope",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#f1f4fc,#e7ecfb);color:#141c3a}',
+    'header{background:radial-gradient(300px 120px at 95% 0%,rgba(47,181,165,.55),transparent 70%),linear-gradient(120deg,#141c52,#24369c 60%,#3d5ce0);padding:16px 16px}header h1{font-weight:800}',
+    'h2{color:#1b2a6b;font-weight:800}.chart,.tile,details,.kpi{border-radius:14px!important;border-color:#e2e6f2!important;background:#fff}.card{border-radius:12px!important;background:#fff}',
+    '.ch-bar{gap:3px;height:12px}.ch-bar .seg{border-radius:99px!important}.ch-track{height:12px}.ch-kpi{background:#edf0fa;border-radius:99px}.ch-fc{border-radius:99px}.ch-legend .sw{border-radius:50%}',
+    '.hero{color:#fff;border-radius:16px;padding:16px 18px;margin:10px 0;background:radial-gradient(260px 180px at 100% 0%,rgba(47,181,165,.7),transparent 60%),linear-gradient(140deg,#141c52,#2a3fb0 55%,#3d5ce0)}',
+    '.hero .r{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hero b{display:block;font-size:34px;line-height:1;font-weight:800}.hero span{font-size:12px;opacity:.8}.hero .g{color:#c6f36b}',
+    '.trend-svg{width:100%;height:auto;display:block}.trend-svg .tg{stroke:#e3e7f5}.trend-svg .tl{font-size:12px;fill:#8a93b2}.trend-svg .tline{fill:none;stroke-width:2.5}.trend-svg .tl-t{stroke:#3d63dd}.trend-svg .tl-o{stroke:#d9473f}',
+    '.trend-svg .tp{stroke:#fff;stroke-width:2}.trend-svg .tp-t{fill:#3d63dd}.trend-svg .tp-o{fill:#d9473f}.trend-svg .tv{font-size:14px;font-weight:800;fill:#141c3a}.trend-svg .tv-o{fill:#d9473f}',
+    '.donut{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e2e6f2;border-radius:14px;padding:12px}.donut svg{width:120px;height:120px;flex:0 0 auto}.donut .dn{fill:none;stroke-width:20}',
+    '.dn.sw-done-st{stroke:#2e9e6b}.dn.sw-work-st{stroke:#3d63dd}.dn.sw-fail-st{stroke:#d9473f}.dn.sw-none-st{stroke:#e3a51a}.dn.sw-na-st{stroke:#a3adc2}.dn-v{font-size:28px;font-weight:800;fill:#141c3a}.dn-l{font-size:11px;fill:#5f6889}',
+    '.dn-legend{font-size:13px;line-height:1.8}.dn-legend .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.rg-bg{fill:none;stroke:#e9ecf8;stroke-width:12}',
+    '.av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:9.5px;font-weight:800;color:#fff;margin-right:6px;vertical-align:middle}.av0{background:#3d5ce0}.av1{background:#2fb5a5}.av2{background:#7b83e8}.av3{background:#1b2a6b}.av4{background:#b07d10}',
+  ].join('');
+  const fontCss = () => { try { const t = (document.getElementById('css') || {}).textContent || ''; return (t.match(/@font-face\s*\{[^}]*\}/g) || []).join(''); } catch (e) { return ''; } };
   const CSS = [
     '.chart{background:#fff;border:1px solid #d9e0e8;border-radius:10px;padding:10px;margin:6px 0 10px}.ch-title{font-weight:700;margin-bottom:4px}',
     '.ch-legend{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:#5d6b7a;margin-bottom:8px}.ch-legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}',
     '.ch-row{padding:5px 0;font-size:13px;border-top:1px solid #eef1f4}.ch-name{font-weight:600}.ch-val{color:#5d6b7a;font-size:12px}.ch-krow .gchip{float:left;margin-right:6px}',
     '.ch-track{position:relative;height:14px;margin:3px 0}.ch-bar{display:flex;gap:2px;height:14px}.ch-bar .seg{min-width:3px}.ch-bar .seg:first-child{border-radius:4px 0 0 4px}.ch-bar .seg:last-child{border-radius:0 4px 4px 0}',
-    '.tc-row{display:flex;gap:3px;height:140px;border-bottom:1px solid #d9e0e8}.tc{flex:1;display:flex;flex-direction:column}.tc-od{height:16px;text-align:center;font-size:11px}.tc-plot{flex:1;display:flex;align-items:flex-end}.tc-stack{width:100%;display:flex;flex-direction:column-reverse;gap:1px;min-height:3px}.tc-stack .seg{min-height:2px}.tc-lb{font-size:9px;color:#5d6b7a;text-align:center;height:14px;overflow:hidden}.late{color:#b3261e;font-weight:600}',
     '.dg-row{display:grid;grid-template-columns:96px 1fr 58px;gap:4px;align-items:center;padding:2px 0;font-size:12px}.dg-cells{display:flex;gap:2px}.dg{width:10px;height:12px;border-radius:2px;display:inline-block}.dg-w{display:none}',
-    '.sw-done{background:#2e8b57}.sw-work{background:#3b78c4}.sw-fail{background:#c8423a}.sw-none{background:#e0a800}.sw-na{background:#9aa6b2}.sw-rest{background:#e3e7ec}',
+    '.sw-done{background:#2e9e6b}.sw-work{background:#3d63dd}.sw-fail{background:#d9473f}.sw-none{background:#e3a51a}.sw-na{background:#a3adc2}.sw-rest{background:#e6e9f4}',
     '.ch-kpi{background:#eef1f4;border-radius:4px}.ch-fc{position:absolute;left:0;top:3px;height:8px;border-radius:0 4px 4px 0}.ch-goal{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1d2733}',
     '.ch-fact{position:absolute;top:1px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;border:2px solid #1d2733}.sw-goalmark{background:#1d2733;width:3px!important}.sw-factmark{background:#fff;border:2px solid #1d2733;border-radius:50%!important}',
-    '.g-good{background:#2e8b57;color:#fff}.g-warn{background:#e0a800;color:#1d2733}.g-bad{background:#c8423a;color:#fff}.g-none{background:#9aa6b2;color:#fff}',
+    '.g-good{background:#2e9e6b;color:#fff}.g-warn{background:#e3a51a;color:#141c3a}.g-bad{background:#d9473f;color:#fff}.g-none{background:#a3adc2;color:#fff}',
     '.gchip{display:inline-flex;width:22px;height:22px;border-radius:6px;align-items:center;justify-content:center;font-weight:700;font-size:12px}',
     '.ch-grades{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.ch-grade{border-radius:8px;padding:4px 10px}.ch-grade b{font-size:20px;margin-right:6px}.ch-grade span{font-size:12px}',
     'body{margin:0;background:#f4f6f9;color:#1d2733;font:15px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}',
@@ -75,8 +90,13 @@
     all.overdue = open.filter((m) => M().isOverdue(m.due, m.st.flag, today)).length;
     const bad = open.filter((m) => m.st.flag === 'fail' || M().isOverdue(m.due, m.st.flag, today));
 
+    const people0 = M().reportPeople(reg);
     let h = '<header><h1>Отчёт первой линейки</h1><div>Данные на ' + esc(M().fmtDateTime(at)) + '</div></header><main>';
-    h += '<h2>Поручения на контроле</h2>' + tiles(all, 'на контроле');
+    const hist = reg.history || []; const prev = hist.length >= 2 ? hist[hist.length - 2] : null; const delta = prev ? all.total - prev.total : null;
+    const ppl = people0.filter((p) => p.onMeeting !== false); const fr = ppl.filter((p) => M().freshness(reg, data[p.id] && data[p.id].data) === 'fresh').length;
+    h += '<div class="hero"><div class="r"><div><b>' + all.total + '</b><span>на контроле</span></div>' + (delta !== null ? '<div><b class="' + (delta <= 0 ? 'g' : '') + '">' + (delta > 0 ? '+' : delta < 0 ? '−' : '') + Math.abs(delta) + '</b><span>за неделю</span></div>' : '<div></div>') +
+      '<div><b>' + all.overdue + '</b><span>срок прошёл</span></div><div><b>' + fr + ' из ' + ppl.length + '</b><span>обновили отчёт</span></div></div></div>';
+    h += V().statusDonut(all);
     h += '<h2>Просрочено и не выполнено: ' + bad.length + '</h2>' + (bad.length ? bad.map((m) => card(m, '<div class="meta">Отв.: ' + esc(M().respName(reg, m)) + '</div>')).join('') : '<div class="muted">Нет</div>');
     h += '<h2>По руководителям</h2>' + V().chartMemo(reg, data, today);
     h += '<h2>Динамика</h2>' + V().chartTrend(reg) + V().chartDiscipline(reg);
@@ -113,7 +133,7 @@
     h += '<h2>Показатели УПЦ</h2>' + V().chartKpi(reg, data);
     h += '</main>';
     return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<title>Отчёт первой линейки ' + esc(M().fmtISO(today)) + '</title><style>' + CSS + '</style></head><body>' + h + '</body></html>';
+      '<title>Отчёт первой линейки ' + esc(M().fmtISO(today)) + '</title><style>' + fontCss() + CSS + THEME + '</style></head><body>' + h + '</body></html>';
   }
 
   root.Mobile = { build };

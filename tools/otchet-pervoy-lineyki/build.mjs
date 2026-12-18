@@ -12,12 +12,15 @@ const read = (p) => fs.readFileSync(path.join(here, 'src2', p), 'utf8');
 const safe = (js) => js.replace(/<\/script/gi, '<\\/script');
 // ExcelJS — таблицы Excel, mammoth — документы Word во вложениях
 const exceljs = safe(fs.readFileSync(require.resolve('exceljs/dist/exceljs.min.js'), 'utf8') + '\n' + fs.readFileSync(require.resolve('mammoth/mammoth.browser.min.js'), 'utf8') + '\n' + fs.readFileSync(require.resolve('jszip/dist/jszip.min.js'), 'utf8'));
+// Шрифт Manrope (SIL Open Font License) — внутри страниц, интернет не нужен
+const fontB64 = (sub) => fs.readFileSync(require.resolve('@fontsource-variable/manrope/files/manrope-' + sub + '-wght-normal.woff2')).toString('base64');
+const css = () => read('styles.css').replace('/*FONT_CYR*/', () => fontB64('cyrillic')).replace('/*FONT_LAT*/', () => fontB64('latin'));
 const libs = ['lib/store.js', 'lib/model.js', 'lib/view.js', 'lib/mobile.js', 'lib/avr.js', 'lib/base.js'].map(read).map(safe).join('\n');
 
 function page(app, title, header) {
   return read('template.html')
     .replace('/*TITLE*/', () => title).replace('/*HEADER*/', () => header)
-    .replace('/*CSS*/', () => read('styles.css'))
+    .replace('/*CSS*/', css)
     .replace('/*EXCELJS*/', () => exceljs).replace('/*LIBS*/', () => libs)
     .replace('/*SNAPAPP*/', () => safe(read('apps/director.js')))
     .replace('/*MGRAPP*/', () => safe(read('apps/manager.js')))

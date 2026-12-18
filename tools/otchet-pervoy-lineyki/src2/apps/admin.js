@@ -176,7 +176,7 @@
     if (S.person >= people.length) S.person = 0;
     const p = people[S.person];
     return '<div class="people-bar">' + people.map((x, i) => '<button class="chip ' + (i === S.person ? 'active' : '') + '" data-person-idx="' + i + '">' + esc(x.fio) + '</button>').join('') +
-      '<span class="tools row"><button data-act="prev">←</button><button data-act="next">→</button><span class="seg"><button class="' + (H.on ? '' : 'on') + '" data-view="rep">Доклад</button><button class="' + (H.on ? 'on' : '') + '" data-view="hist">История</button></span>' +
+      '<span class="tools row"><button data-act="prev">←</button><button data-act="next">→</button><span class="segsw"><button class="' + (H.on ? '' : 'on') + '" data-view="rep">Доклад</button><button class="' + (H.on ? 'on' : '') + '" data-view="hist">История</button></span>' +
       '<button class="primary" data-act="present">На весь экран</button><button data-act="print">Печать</button><button data-act="printAll">Печать всех</button></span></div>' +
       (H.on && p ? H.html(p.id, S.reg, S.data) : View.filterChips(S.meetFilter, 'data-meetf') +
       '<div id="report">' + (p ? View.personReport(S.reg, S.data, p.id, today(), { filter: S.meetFilter, histBtn: true }) : '') + '</div>') +

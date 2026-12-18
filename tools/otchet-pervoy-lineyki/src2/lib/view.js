@@ -526,6 +526,7 @@
   // Простые полосы на HTML (без скриптов) — открываются и в версии для телефона.
   const SEG = [['done', 'выполнено'], ['work', 'в работе'], ['fail', 'не выполнено'], ['none', 'без статуса'], ['na', 'неактуально']];
   const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+  const initials = (fio) => { const w = String(fio || '').replace(/\./g, ' ').split(/\s+/).filter(Boolean); return ((w[0] || '')[0] || '') + ((w[1] || '')[0] || ''); };
   function chartMemo(reg, data, today) {
     const rows = M().reportPeople(reg).map((p) => ({ p, c: M().personView(reg, data, p.id, today).counts }));
     const max = Math.max(1, ...rows.map((r) => r.c.total));
@@ -533,29 +534,80 @@
     return '<div class="chart ch-memo"><div class="ch-title">Поручения на контроле по руководителям</div>' + legend +
       rows.map(({ p, c }) => {
         const segs = SEG.filter(([k]) => c[k]).map(([k, t]) => '<span class="seg sw-' + k + '" style="flex:' + c[k] + '" title="' + esc(p.fio) + ': ' + t + ' — ' + c[k] + '"></span>').join('');
-        return '<div class="ch-row" data-person="' + esc(p.id) + '"><div class="ch-name">' + esc(p.fio) + '</div><div class="ch-track"><div class="ch-bar" style="width:' + (100 * c.total / max).toFixed(1) + '%">' + segs + '</div></div>' +
+        return '<div class="ch-row" data-person="' + esc(p.id) + '"><div class="ch-name"><span class="av av' + (M().reportPeople(reg).indexOf(p) % 5) + '">' + esc(initials(p.fio)) + '</span>' + esc(p.fio) + '</div><div class="ch-track"><div class="ch-bar" style="width:' + (100 * c.total / max).toFixed(1) + '%">' + segs + '</div></div>' +
           '<div class="ch-val">' + (c.total ? c.done + ' из ' + c.total + ' выполнено' : 'нет поручений') + (c.overdue ? ' · <span class="late">срок прошёл: ' + c.overdue + '</span>' : '') + '</div></div>';
       }).join('') + '</div>';
   }
   // ---------- динамика по неделям (из reg.history — запись раз в неделю) ----------
   const wk = (iso) => iso.slice(8, 10) + '.' + iso.slice(5, 7);
-  // Поручения на контроле по неделям: столбик — сколько на контроле, сегменты — статусы, над столбиком — сколько с прошедшим сроком
+  // Поручения на контроле по неделям: две линии на одной шкале (на контроле, срок прошёл) — SVG без скриптов
   function chartTrend(reg, weeks) {
     const h = (reg.history || []).slice(-(weeks || 13));
-    if (h.length < 2) return '<div class="chart"><div class="ch-title">Поручения по неделям</div><div class="muted small">Статистика копится раз в неделю — график появится со второй недели.</div></div>';
-    const max = Math.max(1, ...h.map((x) => x.total));
-    const order = ['done', 'work', 'fail', 'none', 'na'];
-    const legend = '<div class="ch-legend">' + order.map((k) => SEG.find((s) => s[0] === k)).filter(Boolean).map(([k, t]) => '<span><i class="sw sw-' + k + '"></i>' + t + '</span>').join('') + '<span class="late">● срок прошёл (число над столбиком)</span></div>';
-    const cols = h.map((x) => {
-      const tip = 'Неделя с ' + wk(x.week) + ': на контроле ' + x.total + ', выполнено ' + x.done + ', в работе ' + x.work + ', не выполнено ' + x.fail + ', без статуса ' + x.none + ', срок прошёл ' + x.overdue;
-      const segs = order.filter((k) => x[k]).map((k) => '<span class="seg sw-' + k + '" style="flex:' + x[k] + '"></span>').join('');
-      return '<div class="tc" title="' + esc(tip) + '"><div class="tc-od">' + (x.overdue ? '<span class="late">' + x.overdue + '</span>' : '') + '</div>' +
-        '<div class="tc-plot"><div class="tc-stack" style="height:' + (100 * x.total / max).toFixed(1) + '%">' + segs + '</div></div><div class="tc-lb">' + wk(x.week) + '</div></div>';
-    }).join('');
+    if (h.length < 2) return '<div class="chart ch-trend"><div class="ch-title">Динамика по неделям</div><div class="muted small">Статистика копится раз в неделю — график появится со второй недели.</div></div>';
+    const W = 600, H = 210, L = 34, R = 26, T = 18, B = 30;
+    const max = Math.max(5, ...h.map((x) => x.total)); const top = Math.ceil(max / 5) * 5;
+    const X = (i) => L + (W - L - R) * (h.length === 1 ? 0 : i / (h.length - 1));
+    const Y = (v) => T + (H - T - B) * (1 - v / top);
+    const line = (k) => h.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(x[k]).toFixed(1)).join(' ');
+    const area = line('total') + ' L' + X(h.length - 1).toFixed(1) + ',' + Y(0) + ' L' + X(0) + ',' + Y(0) + ' Z';
+    const grid = [0, .5, 1].map((f) => { const v = Math.round(top * f); return '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" class="tg"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" class="tl" text-anchor="end">' + v + '</text>'; }).join('');
+    const xl = h.map((x, i) => (i === 0 || i === h.length - 1 || (h.length > 4 && i === Math.floor((h.length - 1) / 2)) ? '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" class="tl" text-anchor="' + (i === 0 ? 'start' : i === h.length - 1 ? 'end' : 'middle') + '">' + wk(x.week) + '</text>' : '')).join('');
+    const pts = h.map((x, i) => '<g><title>' + esc('Неделя с ' + wk(x.week) + ': на контроле ' + x.total + ', срок прошёл ' + x.overdue + ', выполнено ' + x.done) + '</title><circle cx="' + X(i).toFixed(1) + '" cy="' + Y(x.total).toFixed(1) + '" r="' + (i === h.length - 1 ? 5 : 3) + '" class="tp tp-t"/><circle cx="' + X(i).toFixed(1) + '" cy="' + Y(x.overdue).toFixed(1) + '" r="' + (i === h.length - 1 ? 5 : 3) + '" class="tp tp-o"/></g>').join('');
     const a = h[0], b = h[h.length - 1];
     const d = (v, w) => (v === w ? 'без изменений' : (v > w ? '+' : '−') + Math.abs(v - w));
-    return '<div class="chart ch-trend"><div class="ch-title">Поручения на контроле по неделям</div>' + legend + '<div class="tc-row">' + cols + '</div>' +
-      '<div class="ch-val" style="margin-top:6px">За ' + h.length + ' нед.: на контроле ' + a.total + ' → ' + b.total + ' (' + d(b.total, a.total) + '), срок прошёл ' + a.overdue + ' → ' + b.overdue + ' (' + d(b.overdue, a.overdue) + ').</div></div>';
+    return '<div class="chart ch-trend"><div class="ch-title">Динамика по неделям <span class="muted">' + h.length + ' нед.</span></div>' +
+      '<div class="ch-legend"><span><i class="sw sw-work"></i>на контроле</span><span><i class="sw sw-fail"></i>срок прошёл</span></div>' +
+      '<svg class="trend-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Динамика поручений по неделям"><defs><linearGradient id="trA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d63dd" stop-opacity=".22"/><stop offset="1" stop-color="#3d63dd" stop-opacity="0"/></linearGradient></defs>' +
+      grid + '<path d="' + area + '" fill="url(#trA)"/><path d="' + line('total') + '" class="tline tl-t"/><path d="' + line('overdue') + '" class="tline tl-o"/>' + pts +
+      '<text x="' + (X(h.length - 1) - 8) + '" y="' + (Y(b.total) - 9) + '" class="tv" text-anchor="end">' + b.total + '</text><text x="' + (X(h.length - 1) - 8) + '" y="' + (Y(b.overdue) - 9) + '" class="tv tv-o" text-anchor="end">' + b.overdue + '</text>' + xl + '</svg>' +
+      '<div class="ch-val">За ' + h.length + ' нед.: на контроле ' + a.total + ' → ' + b.total + ' (' + d(b.total, a.total) + '), срок прошёл ' + a.overdue + ' → ' + b.overdue + ' (' + d(b.overdue, a.overdue) + ').</div></div>';
+  }
+  // Кольцо «N из M» — доля
+  function ringSvg(v, total, label, center) {
+    const r = 46, c = 2 * Math.PI * r, f = total ? Math.max(0, Math.min(1, v / total)) : 0;
+    return '<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="' + r + '" class="rg-bg"/><circle cx="60" cy="60" r="' + r + '" class="rg-fg' + (f > 0 ? '' : ' zero') + '" stroke-dasharray="' + (c * f).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 60 60)"/>' +
+      '<text x="60" y="' + (center.length > 6 ? 66 : 69) + '" text-anchor="middle" class="rg-v' + (center.length > 6 ? ' sm' : '') + '">' + esc(center) + '</text></svg><div class="rg-l">' + label + '</div></div>';
+  }
+  // Кольцевая диаграмма статусов
+  function statusDonut(c, label) {
+    const r = 52, C = 2 * Math.PI * r; let off = 0;
+    const segs = SEG.filter(([k]) => c[k === 'none' ? 'none' : k]).map(([k, t]) => {
+      const len = C * c[k] / Math.max(1, c.total); const gap = len > 4 ? 2 : 0;
+      const el = '<circle cx="70" cy="70" r="' + r + '" class="dn sw-' + k + '-st" stroke-dasharray="' + Math.max(0, len - gap).toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '"><title>' + esc(t + ': ' + c[k]) + '</title></circle>';
+      off += len; return el;
+    }).join('');
+    return '<div class="donut"><svg viewBox="0 0 140 140"><g transform="rotate(-90 70 70)">' + (c.total ? segs : '<circle cx="70" cy="70" r="' + r + '" class="rg-bg" style="stroke-width:20"/>') + '</g>' +
+      '<text x="70" y="70" text-anchor="middle" class="dn-v">' + c.total + '</text><text x="70" y="88" text-anchor="middle" class="dn-l">' + esc(label || 'на контроле') + '</text></svg>' +
+      '<div class="dn-legend">' + SEG.map(([k, t]) => '<div><i class="sw sw-' + k + '"></i>' + t + ' <b>' + c[k] + '</b></div>').join('') + '</div></div>';
+  }
+  // Сводка директора: главные цифры, кольца, динамика, внимание, руководители, статусы, УПЦ
+  function dirSummary(reg, data, today) {
+    const open = reg.memo.filter((m) => !m.closed).map((m) => ({ m, f: M().memoStatus(reg, data, m).flag }));
+    const c = M().countFlags(open.map((x) => x.f));
+    const late = open.filter((x) => M().isOverdue(x.m.due, x.f, today)).length;
+    const hist = reg.history || []; const prev = hist.length >= 2 ? hist[hist.length - 2] : null;
+    const delta = prev ? c.total - prev.total : null;
+    const ch = M().changes(reg, data, today);
+    const ppl = M().reportPeople(reg).filter((p) => p.onMeeting !== false);
+    const fresh = ppl.filter((p) => M().freshness(reg, data[p.id] && data[p.id].data) === 'fresh').length;
+    const evs = reg.events.map((e) => M().eventStatus(reg, data, e).flag); const evDone = evs.filter((f) => f === 'done').length;
+    const att = M().attention(reg, data, today);
+    const attItems = att.slice().sort((a, b) => (b.late ? 1 : 0) - (a.late ? 1 : 0)).slice(0, 5).map((x) => '<div class="it"><span class="dot ' + (x.late ? 'd-bad' : 'd-warn') + '"></span><div><b>' + esc((M().personById(reg, x.pid) || {}).fio || '') + ' — «' + esc(short(x.text)) + '»</b><small>' + esc(x.reasons.join('; ')) + '</small></div></div>').join('');
+    return '<div class="dgrid">' +
+      '<div class="hero"><div class="h-t">Поручения на контроле</div><div class="h-row"><div><div class="h-big">' + c.total + '</div><div class="h-l">всего на контроле</div></div>' +
+        (delta !== null ? '<div><div class="h-big ' + (delta <= 0 ? 'h-good' : '') + '">' + (delta > 0 ? '+' : delta < 0 ? '−' : '') + Math.abs(delta) + '</div><div class="h-l">за неделю (было ' + prev.total + ')</div></div>' : '<div></div>') + '</div><hr>' +
+        '<div class="h-row"><div><div class="h-mid">' + late + '</div><div class="h-l">срок прошёл</div></div><div><div class="h-mid">' + (ch ? ch.done.length : c.done) + '</div><div class="h-l">' + (ch ? 'выполнено с ' + M().fmtISO(ch.since).slice(0, 5) : 'выполнено') + '</div></div></div></div>' +
+      '<div class="card c-ring">' + ringSvg(fresh, ppl.length, 'обновили отчёт<br>к совещанию', fresh + ' из ' + ppl.length) + '</div>' +
+      '<div class="card c-ring">' + ringSvg(evDone, evs.length, 'мероприятий УПЦ<br>выполнено', evs.length ? Math.round(100 * evDone / evs.length) + '%' : '—') + '</div>' +
+      '<div class="card c-trend">' + chartTrend(reg) + '</div>' +
+      '<div class="card c-attn"><div class="ch-title">Требуют внимания <span class="muted">' + att.length + '</span></div>' + (attItems || '<div class="muted small">Нет пунктов без движения</div>') +
+        (att.length > 5 ? '<details class="small" style="margin-top:6px"><summary>и ещё ' + (att.length - 5) + ' — показать все</summary>' + attentionHtml(reg, data, today).replace('class="panel attention"', 'class="attention"') + '</details>' : '') + '</div>' +
+      '<div class="card c-people">' + chartMemo(reg, data, today) + '</div>' +
+      '<div class="card c-status"><div class="ch-title">Статусы поручений</div>' + statusDonut(c) + '</div>' +
+      '<div class="card c-kpi">' + chartKpi(reg, data) + '</div>' +
+      '<div class="card c-changes">' + changesHtml(reg, data, today).replace('class="panel changes"', 'class="changes"') + '</div>' +
+      '<div class="card c-full">' + chartDiscipline(reg) + '</div>' +
+      '</div>';
   }
   // Дисциплина отчётности: кто обновлял отчёт к совещанию, по неделям
   function chartDiscipline(reg, weeks) {
@@ -798,6 +850,6 @@
   root.View = {
     esc, $, $$, badge, due, ago, statusSelect, tile, countTiles, freshBadge, itemCard, freeTable, kpiHead, eventsTable, personReport,
     hydrateAttachments, xlsxToHtml, memoTable, upcOverview, whoCards, printHtml, mailto, copyHtml, download, saveFile, toast, folderScreen,
-    history, chartMemo, chartKpi, chartTrend, chartDiscipline, changesHtml, attentionHtml, personCard, FILTERS, flagPass, filterChips, filterCounts, notesHtml, fileKind, fileIcon, attHtml, docxToHtml, activatePdf, b64, ta, autoGrow, mail, mailUrl, mailMode, MAIL_MODES, copyText, MIME, EXT,
+    history, chartMemo, chartKpi, chartTrend, ringSvg, statusDonut, dirSummary, chartDiscipline, changesHtml, attentionHtml, personCard, FILTERS, flagPass, filterChips, filterCounts, notesHtml, fileKind, fileIcon, attHtml, docxToHtml, activatePdf, b64, ta, autoGrow, mail, mailUrl, mailMode, MAIL_MODES, copyText, MIME, EXT,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
