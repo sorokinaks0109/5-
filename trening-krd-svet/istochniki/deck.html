@@ -86,6 +86,16 @@ ul.dots li:before{content:'';position:absolute;left:4px;top:13px;width:10px;heig
 @keyframes bl{50%{opacity:0}}
 .vid .ts{right:18px;top:18px}.vid .cam{left:18px;bottom:18px}
 .side{position:absolute;left:1120px;right:80px;top:200px;display:flex;flex-direction:column;gap:16px}
+.hb text{font-family:var(--f)}
+.voices{position:absolute;left:60px;right:60px;top:160px;bottom:46px;background:var(--sky);border-radius:28px;overflow:hidden}
+.vc{position:absolute;bottom:0;width:284px;height:100%}
+.vc img{position:absolute;left:50%;bottom:-6px;height:330px;transform:translateX(-50%);filter:drop-shadow(0 10px 14px rgba(10,42,87,.25))}
+.vc .role{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;background:var(--navy);color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:8px;z-index:2}
+.bub{position:absolute;left:8px;right:8px;background:#fff;color:var(--navy);font-size:19px;line-height:1.32;font-weight:600;padding:16px 18px;border-radius:26px;border:3px solid var(--navy);
+ box-shadow:0 0 0 7px #fff,0 16px 28px rgba(10,42,87,.28);transform:rotate(var(--r,0deg))}
+.bub:after{content:'';position:absolute;bottom:-17px;left:var(--tx,50%);width:28px;height:28px;background:#fff;border-right:3px solid var(--navy);border-bottom:3px solid var(--navy);transform:translateX(-50%) rotate(45deg)}
+.bub.f{transform:scale(.35) rotate(calc(var(--r,0deg) - 14deg));transition:opacity .35s,transform .5s cubic-bezier(.2,1.5,.4,1)}
+.bub.f.on{transform:scale(1) rotate(var(--r,0deg))}
 .tab{text-align:left;font-family:var(--f);border:1px solid var(--line);background:#fff;border-radius:18px;padding:18px 22px;cursor:pointer;box-shadow:var(--sh);transition:.2s}
 .tab b{display:block;font-size:15px;letter-spacing:.1em;color:var(--orange);text-transform:uppercase}
 .tab span{display:block;font-size:20px;font-weight:700;color:var(--navy);margin-top:4px}
@@ -355,42 +365,42 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="panel"></div><div class="num">01</div>
  <div class="txt"><span class="pill">Раздел 1</span><h2>Зачем это нужно</h2>
   <ul class="dots f"><li>сколько нарушений возвращается</li><li>разбор ситуации на складе</li></ul></div>
- <img class="ill f zoom" src="assets/sec1.webp" alt="">
+ <img class="ill f zoom" src="assets/sec1_evak.webp" alt="">
 </section>
 
 <!-- 6 Статистика -->
-<section class="slide" id="stat" data-title="Повторные нарушения">
+<section class="slide" id="stat" data-title="КД есть, а нарушения возвращаются">
  <div class="prog"><i></i></div>
- <div class="top"><div class="kicker">01 · Зачем это нужно</div><h2>КРД есть, а нарушения возвращаются</h2></div>
+ <div class="top"><div class="kicker">01 · Зачем это нужно</div><h2>КД пишем, а нарушения возвращаются</h2></div>
  <div class="body" style="display:flex;gap:40px">
-  <div class="card f" style="flex:1.6;padding:26px 30px 16px">
-   <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:20px">Нарушения по направлениям АПК</h3>
-    <div style="font-size:16px;color:var(--muted);display:flex;gap:18px"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B9D3EE;margin-right:6px"></i>2024</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--orange);margin-right:6px"></i>повторы в 2025</span></div></div>
-   <svg id="chart" viewBox="0 0 900 400" style="width:100%;display:block;margin-top:8px"></svg>
-   <div style="font-size:14px;color:#8A9AAD">Результаты АПК одного из дивизионов</div>
+  <div class="card f" style="flex:1.5;padding:26px 30px 16px">
+   <h3 style="font-size:20px">Как сформулированы КД по итогам АПК</h3>
+   <svg id="chart" class="hb" viewBox="0 0 900 380" style="width:100%;display:block;margin-top:14px"></svg>
+   <div style="font-size:14px;color:#8A9AAD">1 661 КД по актам АПК 2023–2025 гг. Одно КД может попасть в несколько групп</div>
   </div>
   <div class="kpi" style="flex:1;justify-content:center">
-   <div class="card f"><div class="n">77 из 79</div><p>нарушений 2024 года получили КРД</p></div>
-   <div class="card f"><div class="n or">104%</div><p>повторов в 2025: нашли всё снова и ещё сверху</p></div>
-   <p class="lead f" style="font-size:22px">Значит, дело не в том, <b>есть ли КРД</b>, а в том, <b>какое оно.</b></p>
+   <div class="card f"><div class="n">1 800+</div><p>отклонений АПК за 2,5 года</p></div>
+   <div class="card f"><div class="n or">44%</div><p>КД сводятся к «усилить», «ознакомить», «обеспечить»</p></div>
+   <div class="card f"><div class="n">15 мес.</div><p>одно и то же нарушение в одном подразделении</p></div>
+   <p class="lead f" style="font-size:22px">Значит, дело не в том, <b>есть ли КД</b>, а в том, <b>какое оно.</b></p>
   </div>
  </div>
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
 </section>
 
 <!-- 7 Видео -->
-<section class="slide" id="cam" data-title="Реконструкция ситуации">
+<section class="slide" data-title="Ролик: один день склада">
  <div class="prog"><i></i></div>
- <div class="top"><div class="kicker">01 · Зачем это нужно</div><h2>Реконструкция ситуации на складе</h2></div>
- <div class="vid"><video id="cv" src="media/cctv-priemka.mp4" poster="media/cctv-priemka.jpg" muted playsinline></video>
-  <button class="btn fp camp" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;padding:18px 40px;z-index:3">▶ Смотреть эпизод</button>
-  <div class="osd rec"><i></i>REC</div><div class="osd ts" id="cts">09:14:07</div><div class="osd cam">КАМЕРА 3 · СЕКТОР А-5</div></div>
- <div style="position:absolute;left:80px;top:778px;font-size:15px;color:#8A9AAD">Смоделированная ситуация. Видео создано для обучения и не является записью реальных событий.</div>
+ <div class="top"><div class="kicker">01 · Зачем это нужно</div><h2>Один день склада</h2></div>
+ <div style="position:absolute;left:80px;top:190px;width:1000px;height:563px;border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:#0B4EA2">
+  <video class="fv" src="media/rolik-sklad.mp4" poster="media/rolik-sklad.jpg" playsinline controls style="width:100%;height:100%;display:block;object-fit:cover"></video>
+  <button class="btn fp" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;padding:22px 46px;display:none">▶ Смотреть ролик</button>
+ </div>
+ <div style="position:absolute;left:80px;top:778px;font-size:15px;color:#8A9AAD">Ситуация смоделирована на основе реальных актов АПК.</div>
  <div class="side">
-  <button class="tab act" data-v="media/cctv-priemka.mp4|media/cctv-priemka.jpg|09:14:07"><b>Эпизод 1 · 09:14</b><span>Приёмка барабана с проводом</span></button>
-  <button class="tab" data-v="media/cctv-sdvinut.mp4|media/cctv-sdvinut.jpg|14:40:12"><b>Эпизод 2 · 14:40</b><span>Тот же день</span></button>
-  <button class="tab" data-v="media/cctv-recidiv.mp4|media/cctv-recidiv.jpg|09:02:31"><b>Эпизод 3 · через месяц</b><span>Новый барабан</span></button>
-  <div class="q f"><b>Вопрос группе:</b> что видите? Почему так происходит и кто в этом виноват?</div>
+  <div class="card f" style="padding:22px 24px"><div class="kicker">Из акта АПК</div><p style="font-size:20px;margin-top:8px;color:var(--navy);font-weight:700">«Заблокирован путь к эвакуационному выходу (повторно)»</p>
+   <p style="font-size:17px;margin-top:10px;color:var(--muted)">КД в акте: «Обеспечить содержание эвакуационных путей свободными»</p></div>
+  <div class="q f"><b>Вопрос группе:</b> почему проход снова заставлен и кто в этом виноват?</div>
  </div>
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
 </section>
@@ -433,12 +443,12 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
     <div class="row"><span>Когда</span>По возможности сразу, при выявлении</div>
     <div class="row"><span>Что меняет</span>Устраняет несоответствие, а не его причину</div>
     <div class="row"><span>Срок</span>В плане КРД не больше 1 месяца</div>
-    <div class="row"><span>Пример</span>Отодвинуть барабан с проводом от батареи</div></div>
+    <div class="row"><span>Пример</span>Убрать поддоны из прохода к эвакуационному выходу</div></div>
    <div class="card f" style="--c:var(--blue);--cb:var(--sky)"><span class="tag">Корректирующее действие</span><h3>Убираем причину</h3>
     <div class="row"><span>Когда</span>После анализа корневой причины</div>
     <div class="row"><span>Что меняет</span>Порядок работы: регламент, схему, договор, систему. Цель: исключить повтор или свести его к минимуму</div>
     <div class="row"><span>Срок</span>Текущие до 3 месяцев, перспективные больше 6</div>
-    <div class="row"><span>Пример</span>Обозначить в схеме складирования зону 1 м у отопительных приборов и разметить её на полу</div></div>
+    <div class="row"><span>Пример</span>Ввести график приёмки машин и разметить буферную зону для груза в схеме складирования</div></div>
   </div>
  </div>
  <div class="foot"><span>Сроки по СК-00.03.07 «Управление корректирующими действиями»</span><span class="pg"></span></div>
@@ -581,11 +591,24 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  </div>
 </section>
 
+<section class="slide" id="voices" data-title="Факты: что говорят на складе">
+ <div class="prog"><i></i></div>
+ <div class="top"><div class="kicker">04 · Анализ причин · факты</div><h2>Что говорят на складе</h2></div>
+ <div class="voices">
+  <div class="vc" style="left:10px"><img class="f" data-ord="0" src="assets/p_kladovshchik.webp" alt=""><span class="role">Кладовщик</span><div class="bub f wt" data-ord="1" style="top:14px;--r:-2deg">Машины приходят все с утра. Ставить некуда: убираю, а через час опять.</div></div>
+  <div class="vc" style="left:305px"><img class="f" data-ord="0" src="assets/p_master.webp" alt=""><span class="role">Мастер</span><div class="bub f wt" data-ord="2" style="top:70px;--r:2deg">Каждый день говорю: освободите проход. Инструктаж проводили уже дважды.</div></div>
+  <div class="vc" style="left:600px"><img class="f" data-ord="0" src="assets/p_nachalnik.webp" alt=""><span class="role">Начальник склада</span><div class="bub f wt" data-ord="3" style="top:20px;--r:-1.5deg">Площадей не хватает. Заявку на расширение подавали ещё в прошлом году.</div></div>
+  <div class="vc" style="left:895px"><img class="f" data-ord="0" src="assets/p_logist.webp" alt=""><span class="role">Логист</span><div class="bub f wt" data-ord="4" style="top:76px;--r:1.5deg">Время приезда машин мы ни с кем не согласуем. Поставщики едут, когда им удобно.</div></div>
+  <div class="vc" style="left:1190px"><img class="f" data-ord="0" src="assets/p_proveryayushchiy.webp" alt=""><span class="role">Проверяющий АПК</span><div class="bub f wt" data-ord="5" style="top:10px;--r:-2deg">Пишу это нарушение третий раз за год. А в схеме склада нет места под приёмку груза.</div></div>
+ </div>
+ <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
+</section>
+
 <section class="slide" id="fish" data-title="Практика: диаграмма Исикавы">
  <div class="prog"><i></i></div>
  <div class="top"><div class="kicker">04 · Практика</div><h2>Диаграмма Исикавы: разложите версии</h2></div>
  <div class="fishbtns"><button class="btn ghost" id="fvote">Главные версии</button><button class="btn ghost" id="freset">Сначала</button></div>
- <div class="board card" id="fboard"><svg class="fbones" viewBox="0 0 1440 520"></svg><div class="fhead">Барабан с обмоточным проводом вплотную к батарее</div></div>
+ <div class="board card" id="fboard"><svg class="fbones" viewBox="0 0 1440 520"></svg><div class="fhead">Путь к эвакуационному выходу заставлен поддонами</div></div>
  <div class="pile2" id="fpile"></div>
  <svg class="fthread" id="fthread" viewBox="0 0 1600 900"></svg>
  <div class="toast" id="ftoast"></div>
@@ -610,21 +633,21 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 
 <section class="slide" data-title="Где ещё?">
  <div class="prog"><i></i></div>
- <div class="top"><div class="kicker">04 · Анализ причин</div><h2>Где ещё? Тот же риск у других МТР</h2></div>
- <img class="ill f zoom" src="assets/gde.webp" alt="" style="left:60px;top:190px;width:620px;height:600px">
+ <div class="top"><div class="kicker">04 · Анализ причин</div><h2>Где ещё? Тот же механизм в других местах</h2></div>
+ <img class="ill f zoom" src="assets/sec1_evak.webp" alt="" style="left:60px;top:190px;width:620px;height:600px">
  <div class="gde">
-  <p class="lead f" style="font-size:22px;margin-bottom:18px">Требование «не ближе 1 м от отопительных приборов» в М-03.06.05.01-02 есть не только для проводов:</p>
+  <p class="lead f" style="font-size:22px;margin-bottom:18px">«Места нет, ставим, где свободно» перекрывает не только эвакуационные выходы:</p>
   <div class="glist">
-   <div class="f"><b>Обмоточные и эмалированные провода</b><span>раздел 19</span></div>
-   <div class="f"><b>Резинотехнические изделия</b><span>раздел 18, и не ниже 0,5 м от пола</span></div>
-   <div class="f"><b>Спецодежда, спецобувь и СИЗ</b><span>раздел 29</span></div>
-   <div class="f"><b>Гибкие трубы</b><span>не ближе 1 м от нагревательных приборов</span></div>
-   <div class="f"><b>Алюминиевая пудра</b><span>не менее 1 м от отопительных приборов</span></div>
-   <div class="f"><b>Огнетушители</b><span>раздел 27: без воздействия отопительных приборов</span></div>
+   <div class="f"><b>Эвакуационные выходы на других складах</b><span>там, где приёмка идёт по той же схеме</span></div>
+   <div class="f"><b>Огнетушители и пожарные шкафы</b><span>в актах АПК: «нет свободного доступа к пожарному шкафу»</span></div>
+   <div class="f"><b>Электрощиты</b><span>доступ к щитам и рубильникам</span></div>
+   <div class="f"><b>Проезды и пешеходные дорожки</b><span>пути движения техники и людей</span></div>
+   <div class="f"><b>Пиковые дни</b><span>конец квартала, сезонный завоз, инвентаризация</span></div>
+   <div class="f"><b>Открытые площадки</b><span>сезонные грузы и снег</span></div>
   </div>
-  <div class="card f sys"><div class="kicker">Системное КРД</div>Разметить зону 1 м у отопительных приборов на всех складах, где хранятся чувствительные к теплу МТР, и внести её в схемы складирования.</div>
+  <div class="card f sys"><div class="kicker">Системное КРД</div>График приёмки машин и буферная зона в схеме складирования на всех складах, где груз после приёмки идёт через общие проходы. Проверка проходов в чек-листе приёмки.</div>
  </div>
- <div class="foot"><span>М-03.06.05.01-02 «Требования к условиям хранения МТР»</span><span class="pg"></span></div>
+ <div class="foot"><span>В АПК 2023–2025: «Загромождение путей движения и эвакуации», 59 случаев в 7 подразделениях</span><span class="pg"></span></div>
 </section>
 
 <section class="slide" data-title="Если причина в людях">
@@ -674,7 +697,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 <section class="slide" id="exp" data-title="Практика: повторится через год?">
  <div class="prog"><i></i></div>
  <div class="top"><div class="kicker">05 · Практика</div><h2>Прошёл год. Нарушение повторится?</h2></div>
- <div class="quiz" id="exp_q"><div class="ctxbar"><b>Ситуация:</b> на площадке склада не соблюдается раздельное накопление отходов. <b>Причина:</b> не заключён договор на вывоз отходов.</div></div>
+ <div class="quiz" id="exp_q"><div class="ctxbar"><b>Ситуация:</b> путь к эвакуационному выходу снова заставлен поддонами. <b>Причина:</b> машины приходят разом, а места под приёмку в схеме склада нет.</div></div>
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
 </section>
 
@@ -697,11 +720,11 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="body" style="top:180px;display:flex;gap:34px">
   <div class="card planf2" style="flex:1.7">
    <div class="kicker" style="margin-bottom:8px">Шаблон Ш-00.03.07-01 · наш пример</div>
-   <div class="g"><span class="f">Несоответствие</span><b class="f">Барабан с обмоточным проводом вплотную к батарее, сектор А-5</b>
-   <span class="f">Корневая причина</span><b class="f">Требование «не ближе 1 м от батарей» не внесено в схему складирования</b>
+   <div class="g"><span class="f">Несоответствие</span><b class="f">Путь к эвакуационному выходу заставлен поддонами после приёмки (повторно)</b>
+   <span class="f">Корневая причина</span><b class="f">Порядок приёмки не учитывает пиковый поток: нет графика машин и буферной зоны</b>
    <span class="f">Метод</span><b class="f">Диаграмма Исикавы, «5 почему»</b>
-   <span class="f">Коррекция</span><b class="f">Отодвинуть барабан от батареи</b>
-   <span class="f">КРД</span><b class="f">Внести зону 1 м у отопительных приборов в схемы складирования всех складов и разметить её</b>
+   <span class="f">Коррекция</span><b class="f">Освободить проход к эвакуационному выходу</b>
+   <span class="f">КРД</span><b class="f">Ввести график приёмки машин, разметить буферную зону в схеме складирования, добавить проверку прохода в чек-лист приёмки</b>
    <span class="f">Ответственный</span><b class="f">[должность]</b>
    <span class="f">Срок</span><b class="f">[дата]</b></div>
   </div>
@@ -718,7 +741,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 <section class="slide" id="kon" data-title="Практика: конструктор КРД">
  <div class="prog"><i></i></div>
  <div class="top"><div class="kicker">05 · Практика</div><h2>Конструктор КРД: доводим до системы</h2></div>
- <div class="kcase"><div><b>Несоответствие</b>На площадке склада не соблюдается раздельное накопление отходов</div><div><b>Корневая причина</b>Договор на вывоз отходов закончился, а новый вовремя не заключили</div></div>
+ <div class="kcase"><div><b>Несоответствие</b>Путь к эвакуационному выходу заставлен поддонами (повторно)</div><div><b>Корневая причина</b>Приёмка не учитывает пиковый поток: нет графика машин и буферной зоны</div></div>
  <div class="konrows" id="konrows"></div>
  <div class="konside"><div class="card" id="konchk"></div><div class="card konres" id="konres"></div></div>
  <div class="konstamp" id="konst">Готово: КРД проходит чек-лист</div>
@@ -842,28 +865,22 @@ window.init_prog=function(all){const sv=document.getElementById('psvg');sv.inner
   if(!all)requestAnimationFrame(()=>requestAnimationFrame(()=>g.setAttribute('opacity',1)))})};
 
 /* график */
-const CH=[['Транспорт',6,5],['Охрана труда',15,12],['Пожарная',21,28],['Промышленная',13,14],['Экология',18,23]];
-window.init_stat=function(all){const sv=document.getElementById('chart');sv.innerHTML='';const base=340,sc=280/30;
- [0,10,20,30].forEach(v=>{el('line',{x1:44,x2:890,y1:base-v*sc,y2:base-v*sc,stroke:'#EEF3F9'},sv);el('text',{x:34,y:base-v*sc+5,'text-anchor':'end','font-size':14,fill:'#8A9AAD'},sv,v)});
- CH.forEach((d,k)=>{const gx=80+k*165;[[d[1],'#B9D3EE',0],[d[2],'#F36F21',60]].forEach(([v,c,dx],j)=>{const h=v*sc;
-  const r=el('rect',{x:gx+dx,y:base,width:52,height:0,rx:8,fill:c},sv);const t=el('text',{x:gx+dx+26,y:base-h-10,'text-anchor':'middle','font-size':19,'font-weight':800,fill:j?'#F36F21':'#5D6E82',opacity:0},sv,v);
-  const go=()=>{r.setAttribute('y',base-h);r.setAttribute('height',h);t.setAttribute('opacity',1)};r.style.transition='all .9s cubic-bezier(.2,.8,.2,1) '+(k*.12+j*.08)+'s';t.style.transition='opacity .4s '+(k*.12+.7)+'s';
-  if(all)go();else requestAnimationFrame(()=>requestAnimationFrame(go))});
-  el('text',{x:gx+56,y:base+30,'text-anchor':'middle','font-size':16,'font-weight':600,fill:'#14263B'},sv,d[0])})};
+const CH=[['«Усилить / обеспечить контроль»',17],['«Ознакомить, провести инструктаж»',13],['«Устранить, соблюдать, не допускать»',11],['«Направить письмо или заявку»',7]];
+window.init_stat=function(all){const sv=document.getElementById('chart');sv.innerHTML='';const sc=38;
+ CH.forEach((d,k)=>{const y=20+k*90;el('text',{x:0,y:y+18,'font-size':20,'font-weight':700,fill:'#14263B'},sv,d[0]);
+  el('rect',{x:0,y:y+30,width:820,height:38,rx:10,fill:'#EEF3F9'},sv);
+  const r=el('rect',{x:0,y:y+30,width:0,height:38,rx:10,fill:k?'#0B5CAD':'#F36F21'},sv);
+  const t=el('text',{x:d[1]*sc+12,y:y+57,'font-size':22,'font-weight':800,fill:k?'#0B5CAD':'#F36F21',opacity:0},sv,d[1]+'%');
+  const go=()=>{r.setAttribute('width',d[1]*sc);t.setAttribute('opacity',1)};r.style.transition='width .9s cubic-bezier(.2,.8,.2,1) '+k*.15+'s';t.style.transition='opacity .4s '+(k*.15+.7)+'s';
+  if(all)go();else requestAnimationFrame(()=>requestAnimationFrame(go))})};
 
-/* видео */
-(function(){const v=document.getElementById('cv'),t=document.getElementById('cts');let b=[9,14,7];
- v.addEventListener('timeupdate',()=>{const s=b[0]*3600+b[1]*60+b[2]+Math.floor(v.currentTime),f=n=>String(n).padStart(2,'0');t.textContent=f(Math.floor(s/3600))+':'+f(Math.floor(s/60)%60)+':'+f(s%60)});
- document.querySelectorAll('#cam .tab').forEach(bt=>bt.onclick=()=>{document.querySelectorAll('#cam .tab').forEach(x=>x.classList.remove('act'));bt.classList.add('act');
-  const [src,po,ts]=bt.dataset.v.split('|');v.src=src;v.poster=po;b=ts.split(':').map(Number);t.textContent=ts;v.currentTime=0;if(!bt._quiet){const p=v.play();if(p)p.catch(()=>{})}})})();
-window.init_cam=function(){const t=document.querySelector('#cam .tab');t._quiet=1;t.click();t._quiet=0;const c=document.querySelector('#cam .camp');c.textContent='▶ Смотреть эпизод';c.style.display='block'};
 
 /* кольцо понятий */
 const TM=[
- {t:'Несоответствие',c:'#D9432F',d:'Невыполнение требования.',ex:'Барабан с обмоточным проводом стоит вплотную к батарее. А по М-03.06.05.01-02 его хранят не ближе 1 м от отопительных батарей.'},
- {t:'Коррекция',c:'#F36F21',d:'Действие для устранения выявленного несоответствия. Предпринимается при выявлении и направлено на само несоответствие, а не на его причину.',ex:'Отодвинуть барабан от батареи.'},
- {t:'Корневая причина',s:'Корневая\nпричина',c:'#0A2A57',d:'Исходные события, действия или условия, которые прямо или косвенно привели к несоответствию.',ex:'Требование «не ближе 1 м от батарей» не перенесли в схему складирования: у батарей нет ни запрета, ни разметки.'},
- {t:'Корректирующее действие',s:'КРД',c:'#0B5CAD',d:'Действие для устранения причины несоответствия, чтобы предотвратить его повторение или свести повторы к минимуму.',ex:'Обозначить в схеме складирования зону 1 м у отопительных приборов и разметить её на полу.'}];
+ {t:'Несоответствие',c:'#D9432F',d:'Невыполнение требования.',ex:'Путь к эвакуационному выходу заставлен поддонами. А к эвакуационным выходам по требованиям пожарной безопасности и М-03.06.05.01-02 нужен свободный доступ.'},
+ {t:'Коррекция',c:'#F36F21',d:'Действие для устранения выявленного несоответствия. Предпринимается при выявлении и направлено на само несоответствие, а не на его причину.',ex:'Убрать поддоны и освободить проход.'},
+ {t:'Корневая причина',s:'Корневая\nпричина',c:'#0A2A57',d:'Исходные события, действия или условия, которые прямо или косвенно привели к несоответствию.',ex:'Порядок приёмки не учитывает пиковый поток: машины приходят разом, а места для временного размещения груза в схеме склада нет.'},
+ {t:'Корректирующее действие',s:'КРД',c:'#0B5CAD',d:'Действие для устранения причины несоответствия, чтобы предотвратить его повторение или свести повторы к минимуму.',ex:'Ввести график приёмки машин по времени и разметить в схеме складирования буферную зону для груза.'}];
 let tsel=0;
 function arc(cx,cy,r1,r2,a0,a1){const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x0,y0]=p(r2,a0),[x1,y1]=p(r2,a1),[x2,y2]=p(r1,a1),[x3,y3]=p(r1,a0),l=a1-a0>Math.PI?1:0;
  return `M${x0} ${y0}A${r2} ${r2} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r1} ${r1} 0 ${l} 0 ${x3} ${y3}Z`}
@@ -880,11 +897,12 @@ window.init_terms=function(){const sv=document.getElementById('ring');sv.innerHT
 
 /* практика */
 const PQ=[
- {t:'Переложить МКР по утверждённой схеме складирования',c:'Нарушение: МКР уложены с нарушением схемы',a:0,w:'Это коррекция: устраняем само нарушение. Причина, почему схему нарушили, не тронута.'},
- {t:'Внести в порядок приёмки обязательную сверку места размещения со схемой складирования',c:'Причина: место выбирают на глаз',a:1,w:'Это КРД: меняется порядок работы, и нарушение не повторится.'},
- {t:'Поставить ведро под течь в крыше',c:'Нарушение: течёт крыша склада',a:2,w:'Ни то ни другое. Временная мера: крыша как текла, так и течёт.'},
- {t:'Заменить ломы на пластиковые лопаты и внести это в порядок уборки снега с кровли',c:'Причина: кровлю пробивают ломами при уборке снега',a:1,w:'Это КРД: убираем причину, по которой появляются дыры.'},
- {t:'Освободить проход к эвакуационному выходу',c:'Нарушение: заблокирован путь к эвакуационному выходу',a:0,w:'Это коррекция. КРД появится, когда выясним, почему проход заставляют.'}];
+ {t:'Утвердить фиксированную дату ежемесячного осмотра огнетушителей и внести её в график обходов',c:'Нарушение: на огнетушителях нет отметок о ежемесячном осмотре',a:1,w:'Это КРД: появился порядок, которого не было. Осмотр больше не держится на памяти.'},
+ {t:'Подать заявку на очистку крыши от снега и сосулек',c:'Нарушение: над воротами гаража нависли сосульки',a:0,w:'Это коррекция: убираем опасность сейчас. Почему крышу не чистят по графику, пока не выяснили.'},
+ {t:'Закрепить в должностной инструкции ведущего специалиста проверку отметок ООП и СХ на инструкциях',c:'Нарушение: на инструкциях нет отметки ООП и СХ. Причина: эту работу делал уволившийся сотрудник',a:1,w:'Это КРД: функция закреплена за должностью, а не за человеком.'},
+ {t:'Ознакомиться с ГОСТ 53324-2009',c:'Нарушение: нарушена целостность обвалования резервуара',a:2,w:'Ни то ни другое: обвалование как было повреждено, так и осталось, а порядок работы не изменился.'},
+ {t:'Изъять неповеренные весы подрядчика и вернуть их владельцу',c:'Нарушение: на складе взвешивают на неповеренных весах подрядной организации',a:0,w:'Это коррекция. А причина в том, что сотрудник не знал, куда обратиться за своими весами.'},
+ {t:'Рассмотреть возможность введения дополнительных площадей для хранения',c:'Нарушение: на стеллажах нет табличек с допустимой нагрузкой',a:2,w:'Ни то ни другое: мимо нарушения и мимо причины. Табличек как не было, так и нет.'}];
 const OP=['Коррекция','КРД','Ни то ни другое'];let pk=0,ps=[];
 function pq(){const q=PQ[pk],$=id=>document.getElementById(id);$('pqn').textContent='Ситуация '+(pk+1)+' из '+PQ.length;$('pqt').textContent=q.t;$('pqc').textContent=q.c;
  const a=$('pqa');a.innerHTML='';OP.forEach((o,j)=>{const b=document.createElement('button');b.className='btn';b.textContent=o;b.onclick=()=>{if(ps[pk]!=null)return;const ok=j===q.a;ps[pk]=ok;
@@ -908,28 +926,28 @@ function mkQuiz(id,items,opts,cfg){cfg=cfg||{};const root=document.getElementByI
   $('.fb').className='fb';$('.nx').style.display='none';bar()}
  $('.nx').onclick=()=>{k++;load()};let b0=false;return ()=>{if(!b0){b0=true;load()}}}
 window.init_must=mkQuiz('must_q',[
- {t:'Грузчик поскользнулся на обледеневшем пандусе и ушиб руку',a:0,lab:'Обязательно',w:'Угроза жизни, здоровью и безопасности людей.'},
- {t:'При заправке погрузчика на площадке пролили дизельное топливо',a:0,lab:'Обязательно',w:'Угроза окружающей среде.'},
- {t:'Третий квартал подряд МТР приходят на склад с неполным комплектом документов',a:0,lab:'Обязательно',w:'Систематический характер.'},
- {t:'Склад через месяц выводят из эксплуатации. На двери выцвела табличка с телефоном ответственного',a:1,lab:'Можно не делать',w:'Повтор ничтожно маловероятен. Табличку обновить можно, а отказ от КРД записываем с обоснованием.'}],
+ {t:'Нарушение условий хранения ТМЦ в одном подразделении фиксируют 15 месяцев подряд',a:0,lab:'Обязательно',w:'Систематический характер. Значит, прежние КД не сработали и нужен новый анализ.'},
+ {t:'После огневых работ с кислородного баллона не сняли редуктор, баллон оставили в мастерской',a:0,lab:'Обязательно',w:'Угроза жизни, здоровью и безопасности людей.'},
+ {t:'Показатель процесса не выходит на цель все четыре квартала года',a:0,lab:'Обязательно',w:'Систематический характер и издержки. Несоответствие оформляют по результативности процессов.'},
+ {t:'Склад через месяц закрывают. На двери выцвела табличка с телефоном ответственного',a:1,lab:'Можно не делать',w:'Повтор ничтожно маловероятен. Табличку обновить можно, а отказ от КРД записываем с обоснованием.'}],
  ['КРД обязательно','Можно не делать, обосновав']);
 window.init_exp=mkQuiz('exp_q',[
- {t:'Заключить договор с подрядной организацией',a:0,lab:'Коррекция',w:'Нужна, но почему договора не было? Через год истечёт следующий.'},
- {t:'Ознакомить работников с требованиями к накоплению отходов',a:0,lab:'Мимо причины',w:'Причина в договоре, а не в незнании требований.'},
- {t:'При проведении АПК проверять раздельное накопление отходов',a:0,lab:'Мероприятие в квадрате',w:'Это и так обязанность проверяющих.'},
- {t:'Получить доступ к системе закупок услуг для сотрудника',a:0,lab:'Почти КРД',w:'Бьёт в причину, но на уровне одного человека: уйдёт сотрудник, проблема вернётся.'},
- {t:'Провести анализ по данному нарушению',a:0,lab:'Матрёшка',w:'Анализ делают до плана, мероприятие откладывает решение.'},
- {t:'Внимательнее отнестись к проверкам требований',a:0,lab:'Поди туда, не знаю куда',w:'Нет действия, срока и свидетельства.'}],
- ['Повторится','Не повторится'],{label:'Мероприятие',end:'Ни одно мероприятие проверку не прошло. Доведём план до системы в конструкторе.'});
+ {t:'Освободить проход к эвакуационному выходу',a:0,lab:'Коррекция',w:'Нужна, но завтра снова придут три машины.'},
+ {t:'Обеспечить содержание эвакуационных путей свободными',a:0,lab:'Мероприятие в квадрате',w:'Это и так обязанность. В реальном акте АПК это КД дословно совпало с коррекцией.'},
+ {t:'Провести внеплановый инструктаж кладовщикам',a:0,lab:'Мимо причины',w:'Требование знают, инструктаж был дважды. Поддоны всё равно некуда ставить.'},
+ {t:'Усилить контроль за состоянием проходов',a:0,lab:'Поди туда, не знаю куда',w:'Кто, как часто, чем подтвердим? Нет действия, срока и свидетельства.'},
+ {t:'Подать потребность на расширение складских площадей',a:0,lab:'Матрёшка',w:'Решение откладывается на годы, а машины придут разом уже завтра.'},
+ {t:'Установить на дверь табличку с местом хранения ключа',a:0,lab:'Мимо причины',w:'Полезно, но это про другое нарушение: дверь заставлена не из-за ключа.'}],
+ ['Повторится','Не повторится'],{label:'Мероприятие',end:'Все шесть формулировок взяты из настоящих актов, и ни одна проверку не прошла. Соберём настоящее КРД в конструкторе.'});
 
 /* ===== Исикава ===== */
 const KS=()=>st.getBoundingClientRect().width/1600;
 const FZ=[['per','Персонал'],['teh','Техника'],['mat','Материалы'],['met','Методы'],['ctl','Контроль'],['env','Среда']];
 const FN=[
- {t:'Не знает требований к хранению обмоточного провода',z:'per'},{t:'Невнимательно осмотрел место',z:'per'},
- {t:'Нет техники, чтобы быстро переместить барабан',z:'teh',key:1},{t:'Тяжёлые барабаны, вручную не сдвинуть',z:'mat'},
- {t:'В схеме складирования нет зоны 1 м у батарей',z:'met',key:1},{t:'Нет порядка срочной заявки на технику',z:'met'},
- {t:'Нет разметки на полу',z:'ctl'},{t:'Мало места, батареи вдоль стен',z:'env'},
+ {t:'Новый кладовщик не знает, куда можно ставить груз',z:'per'},{t:'Кладовщики торопятся разгрузить машины',z:'per'},
+ {t:'Не хватает погрузчиков, чтобы сразу развезти груз',z:'teh'},{t:'Груз приходит крупными партиями на поддонах',z:'mat'},
+ {t:'Время приезда машин никто не согласует',z:'met',key:1},{t:'В схеме склада нет буферной зоны для приёмки',z:'met',key:1},
+ {t:'Проходы проверяют только при АПК',z:'ctl'},{t:'Площадей мало для текущих объёмов',z:'env'},
  {t:'Кладовщик безответственный',z:'no',why:'это поиск виноватого'},{t:'Человеческий фактор',z:'no',why:'анализ остановили слишком рано'}];
 const FH={per:'Это про людей',teh:'Это про технику',mat:'Это про сами МТР',met:'Это про порядок и регламенты',ctl:'Это про контроль и разметку',env:'Это про условия',no:'Это не причина'};
 function toast(id,t){const m=document.getElementById(id);m.textContent=t;m.classList.add('on');clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('on'),2300)}
@@ -966,24 +984,25 @@ document.getElementById('fvote').onclick=()=>{const keys=[...document.querySelec
 
 /* ===== 5 почему ===== */
 const W5=[
- {q:'Почему барабан стоит у батареи?',o:[{t:'При приёмке его поставили на первое свободное место',ok:1},{t:'Кладовщик не подумал',w:'Это «кто», а не «почему». Ищем факт'},{t:'Наверное, так быстрее',w:'Это догадка. Отвечаем фактами'}]},
- {q:'Почему поставили именно туда?',o:[{t:'Из-за низкой культуры складирования',w:'Общие слова. Что за ними стоит?'},{t:'Место при приёмке кладовщик выбирает сам, где свободно',ok:1},{t:'Потому что было неудобно',w:'Неудобно что именно? Нужен факт'}]},
- {q:'Почему можно поставить к батарее?',o:[{t:'Начальник склада не проконтролировал',w:'Снова поиск виноватого'},{t:'Батареи стоят неудачно',w:'Батареи не переставить. Что в наших силах?'},{t:'В схеме складирования нет зоны 1 м у батарей, на полу нет разметки',ok:1}]},
- {q:'Почему такой зоны нет?',o:[{t:'Схему составляли по стеллажам и проходам, требование М-03.06.05.01-02 о расстоянии от батарей в неё не перенесли',ok:1},{t:'Никто не обратил внимания',w:'Почему не обратили? Копаем в порядок работы'},{t:'Так сложилось',w:'«Так сложилось» не причина'}]}];
-let wk=-1;window.init_why5=function(){if(wk<0){wk=0;document.getElementById('w5p').innerHTML='<div class="hh">Протокол анализа · барабан у батареи</div>';w5ask()}};
+ {q:'Почему путь к эвакуационному выходу заблокирован?',o:[{t:'После приёмки поддоны поставили в проход',ok:1},{t:'Кладовщики ленятся убирать',w:'Это «кто», а не «почему». Ищем факт'},{t:'Наверное, так удобнее',w:'Это догадка. Отвечаем фактами'}]},
+ {q:'Почему поставили в проход?',o:[{t:'Низкая культура производства',w:'Общие слова. Что за ними стоит?'},{t:'Зона приёмки занята, других свободных мест нет',ok:1},{t:'Мастер не уследил',w:'Снова поиск виноватого'}]},
+ {q:'Почему зона приёмки занята?',o:[{t:'Склад слишком маленький',w:'Площадь быстро не изменить. Что именно забивает зону?'},{t:'Так было всегда',w:'«Так было всегда» не причина'},{t:'Три машины пришли одновременно, утром',ok:1}]},
+ {q:'Почему машины приходят одновременно?',o:[{t:'Время приезда никто не согласует: графика приёмки нет',ok:1},{t:'Поставщики не думают о складе',w:'Ищем виноватых снаружи. Что в наших силах?'},{t:'Просто не повезло в этот день',w:'Акт повторный: это не случайность'}]},
+ {q:'Почему нет ни графика, ни места под пиковую приёмку?',o:[{t:'Не выделили денег на расширение',w:'Деньги не меняют порядок приёмки. Копаем в порядок работы'},{t:'Порядок приёмки и схему склада делали под средний поток, пиковые дни не учли',ok:1},{t:'Никто не обратил внимания',w:'Почему не обратили? Копаем в порядок работы'}]}];
+let wk=-1;window.init_why5=function(){if(wk<0){wk=0;document.getElementById('w5p').innerHTML='<div class="hh">Протокол анализа · эвакуационный выход</div>';w5ask()}};
 function w5ask(){const o=document.getElementById('w5o'),w=W5[wk];o.innerHTML='<div class="sm">ВОПРОС '+(wk+1)+' ИЗ '+W5.length+'</div><div class="qh">'+w.q+'</div>';
  w.o.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=()=>w5pick(b,x);o.appendChild(b)})}
 function w5pick(b,x){if(!x.ok){b.classList.add('bad');if(!b.querySelector('small'))b.insertAdjacentHTML('beforeend','<small>'+x.w+'</small>');return}
  const p=document.getElementById('w5p');p.insertAdjacentHTML('beforeend','<div class="ln"><span class="qq">'+W5[wk].q+'</span><span class="aa">'+x.t+'</span></div>');wk++;
  if(wk<W5.length)w5ask();else{p.insertAdjacentHTML('beforeend','<span class="root">Корневая причина</span>');
-  document.getElementById('w5o').innerHTML='<div class="qh">Проверяем найденный корень</div><div class="opt good"><b>Влияет на несоответствие?</b> Да: без зоны в схеме барабан ставят куда угодно.</div><div class="opt good"><b>Проявилась в этом случае?</b> Да: барабан поставили именно по такой схеме.</div><div class="opt good back"><b>Читаем обратно со словом «поэтому»</b>Требование не перенесли в схему, <u>поэтому</u> в ней нет зоны у батарей, <u>поэтому</u> место выбирают где свободно, <u>поэтому</u> барабан встал к батарее. Звучит гладко, значит, цепочка верная.</div>'}}
+  document.getElementById('w5o').innerHTML='<div class="qh">Проверяем найденный корень</div><div class="opt good"><b>Влияет на несоответствие?</b> Да: пока машины идут разом, а места под груз нет, поддоны окажутся в проходе.</div><div class="opt good"><b>Проявилась в этом случае?</b> Да: в день проверки пришли три машины подряд.</div><div class="opt good back"><b>Читаем обратно со словом «поэтому»</b>Приёмку рассчитали на средний поток, <u>поэтому</u> нет графика и буферной зоны, <u>поэтому</u> машины приходят разом, <u>поэтому</u> зона приёмки забита, <u>поэтому</u> поддоны ставят в проход. Звучит гладко, значит, цепочка верная.</div>'}}
 
 /* ===== конструктор ===== */
 const KN=[
- {k:'act',lb:'Что делаем',o:[{t:'Усилить контроль за сроками договоров',w:'Поди туда, не знаю куда'},{t:'Разработать план мероприятий по договорам на вывоз отходов',w:'Матрёшка: решение откладывается'},{t:'Получить доступ к системе закупок для сотрудника',w:'На уровне одного человека'},{t:'Включить договоры на вывоз отходов по всем складам в план закупок: заявка на новый договор не позднее чем за 60 дней до окончания действующего',ok:1}]},
- {k:'who',lb:'Кто отвечает',o:[{t:'Все работники склада',w:'Когда отвечают все, не отвечает никто'},{t:'Ответственное лицо',w:'Какое именно? Нужна должность'},{t:'Руководитель, который ведёт план закупок филиала',ok:1}]},
- {k:'when',lb:'Срок',o:[{t:'Постоянно',w:'«Постоянно» нельзя проверить'},{t:'По мере необходимости',w:'Это не срок'},{t:'До 1 февраля',ok:1}]},
- {k:'proof',lb:'Свидетельство',o:[{t:'Устный доклад руководителю',w:'Слова к делу не подошьёшь'},{t:'Отметка «выполнено» в плане',w:'Формально: что именно выполнено?'},{t:'Утверждённый график закупок с датами подачи заявок',ok:1}]}];
+ {k:'act',lb:'Что делаем',o:[{t:'Усилить контроль за состоянием проходов',w:'Поди туда, не знаю куда'},{t:'Провести внеплановый инструктаж кладовщикам',w:'Мимо причины: требование и так знают'},{t:'Подать потребность на расширение складских площадей',w:'Решение откладывается на годы'},{t:'Ввести график приёмки машин по времени и разметить в схеме складирования буферную зону для груза',ok:1}]},
+ {k:'who',lb:'Кто отвечает',o:[{t:'Все работники склада',w:'Когда отвечают все, не отвечает никто'},{t:'Ответственное лицо',w:'Какое именно? Нужна должность'},{t:'Начальник склада',ok:1}]},
+ {k:'when',lb:'Срок',o:[{t:'Постоянно',w:'«Постоянно» нельзя проверить'},{t:'По мере необходимости',w:'Это не срок'},{t:'До 1 марта',ok:1}]},
+ {k:'proof',lb:'Свидетельство',o:[{t:'Устный доклад руководителю',w:'Слова к делу не подошьёшь'},{t:'Отметка «выполнено» в плане',w:'Формально: что именно выполнено?'},{t:'Утверждённая схема с буферной зоной и график приёмки, направленный поставщикам',ok:1}]}];
 const KC=[{t:'Связано с причиной',n:['act']},{t:'Конкретно: что, кто, срок',n:['act','who','when']},{t:'Есть свидетельство',n:['proof']},{t:'Не дублирует обязанности',n:['act']},{t:'Через год не повторится',n:['act','who','when','proof']}];
 let kB=false,kg={};window.init_kon=function(){if(!kB){kB=true;kBuild()}};
 function kBuild(){const R=document.getElementById('konrows');R.innerHTML='';kg={};
