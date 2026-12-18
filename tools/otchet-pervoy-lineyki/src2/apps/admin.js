@@ -8,7 +8,7 @@
     memoFilter: '', memoPerson: '', edit: null, cardDiff: null, card: null, upcPerson: '', log: [], meetFilter: '', sentFile: '',
   };
   const today = () => Model.todayISO();
-  const TABS = [['who', 'Кто обновил'], ['meeting', 'Совещание'], ['memo', 'Поручения'], ['dir', 'Директор'], ['upc', 'УПЦ'], ['avr', 'План АВР'], ['plan', 'План на год'], ['out', 'Свод и письма'], ['settings', 'Настройки'], ['help', 'Как пользоваться']];
+  const TABS = [['who', 'Главная'], ['meeting', 'Совещание'], ['memo', 'Поручения'], ['upc', 'УПЦ'], ['avr', 'АВР'], ['plan', 'План на год'], ['out', 'Директору'], ['settings', 'Настройки']];
 
   const H = View.history({ dir: () => S.dir, render: () => render() });
   const conn = Base.connector({ mode: 'readwrite', render: () => render(), onDir: async (dir) => { S.dir = dir; await load(); } });
@@ -50,7 +50,7 @@
         S.log.push(r.msg); if (r.ok) ok++;
       } catch (e) { S.log.push(f.name + ': не читается — ' + e.message); }
     }
-    View.toast('Принято отчётов: ' + ok + ' из ' + list.length + (ok < list.length ? '. Подробности — «Свод и письма» → Журнал' : ''), ok ? 'ok' : 'bad');
+    View.toast('Принято отчётов: ' + ok + ' из ' + list.length + (ok < list.length ? '. Подробности — «Настройки» → «Журнал»' : ''), ok ? 'ok' : 'bad');
     render(); snapshotSoon();
   }
   // После загрузки и каждого изменения обновляем «Для директора.html» (в фоне, не чаще раза в 2 секунды).
@@ -94,7 +94,7 @@
       setTimeout(() => $('#pass') && $('#pass').focus(), 0);
       return;
     }
-    const views = { who: whoTab, meeting: meetingTab, memo: memoTab, dir: dirTab, upc: upcTab, avr: avrTab, plan: planTab, out: outTab, settings: settingsTab, help: helpTab };
+    const views = { who: whoTab, meeting: meetingTab, memo: memoTab, upc: upcTab, avr: avrTab, plan: planTab, out: outTab, settings: settingsTab };
     main.innerHTML = views[S.tab]();
     if (S.tab === 'meeting') View.hydrateAttachments(main, S.dir, S.reg);
     View.autoGrow(main);
@@ -123,9 +123,9 @@
       '<div class="row"><label class="small">Последнее совещание <input type="date" id="lastMeeting" value="' + esc(st.lastMeeting || '') + '"></label>' +
       '<button data-act="meetingToday">Совещание прошло сегодня</button><button data-act="reload">Обновить</button></div></div>' +
       '<div class="msg ' + (stale.length ? 'bad' : 'ok') + '" style="margin-top:10px">' + (stale.length ? 'Не обновили: ' + stale.map((p) => esc(p.fio)).join(', ') : 'Все обновили отчёт') + '</div>' +
-      '<div class="row">' + (stale.length ? '<button data-act="remind">Написать напоминание не обновившим</button>' : '') + '<button data-act="remindOpen">' + (S.remindOpen ? 'Скрыть личные напоминания' : 'Личные напоминания') + '</button>' +
+      '<div class="row"><button' + (stale.length ? ' class="primary"' : '') + ' data-act="remindOpen">' + (S.remindOpen ? 'Скрыть напоминания' : 'Напоминания') + '</button>' +
       '<label class="button">Загрузить отчёты из файлов (присланные по почте)<input type="file" id="importFiles" multiple hidden></label></div>' +
-      '<div class="muted small">Отчёты из папки «Входящие» забираются сами, когда вы открываете эту страницу или нажимаете «Обновить».</div></div>' + (S.remindOpen ? remindPanel() : '') + safetyPanel() + avrReqPanel() + View.chartMemo(S.reg, S.data, today()) + View.whoCards(S.reg, S.data, today());
+      '<div class="muted small">Отчёты из папки «Входящие» забираются сами, когда вы открываете эту страницу или нажимаете «Обновить».</div></div>' + (S.remindOpen ? remindPanel() : '') + safetyPanel() + View.whoCards(S.reg, S.data, today());
   }
   // ---------- личные напоминания: каждому — его пункты ----------
   const cut = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > (n || 70) ? t.slice(0, n || 70) + '…' : t; };
@@ -137,7 +137,6 @@
     const mineEv = [].concat(...v.kpiOwn.map((k) => k.events.filter((e) => e.mine)), ...v.kpiOther.map((k) => k.events));
     mineEv.filter((e) => Model.isOverdue(e.due, e.st.flag, t)).forEach((e) => out.push('Срок прошёл (' + Model.fmtISO(e.due) + '): мероприятие УПЦ «' + cut(e.text) + '».'));
     Model.attention(S.reg, S.data, t, pid).filter((x) => !x.late).slice(0, 6).forEach((x) => out.push((x.kind === 'm' ? 'Поручение' : 'Мероприятие') + ' «' + cut(x.text) + '»: ' + x.reasons.join('; ') + '.'));
-    Model.dirNotes(S.reg, pid).filter((n) => Model.noteState(S.data, n) === 'open').forEach((n) => out.push('Комментарий директора без ответа (' + Model.noteItem(S.reg, n).what + ' «' + cut(Model.noteItem(S.reg, n).text, 50) + '»): ' + cut(n.text, 120)));
     const pl = Model.planOn(S.reg) && Model.planProgress(S.reg, S.data, pid);
     if (pl && pl.total && pl.done < pl.total) out.push('Цели УПЦ на ' + S.reg.plan.year + ' год: проверено ' + pl.done + ' из ' + pl.total + (S.reg.plan.due ? ', срок до ' + Model.fmtISO(S.reg.plan.due) : '') + ' — кнопка «Заполнить цели УПЦ» вверху отчёта.');
     const aq = Model.avrqProgress(S.reg, S.data, pid);
@@ -147,7 +146,9 @@
   function remindPanel() {
     const rows = Model.reportPeople(S.reg).concat(S.reg.people.filter((p) => p.extra)).map((p) => ({ p, items: remindItems(p.id) })).filter((x) => x.items.length);
     S.reminded = S.reminded || {};
-    return '<div class="panel"><h2>Личные напоминания</h2><p class="muted small">Каждому — его пункты: отчёт не обновлён, срок прошёл, пояснение давно не меняется, комментарий директора без ответа, цели на следующий год. ' +
+    const stale = Model.reportPeople(S.reg).filter((p) => Model.personView(S.reg, S.data, p.id, today()).fresh !== 'fresh');
+    return '<div class="panel"><div class="row between"><h2>Напоминания</h2>' + (stale.length ? '<button data-act="remind">Одно письмо всем, кто не обновил отчёт (' + stale.length + ')</button>' : '') + '</div>' +
+      '<p class="muted small">Каждому — его пункты: отчёт не обновлён, срок прошёл, пояснение давно не меняется, цели на следующий год, итоги за квартал. ' +
       '«Открыть письмо» откроет письмо этому человеку; если текст длинный, он будет в буфере — в письме нажмите Ctrl+V.</p>' +
       (rows.length ? rows.map(({ p, items }) => '<details class="remind"><summary><b>' + esc(p.fio) + '</b> — пунктов: ' + items.length + ' ' +
         (p.email ? '<button class="mini' + (S.reminded[p.id] ? '' : ' primary') + '" data-remind="' + esc(p.id) + '">' + (S.reminded[p.id] ? '✓ открыто, ещё раз' : 'Открыть письмо') + '</button>' : '<span class="late small">нет почты в «Настройках»</span>') +
@@ -165,9 +166,9 @@
     const rows = S.reg.people.map((p) => ({ p, g: Model.avrqProgress(S.reg, S.data, p.id) })).filter((x) => x.g && x.g.total);
     const left = rows.filter((x) => x.g.done < x.g.total);
     return '<div class="panel"><div class="row between"><h2>Итоги за ' + esc(r.period) + ' для АВР' + (r.due ? ' — срок ' + esc(Model.fmtISO(r.due)) : '') + '</h2>' +
-      (left.length ? '<button data-act="remindAvr">Напомнить не заполнившим</button>' : '') + '</div><div class="nums">' +
+      (left.length ? '<span class="muted small">напомнить — «Главная» → «Напоминания»</span>' : '') + '</div><div class="nums">' +
       rows.map((x) => '<span class="badge ' + (x.g.done >= x.g.total ? 's-done' : x.g.done ? 's-work' : 's-fail') + '">' + esc(x.p.fio) + ': ' + x.g.done + ' из ' + x.g.total + '</span>').join('') +
-      '</div><div class="muted small" style="margin-top:6px">Запрос включается и выключается в «Настройках». Заполненные итоги подставляются в «Заполнить план мероприятий (АВР)» вместо еженедельных пояснений.</div></div>';
+      '</div><div class="muted small" style="margin-top:6px">Заполненные итоги подставляются в квартальный файл (шаг 2) вместо еженедельных пояснений.</div></div>';
   }
 
   function meetingTab() {
@@ -175,10 +176,12 @@
     if (S.person >= people.length) S.person = 0;
     const p = people[S.person];
     return '<div class="people-bar">' + people.map((x, i) => '<button class="chip ' + (i === S.person ? 'active' : '') + '" data-person-idx="' + i + '">' + esc(x.fio) + '</button>').join('') +
-      '<span class="tools row"><button data-act="prev">←</button><button data-act="next">→</button><button class="primary" data-act="present">На весь экран</button>' +
-      '<button data-act="hist">' + (H.on ? 'Доклад' : 'История по неделям') + '</button><button data-act="print">Печать</button><button data-act="printAll">Печать всех</button></span></div>' +
+      '<span class="tools row"><button data-act="prev">←</button><button data-act="next">→</button><span class="seg"><button class="' + (H.on ? '' : 'on') + '" data-view="rep">Доклад</button><button class="' + (H.on ? 'on' : '') + '" data-view="hist">История</button></span>' +
+      '<button class="primary" data-act="present">На весь экран</button><button data-act="print">Печать</button><button data-act="printAll">Печать всех</button></span></div>' +
       (H.on && p ? H.html(p.id, S.reg, S.data) : View.filterChips(S.meetFilter, 'data-meetf') +
-      '<div id="report">' + (p ? View.personReport(S.reg, S.data, p.id, today(), { filter: S.meetFilter, admin: true, histBtn: true }) : '') + '</div>');
+      '<div id="report">' + (p ? View.personReport(S.reg, S.data, p.id, today(), { filter: S.meetFilter, histBtn: true }) : '') + '</div>') +
+      '<div class="panel no-print after-meet"><div class="row between"><div><h2>После совещания</h2><div class="muted small">Мемо — письмо всем руководителям с таблицей актуальных поручений (таблица в буфере — в письме Ctrl+V); мемо в Excel ляжет в «Своды».</div></div>' +
+      '<button class="primary" data-act="sendMemo">Отправить мемо всем</button></div></div>';
   }
 
   // ---------- поручения ----------
@@ -238,7 +241,6 @@
       const st = Model.memoStatus(S.reg, S.data, m);
       if (!Model.isFinal(st.flag) && !confirm('Поручение не отмечено как выполненное. Всё равно снять с контроля?')) return;
       m.closed = { date: today(), flag: st.flag, text: st.text };
-      closeNotesOf(m.id);
     }
     if (op === 'reopen') delete m.closed;
     if (await saveReg(op === 'close' ? 'Снято с контроля' : 'Возвращено на контроль')) render();
@@ -246,77 +248,8 @@
   async function closeReady() {
     const list = S.reg.memo.filter((m) => !m.closed && Model.isFinal(Model.memoStatus(S.reg, S.data, m).flag));
     if (!confirm('Снять с контроля ' + list.length + ' поручений со статусом «выполнено» или «неактуально»?')) return;
-    list.forEach((m) => { const st = Model.memoStatus(S.reg, S.data, m); m.closed = { date: today(), flag: st.flag, text: st.text }; closeNotesOf(m.id); });
+    list.forEach((m) => { const st = Model.memoStatus(S.reg, S.data, m); m.closed = { date: today(), flag: st.flag, text: st.text }; });
     if (await saveReg('Снято: ' + list.length)) render();
-  }
-
-  // ---------- комментарии директора ----------
-  function closeNotesOf(memoId) { (S.reg.dirNotes || []).forEach((n) => { if (n.kind === 'm' && n.ref === memoId && !n.closed) n.closed = { date: today(), why: 'поручение снято' }; }); }
-  const ST_LABEL = { open: '<span class="badge s-fail">ждёт ответа</span>', answered: '<span class="badge s-done">ответ есть</span>', meet: '<span class="badge s-work">на совещание</span>', rm: '<span class="badge s-na">предлагает снять</span>' };
-  function dirTab() {
-    const asst = S.reg.settings.asst || {};
-    let h = '<div class="panel"><h2>Комментарии директора</h2><p class="muted small">Директор нажимает у пункта отчёта «Комментарий» или «Снять с контроля» — у него открывается письмо ' +
-      (asst.email ? 'на <b>' + esc(asst.email) + '</b>' : 'помощнику (<b>почта помощника не указана — впишите в «Настройках»</b>)') + ' с кодом пункта в конце. ' +
-      'Скопируйте письмо вместе с темой и вставьте сюда — можно несколько писем подряд. Комментарий появится у руководителя у этого пункта, с подписью «Комментарий директора».</p>' +
-      View.ta('id="dnPaste"', S.dnPasteText || '', 'Вставьте сюда текст письма директора') +
-      '<div class="row"><button class="primary" data-act="dnParse">Разобрать письмо</button></div>';
-    if (S.dnParsed) {
-      h += S.dnParsed.length ? '<table class="grid"><thead><tr><th class="c-resp">Руководитель</th><th>Пункт</th><th class="c-st">Что</th><th>Текст директора</th><th class="c-act"></th></tr></thead><tbody>' +
-        S.dnParsed.map((n, i) => '<tr><td>' + esc(n.person ? n.person.fio : '?') + '</td><td>' + (n.item ? esc(n.item.what) + ' «' + esc(cutS(n.item.text)) + '»' + (n.item.ok ? '' : ' <span class="late">пункт уже снят или удалён</span>') : '<span class="late">руководитель не найден</span>') + '</td>' +
-          '<td>' + esc(Model.NOTE_TYPES[n.type]) + '</td><td>' + View.ta('data-dnp="' + i + '"', n.text, n.type === 'c' ? 'Текст комментария' : 'необязательно') + (n.dup ? '<div class="muted small">такой комментарий уже внесён</div>' : '') + (n.bySubject ? '<div class="muted small">поручение найдено по теме письма — проверьте текст, лишнее удалите</div>' : '') + '</td>' +
-          '<td class="c-act"><button class="mini danger" data-dnskip="' + i + '">Не вносить</button></td></tr>').join('') + '</tbody></table>' +
-          '<div class="row"><button class="primary" data-act="dnAdd">Внести (' + S.dnParsed.filter((n) => n.person && n.item && n.item.ok && !n.dup).length + ')</button><button data-act="dnClear">Отмена</button></div>'
-        : '<div class="msg bad">В тексте нет кода пункта «[код D|…]» и номера поручения в теме. Скопируйте письмо вместе с темой. Если письмо написано не через кнопку в отчёте — внесите комментарий вручную на экране «Совещание» (кнопка «+ комментарий директора» у пункта).</div>';
-    }
-    h += '</div>';
-    const all = S.reg.dirNotes || [];
-    const open = all.filter((n) => !n.closed);
-    const waiting = open.filter((n) => Model.noteState(S.data, n) === 'open');
-    h += '<div class="panel"><div class="row between"><h2>Открытые: ' + open.length + '</h2>' + (waiting.length ? '<button data-act="dnRemind">Напомнить ответить (' + new Set(waiting.map((n) => n.pid)).size + ' чел.)</button>' : '') + '</div>' +
-      '<p class="muted small">«Ждёт ответа» — руководитель ещё не ответил. Когда ответ устроил директора — «Закрыть». «Предлагает снять» — решаете вы: «Снять поручение» или «Оставить».</p>';
-    h += open.length ? noteTable(open, true) : '<div class="muted small">Открытых комментариев нет</div>';
-    const closed = all.filter((n) => n.closed).slice(-50).reverse();
-    if (closed.length) h += '<details><summary>Закрытые (последние ' + closed.length + ')</summary>' + noteTable(closed, false) + '</details>';
-    return h + '</div>';
-  }
-  const cutS = (t) => { t = String(t || ''); return t.length > 90 ? t.slice(0, 90) + '…' : t; };
-  function noteTable(list, active) {
-    return '<table class="grid"><thead><tr><th class="c-due">Дата</th><th class="c-resp">Руководитель</th><th>Пункт</th><th>Директор</th><th>Ответ руководителя</th><th class="c-st">Состояние</th>' + (active ? '<th class="c-act"></th>' : '') + '</tr></thead><tbody>' +
-      list.map((n) => {
-        const it = Model.noteItem(S.reg, n); const st = Model.noteState(S.data, n);
-        const acts = n.type === 'rm' && n.kind === 'm' && it.ok ? '<button class="mini primary" data-dnop="rmdo|' + esc(n.id) + '">Снять поручение</button><button class="mini" data-dnop="close|' + esc(n.id) + '">Оставить</button>'
-          : '<button class="mini" data-dnop="close|' + esc(n.id) + '">Закрыть</button>';
-        return '<tr><td>' + esc(Model.fmtISO(n.date)) + (n.via === 'meeting' ? '<div class="muted small">на совещании</div>' : '') + '</td><td>' + esc(it.fio) + '</td><td>' + esc(it.what) + ' «' + esc(cutS(it.text)) + '»</td><td>' +
-          (n.type !== 'c' ? '<b>' + esc(Model.NOTE_TYPES[n.type]) + '</b> ' : '') + esc(n.text) + '</td><td>' + esc(Model.dirAnswer(S.data, n)) + '</td><td>' + (n.closed ? 'закрыт ' + esc(Model.fmtISO(n.closed.date)) + (n.closed.why ? '<div class="muted small">' + esc(n.closed.why) + '</div>' : '') : ST_LABEL[st]) + '</td>' +
-          (active ? '<td class="c-act">' + acts + '<button class="mini danger" data-dnop="del|' + esc(n.id) + '" title="Удалить — внесён по ошибке">✕</button></td>' : '') + '</tr>';
-      }).join('') + '</tbody></table>';
-  }
-  async function dnOp(op, id) {
-    const n = (S.reg.dirNotes || []).find((x) => x.id === id); if (!n) return;
-    if (op === 'del') { if (!confirm('Удалить комментарий? Руководитель перестанет его видеть.')) return; S.reg.dirNotes = S.reg.dirNotes.filter((x) => x !== n); }
-    if (op === 'close') n.closed = { date: today() };
-    if (op === 'rmdo') {
-      const m = S.reg.memo.find((x) => x.id === n.ref); const st = Model.memoStatus(S.reg, S.data, m);
-      m.closed = { date: today(), flag: st.flag, text: st.text, why: 'по решению директора' + (n.text ? ': ' + n.text : '') };
-      closeNotesOf(m.id);
-    }
-    if (await saveReg({ del: 'Удалено', close: 'Закрыто', rmdo: 'Поручение снято с контроля по решению директора' }[op])) render();
-  }
-  async function dnAdd() {
-    const ok = S.dnParsed.filter((n) => n.person && n.item && n.item.ok && !n.dup);
-    if (!ok.length) { View.toast('Вносить нечего', 'bad'); return; }
-    const empty = ok.filter((n) => n.type === 'c' && !n.text.trim());
-    if (empty.length) { View.toast('У комментария нет текста — впишите его или нажмите «Не вносить»', 'bad'); return; }
-    ok.forEach((n) => Model.addDirNote(S.reg, n, today()));
-    S.dnParsed = null; S.dnPasteText = '';
-    if (await saveReg('Внесено: ' + ok.length + '. Руководители увидят при следующем открытии отчёта.')) render();
-  }
-  async function dnFromMeeting(kind, ref, pid) {
-    const p = Model.personById(S.reg, pid);
-    const text = prompt('Комментарий директора для ' + (p ? p.fio : '') + ' (руководитель увидит его у этого пункта и должен ответить):');
-    if (!text || !text.trim()) return;
-    Model.addDirNote(S.reg, { type: 'c', kind, ref, pid, text, via: 'meeting' }, today());
-    if (await saveReg('Комментарий директора внесён')) render();
   }
 
   // ---------- УПЦ ----------
@@ -447,7 +380,7 @@
     if (S.avr) return avrPanel();
     if (S.avrBusy) return '<div class="panel empty-state"><h2>Открываю сохранённый план…</h2></div>';
     const sv = S.avrSaved;
-    return '<div class="panel"><h2>План мероприятий по достижению целевых показателей (АВР)</h2>' +
+    return avrReqSettings() + avrReqPanel() + '<div class="panel"><h2>Шаг 2. Заполнить квартальный файл плана мероприятий (АВР)</h2>' +
       (sv ? '<div class="msg ok row between"><span>В работе файл <b>' + esc(sv.file) + '</b> — сохранён ' + esc(Model.fmtDateTime(sv.at)) + '. Ваш выбор по строкам сохранён.' +
         (sv.savedFile ? ' Последний заполненный файл: <b>' + esc(sv.savedFile) + '</b>.' : '') + '</span><button class="primary" data-act="avrResume">Продолжить</button></div>' : '') +
       '<ol class="help"><li>Загрузите квартальный файл плана (с новой колонкой «Статус … кв.»).</li>' +
@@ -585,7 +518,7 @@
     if (P.on) {
       const rows = S.reg.people.map((p) => ({ p, g: Model.planProgress(S.reg, S.data, p.id), bi: ((S.data[p.id] && S.data[p.id].data && S.data[p.id].data.planBI) || []).length })).filter((x) => x.g.total || x.bi);
       const left = rows.filter((x) => x.g.done < x.g.total);
-      h += '<div class="panel"><div class="row between"><h2>Ход сбора</h2>' + (left.length ? '<button data-act="planRemind">Напомнить не заполнившим</button>' : '') + '</div><div class="nums">' +
+      h += '<div class="panel"><div class="row between"><h2>Ход сбора</h2>' + (left.length ? '<span class="muted small">напомнить — «Главная» → «Напоминания»</span>' : '') + '</div><div class="nums">' +
         rows.map((x) => '<span class="badge ' + (x.g.done >= x.g.total ? 's-done' : x.g.done ? 's-work' : 's-fail') + '">' + esc(x.p.fio) + ': ' + x.g.done + ' из ' + x.g.total + (x.bi ? ' · БИ: ' + x.bi : '') + '</span>').join('') + '</div></div>';
     }
     h += yearPanel();
@@ -858,27 +791,18 @@
   }
 
   // ---------- свод и письма ----------
+  // ---------- директору: одна кнопка — письмо с таблицей итогов, файл для телефона и Excel-свод в «Своды» ----------
   function outTab() {
     const st = S.reg.settings;
-    return '<div class="panel"><h2>Отправить отчёт директору</h2><p class="muted small">Готовит файл для телефона (iPhone, Outlook): сводка, «Просрочено и не выполнено», ' +
-      'руководители раскрываются нажатием. Файл кладётся в папку «Своды», затем открывается новое письмо в веб-почте — <b>прикрепите файл к письму</b> (браузер сам прикрепить не может).</p>' +
+    return '<div class="panel"><h2>Итоги директору</h2><p class="muted small">Одной кнопкой: откроется письмо директору в веб-почте, таблица итогов по руководителям уже в буфере — в письме поставьте курсор и нажмите Ctrl+V. ' +
+      'Одновременно в папку «Своды» кладутся файл для телефона (сводка, просроченное, руководители раскрываются нажатием) и Excel-свод — <b>прикрепите файл для телефона к письму</b> (браузер сам прикрепить не может).</p>' +
       '<div class="row"><label class="small">Почта директора <input id="dirEmail" value="' + esc(st.directorEmail || '') + '" placeholder="director@..."></label>' +
-      '<button class="primary" data-act="sendDirector">Отправить отчёт директору</button><button data-act="mobileCopy">Сохранить копию файла…</button></div>' +
-      (S.sentFile && S.mailBlocked ? '<div class="msg warn">Браузер не дал открыть письмо сам. Нажмите «Открыть письмо» справа.</div>' : '') +
+      '<button class="primary" data-act="sendDirector">Итоги директору</button></div>' +
+      (S.sentFile && S.mailBlocked ? '<div class="msg warn">Браузер не дал открыть письмо сам. Нажмите «Открыть письмо ещё раз».</div>' : '') +
       (S.sentFile ? '<div class="msg ok">' + (S.letter ? '<button class="primary" data-act="openMail" style="float:right;margin-left:10px">Открыть письмо ещё раз</button>' : '') +
-        'Файл: <b>' + esc(S.sentFile) + '</b>. В письме нажмите «Вложить» (скрепка) и выберите этот файл ' +
-        '(папка «Отчёт первой линейки» → «Своды»), или «Сохранить копию файла…» в «Загрузки» и прикрепите оттуда. ' +
-        'Если почта не пропустит .html — откройте файл и напечатайте в PDF.</div>' : '') + '</div>' +
-      '<div class="panel"><h2>Итоговое мемо после совещания</h2><p class="muted small">Открывает письмо всем руководителям (у кого указана почта) с текстом и таблицей актуальных поручений. ' +
-      'Таблица копируется — в письме поставьте курсор в поле текста и нажмите Ctrl+V. Мемо в Excel кладётся в папку «Своды», его можно приложить.</p>' +
-      '<div class="row"><button class="primary" data-act="sendMemo">Отправить мемо всем</button></div></div>' +
-      '<div class="panel"><h2>Свод для директора</h2><p class="muted small">Excel-файл: кто обновил, все поручения со статусами, УПЦ. ' + (S.demo ? 'В демо файл скачается.' : 'Файл появится в папке «Своды».') + '</p>' +
-      '<div class="row"><button class="primary" data-act="summary">Сохранить свод в Excel</button><button data-act="printAll">Печать всех докладов</button></div></div>' +
-      '<div class="panel"><h2>Письмо директору с итогами</h2><p class="muted small">«Скопировать итоги» кладёт в буфер таблицу по руководителям — вставьте её в письмо (Ctrl+V). «Открыть письмо» создаёт письмо в веб-почте с текстом итогов. ' +
-      'Файл свода прикрепите сами — браузер не умеет прикреплять файлы к письмам.</p>' +
-      '<div class="row"><button data-act="copySummary">Скопировать итоги</button><button data-act="mailDirector">Открыть письмо</button></div>' +
-      '<pre class="summary">' + esc(Model.summaryText(S.reg, S.data, today())) + '</pre></div>' +
-      (S.log.length ? '<div class="panel"><h2>Журнал</h2><pre class="log">' + esc(S.log.join('\n')) + '</pre></div>' : '');
+        'Файл для телефона: <b>' + esc(S.sentFile) + '</b>' + (S.sumFile ? ', Excel-свод: <b>' + esc(S.sumFile) + '</b>' : '') + '. В письме нажмите «Вложить» (скрепка) и выберите файл из папки «Отчёт первой линейки» → «Своды». ' +
+        'Если почта не пропустит .html — откройте файл и напечатайте в PDF.<div class="row" style="margin-top:6px"><button class="mini" data-act="mobileCopy">Сохранить копию файла для телефона…</button></div></div>' : '') +
+      '<details style="margin-top:10px"><summary class="small">Что будет в письме</summary><pre class="summary">' + esc(Model.summaryText(S.reg, S.data, today())) + '</pre></details></div>';
   }
   function summaryHtml() {
     const rows = S.reg.people.filter((p) => p.onMeeting !== false).map((p) => {
@@ -935,9 +859,9 @@
     // браузер считает новое окно «не по нажатию» и не открывает его. Файл к письму готовится следом.
     const to = (($('#dirEmail') && $('#dirEmail').value) || S.reg.settings.directorEmail || '').trim();
     const subject = 'Отчёт первой линейки на ' + Model.fmtISO(today());
-    const body = 'Добрый день!\n\nВо вложении — отчёт первой линейки на ' + Model.fmtISO(today()) + '. Откройте файл: сверху сводка и просроченные поручения, по руководителям — нажмите на фамилию.';
+    const body = 'Добрый день!\n\nИтоги по поручениям совещания первой линейки на ' + Model.fmtISO(today()) + ' — в таблице ниже. Во вложении — отчёт для телефона: сверху сводка и просроченные поручения, по руководителям — нажмите на фамилию.';
     S.mailUrl = View.mailUrl(S.reg.settings, to ? [to] : [], subject, body);
-    S.mailBlocked = !View.mail(S.reg.settings, to ? [to] : [], subject, body);
+    S.mailBlocked = !View.mail(S.reg.settings, to ? [to] : [], subject, body + '\n\n', null, '<p>' + esc(body).replace(/\n/g, '<br>') + '</p>' + summaryHtml());
     S.letter = { to: to ? [to] : [], subject, body };
     S.sentFile = '';
     View.toast((View.mailMode(S.reg.settings) === 'owa-copy' ? 'Почта открыта в соседней вкладке, текст письма скопирован. ' : 'Письмо открыто в соседней вкладке. ') + 'Готовлю файл для вложения…');
@@ -955,23 +879,19 @@
       if (!r.ok) { render(); return; }
       S.sentFile = r.name + ' (сохранён отдельно)';
     }
+    S.sumFile = '';
+    if (!S.demo) {
+      try { const wb = Model.buildSummary(ExcelJS, S.reg, S.data, today()); const nm = 'Свод_' + today() + '.xlsx'; await Store.writeBytes(S.dir, ['Своды', nm], new Uint8Array(await wb.xlsx.writeBuffer())); S.sumFile = 'Своды/' + nm; } catch (e) { S.log.push('Excel-свод не записан: ' + e.message); }
+    }
     View.toast('Файл готов: ' + S.sentFile + '. Прикрепите его к письму.', 'ok');
     render();
   }
-  async function saveSummary() {
-    const wb = Model.buildSummary(ExcelJS, S.reg, S.data, today());
-    const bytes = new Uint8Array(await wb.xlsx.writeBuffer());
-    const name = 'Свод_' + today() + '.xlsx';
-    if (S.demo) { await View.saveFile(bytes, name, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.xlsx', 'Excel'); return; }
-    try { await Store.writeBytes(S.dir, ['Своды', name], bytes); S.log.push('Свод сохранён: Своды/' + name); View.toast('Свод сохранён в папку «Своды»', 'ok'); }
-    catch (e) { await View.saveFile(bytes, name, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.xlsx', 'Excel'); S.log.push('В папку записать не удалось (' + e.message + '), файл сохранён отдельно'); }
-    render();
-  }
+
 
   // ---------- настройки ----------
   function settingsTab() {
     const st = S.reg.settings;
-    return '<div class="panel"><h2>Руководители</h2><p class="muted small">Порядок строк — порядок докладов. «На совещании: нет» — человек заполняет отчёт, но в очереди докладов идёт в конце. «Нет — только план и УПЦ» — для лидеров команд не из первой линейки: у них в отчёте только мероприятия УПЦ и проект плана на год, на совещании, в «Кто обновил» и у директора их нет. ' +
+    return '<div class="panel"><h2>Руководители</h2><p class="muted small">Порядок строк — порядок докладов. «На совещании: нет» — человек заполняет отчёт, но в очереди докладов идёт в конце. «Нет — только план и УПЦ» — для лидеров команд не из первой линейки: у них в отчёте только мероприятия УПЦ и проект плана на год, на совещании, на «Главной» и у директора их нет. ' +
       '«Имя файла» — фамилия в имени личной страницы «Отчёт — Фамилия.html». «Страница» — «с данными» для тех, у кого Windows, и для отчётов, которые заполняют люди на разных системах: страница сама получает поручения; на Windows отчёт сохраняется файлом в «Входящие», на Astra — кнопкой «Сохранять сразу в папку».</p><table class="grid"><thead><tr><th>ФИО (как в поручениях)</th><th>Полное ФИО (как в карте УПЦ)</th><th class="c-resp">Имя файла</th><th>Почта</th><th class="c-st">На совещании</th><th class="c-st">Страница</th><th class="c-act"></th></tr></thead><tbody>' +
       S.reg.people.map((p, i) => '<tr><td><input data-pp="' + i + '|fio" value="' + esc(p.fio) + '"></td><td><input data-pp="' + i + '|full" value="' + esc(p.full || '') + '"></td><td>' + esc(p.slug) + '</td>' +
         '<td><input data-pp="' + i + '|email" value="' + esc(p.email || '') + '"></td><td><select data-pp="' + i + '|onMeeting"><option value="1">да</option><option value="0"' + (p.onMeeting === false && !p.extra ? ' selected' : '') + '>нет</option><option value="extra"' + (p.extra ? ' selected' : '') + '>нет — только план и УПЦ</option></select></td>' +
@@ -979,19 +899,18 @@
         '<td class="c-act"><button class="mini" data-pmove="up|' + i + '">↑</button><button class="mini" data-pmove="down|' + i + '">↓</button><button class="mini danger" data-pmove="del|' + i + '">✕</button></td></tr>').join('') +
       '</tbody></table><div class="row" style="margin-top:8px"><input id="newFio" placeholder="Фамилия И.О."><button data-act="addPerson">Добавить руководителя</button></div>' +
       '<p class="muted small">Новому руководителю скопируйте любую страницу из папки «Страницы руководителей» и переименуйте в «Отчёт — Фамилия.html».</p></div>' +
-      sectionsPanel() + avrReqSettings() +
-      '<div class="panel"><h2>Помощник по поручениям</h2><p class="muted small">Кому директор пишет комментарии кнопками из своего отчёта. Почта нужна, чтобы у директора открывалось письмо с этим адресом.</p>' +
-      '<div class="row"><label class="small">ФИО <input id="asstFio" value="' + esc((st.asst || {}).fio || '') + '" placeholder="Фамилия И.О."></label>' +
-      '<label class="small">Почта <input id="asstEmail" style="min-width:280px" value="' + esc((st.asst || {}).email || '') + '" placeholder="адрес@gazprom-neft.ru"></label></div></div>' +
-      '<div class="panel"><h2>Почта</h2><p class="muted small">Как открывать письма (напоминания, директору). Ссылка на новое письмо в OWA зависит от версии почтового сервера. ' +
+      sectionsPanel() +
+      '<details class="panel"><summary><b>Дополнительно: как открывать письма</b></summary><p class="muted small">Как открывать письма (напоминания, директору). Ссылка на новое письмо в OWA зависит от версии почтового сервера. ' +
       'Нажмите по очереди кнопки «Проверить»: какая откроет <b>новое письмо с заполненными адресом и темой</b> — тот способ и выберите. Если ни одна — оставьте первый способ: почта откроется, а текст письма будет скопирован, останется вставить Ctrl+V.</p>' +
       '<div class="row"><label class="small">Открывать письма <select id="mailVia">' + View.MAIL_MODES.map(([k, t]) => '<option value="' + k + '"' + (View.mailMode(st) === k ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select></label>' +
       '<label class="small">Адрес OWA <input id="owaUrl" style="min-width:320px" value="' + esc(st.owaUrl || 'https://mail.gazprom-neft.ru/owa/') + '"></label></div>' +
       '<div class="row" style="margin-top:8px"><span class="small muted">Проверить:</span>' + View.MAIL_MODES.filter(([k]) => /^owa-(ae|hash|path)$/.test(k)).map(([k], i) => '<button class="mini" data-mailtest="' + k + '">Проверить вариант ' + (i + 1) + '</button>').join('') +
-      '<span class="small muted">Письмо-проверку не отправляйте, просто закройте.</span></div></div>' +
+      '<span class="small muted">Письмо-проверку не отправляйте, просто закройте.</span></div></details>' +
       '<div class="panel"><h2>Пароль помощника</h2><p class="muted small">Пароль защищает страницу помощника от случайного входа. Настоящая защита реестра — права на папку «Данные» (см. «Как пользоваться»).</p>' +
       '<div class="row"><input type="password" id="newPass" placeholder="' + (st.passHash ? 'Новый пароль' : 'Пароль') + '"><button data-act="setPass">' + (st.passHash ? 'Сменить пароль' : 'Установить пароль') + '</button>' +
-      (st.passHash ? '<button data-act="clearPass">Убрать пароль</button>' : '') + '</div></div>';
+      (st.passHash ? '<button data-act="clearPass">Убрать пароль</button>' : '') + '</div></div>' +
+      '<details class="panel"><summary><b>Как пользоваться</b></summary>' + helpTab() + '</details>' +
+      (S.log.length ? '<details class="panel"><summary><b>Журнал</b> — что принято из «Входящих», что не прочиталось</summary><pre class="log">' + esc(S.log.join('\n')) + '</pre></details>' : '');
   }
   function sectionsPanel() {
     const cfg = S.reg.settings.sections || {};
@@ -1005,8 +924,8 @@
   function avrReqSettings() {
     const r = S.reg.settings.avrReq || {};
     const def = 'Прошу по каждому своему мероприятию УПЦ написать итог за квартал: что выполнено, с цифрами и датами. Эти итоги пойдут в план мероприятий для анализа высшего руководства.';
-    return '<div class="panel"><h2>Запрос итогов за квартал (АВР)</h2><p class="muted small">Включите в начале месяца после квартала. У руководителей вверху отчёта появится напоминание, ' +
-      'а у каждого их мероприятия УПЦ — поле «Итог за квартал». Ход заполнения — на вкладке «Кто обновил». После сбора выключите.</p>' +
+    return '<div class="panel"><h2>Шаг 1. Запросить итоги за квартал у руководителей</h2><p class="muted small">Включите в начале месяца после квартала. У руководителей вверху отчёта появится напоминание, ' +
+      'а у каждого их мероприятия УПЦ — поле «Итог за квартал». Ход заполнения — ниже. После сбора выключите.</p>' +
       '<div class="form-grid"><label>Запрос<select id="avr_on"><option value="0">выключен</option><option value="1"' + (r.on ? ' selected' : '') + '>включён</option></select></label>' +
       '<label>Квартал<input id="avr_period" value="' + esc(r.period || '') + '" placeholder="4 кв. 2026"></label>' +
       '<label>Заполнить до<input type="date" id="avr_due" value="' + esc(r.due || '') + '"></label>' +
@@ -1022,48 +941,40 @@
   }
 
   function helpTab() {
-    return '<div class="panel help"><h2>Как это устроено</h2>' +
-      '<p>Всё лежит в общей папке «Отчёт первой линейки». Excel и Р7 не нужны: каждый работает в своей странице в браузере, данные хранятся в папке «Данные».</p>' +
-      '<ul><li><b>Помощник.html</b> — эта страница: поручения, показатели УПЦ, совещание, свод, письма.</li>' +
+    return '<div class="help">' +
+      '<p>Всё лежит в общей папке «Отчёт первой линейки». Каждый работает в своей странице в браузере, данные хранятся в папке «Данные».</p>' +
+      '<ul><li><b>Помощник.html</b> — эта страница.</li>' +
       '<li><b>Страницы руководителей/Отчёт — Фамилия.html</b> — каждый руководитель заполняет свой отчёт. Ярлык можно положить на рабочий стол.</li>' +
-      '<li><b>Для директора.html</b> — снимок всех данных для директора. Открывается двойным щелчком в любом браузере, ничего не спрашивает. Обновляется сам, когда вы открываете эту страницу или руководитель сохраняет отчёт.</li>' +
-      '<li><b>Директор.html</b> — то же, но читает папку напрямую (нужен доступ браузера к папке).</li>' +
-      '<li><b>Входящие</b> — сюда руководители на Windows кладут файл отчёта после «Сохранить». Эта страница забирает их сама.</li>' +
+      '<li><b>Директор.html</b> — страница директора: сводка, графики, руководители, история. Читает папку напрямую.</li>' +
+      '<li><b>Для директора.html</b> — запасной снимок для тех, у кого нет доступа к папке. Обновляется сам.</li>' +
+      '<li><b>Входящие</b> — сюда кладут файл отчёта те, кто сохраняет файлом (Windows). Эта страница забирает их сама.</li>' +
       '<li><b>Данные</b> — реестр и отчёты в виде файлов. Руками их не открывать.</li></ul>' +
-      '<h3>Неделя помощника</h3><ol>' +
-      '<li><b>На совещании</b>: вкладка «Совещание» → «На весь экран», стрелки ← → листают докладчиков.</li>' +
-      '<li><b>После совещания</b>: «Кто обновил» → «Совещание прошло сегодня». Вкладка «Поручения»: добавьте новые (появляются у руководителей сразу). ' +
-      'Выполненные и неактуальные, которые показали на совещании, снимите кнопкой «Снять с контроля» — по одному или все сразу.</li>' +
-      '<li><b>За день до совещания</b>: «Кто обновил» — красные не обновили. Кнопка «Написать напоминание» откроет письмо им в веб-почте.</li>' +
-      '<li><b>Директору</b>: «Свод и письма» → «Отправить отчёт директору» — файл для телефона в папке «Своды» и новое письмо; файл прикрепите к письму. Там же Excel-свод.</li>' +
-      '<li><b>Поручение нескольким</b>: отметьте нескольких ответственных (или «Все на совещании»). У каждого свой статус, у поручения — «выполнили N из M». Снимается, когда выполнили все (или вручную).</li>' +
-      '<li><b>Соисполнители</b> пишут свой комментарий по поручению в своём отчёте — он виден у ответственного и на совещании.</li>' +
-      '<li><b>Комментарии директора</b>: директор нажимает у пункта «Комментарий» или «Снять с контроля» — вам приходит письмо с кодом пункта. Скопируйте текст письма во вкладку «Директор» → «Разобрать» → «Внести». Руководитель видит комментарий у пункта и отвечает там же; директор видит ответ. Комментарий, сказанный на совещании, — кнопка «+ комментарий директора» у пункта на экране «Совещание».</li>' +
-      '<li><b>История</b>: «Совещание» → «История по неделям» — отчёт руководителя на любую прошлую неделю и что изменилось; «📈 по неделям» у пункта — его статус и пояснение по всем неделям. Берётся из еженедельных копий (хранятся год).</li>' +
-      '<li><b>Личные напоминания</b>: «Кто обновил» → «Личные напоминания» — каждому письмо с его пунктами (просрочки, давно не менявшиеся пояснения, комментарии директора без ответа, цели на следующий год).</li>' +
-      '<li><b>Январь</b>: «План на год» → «Начать … год» — прошлый год в архив, карта УПЦ и мероприятия из плана. Потом официальную карту УПЦ — на вкладке «УПЦ», показатели со сменившимся кодом сохранят мероприятия.</li>' +
-      '<li><b>«Требуют внимания»</b> у директора и пометки ⚠ на совещании собираются сами: пояснение не менялось 3 недели и больше, срок прошёл без движения, срок переносили 2 раза и больше, пояснения нет. Считается с первого открытия этой страницы после обновления.</li>' +
-      '<li><b>Раз в месяц</b>: «УПЦ» → «Загрузить новую карту УПЦ». Сборщик покажет, что добавится, уйдёт и изменится.</li>' +
-      '<li><b>Ноябрь–декабрь</b>: вкладка «План на год» → «Взять показатели и мероприятия текущего года», поправьте список, впишите цели, назначьте лидеров, включите сбор. Лидеры подтверждают или правят мероприятия в разделе «Проект на … год» своего отчёта и предлагают бизнес-инициативы. Затем «Выгрузить в форму Приложения 3».</li>' +
-      '<li><b>В начале месяца после квартала</b>: «Настройки» → «Запрос итогов за квартал» → включите, укажите квартал и срок. Руководители увидят запрос у себя и заполнят «Итог за квартал» у своих мероприятий; кто сколько заполнил — на вкладке «Кто обновил». После сбора выключите.</li>' +
-      '<li><b>Раз в квартал</b>: вкладка «План АВР» → загрузите квартальный файл. Статусы и пояснения подставятся из отчёта в новую колонку «Статус … кв.», в «выполнено» — 1 у выполненных. Проверьте, поправьте, «Сохранить заполненный файл». Что сопоставили вручную, запоминается на следующий квартал.</li></ol>' +
-      '<h3>Статусы</h3><p>Везде одни и те же: ' + Model.STATUSES.map((s) => View.badge(s.key)).join(' ') + ' и ' + View.badge('') + '. ' +
-      'Если срок прошёл, а статус не «выполнено» и не «неактуально», дата подсвечивается красным.</p>' +
-      '<h3>Защита</h3><p>Пароль на странице помощника — от случайного входа. Надёжно защищают права на сетевую папку, их настраивает ИТ за несколько минут: ' +
-      '<b>Данные/реестр.json</b> — запись только помощнику; <b>Данные/руководители/Фамилия.json</b> и <b>Данные/вложения/Фамилия</b> — запись только этому руководителю; директору — только чтение.</p>' +
-      '<h3>Резервные копии</h3><p>Каждый день перед первой записью копия реестра и отчётов кладётся в «Данные/архив» (реестр — 30 дней, отчёты — 10).</p></div>';
+      '<h3>Неделя</h3><ol>' +
+      '<li><b>За день до совещания</b>: «Главная» — красные не обновили отчёт. «Напоминания» — каждому письмо с его пунктами, или одно письмо всем, кто не обновил.</li>' +
+      '<li><b>На совещании</b>: «Совещание» → «На весь экран», стрелки ← → листают докладчиков. «История» — как отчёт выглядел на прошлых неделях; «📈 по неделям» у пункта — его статус и пояснение по неделям.</li>' +
+      '<li><b>После совещания</b>: «Главная» → «Совещание прошло сегодня». «Совещание» → «Отправить мемо всем». «Поручения»: добавьте новые, снимите выполненные.</li>' +
+      '<li><b>Директору</b>: вкладка «Директору» → «Итоги директору» — письмо с таблицей итогов, файл для телефона и Excel-свод в «Своды». Файл для телефона прикрепите к письму.</li></ol>' +
+      '<h3>Поручения</h3><ul><li><b>Нескольким</b>: отметьте нескольких ответственных. У каждого свой статус, у поручения — «выполнили N из M».</li>' +
+      '<li><b>Соисполнители</b> пишут свой комментарий в своём отчёте — он виден у ответственного и на совещании.</li>' +
+      '<li><b>⚠ «Требуют внимания»</b> собирается сам: пояснение не менялось 3 недели и больше, срок прошёл без движения, срок переносили 2 раза и больше, пояснения нет.</li></ul>' +
+      '<h3>По календарю</h3><ul><li><b>Раз в месяц</b>: «УПЦ» → «Загрузить новую карту УПЦ». Покажет, что добавится, уйдёт и изменится.</li>' +
+      '<li><b>После квартала</b>: вкладка «АВР» — шаг 1: запросить итоги у руководителей; шаг 2: загрузить квартальный файл, сверить, «Сохранить заполненный файл».</li>' +
+      '<li><b>Ноябрь–декабрь</b>: «План на год» — загрузить проект карты УПЦ, отметить, кто заполняет, включить сбор. Руководители заполняют по кнопке «Заполнить цели УПЦ» в своём отчёте. Затем «Выгрузить в форму Приложения 3».</li>' +
+      '<li><b>Январь</b>: «План на год» → «Начать … год» — прошлый год в архив, карта УПЦ и мероприятия из плана. Потом официальную карту — на вкладке «УПЦ».</li></ul>' +
+      '<h3>Статусы</h3><p>Везде одни и те же: ' + Model.STATUSES.map((st) => View.badge(st.key)).join(' ') + ' и ' + View.badge('') + '. Если срок прошёл, а статус не «выполнено» и не «неактуально», дата подсвечивается красным.</p>' +
+      '<h3>Защита</h3><p>Пароль — от случайного входа. Надёжно защищают права на сетевую папку (настраивает ИТ): <b>Данные/реестр.json</b> — запись только помощнику; <b>Данные/руководители/Фамилия.json</b> и <b>Данные/вложения/Фамилия</b> — только этому руководителю; директору — только чтение. ' +
+      'Копии: каждый день перед первой записью — «Данные/архив», раз в неделю — «Данные/архив/еженедельно» (год). «Главная» напоминает скачать копию данных на компьютер.</p></div>';
   }
+
 
   // ---------- события ----------
   function people() { return Model.reportPeople(S.reg); }
   document.addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-tab],[data-act],[data-mailtest],[data-kpiedit],[data-kpidel],[data-avrf],[data-avr-src],[data-avr-excl],[data-restore],[data-pkdel],[data-pedel],[data-peadd],[data-person-idx],[data-mf],[data-meetf],[data-memo],[data-evdel],[data-evadd],[data-pmove],[data-dnop],[data-dnskip],[data-dadd],[data-remind],[data-hw],[data-hi],.who .card');
+    const b = e.target.closest('[data-tab],[data-act],[data-mailtest],[data-kpiedit],[data-kpidel],[data-avrf],[data-avr-src],[data-avr-excl],[data-restore],[data-pkdel],[data-pedel],[data-peadd],[data-person-idx],[data-mf],[data-meetf],[data-memo],[data-evdel],[data-evadd],[data-pmove],[data-remind],[data-view],[data-hw],[data-hi],.who .card');
     if (!b) return;
+    if (b.dataset.view) { if (b.dataset.view === 'hist') { if (!H.on) H.open(); } else { H.on = false; H.item = null; render(); } return; }
     if (H.click(b)) return;
     if (b.dataset.remind) { e.preventDefault(); remindMail(b.dataset.remind); return; }
-    if (b.dataset.dnop) { const [op, id] = b.dataset.dnop.split('|'); dnOp(op, id); return; }
-    if (b.dataset.dnskip !== undefined) { S.dnParsed.splice(+b.dataset.dnskip, 1); render(); return; }
-    if (b.dataset.dadd) { const [kind, ref, pid] = b.dataset.dadd.split('|'); dnFromMeeting(kind, ref, pid); return; }
     if (b.dataset.tab) { S.tab = b.dataset.tab; render(); return; }
     if (b.dataset.meetf !== undefined) { S.meetFilter = b.dataset.meetf; render(); return; }
     if (b.dataset.avrf !== undefined) { S.avr.filter = b.dataset.avrf; render(); return; }
@@ -1120,7 +1031,7 @@
     else if (a === 'meetingToday') {
       Model.recordWeek(S.reg, S.data, today()); S.reg.settings.lastMeeting = today(); S.reg.settings.lastMeetingAt = Date.now();
       Model.updateTrack(S.reg, S.data, today()); Model.takeSnap(S.reg, S.data, today());
-      (S.reg.dirNotes || []).forEach((n) => { if (n.type === 'meet' && !n.closed) n.closed = { date: today(), why: 'доложено на совещании' }; }); if (await saveReg('Отмечено: совещание прошло сегодня. Отчёты станут «не обновлён», пока руководители не поставят новую дату.')) render(); }
+      if (await saveReg('Отмечено: совещание прошло сегодня. Отчёты станут «не обновлён», пока руководители не поставят новую дату.')) render(); }
     else if (a === 'remind') {
       const stale = Model.reportPeople(S.reg).filter((p) => Model.personView(S.reg, S.data, p.id, today()).fresh !== 'fresh');
       const to = stale.map((p) => p.email).filter(Boolean);
@@ -1143,30 +1054,10 @@
       S.reg.settings.avrReq = { on, period, due: $('#avr_due').value, text: $('#avr_text').value.trim() };
       if (await saveReg(on ? 'Запрос включён: руководители увидят его в своих отчётах' : 'Запрос выключен')) render();
     }
-    else if (a === 'remindAvr') {
-      const r = Model.avrReq(S.reg);
-      const left = S.reg.people.filter((p) => { const g = Model.avrqProgress(S.reg, S.data, p.id); return g && g.total && g.done < g.total; });
-      const to = left.map((p) => p.email).filter(Boolean);
-      const noMail = left.filter((p) => !p.email).map((p) => p.fio);
-      if (noMail.length) View.toast('Нет почты у: ' + noMail.join(', ') + '. Добавьте в «Настройках».', 'bad');
-      View.mail(S.reg.settings, to, 'Итоги за ' + r.period + ' для отчёта анализа высшего руководства',
-        'Коллеги, добрый день!\n\nПрошу заполнить в отчёте первой линейки итоги за ' + r.period + ' по своим мероприятиям УПЦ (поле «Итог за ' + r.period + '»)' + (r.due ? ' до ' + Model.fmtISO(r.due) : '') + ' и нажать «Сохранить».\n\nСпасибо!');
-    }
     else if (a === 'kpiNew') { S.kpiForm = {}; render(); }
     else if (a === 'remindOpen') { S.remindOpen = !S.remindOpen; render(); }
     else if (a === 'yearStart') yearStart();
     else if (a === 'kpiRestore') kpiRestore();
-    else if (a === 'dnParse') { S.dnPasteText = $('#dnPaste').value; S.dnParsed = Model.parseDirMail(S.reg, S.dnPasteText); render(); }
-    else if (a === 'dnClear') { S.dnParsed = null; S.dnPasteText = ''; render(); }
-    else if (a === 'dnAdd') dnAdd();
-    else if (a === 'dnRemind') {
-      const ids = new Set((S.reg.dirNotes || []).filter((n) => !n.closed && Model.noteState(S.data, n) === 'open').map((n) => n.pid));
-      const ps = S.reg.people.filter((p) => ids.has(p.id));
-      const noMail = ps.filter((p) => !p.email).map((p) => p.fio);
-      if (noMail.length) View.toast('Нет почты у: ' + noMail.join(', ') + '. Добавьте в «Настройках».', 'bad');
-      View.mail(S.reg.settings, ps.map((p) => p.email).filter(Boolean), 'Комментарии директора в отчёте первой линейки',
-        'Коллеги, добрый день!\n\nВ вашем отчёте первой линейки есть комментарии директора, на которые ещё нет ответа. Они выделены у пунктов, к которым написаны, и вверху отчёта. Прошу исправить пояснение и/или ответить в поле под комментарием и нажать «Сохранить».\n\nСпасибо!');
-    }
     else if (a === 'avrSave') avrSave();
     else if (a === 'avrClose') { await avrPersist(true); S.avr = null; render(); }
     else if (a === 'avrResume') avrResume();
@@ -1186,14 +1077,6 @@
       if (P.on && !P.kpis.length) { View.toast('Сначала добавьте показатели: «Взять показатели и мероприятия текущего года»', 'bad'); P.on = false; }
       if (await saveReg(P.on ? 'Сбор включён: лидеры увидят раздел «Проект на ' + P.year + ' год»' : 'Сохранено')) render();
     }
-    else if (a === 'planRemind') {
-      const P = planOf();
-      const left = S.reg.people.filter((p) => { const g = Model.planProgress(S.reg, S.data, p.id); return g.total && g.done < g.total; });
-      const to = left.map((p) => p.email).filter(Boolean);
-      const noMail = left.filter((p) => !p.email).map((p) => p.fio);
-      if (noMail.length) View.toast('Нет почты у: ' + noMail.join(', ') + '. Добавьте в «Настройках».', 'bad');
-      View.mail(S.reg.settings, to, 'Мероприятия на ' + P.year + ' год', 'Коллеги, добрый день!\n\nПрошу в отчёте первой линейки, раздел «Проект на ' + P.year + ' год», проверить мероприятия по своим показателям — подтвердить или поправить' + (P.due ? ' до ' + Model.fmtISO(P.due) : '') + ' — и нажать «Сохранить». Если есть предложения по новым бизнес-инициативам — добавьте их там же.\n\nСпасибо!');
-    }
     else if (a === 'avrPush') avrPush();
     else if (a === 'avrAllFile' || a === 'avrAllRep') { S.avr.rows.forEach((r) => { if (r.file && r.rep && !same(r.file, r.rep)) { r.src = a === 'avrAllFile' ? 'file' : 'report'; avrPrepare(r); } }); avrPersist(); render(); }
     else if (a === 'kpiSave') kpiSave();
@@ -1205,9 +1088,6 @@
     else if (a === 'closeReady') closeReady();
     else if (a === 'cardApply') cardApply();
     else if (a === 'cardCancel') { S.card = null; S.cardDiff = null; render(); }
-    else if (a === 'summary') saveSummary();
-    else if (a === 'copySummary') { const ok = await View.copyHtml(summaryHtml(), Model.summaryText(S.reg, S.data, today())); View.toast(ok ? 'Итоги скопированы — вставьте в письмо (Ctrl+V)' : 'Не удалось скопировать', ok ? 'ok' : 'bad'); }
-    else if (a === 'mailDirector') { const to = (S.reg.settings.directorEmail || '').trim(); View.mail(S.reg.settings, to ? [to] : [], 'Итоги по поручениям совещания первой линейки на ' + Model.fmtISO(today()), Model.summaryText(S.reg, S.data, today()), null, summaryHtml()); }
     else if (a === 'addPerson') {
       const fio = $('#newFio').value.trim(); if (!fio) return;
       const slug = fio.split(/\s+/)[0];
@@ -1231,7 +1111,6 @@
     if (t.id === 'memoPerson') { S.memoPerson = t.value; render(); }
     if (t.id === 'upcPerson') { S.upcPerson = t.value; render(); }
     if (t.id === 'lastMeeting') { S.reg.settings.lastMeeting = t.value; delete S.reg.settings.lastMeetingAt; if (await saveReg('Дата совещания сохранена')) render(); }
-    if (t.id === 'asstFio' || t.id === 'asstEmail') { S.reg.settings.asst = { ...(S.reg.settings.asst || {}), [t.id === 'asstFio' ? 'fio' : 'email']: t.value.trim() }; saveReg('Сохранено'); }
     if (t.id === 'dirEmail') { S.reg.settings.directorEmail = t.value.trim(); saveReg('Почта сохранена'); }
     if (t.id === 'cardFile' && t.files[0]) loadCard(t.files[0]);
     if (t.id === 'avrFile' && t.files[0]) avrLoad(t.files[0]);
@@ -1266,7 +1145,6 @@
     if (e.target.dataset.ev && e.target.tagName !== 'SELECT') evEdit(e.target.dataset.ev, e.target.value);
     if (e.target.dataset.pkf && e.target.tagName !== 'SELECT') { const [id, f] = e.target.dataset.pkf.split('|'); planOf().kpis.find((k) => k.id === id)[f] = e.target.value; planSaveSoon(); }
     if (e.target.dataset.pef) { const [id, f] = e.target.dataset.pef.split('|'); planOf().events.find((x) => x.id === id)[f] = f === 'due' ? Model.parseDue(e.target.value) : e.target.value; planSaveSoon(); }
-    if (e.target.dataset.dnp !== undefined && S.dnParsed) S.dnParsed[+e.target.dataset.dnp].text = e.target.value;
     if (e.target.dataset.avrText) { Object.assign(S.avr.rows[+e.target.dataset.avrText], { out: e.target.value, src: 'edit' }); avrPersist(); }
   });
   document.addEventListener('keydown', (e) => {
