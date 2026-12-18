@@ -87,6 +87,17 @@ ul.dots li:before{content:'';position:absolute;left:4px;top:13px;width:10px;heig
 .vid .ts{right:18px;top:18px}.vid .cam{left:18px;bottom:18px}
 .side{position:absolute;left:1120px;right:80px;top:200px;display:flex;flex-direction:column;gap:16px}
 .hb text{font-family:var(--f)}
+.mx{position:absolute;left:80px;top:190px;width:960px;height:620px}
+.mx .q4{position:absolute;width:466px;height:296px;border-radius:20px;background:#F4F8FD;border:1px solid var(--line);padding:16px 18px}
+.mx .q4.win{background:#FFF3EA;border:3px solid var(--orange)}
+.mx .q4 h4{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.mx .q4.win h4{color:var(--orange)}
+.mx .cd{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:18px;line-height:1.25;margin-bottom:8px;box-shadow:0 6px 14px rgba(11,92,173,.08);color:var(--ink)}
+.mx .q4.win .cd{border-color:var(--orange);font-weight:700}
+.mx .ax{position:absolute;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.mside{position:absolute;left:1090px;right:80px;top:190px;display:flex;flex-direction:column;gap:14px}
+.mside .st{display:flex;gap:14px;align-items:flex-start;font-size:19px;line-height:1.3}
+.mside .st b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
 .voices{position:absolute;left:60px;right:60px;top:160px;bottom:46px;background:var(--sky);border-radius:28px;overflow:hidden}
 .vc{position:absolute;bottom:0;width:284px;height:100%}
 .vc img{position:absolute;left:50%;margin-left:-145px;bottom:-6px;height:390px;width:290px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 10px 14px rgba(10,42,87,.25))}
@@ -612,6 +623,26 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="pile2" id="fpile"></div>
  <svg class="fthread" id="fthread" viewBox="0 0 1600 900"></svg>
  <div class="toast" id="ftoast"></div>
+</section>
+
+<section class="slide" id="glav" data-title="Выбираем главную причину">
+ <div class="prog"><i></i></div>
+ <div class="top"><div class="kicker">04 · Анализ причин</div><h2>Как выбрать главную причину</h2></div>
+ <div class="mx">
+  <div class="ax" style="left:0;top:-30px">↑ сильно влияет на проблему</div>
+  <div class="ax" style="right:0;bottom:-30px">можем изменить сами →</div>
+  <div class="q4 f wt " data-ord="1" style="left:0px;top:0px"><h4>Влияет, но быстро не изменить</h4><div class="cd">Площадей мало для текущих объёмов</div><div class="cd">Груз приходит крупными партиями</div></div>
+  <div class="q4 f wt win" data-ord="4" style="left:494px;top:0px"><h4>Влияет, и в наших силах</h4><div class="cd">Время приезда машин никто не согласует</div><div class="cd">В схеме склада нет буферной зоны для приёмки</div></div>
+  <div class="q4 f wt " data-ord="2" style="left:0px;top:318px"><h4>Влияет слабо</h4><div class="cd">Не хватает погрузчиков, чтобы сразу развезти груз</div></div>
+  <div class="q4 f wt " data-ord="3" style="left:494px;top:318px"><h4>В наших силах, но влияет слабо</h4><div class="cd">Новый кладовщик не знает, куда ставить груз</div><div class="cd">Проходы проверяют только при АПК</div><div class="cd">Кладовщики торопятся разгрузить машины</div></div>
+ </div>
+ <div class="mside">
+  <div class="card f" style="padding:20px 22px"><div class="kicker">Метод</div><p style="font-size:20px;font-weight:700;color:var(--navy);margin-top:6px">Голосование группы и матрица «влияние × управляемость»</p></div>
+  <div class="st f"><b>1</b><span>Каждый отмечает 2–3 версии, которые сильнее всего влияют на проблему</span></div>
+  <div class="st f"><b>2</b><span>По каждой версии-лидеру спрашиваем: можем ли мы изменить это сами?</span></div>
+  <div class="st f"><b>3</b><span>Версии из оранжевого квадрата проверяем «5 почему»: это кандидаты в корневую причину</span></div>
+ </div>
+ <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
 </section>
 
 <section class="slide" data-title="Ролик: Тоёда, Оно и 5 почему">
