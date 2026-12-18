@@ -116,6 +116,14 @@ ul.dots li:before{content:'';position:absolute;left:4px;top:13px;width:10px;heig
 .vc{position:absolute;bottom:0;width:284px;height:100%}
 .vc img{position:absolute;left:50%;margin-left:-145px;bottom:-6px;height:390px;width:290px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 10px 14px rgba(10,42,87,.25))}
 .vc .role{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;background:var(--navy);color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:8px;z-index:2}
+.vc img{animation:idle 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.vc:nth-child(2) img{animation-delay:-.9s}.vc:nth-child(3) img{animation-delay:-1.8s}.vc:nth-child(4) img{animation-delay:-2.7s}.vc:nth-child(5) img{animation-delay:-1.3s}
+@keyframes idle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(.4deg)}}
+.vc.talk img{animation:talk .5s ease-in-out 5,idle 3.6s ease-in-out 2.5s infinite}
+@keyframes talk{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-10px) rotate(-2.5deg) scale(1.03)}75%{transform:translateY(-4px) rotate(2deg) scale(1.02)}}
+.vc .role{transition:background .3s}.vc.talk .role{background:var(--orange)}
+.bub.f.on{animation:wob .6s ease-in-out .5s 2}
+@keyframes wob{0%,100%{rotate:0deg}30%{rotate:-1.5deg}70%{rotate:1.5deg}}
 .bub{position:absolute;left:4px;right:4px;background:#fff;color:var(--navy);font-size:21px;line-height:1.3;font-weight:600;padding:16px 18px;border-radius:26px;border:3px solid var(--navy);
  box-shadow:0 0 0 7px #fff,0 16px 28px rgba(10,42,87,.28);transform:rotate(var(--r,0deg))}
 .bub:after{content:'';position:absolute;bottom:-17px;left:var(--tx,50%);width:28px;height:28px;background:#fff;border-right:3px solid var(--navy);border-bottom:3px solid var(--navy);transform:translateX(-50%) rotate(45deg)}
@@ -623,11 +631,11 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="prog"><i></i></div>
  <div class="top"><div class="kicker">04 · Анализ причин · факты</div><h2>Что говорят на складе</h2></div>
  <div class="voices">
-  <div class="vc" style="left:10px"><img src="assets/p_kladovshchik.webp" alt=""><span class="role">Кладовщик</span><div class="bub f wt" data-ord="1" style="top:22px;--r:-2deg">Машины приходят все с утра. Ставить некуда: убираю, а через час опять.</div></div>
-  <div class="vc" style="left:305px"><img src="assets/p_master.webp" alt=""><span class="role">Мастер</span><div class="bub f wt" data-ord="2" style="top:58px;--r:2deg">Каждый день говорю: освободите проход. Инструктаж проводили уже дважды.</div></div>
-  <div class="vc" style="left:600px"><img src="assets/p_nachalnik.webp" alt=""><span class="role">Начальник склада</span><div class="bub f wt" data-ord="3" style="top:26px;--r:-1.5deg">Площадей не хватает. Заявку на расширение подавали ещё в прошлом году.</div></div>
-  <div class="vc" style="left:895px"><img src="assets/p_logist.webp" alt=""><span class="role">Логист</span><div class="bub f wt" data-ord="4" style="top:62px;--r:1.5deg">Время приезда машин мы ни с кем не согласуем. Поставщики едут, когда им удобно.</div></div>
-  <div class="vc" style="left:1190px"><img src="assets/p_proveryayushchiy.webp" alt=""><span class="role">Проверяющий АПК</span><div class="bub f wt" data-ord="5" style="top:20px;--r:-2deg">Пишу это нарушение третий раз за год. А в схеме склада нет места под приёмку груза.</div></div>
+  <div class="vc" style="left:10px"><img src="assets/p_kladovshchik.webp" alt=""><span class="role">Кладовщик</span><div class="bub f" data-ord="1" data-d="900" style="top:22px;--r:-2deg">Машины приходят все с утра. Ставить некуда: убираю, а через час опять.</div></div>
+  <div class="vc" style="left:305px"><img src="assets/p_master.webp" alt=""><span class="role">Мастер</span><div class="bub f" data-ord="2" data-d="4800" style="top:58px;--r:2deg">Каждый день говорю: освободите проход. Инструктаж проводили уже дважды.</div></div>
+  <div class="vc" style="left:600px"><img src="assets/p_nachalnik.webp" alt=""><span class="role">Начальник склада</span><div class="bub f" data-ord="3" data-d="4800" style="top:26px;--r:-1.5deg">Площадей не хватает. Заявку на расширение подавали ещё в прошлом году.</div></div>
+  <div class="vc" style="left:895px"><img src="assets/p_logist.webp" alt=""><span class="role">Логист</span><div class="bub f" data-ord="4" data-d="4800" style="top:62px;--r:1.5deg">Время приезда машин мы ни с кем не согласуем. Поставщики едут, когда им удобно.</div></div>
+  <div class="vc" style="left:1190px"><img src="assets/p_proveryayushchiy.webp" alt=""><span class="role">Проверяющий АПК</span><div class="bub f" data-ord="5" data-d="4800" style="top:20px;--r:-2deg">Пишу это нарушение третий раз за год. А в схеме склада нет места под приёмку груза.</div></div>
  </div>
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
 </section>
@@ -648,10 +656,10 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="mx">
   <div class="ax" style="left:0;top:-30px">↑ сильно влияет на проблему</div>
   <div class="ax" style="right:0;bottom:-30px">можем изменить сами →</div>
-  <div class="q4 f wt " data-ord="1" style="left:0px;top:0px"><h4>Влияет, но быстро не изменить</h4><div class="cd">Площадей мало для текущих объёмов</div><div class="cd">Груз приходит крупными партиями</div></div>
-  <div class="q4 f wt win" data-ord="4" style="left:494px;top:0px"><h4>Влияет, и в наших силах</h4><div class="cd">Время приезда машин никто не согласует</div><div class="cd">В схеме склада нет буферной зоны для приёмки</div></div>
-  <div class="q4 f wt " data-ord="2" style="left:0px;top:318px"><h4>Влияет слабо</h4><div class="cd">Не хватает погрузчиков, чтобы сразу развезти груз</div></div>
-  <div class="q4 f wt " data-ord="3" style="left:494px;top:318px"><h4>В наших силах, но влияет слабо</h4><div class="cd">Новый кладовщик не знает, куда ставить груз</div><div class="cd">Проходы проверяют только при АПК</div><div class="cd">Кладовщики торопятся разгрузить машины</div></div>
+  <div class="q4 f " data-ord="1" data-d="1800" style="left:0px;top:0px"><h4>Влияет, но быстро не изменить</h4><div class="cd">Площадей мало для текущих объёмов</div><div class="cd">Груз приходит крупными партиями</div></div>
+  <div class="q4 f win" data-ord="4" data-d="2200" style="left:494px;top:0px"><h4>Влияет, и в наших силах</h4><div class="cd">Время приезда машин никто не согласует</div><div class="cd">В схеме склада нет буферной зоны для приёмки</div></div>
+  <div class="q4 f " data-ord="2" data-d="1800" style="left:0px;top:318px"><h4>Влияет слабо</h4><div class="cd">Не хватает погрузчиков, чтобы сразу развезти груз</div></div>
+  <div class="q4 f " data-ord="3" data-d="1800" style="left:494px;top:318px"><h4>В наших силах, но влияет слабо</h4><div class="cd">Новый кладовщик не знает, куда ставить груз</div><div class="cd">Проходы проверяют только при АПК</div><div class="cd">Кладовщики торопятся разгрузить машины</div></div>
  </div>
  <div class="mside">
   <div class="card f" style="padding:20px 22px"><div class="kicker">Метод</div><p style="font-size:20px;font-weight:700;color:var(--navy);margin-top:6px">Голосование группы и матрица «влияние × управляемость»</p></div>
@@ -825,8 +833,8 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
   <div class="estep q f"><i>?</i><b>Повторилось ли такое же нарушение в том же процессе?</b></div>
  </div>
  <div class="eres">
-  <div class="eout ok f wt"><div class="lb">Нет</div><div class="pc">100%</div><b>КРД результативно</b><span>Удачное решение закрепляем в НМД</span></div>
-  <div class="eout no f wt"><div class="lb">Да</div><div class="pc">0%</div><b>КРД нерезультативно</b><span>Руководитель заново организует анализ причин и новый план. Середины нет</span><em>↻ снова к анализу причин</em></div>
+  <div class="eout ok f" data-ord="1" data-d="1400"><div class="lb">Нет</div><div class="pc">100%</div><b>КРД результативно</b><span>Удачное решение закрепляем в НМД</span></div>
+  <div class="eout no f" data-ord="2" data-d="1600"><div class="lb">Да</div><div class="pc">0%</div><b>КРД нерезультативно</b><span>Руководитель заново организует анализ причин и новый план. Середины нет</span><em>↻ снова к анализу причин</em></div>
  </div>
  <p class="lead f" style="position:absolute;left:80px;right:80px;top:660px;font-size:22px">Решение о повторных КРД принимает внутренний аудитор. По итогам оценки актуализируем риски и возможности.</p>
  <div class="foot"><span>По СК-00.03.07 «Управление корректирующими действиями»</span><span class="pg"></span></div>
@@ -882,6 +890,9 @@ function show(n,all){clearTimeout(autoT);slides[i].classList.remove('active');i=
 function next(){const f=pend(slides[i]);if(f.length){clearTimeout(autoT);f[0].classList.add('on');auto();return}show(i+1)}
 function prev(){show(i-1,true)}
 window.__showAll=n=>show(n,true);
+new MutationObserver(ms=>ms.forEach(m=>{const b=m.target;if(!b.classList||!b.classList.contains('bub'))return;const vc=b.closest('.vc');
+ if(b.classList.contains('on')){document.querySelectorAll('.vc.talk').forEach(v=>{if(v!==vc)v.classList.remove('talk')});vc.classList.add('talk')}else vc.classList.remove('talk')}))
+ .observe(document.getElementById('voices'),{subtree:true,attributes:true,attributeFilter:['class']});
 document.querySelectorAll('.fp').forEach(b=>{const v=b.parentNode.querySelector('video');b.dataset.l=b.textContent;b.onclick=e=>{e.stopPropagation();b.style.display='none';const p=v.play();if(p)p.catch(()=>{b.style.display='block'})};
  v.addEventListener('play',()=>b.style.display='none');v.addEventListener('ended',()=>{b.textContent='↻ Смотреть ещё раз';b.style.display='block'});v.addEventListener('emptied',()=>{b.textContent=b.dataset.l})});
 document.querySelectorAll('video.fv').forEach(v=>v.removeAttribute('autoplay'));
