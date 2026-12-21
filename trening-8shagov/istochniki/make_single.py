@@ -21,6 +21,11 @@ m_do = re.search(r"anketa_do:\s*'([^']*)'", nast); m_po = re.search(r"anketa_pos
 url_do = m_do.group(1) if m_do else ''; url_po = m_po.group(1) if m_po else url_do
 
 css = rd(os.path.join(H, 'gpn.css')).replace('url(slaidy/fon.jpg)', 'url(data:image/jpeg;base64,' + b64(os.path.join(R, 'slaidy', 'fon.jpg')) + ')')
+# тема «как в КРД» поверх стиля ГПН, шрифт Manrope вшиваем
+tema = rd(os.path.join(H, 'tema.css'))
+for fnt in ('manrope-cyr.woff2', 'manrope-lat.woff2'):
+    tema = tema.replace('url(fonts/' + fnt + ')', 'url(data:font/woff2;base64,' + b64(os.path.join(H, 'fonts', fnt)) + ')')
+css = css + '\n' + tema
 head = rd(os.path.join(H, 'deck_engine_head.html')).replace('</style>', css + '\n</style>')
 settings = ("<script>\n/* ====== НАСТРОЙКИ: ссылка на анкету Oprosso. Меняйте только текст между кавычками. ====== */\n"
             f"window.NASTROIKI = {{ anketa_do: '{url_do}', anketa_posle: '{url_po}' }};\n</script>\n")
