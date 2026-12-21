@@ -43,8 +43,8 @@ def hist(h, p, st=''):
     return '<div class="card f pad hist" style="%s"><div class="kk">Историческая справка</div><h3>%s</h3><p>%s</p></div>' % (st, h, p)
 
 
-def img(src, st='', cls=''):
-    return '<div class="im f zm %s" style="%s"><img src="img/%s.webp" alt=""></div>' % (cls, st, src)
+def img(src, st='', pos=''):
+    return '<div class="im f zm" style="%s"><img src="img/%s.webp" alt=""%s></div>' % (st, src, ' style="object-position:center %s"' % pos if pos else '')
 
 
 def band(t, st=''):
@@ -59,7 +59,7 @@ def section(n, title, items, pic):
     lis = ''.join('<li class="f">%s</li>' % x for x in items)
     add('<section class="slide sec" data-title="Раздел %d: %s"><div class="bg"></div><div class="num">0%d</div>'
         '<div class="tx"><span class="pill f">Раздел %d</span><h2 class="f">%s</h2><ul>%s</ul></div>'
-        '<div class="pic f zm"><img src="img/%s.webp" alt=""></div></section>' % (n, title, n, n, title, lis, pic))
+        '<div class="pic f zm"><img src="img/%s-cut.webp" alt=""></div></section>' % (n, title, n, n, title, lis, pic))
 
 
 def video(title, crumbs, k, h, src, poster, dur):
@@ -84,7 +84,7 @@ add(P.S[1].replace('<div class="num"><b>02</b> / 52</div>', '<div class="num"><b
 R = [('🎙', 'Отвечаем как удобно', 'голосом или в чат'), ('🤝', 'Говорим по одному', 'и даём договорить'), ('🔕', 'Телефоны на беззвучный', 'не отвлекаемся'),
      ('❓', 'Глупых вопросов не бывает', 'спрашиваем сразу'), ('✅', 'Ошибок нет, есть обратная связь', 'в упражнениях счёт общий'), ('🌱', 'Уважаем опыт коллег', 'у каждого есть чему поучиться')]
 slide('Правила работы', C0, 'Введение', 'Правила работы',
-      '<div class="g3">' + ''.join('<div class="card f pad rule"><div class="no">%02d</div><h3>%s</h3><p>%s</p></div>' % (k + 1, a, b) for k, (e, a, b) in enumerate(R)) + '</div>')
+      '<div class="g3 rl">' + ''.join('<div class="card f pad rule"><div class="no">%02d</div><h3>%s</h3><p>%s</p></div>' % (k + 1, a, b) for k, (e, a, b) in enumerate(R)) + '</div>')
 # ================= раздел 1 =================
 section(1, 'Что такое проблема', ['откуда взялся метод', 'проблема = возможность', 'путь проблемы и стенд визуального управления'], 'razdel1')
 TL = [('1913', 'Генри Форд', 'конвейер на заводе «Хайленд-Парк»: поток, стандарт, меньше перемещений'), ('1921', 'Алексей Гастев', 'Центральный институт труда: научная организация труда в СССР'),
@@ -94,8 +94,8 @@ TL = [('1913', 'Генри Форд', 'конвейер на заводе «Ха
 tl = ''.join('<div class="tp f" data-d="380"><div class="y">%s</div><div class="dot"></div><b>%s</b><span>%s</span></div>' % x for x in TL)
 slide('История: хронология', C1, '01 · Историческая справка', 'Откуда взялась методология',
       '<div class="tl"><div class="tline"></div>' + tl + '</div>' +
-      hist('Форд', 'В книге «Сегодня и завтра» (1926) Форд описал устранение потерь и выравнивание потока. Но его система была рассчитана на одну модель в огромных объёмах. Японским инженерам пришлось научиться делать малые партии разных моделей без потери эффективности.', 'position:absolute;left:0;top:330px;width:900px') +
-      qq('Почему методы автомобильного завода начала XX века работают сегодня в снабжении, логистике и офисе?', 'position:absolute;left:940px;right:0;top:330px'),
+      hist('Форд', 'В книге «Сегодня и завтра» (1926) Форд описал устранение потерь и выравнивание потока. Но его система была рассчитана на одну модель в огромных объёмах. Японским инженерам пришлось научиться делать малые партии разных моделей без потери эффективности.', 'position:absolute;left:0;top:330px;bottom:0;width:900px') +
+      qq('Почему методы автомобильного завода начала XX века работают сегодня в снабжении, логистике и офисе?', 'position:absolute;left:940px;right:0;top:330px;bottom:0'),
       ft='Источник: [4] «Решение проблем», обучающие материалы СУОД «Эталон»')
 slide('История: Тайити Оно', C1, '01 · Историческая справка', 'Тайити Оно и система Toyota',
       '<div class="c2" style="grid-template-columns:1fr 1fr">'
@@ -173,14 +173,13 @@ slide('Как охотиться на потери', C2, '02 · Алгоритм
       card('Как не надо', 'Искать потери в людях: их начнут прятать. «Сокращение потерь = сокращение людей». Убрать потерю у себя и передать соседям. Решение дороже самой потери.', 'bad') +
       '<div class="stack">' + img('ohota', 'height:230px') + band('Сначала убрать потери, потом покупать оборудование') + '</div></div>')
 # 5С теория
-S5 = [('Сортировка', 'убрать лишнее'), ('Порядок', 'у вещи своё место'), ('Чистота', 'уборка = осмотр'), ('Стандарт', 'правила для 1–3'), ('Совершенствование', 'поддерживать')]
+S5 = [('Сортировка', 'Убрать с рабочего места всё, что не нужно для работы. Сомнительное получает красный ярлык'), ('Порядок', 'У каждой нужной вещи своё подписанное место, рядом с местом использования'),
+      ('Чистота', 'Уборка заодно осмотр: сразу видно, что сломалось, протекло или пропало'), ('Стандарт', 'Правила для первых трёх шагов: фото «как должно быть», разметка, подписи'),
+      ('Совершенствование', 'Короткий аудит раз в неделю. Порядок становится привычкой, а не уборкой к проверке')]
 slide('5С', C2, '02 · 5С', '5С: сделать потери видимыми',
-      '<div class="s5row">' + ''.join('<div class="f" data-d="300"><i>%d</i><b>%s</b><span>%s</span></div>' % (k + 1, a, b) for k, (a, b) in enumerate(S5)) + '</div>' +
-      '<div class="c2" style="position:absolute;left:0;right:0;top:130px;bottom:0;grid-template-columns:1fr 1fr">'
-      '<div class="dp f"><img src="img/s5-do.webp" alt=""><span class="tg bad">До</span></div><div class="dp f"><img src="img/s5-posle.webp" alt=""><span class="tg ok">После</span></div></div>' +
-      qq('Найдите красный степлер на каждом столе. Где быстрее?', 'position:absolute;left:0;bottom:-6px;width:640px;z-index:3'))
-# 5С интерактив
-add(P.S[3].replace('<div class="num"><b>18</b> / 52</div>', '<div class="num"><b>{N}</b> / {T}</div>'))
+      '<div class="c2" style="grid-template-columns:1fr 1fr"><div class="s5th">' + ''.join('<div class="f" data-d="350"><i>%d</i><div><b>%s</b><span>%s</span></div></div>' % (k + 1, a, b) for k, (a, b) in enumerate(S5)) + '</div>'
+      '<div class="stack"><div class="dp f" style="flex:1"><img src="img/s5-do.webp" alt=""><span class="tg bad">Типичный стол</span></div>' +
+      qq('Найдите на этом столе красный степлер. Сколько секунд ушло?') + '</div></div>')
 exercise('Упражнение: найди потерю', C2, 'Найди потерю', '01-poteri', 'номер потери в чат')
 # ================= раздел 3 =================
 section(3, '8 шагов: проблема и данные', ['весь путь на одном примере', 'шаг 1: формулировка, 5W1H', 'шаг 2: хронометраж и цель по SMART'], 'razdel3')
@@ -189,9 +188,9 @@ video('Ролик: 8 шагов на одном примере', C3, '03 · Ро
 W6 = [('What', 'Что?', 'Что наблюдаем? Как проявляется проблема?'), ('Why', 'Почему? Зачем?', 'Что будет, если не реагировать? Почему решать сейчас?'), ('Where', 'Где?', 'Где возникает? Есть ли похожий процесс, где её нет?'),
       ('Who', 'Кто?', 'Кто вовлечён? От кого зависит решение?'), ('When', 'Когда?', 'Когда возникает и когда нет?'), ('How', 'Как?', 'Как мы действуем? Всё ли по стандарту?')]
 slide('Шаг 1: 5W1H', C3, '03 · Шаг 1', 'Формулировка проблемы: 5W1H',
-      '<div class="c2" style="grid-template-columns:1.6fr 1fr"><div class="g3 w6">' + ''.join('<div class="card f pad w" data-d="300"><div class="en">%s</div><h3>%s</h3><p>%s</p></div>' % x for x in W6) + '</div>'
-      '<div class="stack">' + img('slonenok', 'height:230px') + hist('Шесть честных слуг', 'В 1902 году Редьярд Киплинг в сказке «Слонёнок» написал о шести слугах, которые научили его всему: Что, Почему, Когда, Как, Где и Кто. Эти вопросы стали правилом журналистики.') + '</div></div>' +
-      band('«Если бы мне дали час на решение задачи, я бы 55 минут думал о задаче и 5 минут о решении»<small>приписывают А. Эйнштейну</small>', 'position:absolute;left:0;bottom:0;width:1010px'),
+      '<div class="c2" style="grid-template-columns:1.6fr 1fr"><div class="stack"><div class="g3 w6 in">' + ''.join('<div class="card f pad w" data-d="300"><div class="en">%s</div><h3>%s</h3><p>%s</p></div>' % x for x in W6) + '</div>' +
+      band('«Если бы мне дали час на решение задачи, я бы 55 минут думал о задаче и 5 минут о решении»<small>приписывают А. Эйнштейну</small>') + '</div>'
+      '<div class="stack">' + img('slonenok', 'height:230px') + hist('Шесть честных слуг', 'В 1902 году Редьярд Киплинг в сказке «Слонёнок» написал о шести слугах, которые научили его всему: Что, Почему, Когда, Как, Где и Кто. Эти вопросы стали правилом журналистики.') + '</div></div>',
       ft='НМД: [1] М-00.05-10; [3] «Алгоритм выбора инструментов»')
 slide('Кейс: центральный склад', C3, '03 · Кейс тренинга · центральный склад', 'Медленная приёмка МТР',
       '<div class="c2" style="grid-template-columns:1.2fr 1fr"><div class="stack">' +
@@ -205,9 +204,9 @@ slide('Шаг 2: сбор информации', C3, '03 · Шаг 2', 'Сбор
       '<div class="c2" style="grid-template-columns:1fr 1fr"><div class="stack">' +
       card('Откуда берём данные', 'НТД и записи · данные измерений и КПЭ · <b>наблюдение за процессом</b> · интервью с работниками · фото и видео · схемы · <b>хронометраж</b>. По итогам проблему при необходимости переформулируют.', ic='1') +
       card('Цель по SMART', '<b>S</b>pecific конкретная · <b>M</b>easurable измеримая · <b>A</b>chievable достижимая · <b>R</b>elevant релевантная · <b>T</b>ime-bound определённая во времени.', ic='2') +
-      img('dannye', 'height:220px') + '</div><div class="stack"><div class="lbl f">Формулируем цель позитивно</div><div class="tw f">' +
+      '</div><div class="stack"><div class="lbl f">Формулируем цель позитивно</div><div class="tw f">' +
       ''.join('<div class="r"><span>%s</span><em style="color:%s">%s</em></div>' % x for x in [('«Уровень брака не должен превышать 20%»', '#D9432F', 'негативная'), ('«Снизить уровень брака до 20%»', '#E6A800', 'мягче'), ('«Качественной продукции должно быть больше 80%»', '#1E9E62', 'позитивная')]) +
-      '</div></div></div>', ft='НМД: [1] М-00.05-10, шаг 2; [4] «Решение проблем»')
+      '</div>' + img('dannye', 'height:220px') + '</div></div>', ft='НМД: [1] М-00.05-10, шаг 2; [4] «Решение проблем»')
 HR = [('Разгрузка и пересчёт', .5), ('Оформление документов: подписи, проверка', 3.5), ('Входной контроль', .5), ('Оприходование и размещение', .5)]
 bars = ''.join('<div class="hb f" data-d="420"><span>%s</span><div class="tr"><i style="--w:%d%%;background:%s"></i></div><b>%s дн.</b></div>' % (a, int(v / 3.5 * 100), '#D9432F' if v > 1 else '#1673D1', str(v).replace('.', ',')) for a, v in HR)
 slide('Шаг 2 на кейсе: хронометраж', C3, '03 · Шаг 2 · кейс', 'Где теряются 5 дней', '<div class="c2" style="grid-template-columns:1.45fr 1fr"><div class="stack"><p class="lead f">Команда прошла с 20 поставками весь путь от ворот до ячейки и записала время каждого этапа:</p>'
@@ -231,7 +230,7 @@ for t, sd, x in bones:
 fish += '</svg><div class="fhd f">Проблема</div>' + ''.join('<div class="fb f" style="left:%dpx;top:%dpx">%s</div>' % (x - 250, 8 if sd == 'up' else 384, t) for t, sd, x in bones)
 slide('Шаг 3: диаграмма Исикавы', C4, '04 · Шаг 3', 'Диаграмма Исикавы',
       '<div class="fishw">' + fish + '</div>' +
-      '<div class="c2" style="position:absolute;left:0;right:0;top:470px;bottom:0;grid-template-columns:1.6fr 1fr">' +
+      '<div class="c2" style="position:absolute;left:0;right:0;top:462px;bottom:0;grid-template-columns:1.6fr 1fr">' +
       card('Как строим', 'Проблема в «голову» · гипотезы раскладываем по шести направлениям, как в шаблоне А3 · главные гипотезы проверяем методом «5 почему». Для офиса подойдёт 6П: персонал, процесс, политики, процедуры, цена, продукт.') + img('ryba', 'height:100%') + '</div>',
       ft='НМД: [1] М-00.05-10, приложение 2; [2] шаблон А3 Ш-00.05-21, лист «Исикавы»')
 exercise('Упражнение: диаграмма Исикавы', C4, 'Диаграмма Исикавы', '03-ishikava', 'на какую кость?')
@@ -325,7 +324,7 @@ MAIN = ['<b>Проблема = возможность.</b> Первый шаг: 
         '<b>Цель не достигнута</b> — возвращаемся к шагу 1 или 2. Достигнута — закрепляем в СОП и тиражируем.']
 slide('Итоги', C6, '06 · Итоги', 'Главное',
       '<div class="c2" style="grid-template-columns:1.4fr 1fr"><div class="mainl">' + ''.join('<div class="ml f" data-d="450"><i>%d</i><span>%s</span></div>' % (k + 1, x) for k, x in enumerate(MAIN)) + '</div>'
-      '<div class="stack">' + img('itogi', 'height:330px') + card('Задание', 'Выберите одну рабочую проблему и заполните по ней шаги 1–3 в шаблоне А3 Ш-00.05-21.', 'acc') + '</div></div>')
+      '<div class="stack">' + img('itogi', 'height:330px', 'top') + card('Задание', 'Выберите одну рабочую проблему и заполните по ней шаги 1–3 в шаблоне А3 Ш-00.05-21.', 'acc') + '</div></div>')
 SRC = ['М-00.05-10 «8-шаговый метод решения проблем для непроизводственных ДО и КЦ», версия 1.1. Управление по развитию СУОД ПАО «Газпром нефть», 2025.', 'Ш-00.05-21 «Шаблон А3 5W1H Исикавы 5 Почему», версия 2.0. Вводится в действие М-00.05-10.',
        '«Алгоритм выбора инструментов для решения проблем». Обучающие материалы СУОД «Эталон», ПАО «Газпром нефть».', '«Решение проблем». Обучающие материалы СУОД «Эталон», ПАО «Газпром нефть».']
 slide('Источники', C6, '06 · Источники', 'Нормативно-методические документы',
@@ -335,7 +334,7 @@ add('''<section class="slide" id="thx" data-title="Спасибо"><div class="p
  <svg class="gl" viewBox="0 0 1600 900"><path d="M930 0 L1600 620" stroke="#fff" stroke-opacity=".14" stroke-width="2"/><path d="M1250 900 L1600 520" stroke="#FFB37E" stroke-opacity=".5" stroke-width="2"/></svg>
  <div class="l"><div class="brand f"><img src="img/logo.svg" alt="">8 шагов решения проблем</div><h1 class="f">Спасибо<span>за работу!</span></h1>
  <div class="sub f">Вопросы по методу и инструментам: блок программ по операционной эффективности ООО «Газпромнефть-Снабжение»</div>
- <div class="who f">Диана Овчаренко · Ксения Сорокина</div></div><img class="bulb f zm" src="img/spasibo.webp" alt=""></section>''')
+ <div class="who f">Диана Овчаренко · Ксения Сорокина</div></div><img class="bulb f zm" src="img/spasibo-cut.webp" alt=""></section>''')
 
 # ================= CSS дополнительно =================
 CSS2 = r'''
@@ -462,6 +461,54 @@ CSS2 = r'''
 #s5 .it{cursor:default}#s5 .desk,#s5items,#s5 .it{pointer-events:none}#s5 .side{z-index:6}#s5 .ans3 button,#s5 .bigb{touch-action:manipulation}
 /* СОП: нажатием */
 #sop .op{cursor:pointer;touch-action:manipulation}#sop .stamp{pointer-events:none}
+'''
+
+CSS2 += r'''
+/* ===== правки: без декора и крошек, крупный шрифт, на всю высоту ===== */
+.glass{display:none}.hdr .crumbs{visibility:hidden}
+.body{bottom:52px}
+.body .card.pad{padding:24px 28px}.body .card h3{font-size:26px}.body .card p{font-size:21.5px;line-height:1.42}
+.card.hist p{font-size:20px}.card.hist .kk{font-size:14px}
+.band{font-size:24px;padding:22px 28px}.band small{font-size:17px}.qq{font-size:23px;padding:20px 24px}.eq{font-size:30px}.lead{font-size:25px}.lbl{font-size:16px}
+.chip{font-size:21px;padding:12px 20px}.kpi .big{font-size:64px}
+.c2>.stack>.card,.c2>.stack>.g2.in,.c2>.stack>.g3.in,.c2>.stack>.tw,.c2>.stack>.v3,.c2>.stack>.why5,.c2>.stack>.hbars{flex:1 1 auto}
+.c2>.stack>.im{flex:3 1 0;min-height:170px;height:auto!important}
+.body .card p{font-size:21px}.body{bottom:44px}.foot{bottom:12px}.g3.in .kpi .big{font-size:46px}
+.s5th{gap:12px}.s5th>div{padding:10px 22px}.s5th span{font-size:17.5px}.s5th b{font-size:23px}.card.hist p{font-size:19px!important}
+.c2>.stack>.card,.c2>.card,.g2.in>.card,.g3.in>.card,.g3.rl>.card{display:flex;flex-direction:column;justify-content:center}
+.g2.in,.g3.in{grid-auto-rows:1fr}
+.g3.rl{height:100%;grid-auto-rows:1fr;gap:22px}.g3 .rule{min-height:0}.rule .no{font-size:64px}.rule h3{font-size:30px!important}.rule p{font-size:23px!important}
+.tp .y{font-size:30px}.tp b{font-size:22px}.tp span{font-size:18px}
+.sp b{font-size:23px}.sp span{font-size:19px}.sp{min-height:250px}
+.v3{justify-content:stretch}.v3 .vr{flex:1}.vr b{font-size:23px}.vr span{font-size:18px}.vr em{font-size:16px}
+.pv h3{font-size:23px!important}.pv p{font-size:19px!important}
+.pc h3{font-size:23px!important}.pc p{font-size:18.5px!important}.pc .us{font-size:17.5px}.pc .ex{font-size:16px}.pc .pim{height:190px}
+.s5th{display:flex;flex-direction:column;gap:14px}.s5th>div{flex:1;display:flex;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 24px;box-shadow:var(--sh)}
+.s5th i{flex:none;width:54px;height:54px;border-radius:50%;background:var(--blue);color:#fff;font:800 26px/54px var(--f);text-align:center;font-style:normal}
+.s5th b{display:block;font-size:25px;color:var(--navy)}.s5th span{display:block;font-size:19.5px;color:var(--ink);margin-top:4px;line-height:1.35}
+.roles div{font-size:20px;grid-template-columns:170px 1fr;padding:13px 0}
+.w .en{font-size:14px}.w h3{font-size:27px!important}.w p{font-size:19px!important}
+.tw{display:flex;flex-direction:column}.tw .r{flex:1;align-items:center;font-size:22px}.tw em{font-size:15px}
+.hbars{justify-content:center;gap:22px}.hb{font-size:21px;grid-template-columns:280px 1fr 90px}.hb .tr{height:40px}.hb b{font-size:23px}.tot{font-size:21px}.tot b{font-size:32px}.hbars .ok{font-size:21px}
+.tree span{font-size:19px}
+.fb{font-size:20px}.fhd{font-size:28px}
+.why5{display:flex;flex-direction:column}.why5 .wq{flex:1;display:flex;flex-direction:column;justify-content:center}.wq b{font-size:22px}.wq span{font-size:21px}.root{font-size:23px}
+.tbl table{font-size:22px}.tbl th{font-size:15px;padding:16px 20px}.tbl td{padding:18px 20px}
+.m22 .q{font-size:22px}.m22 .q b{font-size:28px}
+.sec6{font-size:23px}.sec6 i{width:44px;height:44px;line-height:44px}
+.tools{height:100%}.tools .tr{flex:1;grid-template-columns:80px 380px 1fr}.tools b{font-size:24px}.tools span{font-size:22px}.tools i{font-size:26px}
+.pdca{height:calc(100% - 120px)}.pc4 h3{font-size:30px!important}.pc4 .sh{font-size:17px}.pc4 p{font-size:21px!important}.pc4 .pr{font-size:18px}
+.mainl{height:100%}.ml{flex:1;font-size:23px}
+.srcl{height:100%;justify-content:center;gap:20px;max-width:none}.srcl .card{font-size:24px;padding:26px 30px}.srcl i{font-size:26px}
+/* слайды пилота */
+.prog6 h3{font-size:26px}.prog6 p{font-size:21px}.prog6 .t{font-size:17px}.goal{font-size:23px}
+.st8 h4{font-size:22px}.st8 p{font-size:18.5px}.back7{top:650px}.back7 .card{font-size:22px;padding:24px 28px}.ph3 .ph{font-size:17px}
+#sop .row>div{font-size:18px}#sop .row .what{font-size:19px}#sop .row .key{font-size:16.5px}#sop .op{font-size:18px}#sop .fh div{font-size:17px}
+/* обложки разделов и финал: картинка без белой плашки */
+.sec .pic{background:none;box-shadow:none;border-radius:0;overflow:visible;right:80px;top:110px;width:680px;height:680px}
+.sec .pic:before{content:'';position:absolute;inset:4%;background:radial-gradient(circle,rgba(255,255,255,.32),rgba(255,255,255,0) 62%);z-index:-1}
+.sec .pic img{object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,20,60,.45))}
+#thx .bulb{background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 30px 50px rgba(0,20,60,.5));right:170px;top:130px;width:520px;height:640px}
 '''
 
 JS2 = r'''
@@ -592,6 +639,15 @@ for fn in sorted(os.listdir(os.path.join(H, 'ex'))):
         d = d.replace(a, b).replace(a.lower(), b)
     d = d.replace('</head>', EXCSS.replace('FONTCYR', fontc).replace('FONTLAT', fontl) + '</head>', 1)
     d = d.replace('<html lang="ru">', '<html lang="ru" class="embed">', 1)
+    if fn.startswith('05'):
+        d = d.replace("r.querySelector('.up').onclick=()=>{if(r.previousElementSibling)box.insertBefore(r,r.previousElementSibling);num()};", "r.querySelector('.up').onclick=()=>mv(()=>{if(r.previousElementSibling)box.insertBefore(r,r.previousElementSibling)},r);")
+        d = d.replace("r.querySelector('.dn').onclick=()=>{if(r.nextElementSibling)box.insertBefore(r.nextElementSibling,r);num()};", "r.querySelector('.dn').onclick=()=>mv(()=>{if(r.nextElementSibling)box.insertBefore(r.nextElementSibling,r)},r);")
+        d = d.replace("function answers(){[...box.children].sort((a,b)=>a.dataset.i-b.dataset.i).forEach(r=>box.appendChild(r));num();check()}",
+            "function answers(){mv(()=>[...box.children].sort((a,b)=>a.dataset.i-b.dataset.i).forEach(r=>box.appendChild(r)));check()}"
+            "function mv(act,r){const f=new Map([...box.children].map(x=>[x,x.getBoundingClientRect().top]));act();num();[...box.children].forEach(x=>{const dy=f.get(x)-x.getBoundingClientRect().top;"
+            "if(dy)x.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'})});if(r){r.classList.remove('hl');void r.offsetWidth;r.classList.add('hl')}}")
+        assert 'function mv(' in d and 'mv(()=>{if(r.prev' in d
+        d = d.replace('</head>', '<style>.orow{position:relative}.orow.hl{animation:hl 1.4s ease-out;z-index:2}@keyframes hl{0%,40%{background:#FFE2CF;box-shadow:0 0 0 4px #F36F21}100%{}}</style></head>', 1)
     exd[fn[:-5]] = d
 
 html = ('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
