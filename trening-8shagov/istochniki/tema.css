@@ -106,3 +106,54 @@
 .l4 p.exp{font-size:17px!important}
 .l4 .lh{font-size:23px}
 .l4 .picbox{flex:0 0 230px;min-height:230px}
+
+/* ===== Правка 2: без «плашек» — текст на воздухе, тонкие линейки, оранжевые подписи ===== */
+.body{font-size:24px}
+.card,.card.term,.card.how,.card.fact,.card.hist,.card.warn,.card.sov,.sov{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;border-left:4px solid var(--blue)!important;padding:2px 0 2px 22px!important}
+.card.how,.card.fact{border-left-color:var(--sky)!important}
+.card.hist{border-left-color:var(--navy)!important}
+.card.warn,.card.sov,.sov{border-left-color:var(--orange)!important}
+.card h3{color:var(--orange)!important;font-size:15px;letter-spacing:.14em;margin-bottom:6px}
+.card.hist h3::before{color:var(--gray)}
+.band,.band.navy,.band.sky{background:transparent!important;box-shadow:none!important;border-radius:0;color:var(--navy)!important;font-weight:800;padding:4px 0 4px 26px;border-left:8px solid var(--orange);line-height:1.25;text-align:left!important}
+.chat{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0;padding:4px 0!important;color:var(--navy);font-weight:600;gap:18px}
+.chat .ic{background:var(--orange)!important}
+.flow .fb{background:transparent;box-shadow:none;border:0;border-top:3px solid var(--blue);border-radius:0;padding:12px 6px 0 0}
+.flow .fb b{color:var(--orange)}
+.vu3 .card,.s5 .card,.pdca .card,.kpi3 .card,.big3 .card,.l4{border-left:0!important}
+.vu3 .card,.s5 .card,.kpi3 .card,.big3 .card{border-top:3px solid var(--blue)!important;padding:14px 6px 0 0!important}
+.pdca .card{border-top:6px solid var(--c)!important;padding:18px 8px 0 0!important}
+.l4{background:transparent;box-shadow:none}
+.l4 .picbox{border-radius:14px!important;overflow:hidden}
+.tbl{box-shadow:none;border-radius:0}
+.tbl td{background:transparent!important}
+.picbox{box-shadow:none}
+/* номер раздела на обложке — целиком в кадре */
+.cv-num{bottom:46px;left:90px;font-size:150px;color:rgba(255,255,255,.14)}
+/* 5С: крупные картинки */
+.s5b{gap:16px}
+.s5line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.s5line li{border-top:3px solid var(--blue);padding-top:8px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;line-height:1.2}
+.s5line i{grid-row:span 2;font-style:normal;font-weight:800;font-size:34px;color:var(--orange);line-height:1}
+.s5line b{font-size:20px;color:var(--navy)}
+.s5line span{font-size:17px;color:var(--muted)}
+.s5big{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:22px;min-height:0}
+.s5big figure{margin:0;position:relative;min-height:0;display:flex}
+.s5big .picbox{flex:1;min-height:0;border-radius:16px;overflow:hidden}
+.s5big figcaption{position:absolute;left:16px;top:14px;background:var(--red);color:#fff;font-weight:800;font-size:18px;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px}
+.s5big figcaption.ok{background:var(--green)}
+.s5foot{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.s5foot .chat{font-size:23px}
+.s5foot p{margin:0;font-size:19px;color:var(--muted);line-height:1.35}
+.loss{row-gap:26px;column-gap:22px}
+.loss .card{font-size:20px!important;line-height:1.35}
+.loss .card b{font-size:21px}
+.flow .fb{font-size:19px}
+.flow .fb b{font-size:15px}
+.vu3 .card{font-size:20px}
+.vu3 .card b{font-size:22px}
+.l4 p.our{background:transparent;border-left:3px solid var(--orange);border-radius:0;padding:2px 0 2px 12px;margin:8px 18px}
+.lossd .our{background:transparent;border-left:3px solid var(--orange);border-radius:0}
+.lossd .ld{border:0;border-top:3px solid var(--blue);border-radius:0;background:transparent}
+.pdca{flex:none}
+.grp3 .g{border-radius:12px}
