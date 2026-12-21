@@ -170,7 +170,7 @@ details.more>.card{margin-top:10px}
 </head>
 <body>
 <div class="top"><div class="in">
-  <div style="flex:1;min-width:260px"><h1>Сборщик анкет <em>СУОД</em></h1><p>Работает без интернета. Данные остаются на этом компьютере и никуда не отправляются.</p></div>
+  <div style="flex:1;min-width:260px"><h1 id="appTitle">Сборщик анкет <em>СУОД</em></h1><p>Работает без интернета. Данные остаются на этом компьютере и никуда не отправляются.</p></div>
   <button class="btn ghost small" id="resetAll">Начать заново</button>
   <button class="btn orange" id="exportBtn" disabled>Скачать отчёт в Excel</button>
 </div></div>
@@ -179,7 +179,7 @@ details.more>.card{margin-top:10px}
   <div class="loads">
     <div class="load card" data-w="1">
       <div class="lh"><span class="dot" style="background:#9a9ec2"></span><input value="До" data-label title="Название волны можно изменить"></div>
-      <div class="drop" data-drop>Перетащите сюда файлы <b>первого замера</b><br><span class="small">чек-листы интервью, старые Excel-анкеты, Excel-свод или .csv</span></div>
+      <div class="drop" data-drop>Перетащите сюда файлы <b>первого замера</b><br><span class="small" data-hint>чек-листы интервью, старые Excel-анкеты, Excel-свод или .csv</span></div>
       <input type="file" multiple accept=".csv,.txt,.xlsx,.xlsm,.xls" class="hidden" data-file>
       <div class="lrow"><span>Подразделение, если в файле не указано:</span><input data-defdiv placeholder="например, Восточная Сибирь"></div>
       <div class="lrow"><button class="btn small ghost" data-pastebtn>Вставить текст из письма</button></div>
@@ -189,7 +189,7 @@ details.more>.card{margin-top:10px}
     </div>
     <div class="load card" data-w="2">
       <div class="lh"><span class="dot" style="background:#2b2878"></span><input value="После" data-label title="Название волны можно изменить"></div>
-      <div class="drop" data-drop>Перетащите сюда файлы <b>повторного замера</b><br><span class="small">файлы .csv из новой анкеты</span></div>
+      <div class="drop" data-drop>Перетащите сюда файлы <b>повторного замера</b><br><span class="small" data-hint>файлы .csv из новой анкеты</span></div>
       <input type="file" multiple accept=".csv,.txt,.xlsx,.xlsm,.xls" class="hidden" data-file>
       <div class="lrow"><span>Подразделение, если в файле не указано:</span><input data-defdiv placeholder="например, Восточная Сибирь"></div>
       <div class="lrow"><button class="btn small ghost" data-pastebtn>Вставить текст из письма</button></div>
@@ -209,7 +209,7 @@ details.more>.card{margin-top:10px}
     <div class="kpis" id="kpis"></div>
     <div class="card concl"><h3>Выводы</h3><ul id="concl"></ul></div>
 
-    <h2 class="h">Блоки: было → стало</h2>
+    <h2 class="h" id="hBlocks">Блоки: было → стало</h2>
     <p class="lead">Процент — средний балл по блоку от максимума: 100% — все выбрали лучший вариант. Справа — изменение в процентных пунктах.</p>
     <div class="card pad"><div class="legend" id="legBars"></div><div id="bars"></div></div>
 
@@ -219,9 +219,11 @@ details.more>.card{margin-top:10px}
       <div class="card tw" id="tDiv"></div>
     </div>
 
+    <div id="secCat">
     <h2 class="h">Кто отвечал</h2>
     <p class="lead">Те же итоги в разрезе категорий сотрудников.</p>
     <div class="card tw" id="tCat"></div>
+    </div>
 
     <h2 class="h">Вопросы</h2>
     <div class="hint">Как читать: у каждого вопроса — средний балл в % от максимума. <b>100%</b> — все выбрали лучший вариант, <b>0%</b> — все выбрали худший. Здесь только самое важное; полный список — ниже.</div>
@@ -448,7 +450,7 @@ var QUESTIONS = [
         "Постоянно: СОП описывают большинство ключевых операций"],
     changed: "Вопросы про СОП (19–24) — только для тех, кто работает на производстве" },
 
-  { id: 20, block: "BP", need: "prod", sop: true, text: true, hint: "Перечислите разделы",
+  { id: 20, block: "BP", need: "prod", text: true, hint: "Перечислите разделы",
     q: "Какие разделы должны быть в любой СОП?",
     o: ["Техника безопасности и требования к оборудованию",
         "Цель, область применения и ответственные",
@@ -503,6 +505,16 @@ var QUESTIONS = [
     changed: "Закрыт пробел: раньше не было варианта для «4–13 дней назад»" }
 ];
 var SCORES = [0, 3, 5];
+
+/* Разделы опросника «Бережливое производство: до и после тренинга» */
+var BP_SECTIONS = [
+  { id: "SOP", name: "Стандарты работы (СОП)", ids: [19, 20, 21, 22, 24], color: "#0d5fa6", soft: "#e2edf8", icon: "book",
+    desc: "Как устроены стандартные операционные процедуры и как вы ими пользуетесь" },
+  { id: "LOSS", name: "Потери", ids: [25, 26], color: "#e07b00", soft: "#fff0dc", icon: "chart",
+    desc: "Действия, которые не добавляют ценности, и как их находить" },
+  { id: "S5", name: "5С и визуальное управление", ids: [27, 28, 29], color: "#00968f", soft: "#dff4f2", icon: "gear",
+    desc: "Порядок на рабочем месте и стенды визуального управления" }
+];
 var REMOVED_QUESTIONS = { 23: "Дублировал вопрос 22, объединён с ним" };
 
 /* Перемешанный порядок вариантов: одинаковый для всех, но не «по возрастанию баллов» */
@@ -815,7 +827,21 @@ function radarSvg(series, opts) {
 }
 
 (function () {
-  var STORE = "suod-sborshik-v2";
+  // режим: обычный сборщик СУОД или сборщик опросника «Бережливое производство до/после тренинга»
+  var MODE = /*MODE*/null || { store: "suod-sborshik-v2", bp: false };
+  var STORE = MODE.store;
+  if (MODE.bp) {
+    BLOCKS.length = 0; BP_SECTIONS.forEach(function (x) { BLOCKS.push(x); });
+    var keepQ = QUESTIONS.filter(function (q) { return q.block === "BP"; });
+    QUESTIONS.length = 0;
+    keepQ.forEach(function (q) { BP_SECTIONS.forEach(function (x) { if (x.ids.indexOf(q.id) >= 0) q.block = x.id; }); q.need = "all"; QUESTIONS.push(q); });
+    document.title = "Сборщик: бережливое производство";
+    $("#appTitle").innerHTML = "Сборщик: <em>бережливое производство</em>";
+    $$("[data-label]")[0].value = "До тренинга"; $$("[data-label]")[1].value = "После тренинга";
+    $$("[data-hint]").forEach(function (e) { e.textContent = "файлы .csv из опросника — можно бросить все сразу: «до» и «после» разложатся сами"; });
+    $("#hBlocks").textContent = "Разделы: было → стало";
+  }
+  var UNIT = MODE.bp ? "разделам" : "блокам";
   var RAW = [];          // загруженные файлы: {id, wave, file, recs, issues, info}
   var DIVMAP = {};       // переименования подразделений
   var REC = [], MERGE = { 1: [], 2: [] };
@@ -824,6 +850,7 @@ function radarSvg(series, opts) {
 
   function norm(s) { return String(s || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim(); }
   function label(w) { return $('.load[data-w="' + w + '"] [data-label]').value || (w === 1 ? "До" : "После"); }
+  function activeBlocks() { return BLOCKS.filter(function (b) { return REC.some(function (r) { return sc(r).blocks[b.id] != null; }); }); }
   function defDiv(w) { return ($('.load[data-w="' + w + '"] [data-defdiv]').value || "").trim(); }
   function cleanDiv(s) {
     s = String(s || "").replace(/^\s*аудируемое подразделение\s*/i, "").replace(/_+/g, " ").replace(/^\s*дивизион\s*/i, "").replace(/[«»"“”„']/g, "").replace(/\s+/g, " ").trim();
@@ -879,7 +906,8 @@ function radarSvg(series, opts) {
       var get = function (n) { var i = hdr.indexOf(n); return i >= 0 ? cells[i] : ""; };
       if (kind === "new") {
         var rec = { div: cleanDiv(get("Подразделение") || get("Дивизион")), fio: get("ФИО"), pos: get("Должность"), cat: catFromText(get("Категория")), ans: {}, txt: {} };
-        if (hdr.indexOf("Руководитель") >= 0) {
+        if (hdr.indexOf("Этап") >= 0) { rec.who = { all: true }; rec.cat = ""; rec.stage = norm(get("Этап")).indexOf("после") >= 0 ? 2 : 1; }
+        else if (hdr.indexOf("Руководитель") >= 0) {
           rec.who = { mgr: norm(get("Руководитель")) === "да", prod: norm(get("Место работы")).indexOf("производ") === 0, office: norm(get("Место работы")) === "офис" };
           rec.cat = catFromWho(rec.who);
         } else rec.who = whoFromCat(rec.cat);
@@ -1017,6 +1045,8 @@ function radarSvg(series, opts) {
     try { fill(R); } catch (e) { R.issues.push("Не удалось прочитать: " + e.message); }
     // подразделение для анкет, где оно не указано: хранится у файла, его можно поправить позже
     if (R.recs.some(function (r) { return !r.div; })) R.div = cleanDiv(defDiv(w));
+    var other = R.recs.filter(function (r) { return r.stage && r.stage !== w; }).length;
+    if (other) R.info.push(other === R.recs.length ? "это ответы «" + label(3 - w) + "» — учтены в соседней колонке" : other + " анк. относятся к этапу «" + label(3 - w) + "» — учтены там");
     RAW = RAW.filter(function (x) { return !(x.wave === w && x.file === fname); });   // тот же файл ещё раз — заменяем
     RAW.push(R);
   }
@@ -1051,7 +1081,7 @@ function radarSvg(series, opts) {
     REC = []; MERGE = { 1: [], 2: [] };
     RAW.forEach(function (R) {
       R.recs.forEach(function (r0) {
-        var r = JSON.parse(JSON.stringify(r0)); r.wave = R.wave; r.file = R.file; r.files = [R.file];
+        var r = JSON.parse(JSON.stringify(r0)); r.wave = r0.stage || R.wave; r.file = R.file; r.files = [R.file];
         r.fio = r.fio || "(без ФИО)"; r.div = r.div || R.div || "(не указано)"; r.div = DIVMAP[r.div] || r.div;
         var key = personKey(r.fio), ex = null;
         if (r.fio !== "(без ФИО)") REC.forEach(function (x) { if (x.wave === r.wave && personKey(x.fio) === key) ex = x; });
@@ -1145,8 +1175,8 @@ function radarSvg(series, opts) {
       var ds = BLOCKS.map(function (b) { return { b: b, d: delta(a1.blocks[b.id], a2.blocks[b.id]) }; }).filter(function (x) { return x.d != null; });
       var up = ds.filter(function (x) { return x.d >= 2; }).sort(function (a, b) { return b.d - a.d; }).slice(0, 3);
       var dn = ds.filter(function (x) { return x.d <= -2; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
-      out.push(up.length ? "Сильнее всего выросли: " + names(up) + "." : "Заметного роста ни в одном блоке нет.");
-      out.push(dn.length ? "Просели: " + names(dn) + "." : "Ни один блок заметно не просел.");
+      out.push(up.length ? "Сильнее всего выросли: " + names(up) + "." : (MODE.bp ? "Заметного роста ни в одном разделе нет." : "Заметного роста ни в одном блоке нет."));
+      out.push(dn.length ? "Просели: " + names(dn) + "." : (MODE.bp ? "Ни один раздел заметно не просел." : "Ни один блок заметно не просел."));
       var pp = pairs(F.div, F.cat);
       if (pp.length >= 2) out.push("Одни и те же люди: " + pp.length + " сотр. ответили в обеих волнах, у них итог изменился на " + fmtD(mean(pp.map(function (p) { return delta(sc(p.w1).overall, sc(p.w2).overall); }))) + " — это самое честное сравнение.");
       if (!F.div) {
@@ -1197,6 +1227,8 @@ function radarSvg(series, opts) {
     // фильтры-кнопки
     var divs = Object.keys(REC.reduce(function (o, r) { o[r.div] = 1; return o; }, {})).sort();
     $("#chipsDiv").innerHTML = '<span class="lbl">Подразделение</span>' + ['<button class="chip' + (!F.div ? " on" : "") + '" data-d="">Все</button>'].concat(divs.map(function (d) { return '<button class="chip' + (F.div === d ? " on" : "") + '" data-d="' + esc(d) + '">' + esc(d) + "</button>"; })).join("");
+    var hasCat = REC.some(function (r) { return r.cat; });
+    $("#chipsCat").classList.toggle("hidden", !hasCat); $("#secCat").classList.toggle("hidden", !hasCat);
     $("#chipsCat").innerHTML = '<span class="lbl">Сотрудники</span>' + [["", "Все"]].concat(CATEGORIES.map(function (c) { return [c.id, c.name]; })).map(function (c) { return '<button class="chip' + (F.cat === c[0] ? " on" : "") + '" data-c="' + c[0] + '">' + esc(c[1]) + "</button>"; }).join("");
     $$("#chipsDiv .chip").forEach(function (b) { b.onclick = function () { F.div = b.getAttribute("data-d"); render(); }; });
     $$("#chipsCat .chip").forEach(function (b) { b.onclick = function () { F.cat = b.getAttribute("data-c"); render(); }; });
@@ -1210,7 +1242,7 @@ function radarSvg(series, opts) {
     $("#concl").innerHTML = conclusions().map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
 
     $("#legBars").innerHTML = '<span><i style="background:' + C1 + '"></i>' + esc(label(1)) + '</span><span><i style="background:' + C2 + '"></i>' + esc(label(2)) + "</span>";
-    $("#bars").innerHTML = barsSvg(BLOCKS.map(function (b) { return { name: b.name, v1: a1.blocks[b.id], v2: a2.blocks[b.id], color: b.color }; }));
+    $("#bars").innerHTML = barsSvg(activeBlocks().map(function (b) { return { name: b.name, v1: a1.blocks[b.id], v2: a2.blocks[b.id], color: b.color }; }));
 
     $("#tDiv").innerHTML = groupTable("div", divs);
     $("#tCat").innerHTML = groupTable("cat", CATEGORIES.map(function (c) { return c.id; }));
@@ -1374,23 +1406,23 @@ function radarSvg(series, opts) {
     /* лист «Отчёт» */
     var ws = wb.addWorksheet("Отчёт", { views: [{ showGridLines: false }] });
     ws.columns = [{ width: 44 }, { width: 16 }, { width: 14 }, { width: 14 }, { width: 16 }, { width: 34 }, { width: 34 }];
-    title(ws, 1, "Уровень развития направлений СУОД: «" + L1 + "» и «" + L2 + "»", 18);
+    title(ws, 1, (MODE.bp ? "Бережливое производство" : "Уровень развития направлений СУОД") + ": «" + L1 + "» и «" + L2 + "»", 18);
     ws.getCell(2, 1).value = "Отчёт сформирован " + new Date().toLocaleDateString("ru-RU") + " · анкет: " + L1 + " — " + A1.n + ", " + L2 + " — " + A2.n + " · подразделения: " + divs.join(", ");
     ws.getCell(2, 1).font = { color: { argb: "FF767B98" } };
     var r = 4;
     title(ws, r, "Главное"); r++;
     head(ws, r, ["Показатель", L1, L2, "Изменение"]); r++;
     ws.getCell(r, 1).value = "Анкет"; ws.getCell(r, 2).value = A1.n; ws.getCell(r, 3).value = A2.n; ws.getCell(r, 2).alignment = ws.getCell(r, 3).alignment = { horizontal: "center" }; boxRow(ws, r, 4); r++;
-    ws.getCell(r, 1).value = "Общий уровень (среднее по 7 блокам)"; ws.getCell(r, 1).font = { bold: true }; pct(ws.getCell(r, 2), A1.overall); pct(ws.getCell(r, 3), A2.overall); dlt(ws.getCell(r, 4), delta(A1.overall, A2.overall)); boxRow(ws, r, 4); r += 2;
+    ws.getCell(r, 1).value = "Общий уровень (среднее по " + activeBlocks().length + " " + UNIT + ")"; ws.getCell(r, 1).font = { bold: true }; pct(ws.getCell(r, 2), A1.overall); pct(ws.getCell(r, 3), A2.overall); dlt(ws.getCell(r, 4), delta(A1.overall, A2.overall)); boxRow(ws, r, 4); r += 2;
     title(ws, r, "Выводы"); r++;
     concl.forEach(function (t) { ws.mergeCells(r, 1, r, 6); var c = ws.getCell(r, 1); c.value = "•  " + t; c.alignment = { wrapText: true, vertical: "top" }; ws.getRow(r).height = Math.max(20, Math.ceil(t.length / 115) * 17); r++; });
     r++;
-    title(ws, r, "Блоки: было → стало"); r++;
+    title(ws, r, (MODE.bp ? "Разделы" : "Блоки") + ": было → стало"); r++;
     ws.getCell(r, 1).value = "Процент — средний балл по блоку от максимума (100% — все выбрали лучший вариант). Зелёный — от 80%, жёлтый — 50–79%, красный — ниже 50%."; ws.getCell(r, 1).font = { italic: true, color: { argb: "FF767B98" } }; r++;
-    head(ws, r, ["Блок", L1, L2, "Изменение"]); r++;
-    BLOCKS.forEach(function (b) { ws.getCell(r, 1).value = b.name; pct(ws.getCell(r, 2), A1.blocks[b.id]); pct(ws.getCell(r, 3), A2.blocks[b.id]); dlt(ws.getCell(r, 4), delta(A1.blocks[b.id], A2.blocks[b.id])); boxRow(ws, r, 4); r++; });
+    head(ws, r, [MODE.bp ? "Раздел" : "Блок", L1, L2, "Изменение"]); r++;
+    activeBlocks().forEach(function (b) { ws.getCell(r, 1).value = b.name; pct(ws.getCell(r, 2), A1.blocks[b.id]); pct(ws.getCell(r, 3), A2.blocks[b.id]); dlt(ws.getCell(r, 4), delta(A1.blocks[b.id], A2.blocks[b.id])); boxRow(ws, r, 4); r++; });
     r++;
-    r += img(ws, chartPng(BLOCKS.map(function (b) { return { name: b.name, v1: A1.blocks[b.id], v2: A2.blocks[b.id], color: b.color }; }), "Блоки: " + L1 + " (светлые) и " + L2 + " (тёмные)"), 0, r - 1);
+    r += img(ws, chartPng(activeBlocks().map(function (b) { return { name: b.name, v1: A1.blocks[b.id], v2: A2.blocks[b.id], color: b.color }; }), (MODE.bp ? "Разделы: " : "Блоки: ") + L1 + " (светлые) и " + L2 + " (тёмные)"), 0, r - 1);
     r++;
     title(ws, r, "Подразделения"); r++;
     head(ws, r, ["Подразделение", "Анкет " + L1 + " → " + L2, L1, L2, "Изменение", "Выросло сильнее всего", "Слабое место сейчас"].slice(0, 7)); r++;
@@ -1412,13 +1444,13 @@ function radarSvg(series, opts) {
     var rr = 1;
     divRows.forEach(function (x) {
       title(wd, rr, x.d + " · анкет: " + x.a1.n + " → " + x.a2.n, 15); rr++;
-      head(wd, rr, ["Блок", L1, L2, "Изменение"]); var start = rr; rr++;
-      BLOCKS.concat([{ id: "_", name: "Общий уровень" }]).forEach(function (b) {
+      head(wd, rr, [MODE.bp ? "Раздел" : "Блок", L1, L2, "Изменение"]); var start = rr; rr++;
+      activeBlocks().concat([{ id: "_", name: "Общий уровень" }]).forEach(function (b) {
         var v1 = b.id === "_" ? x.a1.overall : x.a1.blocks[b.id], v2 = b.id === "_" ? x.a2.overall : x.a2.blocks[b.id];
         wd.getCell(rr, 1).value = b.name; if (b.id === "_") wd.getCell(rr, 1).font = { bold: true };
         pct(wd.getCell(rr, 2), v1); pct(wd.getCell(rr, 3), v2); dlt(wd.getCell(rr, 4), delta(v1, v2)); boxRow(wd, rr, 4); rr++;
       });
-      var h = img(wd, chartPng(BLOCKS.map(function (b) { return { name: b.name, v1: x.a1.blocks[b.id], v2: x.a2.blocks[b.id], color: b.color }; })), 5, start - 1);
+      var h = img(wd, chartPng(activeBlocks().map(function (b) { return { name: b.name, v1: x.a1.blocks[b.id], v2: x.a2.blocks[b.id], color: b.color }; })), 5, start - 1);
       rr = Math.max(rr, start + h) + 2;
     });
 
@@ -1427,7 +1459,7 @@ function radarSvg(series, opts) {
     wq.columns = [{ width: 5 }, { width: 70 }, { width: 28 }, { width: 11 }, { width: 11 }, { width: 13 }, { width: 13 }, { width: 13 }];
     wq.mergeCells(1, 1, 1, 8); wq.getCell(1, 1).value = "Вопросы: средний балл в % от максимума"; wq.getCell(1, 1).font = { bold: true, size: 15, color: { argb: PURPLE } };
     wq.mergeCells(2, 1, 2, 8); wq.getCell(2, 1).value = "100% — все выбрали лучший вариант, 0% — все выбрали худший. «Лучший ответ» и «Худший ответ» — доля сотрудников, выбравших этот вариант во второй волне."; wq.getCell(2, 1).font = { italic: true, color: { argb: "FF767B98" } }; wq.getCell(2, 1).alignment = { wrapText: true }; wq.getRow(2).height = 30;
-    head(wq, 3, ["№", "Вопрос", "Блок", L1, L2, "Изменение", "Лучший ответ", "Худший ответ"]);
+    head(wq, 3, ["№", "Вопрос", MODE.bp ? "Раздел" : "Блок", L1, L2, "Изменение", "Лучший ответ", "Худший ответ"]);
     var q1 = qStats(all1), q2 = qStats(all2), qr = 4;
     QUESTIONS.forEach(function (q) {
       if (q.textOnly) return; var a = q1[q.id], b = q2[q.id], t = b.c[0] + b.c[1] + b.c[2];
@@ -1481,7 +1513,7 @@ function radarSvg(series, opts) {
     return wb.xlsx.writeBuffer().then(function (buf) {
       var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
       var blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "SUOD_otchet_" + stamp + ".xlsx";
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (MODE.bp ? "BP_trening_otchet_" : "SUOD_otchet_") + stamp + ".xlsx";
       document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1500);
     });
   }

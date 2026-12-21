@@ -42,8 +42,17 @@ def assemble(src):
              .replace("/*EXCELJS*/", exlic + exceljs))
 
 
-for src, out in {"anketa.html": "Анкета_СУОД.html", "sborshik.html": "Сборщик_СУОД.html"}.items():
+BP_MODE = '{ store: "suod-sborshik-bp-trening-v1", bp: true }'
+TARGETS = [
+    ("anketa.html", "Анкета_СУОД.html", None),
+    ("sborshik.html", "Сборщик_СУОД.html", None),
+    ("bp.html", "Опросник_БП_до_и_после_тренинга.html", None),
+    ("sborshik.html", "Сборщик_БП_тренинг.html", BP_MODE),
+]
+for src, out, mode in TARGETS:
     s = assemble(src)
+    if mode:
+        s = s.replace("/*MODE*/null", mode)
     (DIST / out).write_text(s, encoding="utf-8")
     print(out, round(len(s.encode("utf-8")) / 1024), "КБ")
 

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бережливое производство: до и после тренинга</title>
+<style>
+/*CSS*/
+body{font-size:17px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--navy) 0%,#0d3f7a 55%,#0d5fa6 100%);color:#fff}
+.hero:before,.hero:after{content:"";position:absolute;pointer-events:none}
+.hero:before{right:0;top:0;bottom:0;width:44%;background:rgba(10,143,216,.38);clip-path:polygon(45% 0,100% 0,100% 100%,0 100%)}
+.hero:after{right:0;top:0;bottom:0;width:170px;background:var(--orange);clip-path:polygon(100% 42%,100% 100%,35% 100%)}
+.hero .in{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:34px 22px 30px}
+.hero .kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:5px 12px;border-radius:99px}
+.hero h1{font-size:38px;margin:14px 0 6px;line-height:1.08;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{margin:0;opacity:.88;font-size:17px}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 90px}
+.prog{position:sticky;top:0;z-index:5;background:rgba(243,244,249,.94);backdrop-filter:blur(6px);padding:12px 0 14px;margin:-8px 0 8px}
+.segs{display:flex;gap:6px}
+.seg{flex:1;height:8px;border-radius:5px;background:#dde0ec;overflow:hidden;position:relative}
+.seg i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;transition:width .3s}
+.seg.cur{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--bc)}
+.prog .lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2);margin-top:8px;font-weight:600}
+.panel{padding:28px}
+.field{margin-bottom:22px}
+.field>label,.field>.lab{display:block;font-weight:800;margin-bottom:8px;font-size:16px}
+.field small{display:block;color:var(--muted);font-weight:500;margin-top:-4px;margin-bottom:8px;font-size:14px}
+.field input{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:17px}
+.field input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(10,143,216,.12)}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stage{position:relative;border:2px solid var(--line);background:#fff;border-radius:16px;padding:18px 18px 16px;text-align:left;transition:border-color .12s,background .12s}
+.stage:hover{border-color:#b3b1df}
+.stage.on{border-color:var(--purple);background:#efeefb}
+.stage .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--purple);color:#fff;font-weight:800;font-size:15px;margin-bottom:8px}
+.stage b{display:block;font-size:19px}
+.stage span{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.stage .ok{position:absolute;right:14px;top:14px;font-size:13px;font-weight:800;color:var(--green);background:var(--green-soft);padding:3px 10px;border-radius:99px}
+.note{background:var(--blue-soft);border-radius:12px;padding:14px 16px;font-size:15.5px;margin:8px 0 24px}
+.note b{color:#0a6fae}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 22px}
+.steps3 div{background:#f6f7fb;border-radius:12px;padding:12px 14px;font-size:14.5px}
+.steps3 b{display:block;color:var(--purple);font-size:22px;line-height:1.1}
+.cover{position:relative;overflow:hidden;border-radius:20px;color:#fff;padding:26px 26px 24px;margin-bottom:18px;background:var(--bc)}
+.cover:before{content:"";position:absolute;right:-30px;top:-30px;width:220px;height:220px;background:linear-gradient(135deg,transparent 50%,rgba(255,255,255,.14) 50%)}
+.cover:after{content:attr(data-n);position:absolute;right:22px;bottom:-26px;font-size:130px;font-weight:800;line-height:1;color:rgba(255,255,255,.13);letter-spacing:-.04em}
+.cover .ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.16);display:grid;place-items:center;margin-bottom:14px}
+.cover .ic svg{width:32px;height:32px;color:#fff}
+.cover .bn{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.cover h2{font-size:30px;margin:4px 0 6px;position:relative;z-index:1}
+.cover p{margin:0;opacity:.9;max-width:560px;position:relative;z-index:1}
+.q{padding:22px 24px;margin-bottom:14px;scroll-margin-top:110px;border-left:6px solid var(--bc);border-radius:var(--r)}
+.q.err{box-shadow:0 0 0 2px var(--red)}
+.q .qt{font-weight:800;font-size:19px;line-height:1.35;margin-bottom:14px;display:flex;gap:12px}
+.q .qn{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bs);color:var(--bc);font-size:15px;display:grid;place-items:center}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.4;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--bc);background:#fcfcff}
+.opt i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #b4b7cc;margin-top:1px;position:relative;background:#fff}
+.opt.on{border-color:var(--bc);background:var(--bs)}
+.opt.on i{border-color:var(--bc);background:var(--bc)}
+.opt.on i:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+textarea{width:100%;min-height:70px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;resize:vertical;background:#fff;font-size:16px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.skipnote{font-size:15px;color:var(--muted);padding:12px 16px;border:1.5px dashed var(--line);border-radius:12px;margin-bottom:14px}
+.send{background:linear-gradient(120deg,#fff4e2,#ffe7c2);border-radius:20px;padding:22px 24px;margin-bottom:18px}
+.send h3{font-size:24px;margin-bottom:6px}
+.send ol{margin:10px 0 0;padding-left:22px}
+.send li{margin:6px 0}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 6px}
+.cmp div{background:#f6f7fb;border-radius:14px;padding:14px 16px}
+.cmp small{display:block;color:var(--muted);font-weight:600;font-size:13.5px}
+.cmp b{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--muted)}
+.brow{padding:10px 0;border-bottom:1px solid var(--line)}
+.brow:last-child{border-bottom:0}
+.brow .top{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15.5px}
+.bars2{margin-top:6px;display:grid;gap:4px}
+.bars2 .bar{height:9px;border-radius:5px;background:#eceef6;overflow:hidden}
+.bars2 .bar i{display:block;height:100%;border-radius:5px}
+.tip{padding:16px 18px;border-left:5px solid #0d5fa6;background:#fff;border-radius:0 14px 14px 0;box-shadow:0 0 0 1px var(--line)}
+.tip ul{margin:8px 0 0;padding-left:20px;font-size:15.5px}
+.sec{margin-top:30px}
+.sec>h2{font-size:26px;color:var(--purple)}
+.fallback textarea{font:12px/1.4 Consolas,monospace;min-height:90px}
+@media (max-width:700px){.stages,.steps3,.cmp{grid-template-columns:1fr}.hero h1{font-size:28px}.cover h2{font-size:24px}.q{padding:18px}.q .qt{font-size:17.5px}.opt{font-size:16px}}
+</style>
+</head>
+<body>
+<noscript><div style="padding:20px;background:#fde6e6">Опросник не работает в окне предпросмотра почты. Сохраните файл на компьютер (лучше на рабочий стол) и откройте его двойным щелчком.</div></noscript>
+<header class="hero"><div class="in">
+  <span class="kicker">Тренинг · опросник до и после · 7–10 минут</span>
+  <h1>Бережливое <em>производство</em></h1>
+  <p>Стандарты работы (СОП), потери, 5С и визуальное управление</p>
+</div></header>
+
+<div class="wrap">
+  <div class="prog hidden" id="prog"><div class="segs" id="segs"></div><div class="lbl"><span id="proglbl"></span><span id="progcnt"></span></div></div>
+
+  <section id="start" class="card panel">
+    <h2 style="font-size:28px">Здравствуйте!</h2>
+    <p>Этот опросник вы проходите <b>два раза</b>: перед тренингом и после него. Так мы увидим, что тренинг дал на самом деле. Правильных и неправильных ответов нет: выбирайте вариант, который <b>ближе всего к тому, как есть сейчас</b>.</p>
+    <div class="steps3">
+      <div><b>1</b>Сохраните этот файл у себя, лучше на рабочий стол</div>
+      <div><b>2</b>До тренинга: пройдите опросник и отправьте файл с ответами</div>
+      <div><b>3</b>После тренинга: откройте этот же файл ещё раз и пройдите снова</div>
+    </div>
+    <div class="field"><label for="fio">Фамилия, имя, отчество</label><input id="fio" autocomplete="name" placeholder="Иванова Мария Сергеевна"></div>
+    <div class="field"><label for="unit">Подразделение</label><input id="unit" placeholder="Например: Дивизион «Восток», склад № 3"></div>
+    <div class="field"><label for="pos">Должность <span class="muted" style="font-weight:500">(по желанию)</span></label><input id="pos" placeholder="Например: кладовщик"></div>
+    <div class="field"><span class="lab">Когда вы проходите опросник?</span>
+      <div class="stages" id="stages">
+        <button type="button" class="stage" data-s="1"><span class="n">1</span><b>До тренинга</b><span>первый раз</span></button>
+        <button type="button" class="stage" data-s="2"><span class="n">2</span><b>После тренинга</b><span>второй раз, тем же файлом</span></button>
+      </div></div>
+    <div id="startErr" style="color:var(--red);min-height:1.6em;font-weight:600"></div>
+    <button class="btn orange" id="go">Начать →</button>
+  </section>
+
+  <section id="steps" class="hidden"></section>
+  <section id="result" class="hidden"></section>
+</div>
+
+<script>
+/*DATA*/
+/*COMMON*/
+(function () {
+  var KEY = "suod-bp-trening-v1";
+  var STAGE = { 1: { name: "до тренинга", file: "do" }, 2: { name: "после тренинга", file: "posle" } };
+  var SECTIONS = BP_SECTIONS;
+  var WHO = { all: true };          // все вопросы всем; про устройство СОП не спрашиваем, если СОП в работе нет
+  var st = { fio: "", unit: "", pos: "", stage: 0, ans: {}, txt: {}, step: -1, done: {} };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) st = Object.assign(st, saved); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function qOf(id) { return qById(id); }
+  function visible(sec) { return sec.ids.map(qOf).filter(function (q) { return q && isApplicable(q, WHO, st.ans); }); }
+  function scoredAll() { return QUESTIONS.filter(function (q) { return q.block === "BP" && !q.textOnly && isApplicable(q, WHO, st.ans); }); }
+  function secPct(ans, sec) {
+    var v = sec.ids.map(qOf).filter(function (q) { return q && !q.textOnly && isApplicable(q, WHO, ans) && ans[q.id] != null; }).map(function (q) { return ans[q.id]; });
+    return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length / 5 * 100 : null;
+  }
+  // итог = среднее по трём разделам (так же считает сборщик)
+  function total(ans) { var v = SECTIONS.map(function (sec) { return secPct(ans, sec); }).filter(function (x) { return x != null; }); return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null; }
+
+  /* --- старт --- */
+  ["fio", "unit", "pos"].forEach(function (k) { var el = $("#" + k); el.value = st[k] || ""; el.oninput = function () { st[k] = el.value; save(); }; });
+  if (!st.stage) st.stage = st.done[1] && !st.done[2] ? 2 : 1;
+  function syncStages() {
+    $$("#stages .stage").forEach(function (b) {
+      var s = +b.getAttribute("data-s"); b.classList.toggle("on", s === st.stage);
+      var ok = $(".ok", b); if (ok) ok.remove();
+      if (st.done[s]) b.insertAdjacentHTML("beforeend", '<span class="ok">✓ пройдено ' + new Date(st.done[s].savedAt).toLocaleDateString("ru-RU") + "</span>");
+    });
+  }
+  $$("#stages .stage").forEach(function (b) { b.onclick = function () { st.stage = +b.getAttribute("data-s"); syncStages(); save(); }; });
+  syncStages();
+
+  $("#go").onclick = function () {
+    var err = "";
+    if ((st.fio || "").trim().split(/\s+/).length < 2) err = "Напишите фамилию и имя.";
+    else if (!(st.unit || "").trim()) err = "Напишите подразделение.";
+    $("#startErr").textContent = err; if (err) return;
+    if (st.done[st.stage] && !confirm("Вы уже проходили опросник «" + STAGE[st.stage].name + "». Пройти этот этап заново? Отправить нужно будет новый файл.")) return;
+    if (st.stage === 2 && !st.done[1] && !confirm("На этом компьютере нет ответов «до тренинга». Если вы проходили его на другом компьютере — всё в порядке, продолжайте. Начать опросник «после тренинга»?")) return;
+    st.ans = {}; st.txt = {}; st.step = 0; save(); render(); window.scrollTo(0, 0);
+  };
+
+  /* --- шаги --- */
+  function updateProg() {
+    var all = scoredAll(), d = all.filter(function (q) { return st.ans[q.id] != null; }).length;
+    $("#segs").innerHTML = SECTIONS.map(function (s, i) {
+      var qs = visible(s).filter(function (q) { return !q.textOnly; }), dd = qs.filter(function (q) { return st.ans[q.id] != null; }).length;
+      return '<div class="seg' + (i === st.step ? " cur" : "") + '" style="--bc:' + s.color + '"><i style="width:' + (qs.length ? dd / qs.length * 100 : 0) + "%;background:" + s.color + '"></i></div>';
+    }).join("");
+    $("#proglbl").textContent = (st.step < SECTIONS.length ? SECTIONS[st.step].name : "Проверка") + " · " + STAGE[st.stage].name;
+    $("#progcnt").textContent = "Отвечено " + d + " из " + all.length;
+  }
+  function renderStep() {
+    var s = SECTIONS[st.step], el = $("#steps"), qs = visible(s);
+    el.style.setProperty("--bc", s.color); el.style.setProperty("--bs", s.soft);
+    var html = '<div class="cover" data-n="0' + (st.step + 1) + '"><div class="ic">' + icon(s.icon) + '</div><div class="bn">Часть ' + (st.step + 1) + " из " + SECTIONS.length + " · " + STAGE[st.stage].name + "</div><h2>" + esc(s.name) + "</h2><p>" + esc(s.desc) + "</p></div>";
+    qs.forEach(function (q) {
+      var num = QUESTIONS.filter(function (x) { return x.block === "BP" && isApplicable(x, WHO, st.ans) && x.id <= q.id; }).length;
+      html += '<div class="q card" id="q' + q.id + '"><div class="qt"><span class="qn">' + num + "</span><span>" + esc(q.q) + "</span></div>";
+      if (!q.textOnly) html += '<div class="opts">' + (OPTION_ORDER[q.id] || [0, 1, 2]).map(function (k) {
+        return '<button type="button" class="opt' + (st.ans[q.id] === SCORES[k] ? " on" : "") + '" data-q="' + q.id + '" data-k="' + k + '"><i></i><span>' + esc(q.o[k]) + "</span></button>";
+      }).join("") + "</div>";
+      if (q.text || q.textOnly) html += '<textarea data-t="' + q.id + '" placeholder="' + esc((q.textOnly ? "" : "Ваш ответ / пример (по желанию): ") + (q.hint || "")) + '">' + esc(st.txt[q.id] || "") + "</textarea>";
+      html += "</div>";
+    });
+    if (st.step === 0 && st.ans[19] === 0) html += '<div class="skipnote">Вопросы про устройство ваших СОП пропущены: в вашей работе нет документированных СОП.</div>';
+    html += '<div class="nav"><button class="btn ghost" id="back">← Назад</button><button class="btn" id="next">' + (st.step + 1 < SECTIONS.length ? "Дальше →" : "К завершению →") + "</button></div>";
+    el.innerHTML = html;
+    $$(".opt", el).forEach(function (o) {
+      o.onclick = function () {
+        var id = +o.getAttribute("data-q"); st.ans[id] = SCORES[+o.getAttribute("data-k")]; save();
+        if (id === 19) { renderStep(); updateProg(); return; }
+        $$('.opt[data-q="' + id + '"]', el).forEach(function (x) { x.classList.toggle("on", x === o); });
+        $("#q" + id).classList.remove("err"); updateProg();
+      };
+    });
+    $$("textarea", el).forEach(function (t) { t.oninput = function () { st.txt[t.getAttribute("data-t")] = t.value; save(); }; });
+    $("#back").onclick = function () { st.step--; save(); render(); window.scrollTo(0, 0); };
+    $("#next").onclick = function () {
+      var miss = qs.filter(function (q) { return !q.textOnly && st.ans[q.id] == null; });
+      $$(".q", el).forEach(function (x) { x.classList.remove("err"); });
+      if (miss.length) { miss.forEach(function (q) { $("#q" + q.id).classList.add("err"); }); $("#q" + miss[0].id).scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      st.step++; save(); render(); window.scrollTo(0, 0);
+    };
+  }
+  function renderFinish() {
+    var el = $("#steps"), miss = scoredAll().filter(function (q) { return st.ans[q.id] == null; });
+    el.innerHTML = '<div class="card panel"><h2 style="font-size:28px">Почти готово</h2>' +
+      (miss.length ? '<p style="color:var(--red);font-weight:600">Осталось ответить на ' + miss.length + " вопр. Вернитесь назад.</p>" :
+        "<p>Вы ответили на все вопросы. Нажмите кнопку — браузер сохранит файл с ответами в папку «Загрузки».</p>") +
+      '<div class="nav"><button class="btn ghost" id="back">← Назад</button><button class="btn orange" id="saveBtn"' + (miss.length ? " disabled" : "") + ">Сохранить ответы</button></div></div>";
+    $("#back").onclick = function () { st.step--; save(); render(); };
+    $("#saveBtn").onclick = function () {
+      st.done[st.stage] = { ans: st.ans, txt: st.txt, savedAt: new Date().toISOString() };
+      st.step = -2; save(); download(st.stage); render(); window.scrollTo(0, 0);
+    };
+  }
+
+  /* --- файл с ответами --- */
+  function csvCell(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""').replace(/\r?\n/g, " ") + '"'; }
+  function buildCsv(stage) {
+    var d = st.done[stage], ans = d.ans, txt = d.txt, t = total(ans);
+    var h = ["Формат", "Версия анкеты", "Этап", "Подразделение", "ФИО", "Должность", "Дата"], v = ["SUOD-BP", "1", STAGE[stage].name, st.unit.trim(), st.fio.trim(), (st.pos || "").trim(), d.savedAt.slice(0, 10)];
+    QUESTIONS.forEach(function (q) {
+      if (q.block !== "BP") return;
+      if (!q.textOnly) { h.push("Вопрос " + q.id + " (балл)"); v.push(isApplicable(q, WHO, ans) && ans[q.id] != null ? ans[q.id] : ""); }
+      if (q.text || q.textOnly) { h.push("Вопрос " + q.id + " (ответ)"); v.push(txt[q.id] || ""); }
+    });
+    h.push("Блок: Бережливое производство, %"); v.push(t == null ? "" : Math.round(t));
+    return h.map(csvCell).join(";") + "\r\n" + v.map(csvCell).join(";") + "\r\n";
+  }
+  var TR = { а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"kh",ц:"ts",ч:"ch",ш:"sh",щ:"sch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya" };
+  function translit(s) { return String(s).split("").map(function (c) { var l = c.toLowerCase(), t = TR[l]; if (t === undefined) return c; return c !== l && t ? t[0].toUpperCase() + t.slice(1) : t; }).join(""); }
+  function fileName(stage) {
+    var p = st.fio.trim().split(/\s+/), short = p[0] + (p[1] ? "_" + p[1][0] : "") + (p[2] ? p[2][0] : "");
+    return translit("BP_" + STAGE[stage].file + "_" + short + ".csv").replace(/[^A-Za-z0-9_.-]+/g, "_");
+  }
+  function download(stage) {
+    try {
+      var blob = new Blob(["\ufeff" + buildCsv(stage)], { type: "text/csv;charset=utf-8" });
+      if (window.navigator && window.navigator.msSaveOrOpenBlob) { window.navigator.msSaveOrOpenBlob(blob, fileName(stage)); return; }
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fileName(stage);
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1500);
+    } catch (e) {}
+  }
+
+  /* --- результат --- */
+  function fmtD(d) { return d == null ? "—" : (d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(Math.round(d)); }
+  function renderResult() {
+    var s = st.stage, el = $("#result"), first = s === 1;
+    var html = '<div class="send"><h3>' + (first ? "Готово! Осталось отправить файл" : "Спасибо! Осталось отправить второй файл") + "</h3>" +
+      '<p style="margin:0">Файл <b>' + esc(fileName(s)) + "</b> сохранён в папку «Загрузки». Прикрепите его к ответному письму и отправьте " + esc(CONFIG.sendTo) + "." +
+      (first ? " Этот файл — подтверждение, что вы подготовились к тренингу." : "") + "</p>" +
+      (first ? "<ol><li>Отправьте файл <b>до начала тренинга</b>.</li><li><b>Не удаляйте этот опросник</b>: после тренинга откройте его снова — он сам предложит второй этап.</li></ol>" : "") +
+      '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="again">Скачать файл ещё раз</button><button class="btn small ghost" id="fbBtn">Файл не скачался?</button></div>' +
+      '<div class="fallback hidden" id="fb"><p style="margin:12px 0 4px">Скопируйте этот текст целиком и вставьте в письмо:</p><textarea readonly id="fbText"></textarea><button class="btn small" id="copy">Скопировать</button></div></div>';
+
+    if (!first) {
+      var a1 = st.done[1] && st.done[1].ans, a2 = st.done[2].ans, t1 = a1 ? total(a1) : null, t2 = total(a2), d = t1 == null ? null : t2 - t1;
+      html += '<div class="card panel"><h2 style="font-size:28px">Ваш результат</h2>' +
+        (a1 ? '<div class="cmp"><div><small>До тренинга</small><b>' + fmtPct(t1) + '</b></div><div><small>После тренинга</small><b>' + fmtPct(t2) + '</b></div><div><small>Изменение</small><b class="' + (d >= 2 ? "up" : d <= -2 ? "down" : "flat") + '">' + fmtD(d) + "</b></div></div>" :
+          '<div class="cmp"><div><small>После тренинга</small><b>' + fmtPct(t2) + '</b></div></div><p class="muted">Ответов «до тренинга» на этом компьютере нет, поэтому сравнения здесь не будет. Организатор сравнит по файлам.</p>') +
+        SECTIONS.map(function (sec) {
+          var p1 = a1 ? secPct(a1, sec) : null, p2 = secPct(a2, sec);
+          return '<div class="brow"><div class="top"><span>' + esc(sec.name) + "</span><span>" + (a1 ? fmtPct(p1) + " → " : "") + fmtPct(p2) + '</span></div><div class="bars2">' +
+            (a1 ? '<div class="bar"><i style="width:' + (p1 || 0) + '%;background:#b9bcd6"></i></div>' : "") + '<div class="bar"><i style="width:' + (p2 || 0) + "%;background:" + sec.color + '"></i></div></div></div>';
+        }).join("") +
+        '<p class="muted" style="margin:12px 0 0;font-size:14px">Процент — средний балл от максимума: 100% — во всех вопросах выбран самый сильный вариант. ' + (a1 ? "Серая полоса — до тренинга, цветная — после." : "") + "</p></div>" +
+        '<div class="sec"><h2>Что запомнить после тренинга</h2><div class="tip"><ul>' + TIPS.BP.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div></div>";
+    }
+    html += '<div class="sec muted" style="font-size:15px;border-top:1px solid var(--line);padding-top:16px">' +
+      (first ? 'После тренинга откройте этот же файл — нажмите «Пройти после тренинга». ' : "") +
+      '<button class="btn small ghost" id="home">' + (first ? "Пройти после тренинга" : "На главную") + "</button> " +
+      '<button class="btn small ghost" id="reset">Опросник заполняет другой сотрудник</button></div>';
+    el.innerHTML = html;
+    $("#again").onclick = function () { download(s); };
+    $("#fbBtn").onclick = function () { $("#fb").classList.remove("hidden"); $("#fbText").value = buildCsv(s); };
+    $("#copy").onclick = function () { var t = $("#fbText"); t.select(); try { document.execCommand("copy"); this.textContent = "Скопировано"; } catch (e) {} };
+    $("#home").onclick = function () { st.step = -1; st.stage = first ? 2 : st.stage; save(); syncStages(); render(); window.scrollTo(0, 0); };
+    $("#reset").onclick = function () {
+      if (!confirm("Очистить все ответы на этом компьютере и начать с начала? Убедитесь, что ваши файлы с ответами уже отправлены.")) return;
+      try { localStorage.removeItem(KEY); } catch (e) {} location.reload();
+    };
+  }
+
+  function render() {
+    var inSteps = st.step >= 0, res = st.step === -2;
+    $("#start").classList.toggle("hidden", inSteps || res);
+    $("#steps").classList.toggle("hidden", !inSteps);
+    $("#prog").classList.toggle("hidden", !inSteps);
+    $("#result").classList.toggle("hidden", !res);
+    if (res) return renderResult();
+    if (!inSteps) return;
+    if (st.step >= SECTIONS.length) renderFinish(); else renderStep();
+    updateProg();
+  }
+  render();
+})();
+</script>
+</body>
+</html>
