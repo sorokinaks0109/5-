@@ -25,6 +25,8 @@ css = rd(os.path.join(H, 'gpn.css')).replace('url(slaidy/fon.jpg)', 'url(data:im
 tema = rd(os.path.join(H, 'tema.css'))
 for fnt in ('manrope-cyr.woff2', 'manrope-lat.woff2'):
     tema = tema.replace('url(fonts/' + fnt + ')', 'url(data:font/woff2;base64,' + b64(os.path.join(H, 'fonts', fnt)) + ')')
+if os.path.exists(os.path.join(R, 'kartinki', 'podlozhka.jpg')):
+    tema = tema.replace('url(kartinki/podlozhka.webp)', 'url(' + webp(os.path.join(R, 'kartinki', 'podlozhka.jpg'), 80, 1400) + ')')
 css = css + '\n' + tema
 head = rd(os.path.join(H, 'deck_engine_head.html')).replace('</style>', css + '\n</style>')
 settings = ("<script>\n/* ====== НАСТРОЙКИ: ссылка на анкету Oprosso. Меняйте только текст между кавычками. ====== */\n"

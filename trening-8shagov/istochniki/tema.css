@@ -107,27 +107,57 @@
 .l4 .lh{font-size:23px}
 .l4 .picbox{flex:0 0 230px;min-height:230px}
 
-/* ===== Правка 2: без «плашек» — текст на воздухе, тонкие линейки, оранжевые подписи ===== */
-.body{font-size:24px}
-.card,.card.term,.card.how,.card.fact,.card.hist,.card.warn,.card.sov,.sov{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;border-left:4px solid var(--blue)!important;padding:2px 0 2px 22px!important}
-.card.how,.card.fact{border-left-color:var(--sky)!important}
-.card.hist{border-left-color:var(--navy)!important}
-.card.warn,.card.sov,.sov{border-left-color:var(--orange)!important}
-.card h3{color:var(--orange)!important;font-size:15px;letter-spacing:.14em;margin-bottom:6px}
-.card.hist h3::before{color:var(--gray)}
-.band,.band.navy,.band.sky{background:transparent!important;box-shadow:none!important;border-radius:0;color:var(--navy)!important;font-weight:800;padding:4px 0 4px 26px;border-left:8px solid var(--orange);line-height:1.25;text-align:left!important}
-.chat{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0;padding:4px 0!important;color:var(--navy);font-weight:600;gap:18px}
-.chat .ic{background:var(--orange)!important}
-.flow .fb{background:transparent;box-shadow:none;border:0;border-top:3px solid var(--blue);border-radius:0;padding:12px 6px 0 0}
-.flow .fb b{color:var(--orange)}
-.vu3 .card,.s5 .card,.pdca .card,.kpi3 .card,.big3 .card,.l4{border-left:0!important}
-.vu3 .card,.s5 .card,.kpi3 .card,.big3 .card{border-top:3px solid var(--blue)!important;padding:14px 6px 0 0!important}
-.pdca .card{border-top:6px solid var(--c)!important;padding:18px 8px 0 0!important}
-.l4{background:transparent;box-shadow:none}
-.l4 .picbox{border-radius:14px!important;overflow:hidden}
-.tbl{box-shadow:none;border-radius:0}
-.tbl td{background:transparent!important}
-.picbox{box-shadow:none}
+/* ===== Правка 3: современные карточки со значками, крупнее текст, подложка ===== */
+:root{--cardbg:linear-gradient(180deg,#FFFFFF 0%,#F4F8FE 100%);--cardbd:#DCE7F5;--cardsh:0 14px 34px rgba(11,92,173,.09),0 2px 6px rgba(11,92,173,.05)}
+.slide:not(.cover):not(.titlebg):not(.vslide):not([data-ex])::after{content:"";position:absolute;right:0;top:0;width:760px;height:430px;background:url(kartinki/podlozhka.webp) right top/contain no-repeat;opacity:.6;pointer-events:none;z-index:0;-webkit-mask:linear-gradient(200deg,#000 30%,transparent 75%);mask:linear-gradient(200deg,#000 30%,transparent 75%)}
+.slide>.hd,.slide>.body{position:relative;z-index:1}
+.body{font-size:26px}
+.card{background:var(--cardbg)!important;border:1px solid var(--cardbd)!important;border-radius:20px!important;box-shadow:var(--cardsh)!important;padding:20px 24px!important}
+.card h3{display:flex;align-items:center;gap:12px;color:var(--blue)!important;font-size:20px!important;font-weight:800;letter-spacing:.01em!important;text-transform:none!important;margin:0 0 10px!important;line-height:1.2}
+.card h3 .ci{flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#2F8CE8,#0B5CAD);display:grid;place-items:center;box-shadow:0 6px 14px rgba(11,92,173,.25)}
+.card h3 .ci svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card.hist{background:linear-gradient(180deg,#FFFFFF,#F2F5FA)!important}
+.card.hist h3::before{display:none}
+.card.hist h3 .ci{background:linear-gradient(135deg,#234E8C,#0A2A57)}
+.card.hist::before{content:"Историческая справка";display:block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:8px}
+.card.warn,.card.sov,.sov{background:linear-gradient(180deg,#FFFFFF,#FFF4EC)!important;border-color:#F8D5BE!important}
+.card.warn h3,.card.sov h3{color:#C9561A!important}
+.card.warn h3 .ci,.card.sov h3 .ci{background:linear-gradient(135deg,#FF8A3D,#E0590F)}
+.card.fact h3 .ci{background:linear-gradient(135deg,#3FB6E8,#1E78D6)}
+.band,.band.navy,.band.sky{border:0;border-radius:20px;padding:18px 28px;color:#fff!important;font-weight:700;line-height:1.3;box-shadow:0 14px 30px rgba(11,92,173,.25);background:linear-gradient(110deg,#0B5CAD,#2F8CE8)!important;position:relative;overflow:hidden}
+.band.navy{background:linear-gradient(110deg,#0A2A57,#0B5CAD)!important}
+.band::after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+.chat{background:linear-gradient(180deg,#FFFFFF,#FFF6EF)!important;border:1px solid #F8D5BE!important;border-radius:20px!important;box-shadow:var(--cardsh)!important;padding:16px 22px!important;gap:18px;color:var(--navy);font-weight:600}
+.chat .ic{background:linear-gradient(135deg,#FF8A3D,#E0590F)!important;box-shadow:0 6px 14px rgba(224,89,15,.3)}
+.picbox{border-radius:20px!important;box-shadow:0 14px 34px rgba(11,92,173,.14)!important}
+.flow{gap:0}
+.flow .fb{background:var(--cardbg);border:1px solid var(--cardbd);border-radius:18px;box-shadow:var(--cardsh);padding:16px 16px;font-size:20px;line-height:1.3}
+.flow .fb b{color:var(--orange);font-size:16px;letter-spacing:.06em}
+.flow .ar{color:var(--orange);font-size:34px}
+.tbl{border-radius:18px;overflow:hidden;box-shadow:var(--cardsh)}
+.tbl th{background:linear-gradient(90deg,#0A2A57,#0B5CAD)}
+.tbl td{font-size:21px}
+.loss{gap:16px}
+.loss .card{font-size:20px!important;line-height:1.32;border-top:0!important}
+.loss .card b{font-size:21px;color:var(--navy)}
+.loss .card i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#2F8CE8,#0B5CAD);color:#fff!important;font-size:16px;margin-right:8px;vertical-align:2px}
+.vu3 .card,.s5 .card{border-top:1px solid var(--cardbd)!important;font-size:21px}
+.vu3 .card b{font-size:23px}
+.kpi3 .card,.big3 .card{font-size:22px!important}
+.l4{background:var(--cardbg);border:1px solid var(--cardbd);border-radius:20px;box-shadow:var(--cardsh)}
+.l4 p.our{background:#EEF4FC;border-radius:12px;padding:8px 12px;margin:8px 14px}
+.lossd .ld{background:var(--cardbg);border:1px solid var(--cardbd);border-radius:20px;box-shadow:var(--cardsh)}
+.pdca .card{border-top:6px solid var(--c)!important}
+.pdca{flex:none}
+.sopcard{border:1px solid var(--cardbd);border-radius:20px;box-shadow:var(--cardsh);font-size:20px}
+.src{font-size:15px}
+/* плавающие 3D-картинки на обложках и титуле */
+@keyframes plyv{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(-1.2deg)}}
+.slide.active .cv-pic .picbox img,.slide.active .tl-right .picbox img{animation:plyv 6s ease-in-out infinite}
+.slide.cover .cv-pic{position:relative}
+.slide.cover .cv-pic::before{content:"";position:absolute;inset:12% 8% 14% 4%;border-radius:50%;background:radial-gradient(circle,rgba(47,140,232,.16),rgba(47,140,232,0) 68%);z-index:0}
+.slide.cover .cv-pic .picbox{position:relative;z-index:1;box-shadow:none!important;background:transparent!important}
+.slide.cover .cv-pic .picbox img{mix-blend-mode:multiply}
 /* номер раздела на обложке — целиком в кадре */
 .cv-num{bottom:46px;left:90px;font-size:150px;color:rgba(255,255,255,.14)}
 /* 5С: крупные картинки */
@@ -145,15 +175,13 @@
 .s5foot{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
 .s5foot .chat{font-size:23px}
 .s5foot p{margin:0;font-size:19px;color:var(--muted);line-height:1.35}
-.loss{row-gap:26px;column-gap:22px}
-.loss .card{font-size:20px!important;line-height:1.35}
-.loss .card b{font-size:21px}
-.flow .fb{font-size:19px}
-.flow .fb b{font-size:15px}
-.vu3 .card{font-size:20px}
-.vu3 .card b{font-size:22px}
-.l4 p.our{background:transparent;border-left:3px solid var(--orange);border-radius:0;padding:2px 0 2px 12px;margin:8px 18px}
-.lossd .our{background:transparent;border-left:3px solid var(--orange);border-radius:0}
-.lossd .ld{border:0;border-top:3px solid var(--blue);border-radius:0;background:transparent}
-.pdca{flex:none}
-.grp3 .g{border-radius:12px}
+.picbox.top img{object-position:50% 12%}
+.slide.dense .body{padding-top:14px;gap:14px}
+.slide.dense .card{padding:13px 20px!important}
+.slide.dense .card h3{margin-bottom:6px!important}
+.slide.dense .card h3 .ci{width:34px;height:34px;border-radius:10px}
+.slide.dense .card h3 .ci svg{width:19px;height:19px}
+.slide.dense .card.hist::before{margin-bottom:4px}
+.slide.dense .col{gap:12px}
+.s5line b{font-size:22px}.s5line span{font-size:18px}
+.s8 b{font-size:21px!important}.s8 span{font-size:17px!important}
