@@ -112,7 +112,8 @@ html,body{height:100%;overflow:hidden;background:#DCE6F2;font-family:var(--f);co
 #s5 .wipe{position:absolute;top:0;bottom:0;width:180px;left:-200px;background:linear-gradient(90deg,transparent,#ffffffcc,transparent);pointer-events:none}
 #s5 .wipe.go{animation:wipe 1.8s ease-in-out forwards}@keyframes wipe{to{left:1040px}}
 #s5 .bin{position:absolute;right:20px;bottom:16px;width:120px;z-index:3}
-#s5 .redz{position:absolute;left:18px;bottom:16px;width:230px;height:150px;border:3px dashed var(--bad);border-radius:18px;background:#FDECE9cc;z-index:2}
+#s5 .redz{position:absolute;left:18px;bottom:16px;width:230px;height:150px;border:3px dashed var(--bad);border-radius:18px;background:#FDECE9aa;z-index:1}
+#s5items{position:absolute;inset:0;z-index:3}#s5 .wipe{z-index:4}
 #s5 .redz b{position:absolute;left:12px;top:8px;font-size:13px;letter-spacing:.1em;color:var(--bad)}
 #s5 .side{position:absolute;left:1092px;right:64px;top:250px;display:flex;flex-direction:column;gap:10px}
 #s5 .sb{display:flex;align-items:center;gap:14px;text-align:left;font-family:var(--f);background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 16px;cursor:pointer;transition:.2s}
@@ -122,12 +123,12 @@ html,body{height:100%;overflow:hidden;background:#DCE6F2;font-family:var(--f);co
 #s5 .sb.done i{background:var(--ok);color:#fff}#s5 .sb:disabled{opacity:.45;cursor:default}
 #s5 .tip{background:var(--navy);color:#fff;border-radius:18px;padding:16px 18px;font-size:17px;line-height:1.45;min-height:96px}
 #s5 .tip b{color:#FFB37E}
-#s5 .toast{position:absolute;left:50%;top:22px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:17px;padding:10px 18px;border-radius:30px;opacity:0;transition:.3s;z-index:9;white-space:nowrap}
+#s5 .toast{position:absolute;left:50%;top:22px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:17px;padding:10px 18px;border-radius:30px;opacity:0;transition:.3s;z-index:9;white-space:nowrap;pointer-events:none}
 #s5 .toast.on{opacity:1}
-#s5 .std{position:absolute;right:20px;top:20px;width:230px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--sh);font-size:14px;line-height:1.4;opacity:0;transform:translateY(-10px);transition:.5s;z-index:4}
+#s5 .std{position:absolute;left:290px;bottom:18px;width:330px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--sh);font-size:14px;line-height:1.4;opacity:0;transform:translateY(-10px);transition:.5s;z-index:4;pointer-events:none}
 #s5.p4 .std,#s5.p5 .std{opacity:1;transform:none}
 #s5 .std b{display:block;font-size:13px;letter-spacing:.1em;color:var(--orange);text-transform:uppercase;margin-bottom:4px}
-#s5 .score{position:absolute;right:20px;top:20px;width:230px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--sh);opacity:0;transition:.5s;z-index:5}
+#s5 .score{position:absolute;right:20px;top:20px;width:230px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--sh);opacity:0;transition:.5s;z-index:5;pointer-events:none}
 #s5.p5 .score{opacity:1}
 #s5 .score b{display:block;font-size:13px;letter-spacing:.1em;color:var(--ok);text-transform:uppercase}#s5 .score div{font-size:40px;font-weight:800;color:var(--ok)}
 
@@ -160,9 +161,9 @@ html,body{height:100%;overflow:hidden;background:#DCE6F2;font-family:var(--f);co
 #sop .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#7BE3A8;border-radius:8px;transition:width .6s}
 #sop .bar em{position:absolute;top:-2px;bottom:-2px;width:3px;background:#FFB37E}
 #sop .tt{font-size:22px;font-weight:800;margin-top:6px}
-#sop .stamp{position:absolute;left:640px;top:420px;transform:rotate(-8deg) scale(.4);opacity:0;color:var(--ok);border:7px solid var(--ok);border-radius:16px;padding:10px 24px;font-size:34px;font-weight:800;text-transform:uppercase;background:#fffffff2;transition:.5s cubic-bezier(.2,1.5,.4,1);z-index:9;text-align:center;line-height:1.15}
+#sop .stamp{position:absolute;left:1160px;top:420px;width:376px;transform:rotate(-8deg) scale(.4);opacity:0;color:var(--ok);border:7px solid var(--ok);border-radius:16px;padding:10px 24px;font-size:30px;font-weight:800;text-transform:uppercase;background:#fffffff2;transition:.5s cubic-bezier(.2,1.5,.4,1);z-index:9;text-align:center;line-height:1.15}
 #sop .stamp.on{opacity:1;transform:rotate(-8deg) scale(1)}
-#sop .toast{position:absolute;left:600px;top:200px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:17px;padding:10px 18px;border-radius:30px;opacity:0;transition:.3s;z-index:9;white-space:nowrap}
+#sop .toast{position:absolute;left:600px;top:200px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:17px;padding:10px 18px;border-radius:30px;opacity:0;transition:.3s;z-index:9;white-space:nowrap;pointer-events:none}
 #sop .toast.on{opacity:1}
 '''
 
@@ -268,7 +269,7 @@ S.append('''<section class="slide" id="sop" data-title="СОП: собираем
   <div class="rows" id="soprows"></div>
  </div>
  <div class="pile" id="soppile"></div>
- <div class="stamp" id="sopstamp">СОП готова<br><span style="font-size:22px">13 часов ≈ 1,6 дня при нормативе 2</span></div>
+ <div class="stamp" id="sopstamp">СОП готова<br><span style="font-size:19px;text-transform:none">13 часов ≈ 1,6 дня<br>при нормативе 2 дня</span></div>
  <div class="toast" id="soptoast"></div>
 </section>''')
 
@@ -295,15 +296,16 @@ const h=+location.hash.slice(1);show(h>0?h-1:0);
 /* ======== 5С ======== */
 const A=window.A5||'';
 // x,y,w,rot на беспорядке; tx,ty,tw,trot на своём месте; kind: need | trash | red
+const AR={"noutbuk": 0.998, "dokumenty": 0.475, "stopka": 0.731, "papka": 0.681, "kruzhka": 1.062, "stepler": 0.89, "ruchki": 1.898, "skomkannaya": 0.931, "kalkulyator_slom": 0.873, "zaryadka": 0.629, "telefon_star": 0.777};
 const IT=[
- {id:'noutbuk',x:330,y:150,w:300,r:-8,tx:350,ty:150,tw:300,tr:0,kind:'need',slot:'ноутбук'},
- {id:'dokumenty',x:620,y:60,w:260,r:14,tx:690,ty:70,tw:170,tr:0,kind:'need',swap:'stopka',slot:'входящие документы'},
- {id:'papka',x:80,y:250,w:150,r:-28,tx:60,ty:40,tw:120,tr:0,kind:'need',slot:'папки'},
- {id:'kruzhka',x:690,y:330,w:110,r:0,tx:860,ty:300,tw:95,tr:0,kind:'need',slot:'кружка'},
- {id:'stepler',x:230,y:420,w:120,r:40,tx:700,ty:250,tw:100,tr:0,kind:'need',slot:'степлер'},
- {id:'ruchki',x:880,y:120,w:100,r:-10,tx:250,ty:60,tw:85,tr:0,kind:'need',slot:'ручки'},
- {id:'skomkannaya',x:520,y:430,w:90,r:0,kind:'trash'},{id:'kalkulyator_slom',x:30,y:80,w:130,r:22,kind:'trash'},
- {id:'zaryadka',x:760,y:430,w:150,r:-14,kind:'trash'},{id:'telefon_star',x:440,y:20,w:90,r:30,kind:'red'}];
+ {id:'noutbuk',x:420,y:150,w:290,r:-10,tx:330,ty:110,tw:290,tr:0,kind:'need',slot:'ноутбук'},
+ {id:'dokumenty',x:590,y:40,w:300,r:15,tx:680,ty:190,tw:150,tr:0,kind:'need',swap:'stopka',slot:'входящие'},
+ {id:'papka',x:90,y:250,w:160,r:-25,tx:40,ty:40,tw:140,tr:0,kind:'need',slot:'папки'},
+ {id:'kruzhka',x:700,y:330,w:100,r:0,tx:860,ty:200,tw:90,tr:0,kind:'need',slot:'кружка'},
+ {id:'stepler',x:240,y:410,w:120,r:35,tx:690,ty:370,tw:110,tr:0,kind:'need',slot:'степлер'},
+ {id:'ruchki',x:880,y:40,w:90,r:-12,tx:210,ty:30,tw:80,tr:0,kind:'need',slot:'ручки'},
+ {id:'skomkannaya',x:540,y:420,w:90,r:0,kind:'trash'},{id:'kalkulyator_slom',x:40,y:70,w:140,r:22,kind:'trash'},
+ {id:'zaryadka',x:760,y:430,w:160,r:-14,kind:'trash'},{id:'telefon_star',x:450,y:20,w:90,r:30,kind:'red'}];
 let p5=1,need5=0,els5={};
 function toast5(t){const m=document.getElementById('s5toast');m.textContent=t;m.classList.add('on');clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('on'),2200)}
 const TIP={1:'<b>Сортировка.</b> Найдите на столе то, что не нужно для работы, и нажмите. Сломанное и мусор уйдут в корзину, сомнительное получит красный ярлык.',
@@ -315,7 +317,7 @@ function s5build(){const box=document.getElementById('s5items'),sl=document.getE
  const sec=document.getElementById('s5');sec.className='slide active';
  IT.forEach(o=>{const d=document.createElement('div');d.className='it';d.style.cssText=`left:${o.x}px;top:${o.y}px;width:${o.w}px;transform:rotate(${o.r}deg)`;
   d.innerHTML='<img src="'+A+'s5_'+o.id+'.png" alt="">';d.onclick=()=>s5click(o,d);box.appendChild(d);els5[o.id]=d;
-  if(o.kind==='need'){const s=document.createElement('div');s.className='slot';s.style.cssText=`left:${o.tx-8}px;top:${o.ty-8}px;width:${o.tw+16}px;height:${Math.round(o.tw*(o.id==='noutbuk'?.72:o.id==='dokumenty'?1.05:.95))+16}px`;s.innerHTML='<span>'+o.slot+'</span>';sl.appendChild(s)}});
+  if(o.kind==='need'){const s=document.createElement('div');s.className='slot';s.style.cssText=`left:${o.tx-8}px;top:${o.ty-8}px;width:${o.tw+16}px;height:${Math.round(o.tw*AR[o.swap||o.id])+16}px`;s.innerHTML='<span>'+o.slot+'</span>';sl.appendChild(s)}});
  for(let k=0;k<14;k++){const d=document.createElement('div');d.className='dirt';const z=20+Math.random()*40;d.style.cssText=`left:${80+Math.random()*840}px;top:${40+Math.random()*460}px;width:${z}px;height:${z}px`;dt.appendChild(d)}
  document.querySelectorAll('#s5 .sb').forEach(b=>{const p=+b.dataset.p;b.disabled=p!==1;b.classList.toggle('cur',p===1);b.classList.remove('done')});
  document.getElementById('s5tip').innerHTML=TIP[1];document.getElementById('s5score').textContent='3 / 5'}
@@ -395,7 +397,9 @@ ad = os.path.normpath(os.path.join(H, A))
 if os.path.isdir(ad):
     for fn in sorted(os.listdir(ad)):
         if fn.endswith('.png') or fn.endswith('.webp'):
-            assets[fn] = 'data:%s;base64,%s' % (MIME[os.path.splitext(fn)[1]], base64.b64encode(open(os.path.join(ad, fn), 'rb').read()).decode())
+            from PIL import Image; import io
+            im = Image.open(os.path.join(ad, fn)).convert('RGBA'); bio = io.BytesIO(); im.save(bio, 'WEBP', quality=86, method=6)
+            assets[fn] = 'data:image/webp;base64,' + base64.b64encode(bio.getvalue()).decode()
 one = re.sub(re.escape(A) + r'([\w.\-]+)', lambda m: assets.get(m.group(1), 'data:image/gif;base64,R0lGODlhAQABAAAAACw='), one)
 one = one.replace('window.A5="' + 'data:image/gif;base64,R0lGODlhAQABAAAAACw=' + '";', 'window.A5="";')
 one = one.replace("const A=window.A5||'';", "const A='';const AS=" + json.dumps(assets) + ";")
