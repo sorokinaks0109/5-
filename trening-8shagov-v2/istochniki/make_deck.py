@@ -135,8 +135,8 @@ slide('Визуальное управление', C1, '01 · Стенд', 'Ви
 section(2, 'Где прячутся проблемы', ['ценность и 8 видов потерь', '5С: сделать потери видимыми', 'практика: найди потерю на складе'], 'razdel2')
 slide('Потери: откуда взялись', C2, '02 · Историческая справка', 'Откуда взялись потери',
       '<div class="c2" style="grid-template-columns:1.25fr 1fr"><div class="stack"><p class="lead f">Япония, 1945 год. Промышленность разрушена, денег нет, сырья нет, рынок крошечный.</p>'
-      '<div class="g3 in">' + ''.join('<div class="card f pad kpi"><div class="big">%s</div><p>%s</p></div>' % x for x in [('в 10 раз', 'ниже производительность труда, чем в США'), ('3 года', 'дал президент Toyota, чтобы догнать Америку'), ('1 008', 'легковых машин выпустила вся Япония в 1949 году')]) + '</div>' +
-      card('Вопрос Тайити Оно', 'Неужели американский рабочий тратит в десять раз больше сил? Нет. Значит, мы что-то тратим впустую. Уберём это, и производительность вырастет без новых станков.', 'acc') + '</div>' +
+      '<div class="g3 in">' + ''.join('<div class="card f pad kpi"><div class="big">%s</div><p>%s</p></div>' % x for x in [('в 9 раз', 'ниже производительность труда, чем в США, по оценке Оно'), ('3 года', 'дал президент Toyota, чтобы догнать Америку'), ('≈1 000', 'легковых машин в год выпускала вся Япония в конце 1940-х')]) + '</div>' +
+      card('Вопрос Тайити Оно', 'Неужели американский рабочий тратит в девять раз больше сил? Нет. Значит, мы что-то тратим впустую. Уберём это, и производительность вырастет без новых станков.', 'acc') + '</div>' +
       '<div class="stack">' + img('poteri1945', 'height:390px') + band('Купить производительность было не на что. Оставался один ресурс: сам процесс') + '</div></div>')
 slide('Ценность и потери', C2, '02 · Ценность', 'Ценность и потери',
       '<div class="c2" style="grid-template-columns:1fr 1fr"><div class="stack">' +
@@ -145,14 +145,14 @@ slide('Ценность и потери', C2, '02 · Ценность', 'Цен�
       card('', '<b>Потери ≠ затраты.</b> Затраты тратим сознательно и оптимизируем. Потери убираем совсем.<br><b>Ещё два «М».</b> Мура: неравномерность, то аврал, то простой (в СССР штурмовщина). Мури: перегрузка людей и техники.') + '</div>'
       '<div class="stack"><div class="v3">' + ''.join('<div class="vr f" style="--c:%s"><div><b>%s</b><span>%s</span></div><em>%s</em></div>' % x for x in [('#1E9E62', 'Создаёт ценность', 'клиент готов платить', 'развивать'), ('#E6A800', 'Не создаёт, но пока необходимо', 'контроль, документы', 'минимизировать'), ('#D9432F', 'Потеря', 'не нужна ни клиенту, ни процессу', 'устранять')]) +
       '</div><div class="card f pad kpi hl"><div class="big">&lt;5%</div><p>времени в необследованном процессе реально создаёт ценность. Остальное время заказ, груз или документ где-то лежит и ждёт.</p></div></div></div>')
-P8 = [('Перепроизводство', 'Сделано больше или раньше, чем нужно клиенту'), ('Избыточные запасы', 'Запасы сильно больше минимально необходимых'), ('Лишняя транспортировка', 'Перемещение грузов и документов без добавления ценности'),
+P8 = [('Перепроизводство', 'Сделано больше или раньше, чем нужно клиенту'), ('Избыточные запасы', 'Запасы сильно больше минимально необходимых'), ('Лишняя транспортировка', 'Груз или документ едет, а ценности не прибавляется'),
       ('Лишние движения', 'Поиск инструментов, документов, информации; плохая эргономика'), ('Лишняя обработка', 'Лишние согласования, проверки, дублирующие отчёты'), ('Дефекты', 'Исправление ошибок, переделка, повреждения'),
       ('Ожидания и простои', 'Люди, техника, документы ждут'), ('Неиспользованный интеллект', 'Знания и идеи сотрудников не востребованы')]
 slide('8 видов потерь', C2, '02 · Потери', '8 видов потерь',
-      '<div class="g4">' + ''.join('<div class="card f pad pv" data-d="260"><div class="no">%d</div><h3>%s</h3><p>%s</p></div>' % (k + 1, a, b) for k, (a, b) in enumerate(P8)) + '</div>' +
-      '<div class="c2" style="position:absolute;left:0;right:0;top:445px;grid-template-columns:1.6fr 1fr">' +
+      '<div class="vcol"><div class="g4">' + ''.join('<div class="card f pad pv" data-d="260"><div class="no">%d</div><h3>%s</h3><p>%s</p></div>' % (k + 1, a, b) for k, (a, b) in enumerate(P8)) + '</div>' +
+      '<div class="c2" style="grid-template-columns:1.6fr 1fr">' +
       hist('Семь плюс один', 'Семь видов потерь описал Тайити Оно в книге «Производственная система Тойоты» (1978). Восьмой, неиспользованный интеллект, добавили позже западные последователи бережливого производства. В наших НМД видов восемь.') +
-      qq('Какая из восьми потерь чаще всего встречается у вас? Номер в чат') + '</div>')
+      qq('Какая из восьми потерь чаще всего встречается у вас? Номер в чат') + '</div></div>')
 PD = [('p1', 1, 'Перепроизводство', 'Сделано больше или раньше, чем нужно клиенту. Оно считал её главной: она порождает остальные.', 'отчёт, который никто не читает; материал на объект «с запасом»', 'СССР: план «по валу» в тоннах и рублях. Toyota: «точно вовремя».'),
       ('p2', 2, 'Избыточные запасы', 'Замороженные деньги. Запас как вода в реке: прячет камни, то есть проблемы процесса.', 'неликвиды, страховой запас «на всякий случай»', 'Toyota: канбан, пополняют только то, что уже забрали.'),
       ('p3', 3, 'Лишняя транспортировка', 'Груз или документ перемещают, а ценности не прибавляется. Каждая перевалка — риск повреждения.', 'груз через промежуточный склад вместо прямой поставки', 'Канторович: линейное программирование против встречных перевозок, Нобелевская премия 1975.'),
@@ -192,11 +192,11 @@ slide('Шаг 1: 5W1H', C3, '03 · Шаг 1', 'Формулировка проб
       band('«Если бы мне дали час на решение задачи, я бы 55 минут думал о задаче и 5 минут о решении»<small>приписывают А. Эйнштейну</small>') + '</div>'
       '<div class="stack">' + img('slonenok', 'height:230px') + hist('Шесть честных слуг', 'В 1902 году Редьярд Киплинг в сказке «Слонёнок» написал о шести слугах, которые научили его всему: Что, Почему, Когда, Как, Где и Кто. Эти вопросы стали правилом журналистики.') + '</div></div>',
       ft='НМД: [1] М-00.05-10; [3] «Алгоритм выбора инструментов»')
-slide('Кейс: центральный склад', C3, '03 · Кейс тренинга · центральный склад', 'Медленная приёмка МТР',
-      '<div class="c2" style="grid-template-columns:1.2fr 1fr"><div class="stack">' +
-      card('Ситуация', 'С сентября поставок на центральный склад стало больше. Объекты жалуются: МТР не выдают вовремя. Начальник склада идёт к руководству:') +
-      '<div class="eq f">«Склад медленно принимает МТР, нужны ещё люди»</div>' +
-      card('Это готовое решение, а не проблема', 'Люди могут и не помочь, если время теряется в другом месте. Сначала разберёмся, что на самом деле происходит: по 8 шагам, с заполнением отчёта А3.', 'acc') + '</div>'
+slide('Кейс: центральный склад', C3, '03 · Кейс тренинга', 'Медленная приёмка МТР',
+      '<div class="c2" style="grid-template-columns:1.15fr 1fr"><div class="casebox f zm"><div class="ck">Кейс тренинга · проходим по нему все 8 шагов</div>'
+      '<h3>Центральный склад</h3><p>С сентября поставок стало больше. Объекты жалуются: МТР не выдают вовремя. Начальник склада идёт к руководству:</p>'
+      '<div class="cq">«Склад медленно принимает МТР, нужны ещё люди»</div>'
+      '<p class="cn"><b>Это готовое решение, а не проблема.</b> Люди могут и не помочь, если время теряется в другом месте. Разберёмся по 8 шагам и заполним отчёт А3.</p></div>'
       '<div class="stack">' + img('keis', 'height:280px') + '<div class="card f roles">' + ''.join('<div><b>%s</b><span>%s</span></div>' % x for x in [('Заказчик', 'объекты, которые ждут МТР'), ('Лидер', 'начальник смены склада, обучен методу'), ('Команда', 'кладовщик, инженер входного контроля, МОЛ'), ('Модератор', 'специалист по операционной эффективности')]) + '</div></div></div>',
       ft='Кейс учебный, цифры условные. Роли по [1] М-00.05-10, раздел 3')
 exercise('Упражнение: 5W1H', C3, 'Формулируем проблему по 5W1H', '02-5w1h', 'вопрос в чат')
@@ -374,7 +374,7 @@ CSS2 = r'''
 .v3{display:flex;flex-direction:column;gap:12px}.vr{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-left:8px solid var(--c);border-radius:16px;padding:16px 20px;box-shadow:var(--sh)}
 .vr b{display:block;font-size:20px;color:var(--navy)}.vr span{font-size:16px;color:var(--muted)}.vr em{font-style:normal;font-weight:800;color:var(--c);text-transform:uppercase;font-size:15px;letter-spacing:.06em}
 /* 8 потерь */
-.pv{min-height:170px}.pv .no{width:40px;height:40px;border-radius:50%;background:var(--sky);color:var(--blue);font:800 19px/40px var(--f);text-align:center;margin-bottom:10px}.pv h3{font-size:20px}.pv p{font-size:16.5px}
+.pv{min-height:170px}.pv .no{width:38px;height:38px;border-radius:50%;background:var(--sky);color:var(--blue);font:800 19px/40px var(--f);text-align:center;margin-bottom:10px}.pv h3{font-size:20px}.pv p{font-size:16.5px}
 .g4.tall{height:100%}.pc{display:flex;flex-direction:column;overflow:hidden}.pc .pim{position:relative;height:200px}.pc .pim img{width:100%;height:100%;object-fit:cover}
 .pc .pim i{position:absolute;left:14px;top:14px;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font:800 20px/42px var(--f);text-align:center;font-style:normal;box-shadow:0 6px 14px rgba(0,0,0,.2)}
 .pc .pt{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}.pc h3{font-size:20.5px}.pc p{font-size:16px;margin-top:6px}
@@ -511,6 +511,17 @@ CSS2 += r'''
 #thx .bulb{background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 30px 50px rgba(0,20,60,.5));right:170px;top:130px;width:520px;height:640px}
 '''
 
+CSS2 += r'''
+.vcol{display:flex;flex-direction:column;gap:18px;height:100%}.vcol>.g4{flex:1 1 0;min-height:0;grid-auto-rows:1fr}.vcol>.c2{height:auto;flex:none}
+.hdr .ctag{margin-right:22px;background:var(--orange);color:#fff;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:30px;box-shadow:0 6px 14px rgba(243,111,33,.3)}
+.casebox{background:linear-gradient(150deg,#0A2A57 0%,#0B5CAD 100%);color:#fff;border-radius:26px;padding:36px 40px;display:flex;flex-direction:column;justify-content:center;gap:20px;box-shadow:0 20px 44px rgba(10,42,87,.28);position:relative;overflow:hidden}
+.casebox:after{content:'';position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07)}
+.casebox .ck{align-self:flex-start;background:var(--orange);font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:30px}
+.casebox h3{font-size:44px;line-height:1.05;font-weight:800}.casebox p{font-size:22px;line-height:1.45;opacity:.95}
+.casebox .cq{background:#fff;color:var(--navy);border-left:8px solid var(--orange);border-radius:16px;padding:20px 24px;font-size:28px;font-weight:800;line-height:1.3}
+.casebox .cn{font-size:20.5px;opacity:.9}.casebox .cn b{color:#FFB37E}
+'''
+
 JS2 = r'''
 /* ===== 5С: квиз по предметам + шаги одной кнопкой ===== */
 (function(){
@@ -618,6 +629,16 @@ EXCSS = """<style>@font-face{font-family:'Manrope';font-weight:400 800;src:url(F
 button{border-radius:30px;font-weight:700}.card{border-radius:12px}.why{border-radius:14px}.col,.pool{border-radius:16px}html.embed{zoom:1!important}</style>"""
 
 # ===== сборка =====
+CASE = ['Упражнение: найди потерю', 'Кейс: центральный склад', 'Упражнение: 5W1H', 'Шаг 2 на кейсе: хронометраж', 'Упражнение: диаграмма Исикавы', 'Шаг 3: 5 почему',
+        'Упражнение: матрица 2×2', 'Шаг 6: план мероприятий', 'Шаг 7: реализация и мониторинг', 'Шаг 8: стандартизация', 'СОП: собираем стандарт', 'Формат А3']
+for k, h in enumerate(SL):
+    t = re.search(r'data-title="([^"]*)"', h).group(1)
+    if t in CASE:
+        SL[k] = h.replace('<div class="num">', '<div class="ctag">Кейс «Центральный склад»</div><div class="num">', 1)
+    if t == 'Цель и программа':
+        TM = iter(['13 мин', '15 мин', '17 мин', '17 мин', '19 мин', '9 мин'])
+        SL[k] = re.sub(r'<div class="t">[^<]*</div>', lambda m: '<div class="t">%s</div>' % next(TM), SL[k])
+assert sum('class="ctag"' in h for h in SL) == len(CASE)
 BODY = "\n".join(SL)
 pjs = P.JS
 inter = '(function(){\n' + pjs[pjs.index('/* ======== 5С ======== */'):]
