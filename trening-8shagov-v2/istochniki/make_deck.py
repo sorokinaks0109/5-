@@ -669,7 +669,7 @@ button{border-radius:30px;font-weight:700}.card{border-radius:12px}.why{border-r
 .zone{min-height:164px!important;border-radius:16px!important}.zone .zh{font-size:21px!important}.zone .zd{font-size:16px!important}.zone .chip2{font-size:16px!important}.trash{font-size:21px}
 .embed .big{padding:6px 10px!important}.embed .opt{min-height:82px;padding:14px 20px}
 .progress i.ok{background:#1E9E62!important}.progress i.bad{background:#D9432F!important}
-.embed main{gap:9px!important}.mxwrap .pool{min-height:0!important}.mx{min-height:392px!important;grid-template-rows:minmax(150px,auto) minmax(150px,auto) 30px!important}
+.embed main{gap:9px!important}.bins,.opts{counter-reset:nn}.bin,.opt{position:relative;counter-increment:nn}.bin::before,.opt::before{content:counter(nn);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:#EAF2FB;color:#0B5CAD;font:800 17px/32px 'Manrope',Arial,sans-serif;text-align:center}.opt::before{top:50%;margin-top:-16px;left:18px}.opt{padding-left:62px!important}.mxwrap .pool{min-height:0!important}.mx{min-height:392px!important;grid-template-rows:minmax(150px,auto) minmax(150px,auto) 30px!important}
 </style>"""
 
 # ===== сборка =====
@@ -720,7 +720,7 @@ for fn in sorted(os.listdir(os.path.join(H, 'ex'))):
         d = re.sub(r'<div class="task">(.*?)</div>', '', d, count=1)
         a = '<div class="act" id="act"></div>'; pb = '<div class="bar"><div class="progress" id="prog"'
         assert a in d and pb in d
-        d = d.replace(a, '', 1).replace(pb, a + '<div class="asks">Какой это вид потерь? Называйте номер или название.</div>' + pb, 1)
+        d = d.replace(a, '', 1).replace(pb, a + '<div class="asks">Какой это вид потерь? Напишите номер в чат или назовите вслух.</div>' + pb, 1)
     if fn.startswith('05'):
         d = d.replace("r.querySelector('.up').onclick=()=>{if(r.previousElementSibling)box.insertBefore(r,r.previousElementSibling);num()};", "r.querySelector('.up').onclick=()=>mv(()=>{if(r.previousElementSibling)box.insertBefore(r,r.previousElementSibling)},r);")
         d = d.replace("r.querySelector('.dn').onclick=()=>{if(r.nextElementSibling)box.insertBefore(r.nextElementSibling,r);num()};", "r.querySelector('.dn').onclick=()=>mv(()=>{if(r.nextElementSibling)box.insertBefore(r.nextElementSibling,r)},r);")
