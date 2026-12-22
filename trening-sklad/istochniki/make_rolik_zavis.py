@@ -33,8 +33,8 @@ for t0, x, n, zon, why in [(61.6, 60, 'karantin', 'Карантин', 'Не со
     s += kart('%s-72' % t0, x, 220, 470, 590, n, 350, '<b>%s</b><p>%s</p>' % (zon, why), '50% 60%')
 s += box('66.6-72', 1080, 220, 460, 590, '<span class="by" style="font-size:18px">Форма</span><div style="font-size:78px;font-weight:700;color:#0B5CAD;line-height:1.1">МХ-1</div><div style="font-size:30px;font-weight:500;border-top:3px solid #FF9A57;margin-top:18px;padding-top:22px;line-height:1.36">Склад принимает груз на&nbsp;ответственное хранение</div><div style="margin-top:44px;display:grid;gap:22px"><p style="height:6px;border-radius:3px;background:#E1EAF4"></p><p style="height:6px;border-radius:3px;background:#E1EAF4;width:80%"></p><p style="height:6px;border-radius:3px;background:#E1EAF4;width:92%"></p><p style="height:6px;border-radius:3px;background:#E1EAF4;width:64%"></p></div>', 'fromR', 'wh', 'padding:36px 40px')
 # 7. Итог
-s += fon('72-84', 'zavis', 'dim')
+s += fon('72-84', 'karantin', 'dim')
 s += zag('72.4-84', 60, 70, 'Запомним три действия', 'Груз сам себя не сдвинет', 60)
-for i, (n, a, p) in enumerate([('Найти, что<br>не сходится', 'uchet', '50% 25%'), ('Написать тому,<br>кто поможет', 'zapis', '60% 80%'), ('Сделать это<br>сегодня', 'zvonok', '70% 30%')]):
+for i, (n, a, p) in enumerate([('Найти, что<br>не сходится', 'uchet', '50% 25%'), ('Написать тому,<br>кто поможет', 'zapis', '60% 80%'), ('Сделать это<br>сегодня', 'zvonok_k', '50% 25%')]):
     s += kart('%s-84' % [73.4, 75.8, 79][i], 60 + i * 510, 240, 460, 530, a, 310, '<b style="margin-top:20px">%s</b>' % n, p, i + 1, 'pop', 'v' if i == 2 else '')
 if __name__ == '__main__': write('rolik_zavis.html', 'Груз завис: кому писать', s, DUR)

@@ -32,7 +32,7 @@ for i, (n, cx, cy, r) in enumerate(pts):
     s += box('%s-24' % t0, 420, 80, 1120, 506, '<svg viewBox="%s" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%%;height:100%%">%s</svg>' % (VB, ring), 'fade')
     s += box('%s-24' % t0, 420 + (i % 3) * 380, 622 + (i // 3) * 104, 360, 84, '<i class="nm v" style="width:42px;height:42px;font-size:22px">✓</i>' + n, 'pop', 'wh', 'font-size:29px;display:flex;align-items:center;gap:16px;padding:0 24px')
 # 2. Снять
-s += box('26.4-36', 420, 110, 540, 610, '<div class="pi" style="height:420px"><img src="%s" alt=""></div><div class="tx"><b>В кузове</b><p>По снимку видно, как груз ехал</p></div>' % art('blizko_kreplenie'), 'pop', 'kt')
+s += box('26.4-36', 420, 110, 540, 610, '<div class="pi" style="height:420px"><div class="ob"><img src="%s" alt=""></div></div><div class="tx"><b>В кузове</b><p>По снимку видно, как груз ехал</p></div>' % art('blizko_kreplenie'), 'pop', 'kt')
 s += kart('31-36', 1000, 110, 540, 610, 'zapis', 420, '<b>В зоне приёмки</b><p>Груз снимают со всех сторон</p>', '45% 30%')
 for t0 in (26.4, 31): s += box('%s-%s' % (t0, t0 + .3), 0, 0, 1600, 900, '', 'fade', '', 'background:rgba(255,255,255,.7)')
 # 3-4. Накладная

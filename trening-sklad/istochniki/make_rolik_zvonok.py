@@ -43,8 +43,8 @@ for t0, y, n, c in [(70, 240, 'Оформляем накладную или др
 cal = ''.join('<rect x="%d" y="%d" width="58" height="48" rx="10" fill="%s"/>' % (30 + (d % 7) * 66, 116 + (d // 7) * 62, '#1E9E62' if d == 32 else '#FDEFEA' if d % 7 > 4 else '#EFF5FB') for d in range(33))
 s += box('74.6-82', 1190, 560, 350, 308, '<svg viewBox="0 0 520 458"><rect width="520" height="458" fill="#fff"/><text x="30" y="66" font-size="34" fill="#0A2A57" %s>Месяц отгрузки</text><path d="M30 90H490" stroke="#FF9A57" stroke-width="3"/>%s<path d="M309 387l12 13 22-26" stroke="#fff" stroke-width="6" fill="none"/></svg>' % (F, cal), 'fromR', 'pc')
 # 5. Итог
-s += fon('82-94', 'zvonok', 'dim')
+s += fon('82-94', 'vydacha', 'dim')
 s += zag('82.4-94', 60, 70, 'Запомним', 'Три вопроса, и только потом ответ', 58)
-for i, (q, a, c, n, p) in enumerate([('Случай есть<br>в списке?', 'Нет: отказать', '#FDEDEA;color:#B3361F', 'uchet', '50% 25%'), ('Документы<br>на месте?', 'Нет: ждать', '#FFF3E0;color:#9A5B00', 'soglas', '50% 50%'), ('Запись<br>в журнале?', 'Есть: выдаём', '#E4F5EC;color:#157347', 'zvonok', '70% 90%')]):
+for i, (q, a, c, n, p) in enumerate([('Случай есть<br>в списке?', 'Нет: отказать', '#FDEDEA;color:#B3361F', 'uchet', '50% 25%'), ('Документы<br>на месте?', 'Нет: ждать', '#FFF3E0;color:#9A5B00', 'soglas', '50% 50%'), ('Запись<br>в журнале?', 'Есть: выдаём', '#E4F5EC;color:#157347', 'zvonok_k', '50% 100%;transform-origin:45% 100%;scale:1.5')]):
     s += kart('%s-94' % [84.6, 87, 89.4][i], 60 + i * 510, 230, 460, 580, n, 280, '<b style="margin-top:20px">%s</b><div style="background:%s;border-radius:14px;padding:12px 20px;font-size:28px;font-weight:600;margin-top:6px">%s</div>' % (q, c, a), p, i + 1)
 if __name__ == '__main__': write('rolik_zvonok.html', 'Когда можно выдать без заказа', s, DUR)
