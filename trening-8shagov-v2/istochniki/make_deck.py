@@ -701,7 +701,7 @@ assert PROBA or sum('class="ctag"' in h for h in SL) == len(CASE)
 BODY = "\n".join(SL)
 if PROBA:
     rd = lambda f: open(os.path.join(H, f), encoding='utf-8').read()
-    JS2 = rd('vendor/three.min.js') + '\n' + rd('vendor/OrbitControls.js') + '\nwindow.LYUDI=' + rd('vendor/lyudi.json') + ';\n' + rd('kont3d.js') + '\n' + rd('kont_mesta.js') + N.JS
+    JS2 = rd('vendor/three.min.js') + '\n' + rd('vendor/OrbitControls.js') + '\n' + rd('vendor/GLTFLoader.js') + '\n' + rd('vendor/RoomEnvironment.js') + '\nwindow.MODELI={' + ','.join("%s:'%s'" % (f[:-4], base64.b64encode(open(os.path.join(H, 'modeli', f), 'rb').read()).decode()) for f in sorted(os.listdir(os.path.join(H, 'modeli'))) if f.endswith('.glb')) + '};' + '\nwindow.LYUDI=' + rd('vendor/lyudi.json') + ';\n' + rd('kont3d.js') + '\n' + rd('kont_mesta.js') + N.JS
     ENGINE = ENGINE.replace("function next(){", "function next(){const st=window['step_'+slides[i].id];if(st&&st())return;") \
         .replace("if(e.key==='t'", "{const kf=window['key_'+slides[i].id];if(kf&&/^[1-9]$/.test(e.key)){kf(+e.key);return}}if(e.key==='t'") \
         .replace("document.getElementById('go').onclick=()=>show(1);", "")
