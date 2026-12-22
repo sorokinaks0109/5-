@@ -617,7 +617,7 @@ const pend=s=>[...s.querySelectorAll('.f:not(.on)')].sort((a,b)=>(+a.dataset.o||
 function auto(){clearTimeout(autoT);const p=pend(slides[i]);if(!p.length)return;const e=p[0];autoT=setTimeout(()=>{e.classList.add('on');auto()},+(e.dataset.d||420))}
 function show(n,all){clearTimeout(autoT);slides[i].classList.remove('active');i=Math.max(0,Math.min(slides.length-1,n));const s=slides[i];s.classList.add('active');
  s.querySelectorAll('.f').forEach(f=>f.classList.toggle('on',!!all));document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));
- document.querySelectorAll('video.fv').forEach(v=>{if(!s.contains(v))v.pause()});{const fv=s.querySelector('video.fv'),fp=s.querySelector('.fp');if(fv){fv.pause();fv.currentTime=0;fp.style.display='block'}}
+ document.querySelectorAll('video.fv').forEach(v=>{if(!s.contains(v))v.pause()});{const fv=s.querySelector('video.fv'),fp=s.querySelector('.fp');if(fv){fv.pause();if(fv.currentTime>0||fv.ended)fv.load();fp.style.display='block'}}
  const fr=s.querySelector('iframe[data-ex]');if(fr&&!fr.dataset.ok){fr.dataset.ok=1;fr.srcdoc=window.EXD[fr.dataset.ex]}
  const fn=window['init_'+s.id];if(fn)fn(!!all);if(!all)auto()}
 function next(){const f=pend(slides[i]);if(f.length){clearTimeout(autoT);f.forEach(x=>x.classList.add('on'));return}show(i+1)}
@@ -741,10 +741,13 @@ open(os.path.join(H, 'deck.html'), 'w', encoding='utf-8').write(html)
 
 MIME = {'.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4'}
 miss = []
+import sys
+HQ = 'hq' in sys.argv          # python3 make_deck.py hq: ролики максимального качества, файл тяжелее
+MEDIA = 'media_hq' if HQ else 'media'
 
 
 def emb(m):
-    rel = m.group(1); p = os.path.normpath(os.path.join(H, rel))
+    rel = m.group(1); p = os.path.normpath(os.path.join(H, rel.replace('media/', MEDIA + '/', 1)))
     if not os.path.exists(p):
         miss.append(rel); return rel
     return 'data:%s;base64,%s' % (MIME[os.path.splitext(p)[1].lower()], base64.b64encode(open(p, 'rb').read()).decode())
@@ -760,6 +763,6 @@ for fn in sorted(os.listdir(ad)):
         assets[fn] = 'data:image/webp;base64,' + base64.b64encode(bio.getvalue()).decode()
 one = one.replace('window.A5="' + A + '";', 'window.A5="";window.AS=' + json.dumps(assets) + ';', 1)
 one = re.sub(re.escape(A) + r'([\w.\-]+\.png)', lambda m: assets.get(m.group(1), m.group(0)), one)
-out = os.path.normpath(os.path.join(H, '..', 'Тренинг_8_шагов.html'))
+out = os.path.normpath(os.path.join(H, '..', 'Тренинг_8_шагов%s.html' % ('_для_показа' if HQ else '')))
 open(out, 'w', encoding='utf-8').write(one)
 print('слайдов', len(SL), '|', out, round(len(one.encode()) / 1048576, 2), 'МБ', ('нет файлов: ' + ', '.join(sorted(set(miss)))) if miss else '')
