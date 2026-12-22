@@ -6,14 +6,18 @@ b=lambda p,m:'data:%s;base64,'%m+base64.b64encode(open(os.path.join(R,p),'rb').r
 rd=lambda n:open(os.path.join(H,n),encoding='utf-8').read()
 def pic(n,h):
     m=Image.open(os.path.join(R,'trening-krd-svet/istochniki/rolik3',n+'.png')).convert('RGBA');m=m.crop(m.getbbox());m.thumbnail((3000,h));o=io.BytesIO();m.save(o,'webp',quality=88);return 'data:image/webp;base64,'+base64.b64encode(o.getvalue()).decode()
+def art(n,w=1344):   # иллюстрации fal из папки art
+    m=Image.open(os.path.join(H,'art',n+'.png')).convert('RGB');m.thumbnail((w,w));o=io.BytesIO();m.save(o,'webp',quality=84);return 'data:image/webp;base64,'+base64.b64encode(o.getvalue()).decode()
 z=rd('zvonok.html');css=z[z.index('<style>')+7:z.index('/* только «Звонок» */')]
+LOGO=b('trening-8shagov-v2/istochniki/img/logo.svg','image/svg+xml')
 LUDI='kladovshchik logist master nachalnik proveryayushchiy'.split()
 OB={'FC':b('trening-8shagov-v2/istochniki/fonts/manrope-cyr.woff2','font/woff2'),'FL':b('trening-8shagov-v2/istochniki/fonts/manrope-lat.woff2','font/woff2')}
 OB.update({'I_'+n:b('trening-krd-svet/istochniki/assets/p_%s.webp'%n,'image/webp') for n in LUDI})
 def sob(src):   # всё, кроме шрифтов и портретов: их метки #...# подставляются в конце
-    s=rd(src).replace('/*ОБЩИЙ СТИЛЬ*/',css).replace('/*ЦИКЛ*/',rd('cikl.js')).replace('/*СВЯЗЬ*/',rd('svyaz.js')).replace('FONTCYR','#FC#').replace('FONTLAT','#FL#')
+    s=rd(src).replace('/*ОБЩИЙ СТИЛЬ*/',css).replace('/*ЦИКЛ*/',rd('cikl.js')).replace('/*СВЯЗЬ*/',rd('oblik.js')+rd('svyaz.js')).replace('/*ОБЛИК*/',rd('oblik.js')).replace('</style></head>',rd('oblik.css')+'</style></head>',1).replace('LOGO_GPN',LOGO).replace('FONTCYR','#FC#').replace('FONTLAT','#FL#')
     for n in LUDI: s=s.replace('IMG_'+n,'#I_%s#'%n)
     assert '—' not in s,src
+    s=re.sub('ART_([a-z]+(?:_1)?)(?:@([0-9]+))?',lambda m:art(m.group(1),int(m.group(2) or 1536)),s)
     for n in set(re.findall('VIDEO_([a-z]+)',s)): s=s.replace('VIDEO_'+n,b('trening-sklad/istochniki/media/rolik-%s.mp4'%n,'video/mp4')).replace('POSTER_'+n,b('trening-sklad/istochniki/media/rolik-%s.jpg'%n,'image/jpeg'))
     return s
 pod=lambda s:re.sub('#(FC|FL|I_[a-z]+)#',lambda m:OB[m.group(1)],s)
