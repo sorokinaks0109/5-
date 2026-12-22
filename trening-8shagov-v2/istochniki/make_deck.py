@@ -4,8 +4,7 @@ import os, re, base64, json, io
 import sys
 import make_pilot as P
 PROBA = 'proba' in sys.argv     # python3 make_deck.py proba: только новые практики отдельным файлом
-if PROBA:
-    import praktika as N
+import praktika as N
 H = os.path.dirname(os.path.abspath(__file__))
 A = '../assets/'
 SL = []          # слайды
@@ -20,7 +19,7 @@ def num():
 
 
 def hdr(crumbs):
-    return ('<div class="hdr"><img src="img/logo.svg" alt=""><div class="br">8 шагов<br>решения проблем</div>'
+    return ('<div class="hdr"><div class="br">8 шагов<br>решения проблем</div>'
             '<div class="crumbs">%s</div><div class="num"><b>{N}</b> / {T}</div></div>' % crumbs)
 
 
@@ -83,9 +82,10 @@ C0, C1, C2, C3, C4, C5, C6 = 'Введение', '01 · Что такое <b>п�
 NMD1 = 'НМД: [1] М-00.05-10'
 
 # ================= 1. титул (из пилота) =================
-add(P.S[0])
+NOLOGO = '<img src="img/logo.svg" alt=""><div class="br">'
+add(P.S[0].replace('<b>90</b>', '<b>105</b>').replace('» · операционная', '»<br>операционная'))
 # ================= 2. программа =================
-add(P.S[1].replace('<div class="num"><b>02</b> / 52</div>', '<div class="num"><b>{N}</b> / {T}</div>'))
+add(P.S[1].replace(NOLOGO, '<div class="br">').replace('90 минут', '105 минут').replace('<div class="num"><b>02</b> / 52</div>', '<div class="num"><b>{N}</b> / {T}</div>'))
 # ================= 3. правила =================
 R = [('🎙', 'Отвечаем как удобно', 'голосом или в чат'), ('🤝', 'Говорим по одному', 'и даём договорить'), ('🔕', 'Телефоны на беззвучный', 'не отвлекаемся'),
      ('❓', 'Глупых вопросов не бывает', 'спрашиваем сразу'), ('✅', 'Ошибок нет, есть обратная связь', 'в упражнениях счёт общий'), ('🌱', 'Уважаем опыт коллег', 'у каждого есть чему поучиться')]
@@ -138,7 +138,7 @@ slide('Визуальное управление', C1, '01 · Стенд', 'Ви
       '<div class="stack">' + img('stend', 'height:310px') + card('Связь с 8 шагами', '<b>Шаг 0:</b> проблема записана в «Проблемы и риски». <b>Шаг 7:</b> статусы мероприятий видны на том же стенде.', 'acc') + '</div></div>',
       ft='Практика регулярного менеджмента «Визуальное управление»; [4] «Решение проблем»')
 # ================= раздел 2 =================
-section(2, 'Где прячутся проблемы', ['ценность и 8 видов потерь', '5С: сделать потери видимыми', 'практика: найди потерю на складе'], 'razdel2')
+section(2, 'Где прячутся проблемы', ['ценность и 8 видов потерь', '5С: сделать потери видимыми', 'практика: найди строп и найди потерю'], 'razdel2')
 slide('Потери: откуда взялись', C2, '02 · Историческая справка', 'Откуда взялись потери',
       '<div class="c2" style="grid-template-columns:1.25fr 1fr"><div class="stack"><p class="lead f">Япония, 1945 год. Промышленность разрушена, денег нет, сырья нет, рынок крошечный.</p>'
       '<div class="g3 in">' + ''.join('<div class="card f pad kpi"><div class="big">%s</div><p>%s</p></div>' % x for x in [('в 9 раз', 'ниже производительность труда, чем в США, по оценке Оно'), ('3 года', 'дал президент Toyota, чтобы догнать Америку'), ('≈1 000', 'легковых машин в год выпускала вся Япония в конце 1940-х')]) + '</div>' +
@@ -184,12 +184,13 @@ S5 = [('Сортировка', 'Убрать с рабочего места вс
       ('Совершенствование', 'Короткий аудит раз в неделю. Порядок становится привычкой, а не уборкой к проверке')]
 slide('5С', C2, '02 · 5С', '5С: сделать потери видимыми',
       '<div class="c2" style="grid-template-columns:1fr 1fr"><div class="s5th">' + ''.join('<div class="f" data-d="350"><i>%d</i><div><b>%s</b><span>%s</span></div></div>' % (k + 1, a, b) for k, (a, b) in enumerate(S5)) + '</div>'
-      '<div class="stack"><div class="dp f" style="flex:1"><img src="img/s5-do.webp" alt=""><span class="tg bad">Типичный стол</span></div>' +
-      qq('Найдите на этом столе степлер. Сколько секунд ушло?') + '</div></div>')
-exercise('Упражнение: найди потерю', C2, 'Найди потерю', '01-poteri', 'номер потери в чат')
+      '<div class="stack"><div class="dp f" style="flex:1"><img src="img/k_kont_do.webp" alt=""><span class="tg bad">Кран ждёт строп</span></div>' +
+      qq('Стропальщик ищет в контейнере нужный строп. Сколько минут на это уходит?') + '</div></div>')
+add(N.kont(hdr, C2))
+add(N.poteri(hdr, C2))
 # ================= раздел 3 =================
 section(3, '8 шагов: проблема и данные', ['весь путь на одном примере', 'шаг 1: формулировка, 5W1H', 'шаг 2: хронометраж и цель по SMART'], 'razdel3')
-add(P.S[4].replace('<div class="num"><b>21</b> / 52</div>', '<div class="num"><b>{N}</b> / {T}</div>').replace('</div>\n <div class="foot">', '</div>\n <div class="foot">', 1))
+add(P.S[4].replace(NOLOGO, '<div class="br">').replace('<div class="num"><b>21</b> / 52</div>', '<div class="num"><b>{N}</b> / {T}</div>').replace('</div>\n <div class="foot">', '</div>\n <div class="foot">', 1))
 video('Ролик: 8 шагов на одном примере', C3, '03 · Ролик', '8 шагов на одном примере', '8-shagov', 'poster-8shagov', '2:03')
 W6 = [('What', 'Что?', 'Что наблюдаем? Как проявляется проблема?'), ('Why', 'Почему? Зачем?', 'Что будет, если не реагировать? Почему решать сейчас?'), ('Where', 'Где?', 'Где возникает? Есть ли похожий процесс, где её нет?'),
       ('Who', 'Кто?', 'Кто вовлечён? От кого зависит решение?'), ('When', 'Когда?', 'Когда возникает и когда нет?'), ('How', 'Как?', 'Как мы действуем? Всё ли по стандарту?')]
@@ -313,9 +314,9 @@ SOP_BODY = ('<div class="c2" style="grid-template-columns:1fr 1fr"><div class="s
       '<div class="eq f">«Пиши, как делаешь. Делай, как написано»</div>' +
       card('СОП живая', 'Работа идёт не так, как написано? Не работать «как привыкли», а сообщить и обновить СОП. Устаревшую СОП тоже выносим на стенд как проблему.', 'acc') + '</div>'
       '<div class="stack"><div class="lbl f">Разделы СОП</div><div class="g2 in">' + ''.join('<div class="card f pad sec6" data-d="280"><i>%d</i>%s</div>' % (k + 1, x) for k, x in enumerate(['Цель', 'Область применения', 'Ответственные', 'Ресурсы и оборудование', 'Пошаговое описание', 'Контроль результата'])) +
-      '</div>' + qq('Сейчас соберём СОП «Приёмка МТР» по шагам') + '</div></div>')
+      '</div>' + qq('Проверим, зачем нужна СОП. Возьмите лист и ручку') + '</div></div>')
 slide('СОП', C5, '05 · Шаг 8', 'СОП: закрепляем лучший способ', SOP_BODY)
-add(P.S[5].replace('<div class="num"><b>43</b> / 52</div>', '<div class="num"><b>{N}</b> / {T}</div>'))
+add(N.yashik(hdr, C5))
 slide('Формат А3', C5, '05 · Отчёт', 'Отчёт А3: весь кейс на одном листе',
       '<div class="c2" style="grid-template-columns:1.25fr 1fr"><div class="a3 f"><img src="img/a3.webp" alt=""></div><div class="stack">' +
       card('Шаблон Ш-00.05-21', 'Слева шаги 1–3: проблема, информация, корневые причины. Справа 4–8: варианты, решения, мероприятия, результаты, стандартизация. Ещё три листа: 5W1H, Исикава, 5 почему.', ic='А3') +
@@ -348,7 +349,7 @@ slide('Источники', C6, '06 · Источники', 'Нормативн�
 exercise('Итоговый тест', C6, 'Итоговый тест', '06-test', '8 вопросов')
 add('''<section class="slide" id="thx" data-title="Спасибо"><div class="panel"></div>
  <svg class="gl" viewBox="0 0 1600 900"><path d="M930 0 L1600 620" stroke="#fff" stroke-opacity=".14" stroke-width="2"/><path d="M1250 900 L1600 520" stroke="#FFB37E" stroke-opacity=".5" stroke-width="2"/></svg>
- <div class="l"><div class="brand f"><img src="img/logo.svg" alt="">8 шагов решения проблем</div><h1 class="f">Спасибо<span>за работу!</span></h1>
+ <div class="l"><div class="brand f">8 шагов решения проблем</div><h1 class="f">Спасибо<span>за работу!</span></h1>
  <div class="sub f">Вопросы по методу и инструментам: блок программ по операционной эффективности ООО «Газпромнефть-Снабжение»</div></div><img class="bulb f zm" src="img/spasibo-cut.webp" alt=""></section>''')
 
 # ================= CSS дополнительно =================
@@ -557,59 +558,6 @@ CSS2 += r'''
 '''
 
 CSS2 += ".vbox .fp{top:77%}"
-JS2 = r'''
-/* ===== 5С: квиз по предметам + шаги одной кнопкой ===== */
-(function(){
-const sec=document.getElementById('s5');if(!sec)return;const A=window.A5||'';
-const AN={noutbuk:[0,'Ноутбук нужен для работы каждый день'],skomkannaya:[1,'Мусор: в корзину'],dokumenty:[0,'Документы в работе нужны, но им нужно место'],kalkulyator_slom:[1,'Сломанное не нужно: в корзину'],
- telefon_star:[2,'Непонятно, чей и нужен ли: красный ярлык, решим позже'],papka:[0,'Папка с документами нужна'],zaryadka:[2,'От чего зарядка, неизвестно: красный ярлык'],kruzhka:[0,'Кружка нужна, но у неё своё место'],
- stepler:[0,'Степлером пользуются, оставляем'],ruchki:[0,'Ручки нужны, оставляем']};
-const ORDER=['noutbuk','skomkannaya','dokumenty','kalkulyator_slom','telefon_star','papka','zaryadka','kruzhka','stepler','ruchki'];
-const NM={noutbuk:'Ноутбук',skomkannaya:'Скомканный лист',dokumenty:'Разбросанные документы',kalkulyator_slom:'Калькулятор с трещиной',telefon_star:'Старый телефон',papka:'Папка-регистратор',zaryadka:'Чья-то зарядка',kruzhka:'Кружка',stepler:'Степлер',ruchki:'Стакан с ручками'};
-const side=sec.querySelector('.side');
-const STEPS=['Сортировка','Порядок','Чистота','Стандарт','Совершенств.'];
-side.innerHTML='<div class="chips5">'+STEPS.map((s,k)=>'<span data-k="'+(k+1)+'">'+(k+1)+'. '+s+'</span>').join('')+'</div><div id="s5ctl"></div><div class="tip" id="s5tip"></div>';
-const TIP={1:'<b>Сортировка.</b> Решаем по каждому предмету: нужен для работы, в корзину или красный ярлык, если непонятно.',2:'<b>Порядок.</b> У каждой нужной вещи своё подписанное место. Разрозненные листы собираем в лоток «входящие».',
- 3:'<b>Чистота.</b> Уборка заодно осмотр: сразу видно, что сломалось, протекло или пропало.',4:'<b>Стандарт.</b> Места подписаны, рядом фото «как должно быть». Новый сотрудник наведёт тот же порядок без подсказок.',
- 5:'<b>Совершенствование.</b> Раз в неделю короткий аудит 5С. Не уборка к проверке, а привычка: пусто на месте степлера — его взяли и не вернули.',6:'<b>Готово.</b> Стол в порядке, и любое отклонение видно сразу.'};
-let qi=0,phase=1;
-function chips(){sec.querySelectorAll('.chips5 span').forEach(s=>{const k=+s.dataset.k;s.className=k<phase?'done':k===phase?'cur':''});document.getElementById('s5tip').innerHTML=TIP[phase]}
-function el(id){return sec.querySelector('#s5items .it[data-id="'+id+'"]')}
-function quiz(){const ctl=document.getElementById('s5ctl');sec.querySelectorAll('#s5items .it').forEach(x=>x.classList.remove('focus'));
- if(qi>=ORDER.length){phase=2;chips();step();return}
- const id=ORDER[qi];const d=el(id);if(d)d.classList.add('focus');
- ctl.innerHTML='<div class="qbox"><div class="qn">Предмет '+(qi+1)+' из '+ORDER.length+'</div><img src="'+IM('s5_'+id+'.png')+'" alt=""><h4>'+NM[id]+'</h4><div class="ans3"><button class="a0">Нужно для работы</button><button class="a1">В корзину</button><button class="a2">Красный ярлык</button></div></div>';
- ctl.querySelectorAll('.ans3 button').forEach((b,j)=>b.onclick=()=>answer(id,j))}
-function answer(id,j){const [r,why]=AN[id];const d=el(id);window.__s5toast((j===r?'Верно. ':'Не совсем. ')+why);
- if(r===1){d.style.left='880px';d.style.top='470px';d.style.transform='rotate(200deg) scale(.2)';setTimeout(()=>d.classList.add('gone'),700)}
- else if(r===2){const n=sec.querySelectorAll('#s5items .it[data-red]').length;d.dataset.red=1;d.style.left=(40+n*100)+'px';d.style.top='440px';d.style.width='90px';d.style.transform='rotate(0deg)';d.insertAdjacentHTML('beforeend','<img src="'+IM('s5_yarlyk.png')+'" style="position:absolute;left:55%;top:-20%;width:70%">')}
- else{d.classList.remove('shk');void d.offsetWidth;d.classList.add('shk')}
- qi++;setTimeout(quiz,j===r?700:1300)}
-function step(){const ctl=document.getElementById('s5ctl');sec.querySelectorAll('#s5items .it').forEach(x=>x.classList.remove('focus'));
- if(phase>5){ctl.innerHTML='<button class="bigb" style="background:var(--ok)">✓ Стол в порядке</button>';return}
- ctl.innerHTML='<button class="bigb">▶ Шаг '+phase+': '+STEPS[phase-1]+'</button>';ctl.querySelector('button').onclick=()=>{window.__s5run(phase);phase++;setTimeout(()=>{chips();step()},phase===3?2700:2100)}}
-window.__s5start=function(){qi=0;phase=1;chips();quiz()};
-})();
-'''
-
-# связать старый движок 5С пилота с новой панелью
-JS_PATCH = (("let s5B=false;window.init_s5=function(){if(!s5B){s5B=true;s5build()}};",
-             "window.__s5toast=toast5;window.__s5run=function(p){const sec=document.getElementById('s5');p5=p;"
-             "if(p===2){sec.classList.add('p2');IT.filter(o=>o.kind==='need').forEach((o,k)=>setTimeout(()=>{const d=els5[o.id];d.style.left=o.tx+'px';d.style.top=o.ty+'px';d.style.width=o.tw+'px';d.style.transform='rotate(0deg)';"
-             "if(o.swap)setTimeout(()=>{d.querySelector('img').src=IM('s5_'+o.swap+'.png')},400)},k*260))}"
-             "if(p===3){const w=document.getElementById('s5wipe');w.classList.remove('go');void sec.offsetWidth;w.classList.add('go');document.querySelectorAll('#s5 .dirt').forEach(d=>{const x=parseFloat(d.style.left);setTimeout(()=>d.style.opacity=0,(x+200)/1240*1800)})}"
-             "if(p===4)sec.classList.add('p4');if(p===5){sec.classList.add('p5');let v=3;const t=setInterval(()=>{v++;document.getElementById('s5score').textContent=v+' / 5';if(v>=5)clearInterval(t)},600)}};"
-             "let s5B=false;window.init_s5=function(){if(!s5B){s5B=true;s5build();IT.forEach(o=>els5[o.id].dataset.id=o.id);window.__s5start()}};"),
-            ("function s5click(o,d){if(p5!==1)return;", "function s5click(o,d){return;"),
-            ("document.querySelectorAll('#s5 .sb').forEach(b=>{const p=+b.dataset.p;b.disabled=p!==1;b.classList.toggle('cur',p===1);b.classList.remove('done')});\n document.getElementById('s5tip').innerHTML=TIP[1];", ""),
-            # СОП: нажатием вместо перетаскивания
-            ("function sopDrag(d){d.addEventListener('pointerdown',ev=>{",
-             "function sopDrag(d){d.addEventListener('click',()=>{const k=+d.dataset.k;if(k!==sopN){d.classList.remove('shk');void d.offsetWidth;d.classList.add('shk');toastS('Это позже. Что делают раньше?');return}"
-             "const row=document.querySelector('#soprows .row[data-k=\"'+k+'\"]');const o=OPS[k];row.querySelector('.pic').innerHTML='<img src=\"'+IM('sop_'+o.id+'.png')+'\" alt=\"\">';row.querySelector('.what').textContent=o.t;"
-             "row.querySelector('.who').textContent=o.who;row.querySelector('.t').textContent=o.h+' ч';row.querySelector('.key').textContent=o.key;row.classList.add('ok');d.remove();"
-             "sopN++;sopH+=o.h;document.getElementById('sopbar').style.width=(sopH/18*100)+'%';document.getElementById('soptt').textContent=sopH+' ч из 16 ч (2 рабочих дня)';"
-             "if(sopN===OPS.length)setTimeout(()=>document.getElementById('sopstamp').classList.add('on'),500)});return;d.addEventListener('pointerdown',ev=>{"))
-
 # ===== движок колоды =====
 ENGINE = r'''
 (function(){
@@ -676,46 +624,28 @@ button{border-radius:30px;font-weight:700}.card{border-radius:12px}.why{border-r
 .embed main{gap:9px!important}.bins,.opts{counter-reset:nn}.bin,.opt{position:relative;counter-increment:nn}.bin::before,.opt::before{content:counter(nn);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:#EAF2FB;color:#0B5CAD;font:800 17px/32px 'Manrope',Arial,sans-serif;text-align:center}.opt::before{top:50%;margin-top:-16px;left:18px}.opt{padding-left:62px!important}.mxwrap .pool{min-height:0!important}.mx{min-height:392px!important;grid-template-rows:minmax(150px,auto) minmax(150px,auto) 30px!important}
 </style>"""
 
-# ===== проба новых практик =====
+# ===== проба: только новые практики =====
 if PROBA:
-    SL = [N.poteri(hdr, C2)]
-    slide('5С', C2, '02 · 5С', '5С: сделать потери видимыми',
-          '<div class="c2" style="grid-template-columns:1fr 1fr"><div class="s5th">' + ''.join('<div class="f" data-d="350"><i>%d</i><div><b>%s</b><span>%s</span></div></div>' % (k + 1, a, b) for k, (a, b) in enumerate(S5)) + '</div>'
-          '<div class="stack"><div class="dp f" style="flex:1"><img src="img/k_kont_do.webp" alt=""><span class="tg bad">Кран ждёт строп</span></div>' +
-          qq('Стропальщик ищет в контейнере нужный строп. Сколько минут на это уходит?') + '</div></div>')
-    add(N.kont(hdr, C2))
-    slide('СОП', C5, '05 · Шаг 8', 'СОП: закрепляем лучший способ', SOP_BODY.replace('Сейчас соберём СОП «Приёмка МТР» по шагам', 'Сейчас проверим, зачем нужна СОП. Возьмите лист и ручку'))
-    add(N.yashik(hdr, C5))
-    CSS2 += N.CSS
+    SL = [h for h in SL if re.search(r'data-title="(5С|СОП|Упражнение 5С: найди строп|Упражнение: найди потерю|Упражнение СОП: один ящик)"', h)]
+CSS2 += N.CSS + '#cover .l{top:96px}#cover .l .brand{gap:30px;line-height:1.5}#cover .l .brand img{height:104px;flex:none}#cover h1{margin-top:46px}'
 # ===== сборка =====
 CASE = ['Упражнение: найди потерю', 'Кейс: центральный склад', 'Упражнение: 5W1H', 'Шаг 2 на кейсе: хронометраж', 'Упражнение: диаграмма Исикавы', 'Шаг 3: 5 почему',
-        'Упражнение: матрица 2×2', 'Шаг 6: план мероприятий', 'Шаг 7: реализация и мониторинг', 'Шаг 8: стандартизация', 'СОП: собираем стандарт', 'Формат А3']
+        'Упражнение: матрица 2×2', 'Шаг 6: план мероприятий', 'Шаг 7: реализация и мониторинг', 'Шаг 8: стандартизация', 'Формат А3']
 for k, h in enumerate(SL):
     t = re.search(r'data-title="([^"]*)"', h).group(1)
     if t in CASE:
         SL[k] = h.replace('<div class="num">', '<div class="ctag">Кейс «Центральный склад»</div><div class="num">', 1)
     if t == 'Цель и программа':
-        TM = iter(['13 мин', '15 мин', '17 мин', '17 мин', '19 мин', '9 мин'])
+        TM = iter(['13 мин', '22 мин', '17 мин', '17 мин', '23 мин', '13 мин'])
         SL[k] = re.sub(r'<div class="t">[^<]*</div>', lambda m: '<div class="t">%s</div>' % next(TM), SL[k])
 assert PROBA or sum('class="ctag"' in h for h in SL) == len(CASE)
 BODY = "\n".join(SL)
-if PROBA:
+if 1:
     rd = lambda f: open(os.path.join(H, f), encoding='utf-8').read()
     JS2 = rd('vendor/three.min.js') + '\n' + rd('vendor/OrbitControls.js') + '\n' + rd('vendor/GLTFLoader.js') + '\n' + rd('vendor/RoomEnvironment.js') + '\nwindow.MODELI={' + ','.join("%s:'%s'" % (f[:-4], base64.b64encode(open(os.path.join(H, 'modeli', f), 'rb').read()).decode()) for f in sorted(os.listdir(os.path.join(H, 'modeli'))) if f.endswith('.glb')) + '};' + '\nwindow.LYUDI=' + rd('vendor/lyudi.json') + ';\n' + rd('kont3d.js') + '\n' + rd('kont_mesta.js') + N.JS
-    ENGINE = ENGINE.replace("function next(){", "function next(){const st=window['step_'+slides[i].id];if(st&&st())return;") \
+    ENGINE = ENGINE.replace("const fn=window['init_'+s.id];if(fn)fn(!!all);", "const fn=window['init_'+s.id];if(fn){if(!s.dataset.ok){s.dataset.ok=1;fn(!!all)}else{const rs=window['resume_'+s.id];if(rs)rs()}}") \
         .replace("if(e.key==='t'", "{const kf=window['key_'+slides[i].id];if(kf&&/^[1-9]$/.test(e.key)){kf(+e.key);return}}if(e.key==='t'") \
-        .replace("document.getElementById('go').onclick=()=>show(1);", "")
-pjs = P.JS
-inter = '' if PROBA else '(function(){\n' + pjs[pjs.index('/* ======== 5С ======== */'):]
-for a, b in ([] if PROBA else JS_PATCH):
-    assert a in inter or a in BODY, a[:60]
-    inter = inter.replace(a, b)
-inter = inter.replace("'+A+'s5_'+o.id+'.png", "'+IM('s5_'+o.id+'.png')+'").replace("A+'s5_'+o.swap+'.png'", "IM('s5_'+o.swap+'.png')") \
-    .replace("'+A+'s5_yarlyk.png", "'+IM('s5_yarlyk.png')+'").replace("'+A+'sop_'+o.id+'.png", "'+IM('sop_'+o.id+'.png')+'")
-BODY = BODY.replace('Нажимайте шаги по очереди и наведите порядок', 'Разберите стол: по каждому предмету решите, нужен ли он')
-BODY = BODY.replace('Перетащите операции по порядку: строка заполнится сама', 'Нажимайте операции справа в том порядке, в каком их выполняют')
-inter = inter.replace('перетащите операцию', 'нажмите операцию справа')
-
+        .replace("document.getElementById('go').onclick=()=>show(1);", "{const g=document.getElementById('go');if(g)g.onclick=()=>show(1)}")
 EXDASH = (('«Нужны люди» — это уже решение, «кладовщики не успевают» — оценка людей', '«Нужны люди»: это уже решение, «кладовщики не успевают»: оценка людей'), ('электронный вид» — решение, ему', 'электронный вид»: это решение, ему'),
     ('начальства — не последствие', 'начальства не считается последствием'), ('Цель — меньше', 'Цель: меньше'), ('контроль результата — и обучить', 'контроль результата, и обучить'))
 EXCASE = {
@@ -725,9 +655,7 @@ EXCASE = {
 fontc = 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(H, 'fonts/manrope-cyr.woff2'), 'rb').read()).decode()
 fontl = 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(H, 'fonts/manrope-lat.woff2'), 'rb').read()).decode()
 exd = {}
-if PROBA:
-    EXCASE = {}
-for fn in ([] if PROBA else sorted(os.listdir(os.path.join(H, 'ex')))):
+for fn in ([] if PROBA else [f for f in sorted(os.listdir(os.path.join(H, 'ex'))) if f[:2] != '01']):
     d = open(os.path.join(H, 'ex', fn), encoding='utf-8').read()
     for a, b in (('#00478D', '#0B5CAD'), ('#0094DF', '#1673D1'), ('"Segoe UI",Arial', "'Manrope','Segoe UI',Arial"), ('#F2F2F2', '#F4F8FC')):
         d = d.replace(a, b).replace(a.lower(), b)
@@ -739,11 +667,6 @@ for fn in ([] if PROBA else sorted(os.listdir(os.path.join(H, 'ex')))):
     if fn[:2] in EXCASE:
         tag, head, ask = EXCASE[fn[:2]]
         d = re.sub(r'<div class="task">.*?</div>', lambda m: '<div class="cs"><em>%s</em><div><b>%s</b><span>%s</span></div></div>' % (tag, head, ask), d, count=1)
-    if fn.startswith('01'):
-        d = re.sub(r'<div class="task">(.*?)</div>', '', d, count=1)
-        a = '<div class="act" id="act"></div>'; pb = '<div class="bar"><div class="progress" id="prog"'
-        assert a in d and pb in d
-        d = d.replace(a, '', 1).replace(pb, a + '<div class="asks">Какой это вид потерь? Напишите номер в чат или назовите вслух.</div>' + pb, 1)
     if fn.startswith('05'):
         d = d.replace("r.querySelector('.up').onclick=()=>{if(r.previousElementSibling)box.insertBefore(r,r.previousElementSibling);num()};", "r.querySelector('.up').onclick=()=>mv(()=>{if(r.previousElementSibling)box.insertBefore(r,r.previousElementSibling)},r);")
         d = d.replace("r.querySelector('.dn').onclick=()=>{if(r.nextElementSibling)box.insertBefore(r.nextElementSibling,r);num()};", "r.querySelector('.dn').onclick=()=>mv(()=>{if(r.nextElementSibling)box.insertBefore(r.nextElementSibling,r)},r);")
@@ -759,8 +682,8 @@ html = ('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="
         '<title>8 шагов решения проблем</title><style>' + P.CSS + CSS2 + '</style></head><body><div id="stage">\n' + BODY + '\n</div>'
         '<div id="nav"><button id="tocb" title="Оглавление (T)">☰</button><button id="pv">‹</button><span id="cnt"></span><button id="nx">›</button></div>'
         '<div id="toc"><div class="box"><div class="hd"><b>Оглавление</b><button id="tocx">✕</button></div><div class="cols" id="toclist"></div></div></div>'
-        '<script>window.A5="' + A + '";window.IM=function(n){return window.AS?window.AS[n]:window.A5+n};window.EXD=' + json.dumps(exd, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
-        '<script>' + inter + '</script><script>' + JS2 + '</script><script>' + ENGINE + '</script><script>document.querySelectorAll(\'video.fv\').forEach(v=>{v.controls=false;v.preload=\'auto\';v.addEventListener(\'play\',()=>{v.controls=true});v.addEventListener(\'emptied\',()=>{v.controls=false})});</script></body></html>')
+        '<script>window.EXD=' + json.dumps(exd, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
+        '<script>' + JS2 + '</script><script>' + ENGINE + '</script><script>document.querySelectorAll(\'video.fv\').forEach(v=>{v.controls=false;v.preload=\'auto\';v.addEventListener(\'play\',()=>{v.controls=true});v.addEventListener(\'emptied\',()=>{v.controls=false})});</script></body></html>')
 open(os.path.join(H, 'proba.html' if PROBA else 'deck.html'), 'w', encoding='utf-8').write(html)
 
 MIME = {'.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4'}
@@ -778,15 +701,6 @@ def emb(m):
 
 
 one = re.sub(r'(?<![\w/.])((?:fonts|img|media)/[\w.\-]+\.(?:woff2|svg|png|webp|jpg|mp4))', emb, html)
-from PIL import Image
-assets = {}
-ad = os.path.normpath(os.path.join(H, A))
-for fn in sorted(os.listdir(ad)):
-    if fn.endswith('.png') and fn.startswith('sop_'):
-        im = Image.open(os.path.join(ad, fn)).convert('RGBA'); im.thumbnail((420, 420), Image.LANCZOS); bio = io.BytesIO(); im.save(bio, 'WEBP', quality=84, method=6)
-        assets[fn] = 'data:image/webp;base64,' + base64.b64encode(bio.getvalue()).decode()
-one = one.replace('window.A5="' + A + '";', 'window.A5="";window.AS=' + json.dumps(assets) + ';', 1)
-one = re.sub(re.escape(A) + r'([\w.\-]+\.png)', lambda m: assets.get(m.group(1), m.group(0)), one)
 out = os.path.normpath(os.path.join(H, '..', 'Проба_потери_5С_СОП.html')) if PROBA else os.path.normpath(os.path.join(H, '..', 'Тренинг_8_шагов%s.html' % ('_для_показа' if HQ else '')))
 open(out, 'w', encoding='utf-8').write(one)
 print('слайдов', len(SL), '|', out, round(len(one.encode()) / 1048576, 2), 'МБ', ('нет файлов: ' + ', '.join(sorted(set(miss)))) if miss else '')

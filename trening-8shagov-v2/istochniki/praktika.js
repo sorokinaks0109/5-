@@ -111,6 +111,8 @@ window.step_kon=function(){if(busy)return true;
  if(N[kp]){kp=N[kp];ki=0;ansd=false;kshow();return true}return false};
 window.key_kon=function(k){if(D3&&(kp==='s1'||kp==='z1'))grid(k);if(kp==='q'&&k<=3)sortAns(k-1);if(kp==='o'&&k<=4)ordAns(k-1)};
 
+window.resume_kon=function(){if(D3)D3.resume()};
+
 /* ================= СОП: один ящик ================= */
 /* рисунок «ручкой», слои по шагам; cur: какой шаг выделен */
 function ris(upto,cur,num){const L=['<path d="M22 23C90 20 200 22 279 21C281 100 278 200 280 279C200 281 100 278 21 280C23 200 20 100 22 23Z"/>',
