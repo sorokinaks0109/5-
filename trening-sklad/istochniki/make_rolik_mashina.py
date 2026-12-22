@@ -17,6 +17,7 @@ s += '''<style>.card{background:#EAF2FB;border-radius:22px;overflow:hidden;borde
 .wh{background:#fff;color:#0A2A57;border-radius:20px;box-shadow:0 14px 28px #0005;font-weight:800;line-height:1.18;padding:18px 26px}</style>
 <svg class="deco" style="left:0;top:0;width:1600px;height:900px" viewBox="0 0 1600 900"><text class="bp-t" x="60" y="56" style="font-size:17px;letter-spacing:.2em">ПРИЁМКА ГРУЗА · ПОРЯДОК ДЕЙСТВИЙ</text></svg>
 '''
+BASE = s   # стили и рисунки, общие для всех роликов склада
 def box(t, x, y, w, h, html, anim='fade', cls='', st=''):
     return '<div class="el %s" data-t="%s" style="left:%dpx;top:%dpx;width:%dpx;height:%dpx"><div class="%s" style="width:100%%;height:100%%;%s">%s</div></div>\n' % (anim, t, x, y, w, h, cls, st, html)
 def crop(vb): return '<svg viewBox="%s" preserveAspectRatio="xMidYMid slice"><use href="#sc"/></svg>' % vb
@@ -90,8 +91,11 @@ for i, n in enumerate(SH):
     s += box('%s-96' % [89.4, 90.4, 91.4, 93.2][i], x, 250, 340, 330, '<div style="width:120px;height:120px;border-radius:50%%;background:%s;color:#fff;font-size:64px;display:flex;align-items:center;justify-content:center">%d</div>%s' % ('#1E9E62' if last else '#F36F21', i + 1, n), 'pop', 'wh', 'font-size:45px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px')
 s += E.lab('93.8-96', 380, 660, 'Подпись ставят последней', 60, 'pop')
 
+def write(name, title, body, dur):
+    out = (E.HEAD % {'title': title} + body + E.TAIL % {'dur': dur}).replace('url(fonts/', 'url(%sfonts/' % K)
+    out = out.replace('t<b)', 't<b||b>=%s&&t>=a)' % dur)   # последняя сцена остаётся на экране
+    assert '—' not in body
+    open(os.path.join(H, name), 'w', encoding='utf-8').write(out); print(name, dur, 'с')
+
 if __name__ == '__main__':
-    out = (E.HEAD % {'title': 'Подпись ставят последней'} + s + E.TAIL % {'dur': DUR}).replace('url(fonts/', 'url(%sfonts/' % K)
-    out = out.replace('t<b)', 't<b||b>=%s&&t>=a)' % DUR)   # последняя сцена остаётся на экране
-    assert '—' not in s
-    open(os.path.join(H, 'rolik_mashina.html'), 'w', encoding='utf-8').write(out); print('rolik_mashina.html', DUR, 'с')
+    write('rolik_mashina.html', 'Подпись ставят последней', s, DUR)
