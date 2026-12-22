@@ -1,296 +1,143 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Памятка «8 шагов решения проблем»</title>
+<html lang="ru"><head><meta charset="utf-8"><title>Памятка: 8 шагов решения проблем</title>
 <style>
 @font-face{font-family:'Manrope';font-weight:400 800;src:url(fonts/manrope-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Manrope';font-weight:400 800;src:url(fonts/manrope-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
-:root{--blue:#0B5CAD;--blue2:#1673D1;--navy:#0A2A57;--orange:#F36F21;--sky:#EAF2FB;--sky2:#D6E7F8;--line:#E2EBF5;--muted:#5D6E82;--ink:#14263B;--ok:#1E9E62;--bad:#D9432F;--amber:#E6A800}
+:root{--blue:#0B5CAD;--b2:#1673D1;--navy:#0A2A57;--or:#F36F21;--sky:#EAF2FB;--line:#DCE7F3;--mut:#5D6E82;--ink:#14263B;--ok:#1E9E62;--bad:#D9432F}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#DCE6F2;font-family:'Manrope','Segoe UI',Arial,sans-serif;color:var(--ink);font-size:9pt;line-height:1.34}
-.page{width:210mm;height:297mm;margin:12px auto;background:#fff;padding:10mm 11mm 12mm;position:relative;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+body{background:#DCE6F2;font-family:'Manrope',Arial,sans-serif;color:var(--ink);font-size:10.2pt;line-height:1.38}
 @page{size:A4;margin:0}
-@media print{body{background:#fff}.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
-.top{display:flex;align-items:center;gap:3mm;margin-bottom:4mm}.top img{height:8mm}.top .br{font-size:7pt;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);line-height:1.25}
-.top .pg{margin-left:auto;font-size:8pt;font-weight:700;color:#8AA0BA}
-.foot{position:absolute;left:11mm;right:11mm;bottom:5mm;font-size:7.2pt;color:#8AA0BA;display:flex;justify-content:space-between;border-top:.3mm solid var(--line);padding-top:1.4mm}
-h2{font-size:12pt;font-weight:800;color:var(--navy);margin:0 0 1.6mm;display:flex;align-items:center;gap:2.4mm;letter-spacing:-.01em}
-h2 .n{flex:none;width:8mm;height:8mm;border-radius:50%;background:var(--blue);color:#fff;font-size:11pt;display:inline-flex;align-items:center;justify-content:center}
-h2 .n.o{background:var(--orange)}
-.kick{font-size:7.4pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:1mm}
-h3{font-size:10pt;font-weight:800;color:var(--navy);margin-bottom:.8mm}
+.page{width:210mm;height:297mm;margin:10px auto;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media print{body{background:#fff}.page{margin:0;break-after:page}.page:last-child{break-after:auto}}
+.band{flex:none;height:43mm;background:linear-gradient(135deg,#1673D1 0%,#0B5CAD 48%,#0A3570 100%);color:#fff;position:relative;padding:0 13mm;display:flex;flex-direction:column;justify-content:center}
+.band.big{height:80mm}
+.band:before{content:'';position:absolute;right:-22mm;top:-30mm;width:110mm;height:110mm;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.24),rgba(255,255,255,0) 66%)}
+.band .k{font-size:8.6pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FFC79F;position:relative}
+.band h1{font-size:25pt;font-weight:800;line-height:1.08;letter-spacing:-.02em;margin-top:1.6mm;position:relative}
+.band.big h1{font-size:36pt}.band p{font-size:12pt;margin-top:2mm;opacity:.95;max-width:128mm;position:relative}.band.big p{font-size:14pt;margin-top:4mm;max-width:100mm}
+.band img.pic{position:absolute;right:13mm;top:50%;transform:translateY(-50%);height:37mm;filter:drop-shadow(0 3mm 4mm rgba(0,15,50,.45))}.band.big img.pic{height:58mm;right:9mm}
+.in{flex:1;padding:7mm 13mm 0;display:flex;flex-direction:column;gap:5mm;min-height:0}
+.foot{flex:none;margin:0 13mm;padding:2.4mm 0 5mm;border-top:.3mm solid var(--line);display:flex;justify-content:space-between;font-size:7.8pt;color:#8194AA}.foot b{color:var(--navy)}
+h2{font-size:15pt;font-weight:800;color:var(--navy);letter-spacing:-.01em;margin-bottom:2.6mm}
+h3{font-size:13.2pt;font-weight:800;color:var(--navy);line-height:1.15}
 b{color:var(--navy)}
-.sec{margin-bottom:3mm}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm}
-.card{background:#fff;border:.3mm solid var(--line);border-radius:3.5mm;padding:3mm 3.5mm;box-shadow:0 1.5mm 4mm rgba(11,53,112,.06)}
-.card.s{background:#F2F7FD;border-color:#CFE1F5}.card.h{background:#FFFBF3;border-color:#F5E3C4}.card.bad{background:#FFF5F3;border-color:#F6D2CB}.card.ok{background:#E8F7EF;border-color:#BFE6D0}
-.card.h .kk{font-size:6.8pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#C77A12}
-.hero{background:linear-gradient(140deg,#1673D1 0%,#0B5CAD 50%,#0A3570 100%);color:#fff;border-radius:5mm;padding:6mm 8mm;margin-bottom:3.5mm;position:relative;overflow:hidden}
-.hero:after{content:'';position:absolute;right:-16mm;top:-16mm;width:62mm;height:62mm;border-radius:50%;background:rgba(255,255,255,.08)}
-.hero .tag{display:inline-block;background:var(--orange);border-radius:10mm;padding:.8mm 3.4mm;font-size:7.4pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.hero h1{font-size:25pt;line-height:1.05;font-weight:800;margin-top:3mm;letter-spacing:-.02em}.hero p{font-size:10.4pt;margin-top:2mm;max-width:140mm;opacity:.95}
-.eq{background:var(--navy);color:#fff;border-radius:3mm;padding:2.2mm 3.5mm;font-weight:800;font-size:10.5pt;text-align:center;margin-top:2mm}
-.kpi{text-align:left}.kpi .big{font-size:19pt;font-weight:800;color:var(--blue);line-height:1}.kpi.hl{border:.5mm solid var(--orange)}.kpi.hl .big{color:var(--orange)}
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm}.flow div{background:#fff;border:.3mm solid var(--line);border-radius:3mm;padding:2mm 2.4mm;font-size:8.2pt;line-height:1.3}
-.flow div i{display:inline-flex;width:5.6mm;height:5.6mm;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:800;font-size:8pt;align-items:center;justify-content:center;margin-bottom:1mm}
-.flow div:last-child i{background:var(--orange)}.flow div b{display:block;font-size:8.8pt}
-.tl{display:grid;grid-template-columns:repeat(7,1fr);gap:1.8mm;position:relative}.tl div{border-top:1mm solid var(--blue2);padding-top:1.4mm;font-size:7.6pt;line-height:1.3}
-.tl div:last-child{border-color:var(--orange)}.tl b{display:block;font-size:10pt;color:var(--blue)}
-.st8{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm}.st8 div{border-radius:3mm;padding:2.6mm 3mm;color:#fff;min-height:30mm}
-.st8 i{font-style:normal;font-size:17pt;font-weight:800;line-height:1;opacity:.95}.st8 b{display:block;color:#fff;font-size:9.4pt;margin:1mm 0 .8mm;line-height:1.2}.st8 span{font-size:8pt;opacity:.95;display:block;line-height:1.3}
-.c1{background:var(--blue)}.c2{background:var(--blue2)}.c3{background:var(--orange)}
-.grp{font-size:7.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:2mm 0 1.2mm}
-table{width:100%;border-collapse:collapse;font-size:8.2pt}th{background:var(--navy);color:#fff;text-align:left;padding:1.5mm 2.2mm;font-size:7.2pt;letter-spacing:.08em;text-transform:uppercase}
-td{border-bottom:.3mm solid var(--line);padding:1.1mm 2.2mm;vertical-align:top;line-height:1.32}tr:nth-child(even) td{background:#F7FAFD}
-.tbl{border-radius:3mm;overflow:hidden;border:.3mm solid var(--line)}
-.loss{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm}.l{display:grid;grid-template-columns:8mm 1fr;gap:2.4mm;background:#fff;border:.3mm solid var(--line);border-radius:3mm;padding:1.8mm 2.6mm}
-.l .num{background:var(--orange);color:#fff;border-radius:2mm;font-weight:800;font-size:13pt;display:flex;align-items:center;justify-content:center}
-.l h3{margin-bottom:.4mm}.l p{font-size:8.3pt}.l .us{font-size:8pt;color:var(--blue);margin-top:.6mm}.l .his{font-size:7.6pt;color:#8A6A2A;margin-top:.6mm}
-.v3 div{display:flex;justify-content:space-between;align-items:center;border:.3mm solid var(--line);border-left:1.6mm solid var(--c);border-radius:2.5mm;padding:1.6mm 2.6mm;margin-bottom:1.5mm;font-size:8.4pt}
-.v3 em{font-style:normal;font-weight:800;color:var(--c);font-size:7.4pt;text-transform:uppercase;letter-spacing:.06em}
-.s5{display:grid;grid-template-columns:repeat(5,1fr);gap:1.8mm}.s5 div{background:#fff;border:.3mm solid var(--line);border-radius:3mm;padding:2mm 2.4mm;font-size:8pt;line-height:1.3}
-.s5 i{display:inline-flex;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:800;font-size:8pt;align-items:center;justify-content:center;margin-bottom:.8mm}.s5 b{display:block;font-size:8.8pt}
-.case{background:linear-gradient(140deg,#0A2A57,#0B5CAD);color:#fff;border-radius:4mm;padding:3.4mm 5mm;margin-bottom:3mm;display:grid;grid-template-columns:1fr 40mm;gap:4mm;align-items:center}
-.case .tag{display:inline-block;background:var(--orange);border-radius:10mm;padding:.6mm 3mm;font-size:7pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.case h3{color:#fff;font-size:13pt;margin:1.6mm 0 1mm}.case p{font-size:8.8pt;opacity:.95}.case b{color:#FFB37E}
-.case img{width:100%;border-radius:3mm;display:block}
-.cq{background:#fff;color:var(--navy);border-left:1.4mm solid var(--orange);border-radius:2.5mm;padding:1.6mm 3mm;font-weight:800;font-size:9.4pt;margin-top:2mm}
-.ctag{display:inline-block;background:var(--orange);color:#fff;border-radius:10mm;padding:.3mm 2.4mm;font-size:6.6pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:1.2mm;margin-left:1.6mm}
-.hb{display:grid;grid-template-columns:40mm 1fr 13mm;gap:2mm;align-items:center;font-size:8.2pt;margin-bottom:1.3mm}.hb .tr{height:3.4mm;background:#EEF3F9;border-radius:1mm;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:1mm}
-.why div{background:#fff;border:.3mm solid var(--line);border-left:1.2mm solid var(--blue);border-radius:2mm;padding:1.1mm 2.4mm;font-size:8.2pt;margin-bottom:1.1mm}
-.why div b{color:var(--blue)}.why .root{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:800}.why .root b{color:#fff}
-.fish{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm;font-size:7.9pt}.fish div{background:#fff;border:.3mm solid var(--line);border-radius:2mm;padding:1.3mm 2mm;line-height:1.3}.fish div b{display:block;color:var(--blue);font-size:8pt}
-.fish .main{border:.5mm solid var(--orange);background:#FFF6F0}
-.mx{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm;font-size:8pt}.mx div{border-radius:2.2mm;padding:2mm 2.4mm;background:#EEF3F9;line-height:1.3}.mx div b{display:block;font-size:8.4pt}
-.mx .pri{background:var(--ok);color:#fff}.mx .pri b{color:#fff}.mx .off{background:#E5E9EF;color:#7C8898}
-.dot{display:inline-block;width:3mm;height:3mm;border-radius:50%;border:.6mm solid var(--blue);vertical-align:-.5mm}.dot.h{background:linear-gradient(90deg,var(--blue) 50%,#fff 50%)}.dot.f{background:var(--blue)}.dot.g{background:var(--ok);border-color:var(--ok)}
-.sop th{background:var(--blue)}.sop td{font-size:8pt}
-.task{background:linear-gradient(120deg,var(--orange),#F68B47);color:#fff;border-radius:4mm;padding:2.6mm 5mm}.task h2{color:#fff;margin-bottom:1mm}.task b{color:#fff}
-ul{padding-left:4mm}li{margin:.4mm 0}
-.small{font-size:7.8pt;color:var(--muted)}
-</style>
-</head>
-<body>
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.card{background:#fff;border:.35mm solid var(--line);border-radius:4.5mm;padding:4.4mm 5mm;box-shadow:0 1.6mm 5mm rgba(11,53,112,.07)}
+.tool{display:flex;flex-direction:column;gap:2.6mm}.tool .hd{display:flex;align-items:center;gap:3mm}
+.n{flex:none;width:10.5mm;height:10.5mm;border-radius:3.2mm;background:var(--blue);color:#fff;font-size:15pt;font-weight:800;display:flex;align-items:center;justify-content:center}.n.o{background:var(--or)}.n.w{width:auto;padding:0 3mm}
+.hd small{display:block;font-size:8.8pt;color:var(--mut);font-weight:600;margin-top:.4mm}
+.tpl{background:#FFF4EB;border-left:1.3mm solid var(--or);border-radius:2.4mm;padding:2.6mm 3.4mm;font-size:10pt;line-height:1.5}.tpl em{font-style:normal;font-size:7.6pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C2560F;display:block;margin-bottom:.4mm}
+.tpl u{text-decoration:none;border-bottom:.35mm solid #F0A778;color:#A34A0F;font-weight:700;padding:0 .6mm}
+.no{font-size:9.4pt;color:#8E2A1C}.no b{color:var(--bad)}.yes b{color:var(--ok)}
+.kpi b{display:block;font-size:26pt;font-weight:800;line-height:1;color:var(--blue)}.kpi.h{border:.6mm solid var(--or)}.kpi.h b.x{color:var(--or)}.kpi h3{margin:1.6mm 0 1mm}
+.st{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,1fr);gap:3mm 4.5mm;flex:1}
+.st div.s{display:flex;gap:3.6mm;align-items:center;border:.35mm solid var(--line);border-radius:4.5mm;padding:2.6mm 4mm;box-shadow:0 1.4mm 4mm rgba(11,53,112,.06)}
+.st i{flex:none;width:14mm;height:14mm;border-radius:50%;font-style:normal;color:#fff;font-size:19pt;font-weight:800;display:flex;align-items:center;justify-content:center;background:var(--blue)}.st .c2 i{background:var(--b2)}.st .c3 i{background:var(--or)}
+.st h3{font-size:11pt;letter-spacing:-.01em}.st p{font-size:9.6pt;color:var(--mut);margin:.5mm 0 1.2mm}.pill{display:inline-block;background:var(--sky);color:var(--blue);border-radius:8mm;padding:.5mm 2.8mm;font-size:8.8pt;font-weight:800}
+.note{background:var(--navy);color:#fff;border-radius:4.5mm;padding:3.6mm 5mm;font-size:10.8pt}.note b{color:#FFB37E}
+.w6{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}.w6 div{background:var(--sky);border-radius:2.8mm;padding:2mm 2.8mm;font-size:9.2pt;line-height:1.3}.w6 b{display:block;font-size:11pt;color:var(--blue)}
+.sm{display:flex;flex-direction:column;gap:1.3mm}.sm div{display:flex;gap:2.6mm;align-items:center;font-size:9.8pt}.sm i{flex:none;width:7mm;height:7mm;border-radius:2mm;background:var(--b2);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.why{display:flex;flex-direction:column;gap:1.3mm}.why div{background:var(--sky);border-radius:2.4mm;padding:1.4mm 3mm;font-size:9.6pt}.why div:nth-child(2){margin-left:4mm}.why div:nth-child(3){margin-left:8mm}.why .r{margin-left:12mm;background:var(--or);color:#fff;font-weight:800}
+ul{list-style:none;display:flex;flex-direction:column;gap:1.2mm}li{padding-left:5mm;position:relative}li:before{content:'';position:absolute;left:0;top:1.7mm;width:2.2mm;height:2.2mm;border-radius:50%;background:var(--or)}
+.mx{display:grid;grid-template-columns:5mm 1fr 1fr;grid-template-rows:1fr 1fr 5mm;gap:1.6mm;flex:1}.mx .q{border-radius:3mm;padding:2.6mm 3mm;background:#EEF3F9;font-size:9pt;color:var(--mut);line-height:1.3;min-height:21mm}.mx .q b{display:block;font-size:10.2pt;white-space:nowrap}.mx .q.t{background:linear-gradient(135deg,#1E9E62,#2BB673);color:#fff}.mx .q.t b{color:#fff}.mx .q.f{background:#E3E8EE}
+.mx .y{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:8pt;font-weight:800;color:var(--blue)}.mx .xx{grid-column:2/4;text-align:center;font-size:8pt;font-weight:800;color:var(--blue)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:9.4pt;border:.35mm solid var(--line);border-radius:3mm;overflow:hidden}th{background:var(--navy);color:#fff;text-align:left;padding:1.6mm 2.6mm;font-size:8pt;letter-spacing:.06em;text-transform:uppercase}td{border-top:.3mm solid var(--line);border-left:.3mm solid var(--line);height:6.6mm;padding:0 2.6mm;color:#8A98A8}td:first-child{border-left:0}
+.dot{display:inline-block;width:3.6mm;height:3.6mm;border-radius:50%;border:.7mm solid var(--b2);vertical-align:-.6mm;margin-right:.8mm}.dot.h{background:linear-gradient(90deg,var(--b2) 50%,#fff 50%)}.dot.f{background:var(--b2)}.dot.g{background:var(--ok);border-color:var(--ok)}
+.loss .l{border:.35mm solid var(--line);border-radius:4mm;overflow:hidden;box-shadow:0 1.4mm 4mm rgba(11,53,112,.06);display:flex;flex-direction:column}.loss img{width:100%;height:23mm;object-fit:cover;display:block}.loss .t{padding:2.2mm 3mm 2.6mm}.loss h3{font-size:10.4pt;min-height:9mm;display:flex;align-items:center}.loss p{font-size:9pt;line-height:1.32;color:var(--mut);margin-top:.8mm}
+.loss .l{position:relative}.loss .l>i{position:absolute;left:2mm;top:2mm;width:7mm;height:7mm;border-radius:50%;background:var(--or);color:#fff;font-style:normal;font-weight:800;font-size:10.5pt;display:flex;align-items:center;justify-content:center}
+.s5{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.32fr;gap:2.6mm}.s5 div{background:var(--sky);border-radius:3.6mm;padding:2.8mm 3mm;font-size:9pt;line-height:1.32}.s5 b{display:block;font-size:10pt;margin-bottom:.6mm;color:var(--blue)}.s5 i{font-style:normal;font-weight:800;font-size:17pt;color:#A9C8E8;line-height:1;display:block}
+.way{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}.way div{position:relative;border:.35mm solid var(--line);border-radius:3.6mm;padding:2.6mm 3mm;font-size:9.2pt;line-height:1.32}.way b{display:block;font-size:10.4pt}.way div:not(:last-child):after{content:'→';position:absolute;right:-3.4mm;top:3mm;color:var(--or);font-weight:800;z-index:2}
+.six{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm 3mm;font-size:9.8pt}.six div{display:flex;gap:2mm;align-items:center}.six i{flex:none;width:5mm;height:5mm;border:.5mm solid var(--ok);border-radius:1.3mm}
+.my{margin-top:auto;padding-top:1.5mm}.my em{font-style:normal;font-size:8pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--b2)}.my hr{border:0;border-bottom:.35mm solid #B9CCE0;height:6.8mm}
+.nums{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm}.nums div{border:.35mm solid #B9CCE0;border-radius:2.8mm;height:15mm;padding:1.4mm 2.4mm;font-size:8pt;font-weight:800;color:var(--b2);text-transform:uppercase;letter-spacing:.06em}.p3{font-size:10.2pt}.p3 .tool{gap:2.2mm}
+</style></head><body>
 
-<!-- ======== 1 ======== -->
 <div class="page">
- <div class="hero"><span class="tag">Памятка участника</span><h1>8 шагов решения проблем</h1>
-  <p>Всё главное с тренинга на пяти страницах: как отличить проблему от жалобы, где искать потери, какой инструмент брать на каждом шаге и как всё это выглядит на кейсе центрального склада.</p></div>
-
- <div class="g2 sec">
-  <div class="card"><div class="kick">Определение по НМД</div><h3>Что такое проблема</h3>
-   <p>Препятствие на пути к цели или отклонение от регламентов, нормативов и стандартов, которое требует управленческого решения и одновременно является возможностью для улучшения.</p>
-   <div class="eq">Проблема = возможность</div></div>
-  <div class="card bad"><div class="kick" style="color:var(--bad)">Почему проблемы молчат</div>
-   <ul><li>«Мне попадёт за проблему»</li><li>«Все проблемы из-за других служб»</li><li>«Инициатива наказуема»</li><li>«Всё равно не решится»</li></ul>
-   <p style="margin-top:1.5mm">Пока проблему прячут, её никто не решит. Первый шаг: признать, что она есть.</p></div>
- </div>
-
- <h2>Какие бывают проблемы</h2>
- <div class="g3 sec">
-  <div class="card kpi"><div class="big">≈70%</div><h3 style="margin-top:1mm">Простые</h3><p>Сотрудник знает, как устранить. Делаем сразу.</p></div>
-  <div class="card kpi hl"><div class="big">≈25%</div><h3 style="margin-top:1mm">Сложные</h3><p>Нужны данные, коллеги и анализ причин. Решаем по 8 шагам: группа 1–5 человек, от недели до месяца.</p></div>
-  <div class="card kpi"><div class="big">≈5%</div><h3 style="margin-top:1mm">Комплексные</h3><p>Касаются всего предприятия, нужны вложения. Проекты ТОС, ТРИЗ, Лин 6 Сигма.</p></div>
- </div>
-
- <h2>Путь проблемы в компании</h2>
- <div class="flow">
-  <div><i>1</i><b>Выявить</b>записать на стенд визуального управления, раздел «Проблемы и риски»</div>
-  <div><i>2</i><b>Решить самому</b>пройти 8 шагов в зоне своего влияния</div>
-  <div><i>3</i><b>Коллеги</b>привлечь коллег, старшего специалиста</div>
-  <div><i>4</i><b>Беседа</b>по эффективности с руководителем отдела или управления</div>
-  <div><i>5</i><b>Решение</b>задача, идея на портал инициатив, реестр проблем или устранено</div>
- </div>
- <p class="small sec" style="margin-top:1.5mm">По проблеме со стенда решение принимают в течение <b>10 рабочих дней</b>, после этого её снимают со стенда.</p>
-
- <div class="card s sec"><p><b>Стенд визуального управления.</b> Три зоны: <b>цели и показатели</b> (план и факт, отклонение видно сразу), <b>проблемы и риски</b>, <b>задачи и статусы</b> (кто, что, к какому сроку). Стенд живой, только если его обновляют.</p></div>
-
- <h2>Откуда взялся метод</h2>
- <div class="tl sec">
-  <div><b>1913</b>Форд: конвейер, поток и стандарт</div><div><b>1921</b>Гастев: Центральный институт труда</div><div><b>1920-е</b>Сакити Тоёда: спроси «почему?» пять раз</div>
-  <div><b>1930–50-е</b>Шухарт и Деминг: цикл PDCA</div><div><b>1943</b>Исикава: диаграмма причин</div><div><b>1950–70-е</b>Тайити Оно: система Toyota</div><div><b>1988–90</b>Появляется слово Lean</div>
- </div>
- <div class="card h"><div class="kk">Историческая справка</div><h3>Круг мелом</h3><p>Тайити Оно ставил молодого инженера в круг на полу цеха и просил наблюдать, пока тот сам не увидит потери. Отсюда правило «иди и смотри» (генти генбуцу): проблему изучают на месте, а не по отчётам.</p></div>
- <div class="foot"><span>8 шагов решения проблем · памятка участника</span><span>1 / 5</span></div>
+ <div class="band big"><img class="pic" src="img/pm/razdel2-cut.png" alt=""><span class="k">Памятка участника</span><h1>8 шагов<br>решения проблем</h1><p>Какой инструмент взять на каждом шаге и как им пользоваться</p></div>
+ <div class="in">
+  <div><h2>Нужны ли вам 8 шагов?</h2><div class="g3">
+   <div class="card kpi"><b>≈70%</b><h3>Простые</h3>Вы знаете, как исправить. Исправьте сразу, 8 шагов не нужны.</div>
+   <div class="card kpi h"><b class="x">≈25%</b><h3>Сложные</h3>Повторяются, причина неясна, затронуты разные службы. Берите 8 шагов.</div>
+   <div class="card kpi"><b>≈5%</b><h3>Комплексные</h3>Касаются всего предприятия, нужны вложения. Это отдельный проект.</div></div></div>
+  <div style="flex:1;display:flex;flex-direction:column;min-height:0"><h2>Весь путь на одной странице</h2><div class="st">
+   <div class="s"><i>1</i><div><h3>Формулировка проблемы</h3><p>Что, где, когда и сколько?</p><span class="pill">5W1H · стр. 3</span></div></div>
+   <div class="s"><i>2</i><div><h3>Сбор информации о проблеме</h3><p>Что говорят данные? Какая цель?</p><span class="pill">Хронометраж, SMART · стр. 3</span></div></div>
+   <div class="s"><i>3</i><div><h3>Поиск корневых причин</h3><p>Почему это происходит?</p><span class="pill">Исикава, 5 почему · стр. 3</span></div></div>
+   <div class="s c2"><i>4</i><div><h3>Разработка вариантов решений</h3><p>Какие есть варианты?</p><span class="pill">Мозговой штурм · стр. 4</span></div></div>
+   <div class="s c2"><i>5</i><div><h3>Выбор оптимального решения</h3><p>Что легко сделать и даст эффект?</p><span class="pill">Матрица 2×2 · стр. 4</span></div></div>
+   <div class="s c3"><i>6</i><div><h3>Разработка плана мероприятий</h3><p>Что, кто и к какому сроку?</p><span class="pill">План со статусами · стр. 4</span></div></div>
+   <div class="s c3"><i>7</i><div><h3>Реализация и мониторинг</h3><p>Дошли ли до цели?</p><span class="pill">«Было – стало» · стр. 4</span></div></div>
+   <div class="s c3"><i>8</i><div><h3 style="font-size:10.2pt;letter-spacing:-.025em;white-space:nowrap">Стандартизация и тиражирование</h3><p>Как не откатиться назад?</p><span class="pill">СОП · стр. 4</span></div></div></div></div>
+  <div class="note"><b>Цель не достигнута на шаге 7?</b> Вернитесь к шагу 1 или 2 и уточните данные. Результат каждого шага сразу записывайте в отчёт А3, шаблон Ш-00.05-21.</div>
+ </div><div class="foot" style="margin-top:5mm"><span>8 шагов решения проблем</span><b>1</b></div>
 </div>
 
-<!-- ======== 2 ======== -->
 <div class="page">
- <div class="top"><img src="img/logo.svg" alt=""><div class="br">8 шагов<br>решения проблем</div><div class="pg">Метод</div></div>
- <h2>8 шагов на одной странице</h2>
- <div class="grp">Шаги 1–3 · формулируем проблему и ищем причины</div>
- <div class="st8">
-  <div class="c1"><i>1</i><b>Формулировка проблемы</b><span>Что, где, когда, кто, как, почему? · 5W1H</span></div>
-  <div class="c1"><i>2</i><b>Сбор информации о проблеме</b><span>Наблюдение, хронометраж, интервью · цель по SMART</span></div>
-  <div class="c1"><i>3</i><b>Поиск корневых причин</b><span>Диаграмма Исикавы, затем «5 почему» по главной ветке</span></div>
-  <div class="c2"><i>4</i><b>Разработка вариантов решений</b><span>Мозговой штурм, брейнрайтинг, «6 шляп»</span></div>
- </div>
- <div class="grp">Шаги 4–5 · ищем решение · шаги 6–8 · внедряем</div>
- <div class="st8">
-  <div class="c2"><i>5</i><b>Выбор оптимального решения</b><span>Матрица 2×2 или голосование, с учётом рисков</span></div>
-  <div class="c3"><i>6</i><b>Разработка плана мероприятий</b><span>Действие, ответственный, срок, статус</span></div>
-  <div class="c3"><i>7</i><b>Реализация и мониторинг</b><span>«Было – стало». Цель не достигнута: назад к шагу 1 или 2</span></div>
-  <div class="c3"><i>8</i><b>Стандартизация и тиражирование</b><span>СОП, инструкции, разметка; где ещё применить</span></div>
- </div>
- <p class="sec" style="margin-top:2mm">Метод проходят в одиночку, командой с лидером или командой с модератором. Результат каждого шага <b>сразу</b> заносят в отчёт А3 по шаблону Ш-00.05-21. Не помещается на А3: значит, команда ещё не разобралась в проблеме.</p>
-
- <h2>Шпаргалка: инструменты на каждом шаге</h2>
- <div class="tbl sec"><table>
-  <tr><th style="width:11mm">Шаг</th><th style="width:62mm">Что делаем</th><th>Инструменты</th></tr>
-  <tr><td><b>0</b></td><td>Видим проблему</td><td>8 видов потерь, 5С, стенд визуального управления</td></tr>
-  <tr><td><b>1</b></td><td>Формулировка проблемы</td><td>5W1H</td></tr>
-  <tr><td><b>2</b></td><td>Сбор информации о проблеме, цель</td><td>Хронометраж, наблюдение, интервью, SMART</td></tr>
-  <tr><td><b>3</b></td><td>Поиск корневых причин</td><td>Диаграмма Исикавы, затем «5 почему», приоритизация V / S / N</td></tr>
-  <tr><td><b>4</b></td><td>Разработка вариантов решений</td><td>Мозговой штурм, брейнрайтинг, «6 шляп»</td></tr>
-  <tr><td><b>5</b></td><td>Выбор оптимального решения</td><td>Матрица 2×2, голосование, оценка рисков</td></tr>
-  <tr><td><b>6–8</b></td><td>План, реализация, стандарт</td><td>План со статусами, «было – стало», СОП, отчёт А3</td></tr>
- </table></div>
-
- <h2>8 шагов и цикл PDCA</h2>
- <div class="g4 sec">
-  <div class="card"><h3 style="color:var(--blue)">P · Планируй</h3><p>Шаги 1–6</p><p class="small">Целеполагание, совещания</p></div>
-  <div class="card"><h3 style="color:var(--blue2)">D · Делай</h3><p>Шаг 7, реализация</p><p class="small">Делегирование, обратная связь</p></div>
-  <div class="card"><h3 style="color:var(--orange)">C · Проверяй</h3><p>Шаг 7, мониторинг</p><p class="small">Визуальное управление, линейный обход, обсуждение эффективности</p></div>
-  <div class="card"><h3 style="color:var(--navy)">A · Улучшай</h3><p>Шаг 8, стандарт</p><p class="small">СОП, разметка, 5С</p></div>
- </div>
- <div class="card s"><h3>Практики и метод</h3><p>Практики регулярного менеджмента служат рабочими ритуалами, а 8 шагов дают способ решить проблему, которую эти ритуалы помогли увидеть. Линейный обход и есть «иди и смотри».</p></div>
- <div class="foot"><span>8 шагов решения проблем · памятка участника</span><span>2 / 5</span></div>
+ <div class="band"><img class="pic" src="img/pm/razdel1-cut.png" alt=""><span class="k">До первого шага</span><h1>Увидеть проблему</h1><p>Она прячется в потерях: там, где тратим время, а пользы нет</p></div>
+ <div class="in" style="gap:7.4mm">
+  <div><h2>8 видов потерь: спросите себя</h2><div class="g4 loss">
+   <div class="l"><i>1</i><img src="img/pm/p1.jpg" alt=""><div class="t"><h3>Перепроизводство</h3><p>Кому нужен этот отчёт или запас прямо сейчас?</p></div></div>
+   <div class="l"><i>2</i><img src="img/pm/p2.jpg" alt=""><div class="t"><h3>Избыточные запасы</h3><p>Что лежит «на всякий случай» и сколько это стоит?</p></div></div>
+   <div class="l"><i>3</i><img src="img/pm/p3.jpg" alt=""><div class="t"><h3>Лишняя транспортировка</h3><p>Зачем груз или документ проходит через это место?</p></div></div>
+   <div class="l"><i>4</i><img src="img/pm/p4.jpg" alt=""><div class="t"><h3>Лишние движения</h3><p>Сколько минут в день вы что-то ищете?</p></div></div>
+   <div class="l"><i>5</i><img src="img/pm/p5.jpg" alt=""><div class="t"><h3>Лишняя обработка</h3><p>Что изменится, если убрать эту подпись или проверку?</p></div></div>
+   <div class="l"><i>6</i><img src="img/pm/p6.jpg" alt=""><div class="t"><h3>Дефекты</h3><p>Что вы переделываете чаще всего?</p></div></div>
+   <div class="l"><i>7</i><img src="img/pm/p7.jpg" alt="" style="object-position:center 40%"><div class="t"><h3>Ожидания и простои</h3><p>Чего вы сейчас ждёте и от кого?</p></div></div>
+   <div class="l"><i>8</i><img src="img/pm/p8.jpg" alt=""><div class="t"><h3>Неиспользованный интеллект</h3><p>Чьи идеи вы давно не спрашивали?</p></div></div></div></div>
+  <div><h2>5С: чтобы отклонение было видно сразу</h2><div class="s5">
+   <div><i>1</i><b>Сортировка</b>Уберите лишнее. На сомнительное повесьте красный ярлык</div><div><i>2</i><b>Порядок</b>Дайте каждой вещи своё подписанное место</div><div><i>3</i><b>Чистота</b>Убирая, осматривайте: что сломалось или пропало</div>
+   <div><i>4</i><b>Стандарт</b>Сделайте фото «как должно быть» и разметку</div><div><i>5</i><b>Совершенствование</b>Проверяйте раз в неделю, поддерживайте и улучшайте</div></div></div>
+  <div><h2>Нашли проблему. Куда с ней идти?</h2><div class="way">
+   <div><b>Запишите</b>на стенд визуального управления, в раздел «Проблемы и риски»</div><div><b>Решите сами</b>в зоне своего влияния, по 8 шагам</div><div><b>Позовите коллег</b>и старшего специалиста, если не получилось</div><div><b>Обсудите</b>с руководителем на беседе по эффективности</div></div></div>
+  <div class="note"><b>10 рабочих дней:</b> за этот срок по проблеме со стенда должно быть решение. Это задача, идея на портал инициатив, запись в реестр проблем, или проблема уже устранена.</div>
+ </div><div class="foot"><span>8 шагов решения проблем</span><b>2</b></div>
 </div>
 
-<!-- ======== 3 ======== -->
 <div class="page">
- <div class="top"><img src="img/logo.svg" alt=""><div class="br">8 шагов<br>решения проблем</div><div class="pg">Шаг 0 · где прячутся проблемы</div></div>
- <h2><span class="n">0</span>Ценность и 8 видов потерь</h2>
- <div class="g3 sec">
-  <div class="card"><h3>Ценность и потери</h3><p><b>Ценность:</b> то, за что клиент готов платить. <b>Потери (муда):</b> всё, что тратит время, деньги и место, но ценности не добавляет. Потери ≠ затраты: затраты оптимизируем, потери убираем совсем.</p></div>
-  <div class="v3"><div style="--c:#1E9E62">Создаёт ценность<em>развивать</em></div><div style="--c:#E6A800">Нужно, но ценности нет<em>сокращать</em></div><div style="--c:#D9432F">Потеря<em>устранять</em></div>
-   <p class="small">Ещё два «М»: <b>мура</b> (неравномерность, то аврал, то простой) и <b>мури</b> (перегрузка людей и техники).</p></div>
-  <div class="card kpi hl"><div class="big">&lt;5%</div><p style="margin-top:1mm">времени в процессе, который никто не изучал, реально создаёт ценность. Остальное время заказ, груз или документ лежит и ждёт.</p></div>
- </div>
- <div class="loss sec">
-  <div class="l"><div class="num">1</div><div><h3>Перепроизводство</h3><p>Сделано больше или раньше, чем нужно клиенту. Оно считал её главной.</p><div class="us">У нас: отчёт, который никто не читает; материал «с запасом»</div><div class="his">СССР: план «по валу». Toyota: «точно вовремя»</div></div></div>
-  <div class="l"><div class="num">2</div><div><h3>Избыточные запасы</h3><p>Замороженные деньги. Запас как вода в реке: прячет камни, то есть проблемы.</p><div class="us">У нас: неликвиды, страховой запас «на всякий случай»</div><div class="his">Toyota: канбан, пополняют только забранное</div></div></div>
-  <div class="l"><div class="num">3</div><div><h3>Лишняя транспортировка</h3><p>Груз или документ едет, а ценности не прибавляется. Каждая перевалка ещё и риск повреждения.</p><div class="us">У нас: груз через промежуточный склад; акт ходит по кабинетам</div><div class="his">Канторович, 1939: против встречных перевозок</div></div></div>
-  <div class="l"><div class="num">4</div><div><h3>Лишние движения</h3><p>Двигается человек: поиск, лишние шаги, неудобное место.</p><div class="us">У нас: кладовщик ищет свободную ячейку или инструмент</div><div class="his">Гастев, 1921: у инструмента своё место</div></div></div>
-  <div class="l"><div class="num">5</div><div><h3>Лишняя обработка</h3><p>Работа, за которую никто не платит: лишние согласования и проверки.</p><div class="us">У нас: реестр в Excel и в системе; пять подписей</div><div class="his">Маяковский, «Прозаседавшиеся», 1922</div></div></div>
-  <div class="l"><div class="num">6</div><div><h3>Дефекты</h3><p>Исправление, переделка, повреждения. Чем позже нашли, тем дороже.</p><div class="us">У нас: повреждение МТР, ошибка в номенклатуре и возврат</div><div class="his">Саратовская система БИП, 1955. Toyota: дзидока</div></div></div>
-  <div class="l"><div class="num">7</div><div><h3>Ожидания и простои</h3><p>Люди, техника, документы ждут. Самая недооценённая потеря.</p><div class="us">У нас: машина ждёт кладовщика, заявка ждёт подписи</div><div class="his">Бригадный подряд Злобина, 1970</div></div></div>
-  <div class="l"><div class="num">8</div><div><h3>Неиспользованный интеллект</h3><p>Знания и идеи людей не востребованы. Часто самая дорогая.</p><div class="us">У нас: кладовщик знает, как ускорить приёмку, но его не спросили</div><div class="his">БРИЗ в СССР; система предложений Toyota с 1951</div></div></div>
- </div>
- <div class="g2 sec">
-  <div class="card"><h3>Как охотиться на потери</h3><p>1. Ценность глазами клиента · 2. Иди и смотри · 3. Раздели: ценность, необходимое, потеря · 4. Назови вид · 5. Измерь: часы, рубли, тонны · 6. Устрани причину, а не следствие и не человека.</p><p class="small" style="margin-top:1mm">Чем искать: хронометраж, карта потока создания ценности, «спагетти», фотография рабочего дня, чек-листы.</p></div>
-  <div class="card bad"><h3 style="color:var(--bad)">Как не надо</h3><p>Искать потери в людях: их начнут прятать · «сокращение потерь = сокращение людей» · убрать потерю у себя и передать соседям · решение дороже самой потери. Сначала убрать потери, потом покупать оборудование.</p></div>
- </div>
- <h2>5С: сделать потери видимыми</h2>
- <div class="s5">
-  <div><i>1</i><b>Сортировка</b>убрать лишнее, сомнительному красный ярлык</div><div><i>2</i><b>Порядок</b>у каждой вещи своё подписанное место</div><div><i>3</i><b>Чистота</b>уборка заодно осмотр</div>
-  <div><i>4</i><b>Стандарт</b>фото «как должно быть», разметка, подписи</div><div><i>5</i><b>Совершенствование</b>аудит раз в неделю, порядок как привычка</div>
- </div>
- <p class="small" style="margin-top:1.4mm">Пустое место значит, что вещь взяли и не вернули. Цель 5С не красота, а меньше поиска, лишних движений, ошибок и травм.</p>
- <div class="foot"><span>Семь потерь описал Тайити Оно, восьмую добавили позже. В наших НМД видов восемь.</span><span>3 / 5</span></div>
+ <div class="band"><img class="pic" src="img/pm/razdel3-cut.png" alt=""><span class="k">Шаги 1–3</span><h1>Понять проблему</h1><p>Сначала факты, потом причины, и только потом решения</p></div>
+ <div class="in p3" style="gap:4mm;padding-top:5mm">
+  <div class="g2" style="flex:1.12">
+   <div class="card tool"><div class="hd"><span class="n">1</span><div><h3>5W1H</h3><small>чтобы точно сформулировать проблему</small></div></div>
+    <div class="w6"><div><b>Что?</b>происходит</div><div><b>Где?</b>и где этого нет</div><div><b>Когда?</b>с какого времени</div><div><b>Кто?</b>участвует</div><div><b>Как?</b>действуем сейчас</div><div><b>Почему?</b>важно решить</div></div>
+    <div class="tpl"><em>Готовая формулировка</em>С <u>когда</u> в <u>где</u> <u>что</u> составляет <u>сколько</u> при норме <u>сколько</u>. Из-за этого <u>последствия</u>.</div>
+    <div class="no"><b>Не пишите:</b> готовое решение («нужны люди»), виноватого, слова «плохо», «долго», «часто» без цифр.</div><div class="my"><em>Моя проблема</em><hr><hr></div></div>
+   <div class="card tool"><div class="hd"><span class="n">2</span><div><h3>Данные и цель по SMART</h3><small>чтобы спорить с цифрами, а не с мнениями</small></div></div>
+    <div><b>Где взять данные:</b> хронометраж, наблюдение на месте, записи и показатели, разговор с теми, кто делает работу.</div>
+    <div class="sm"><div><i>S</i>конкретная</div><div><i>M</i>измеримая, есть цифра</div><div><i>A</i>достижимая</div><div><i>R</i>важная для дела</div><div><i>T</i>со сроком</div></div>
+    <div class="tpl"><em>Готовая цель</em>Сократить <u>что</u> с <u>сколько</u> до <u>сколько</u> к <u>дата</u>.</div><div class="my"><em>Моя цель</em><hr><hr></div></div></div>
+  <div class="g2" style="flex:1">
+   <div class="card tool"><div class="hd"><span class="n">3</span><div><h3>Диаграмма Исикавы</h3><small>чтобы собрать все возможные причины</small></div></div>
+    <svg viewBox="0 0 340 150" style="width:100%"><g fill="none" stroke-linecap="round"><path d="M8 58l14 17-14 17" stroke="#1673D1" stroke-width="4"/><path d="M54 32C54 56 66 75 92 75M134 32C134 56 146 75 172 75M214 32C214 56 226 75 252 75M54 118C54 94 66 75 92 75M134 118C134 94 146 75 172 75M214 118C214 94 226 75 252 75" stroke="#8DB9E6" stroke-width="2.6"/><path d="M22 75H266" stroke="#0B5CAD" stroke-width="4.500"/></g>
+     <path d="M264 46h34a29 29 0 0 1 0 58h-34a8 8 0 0 1-8-8V54a8 8 0 0 1 8-8z" fill="#F36F21"/><text x="291" y="79" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Проблема</text>
+     <g font-size="10" font-weight="800" fill="#0B5CAD" text-anchor="middle"><g fill="#EAF2FB"><rect x="17" y="6" width="74" height="26" rx="8"/><rect x="97" y="6" width="74" height="26" rx="8"/><rect x="177" y="6" width="74" height="26" rx="8"/><rect x="17" y="118" width="74" height="26" rx="8"/><rect x="97" y="118" width="74" height="26" rx="8"/><rect x="177" y="118" width="74" height="26" rx="8"/></g><text x="54" y="23">Люди</text><text x="134" y="23">Оборудование</text><text x="214" y="23">Методы</text><text x="54" y="135">Среда</text><text x="134" y="135">Измерения</text><text x="214" y="135">Материалы</text></g></svg>
+    <ul><li>Проблему запишите в голову рыбы</li><li>Причины разложите по костям, пока без споров</li><li>Главные ветки проверьте данными</li></ul><div class="my"><em>Главная ветка</em><hr></div></div>
+   <div class="card tool"><div class="hd"><span class="n">3</span><div><h3>5 почему</h3><small>чтобы дойти от симптома до корня</small></div></div>
+    <div class="why"><div>Почему это происходит?</div><div>А это почему?</div><div>И это почему?</div><div class="r">Корень: причина, которую можно устранить</div></div>
+    <div class="yes"><b>Проверьте себя:</b> прочитайте цепочку снизу вверх через «поэтому». Звучит логично, значит, всё верно.</div>
+    <div class="no"><b>Стоп,</b> если ответ «потому что он виноват». Спросите, почему система это допустила.</div><div class="my"><em>Мой корень</em><hr></div></div></div>
+ </div><div class="foot" style="margin-top:5mm"><span>8 шагов решения проблем</span><b>3</b></div>
 </div>
 
-<!-- ======== 4 ======== -->
 <div class="page">
- <div class="top"><img src="img/logo.svg" alt=""><div class="br">8 шагов<br>решения проблем</div><div class="pg">Шаги 1–3 на кейсе</div></div>
- <div class="case"><div><span class="tag">Кейс тренинга · центральный склад</span><h3>Медленная приёмка МТР</h3>
-  <p>С сентября поставок стало больше, объекты жалуются, что МТР не выдают вовремя. Начальник склада идёт к руководству:</p>
-  <div class="cq">«Склад медленно принимает МТР, нужны ещё люди»</div>
-  <p style="margin-top:1.4mm"><b>Это готовое решение, а не проблема.</b> Команда: кладовщик, инженер входного контроля, МОЛ, лидер и модератор.</p></div>
-  <img src="img/keis.webp" alt=""></div>
-
- <h2><span class="n">1</span>Формулировка проблемы: 5W1H <span class="ctag">кейс</span></h2>
- <div class="tbl sec"><table>
-  <tr><th style="width:27mm">Вопрос</th><th style="width:52mm">Что выясняем</th><th>Точный ответ на складе</th></tr>
-  <tr><td><b>What · Что?</b></td><td>Что наблюдаем? Как проявляется?</td><td>Приёмка МТР занимает в среднем 5 рабочих дней при нормативе 2</td></tr>
-  <tr><td><b>Where · Где?</b></td><td>Где возникает и где её нет?</td><td>Только на центральном складе; на двух других норматив выполняется</td></tr>
-  <tr><td><b>When · Когда?</b></td><td>Когда возникает и когда нет?</td><td>С сентября, поставок стало на 40% больше; хуже в конце месяца</td></tr>
-  <tr><td><b>Who · Кто?</b></td><td>Кто вовлечён? От кого зависит решение?</td><td>Кладовщики, инженер входного контроля, МОЛ; решает начальник склада</td></tr>
-  <tr><td><b>How · Как?</b></td><td>Как действуем? Всё ли по стандарту?</td><td>Документы на бумаге, акт подписывают по очереди три человека</td></tr>
-  <tr><td><b>Why · Почему?</b></td><td>Что будет, если не решать?</td><td>Пока МТР не приняты, их нельзя выдать: заказчик ждёт, растут запасы</td></tr>
- </table></div>
- 
-
- <div class="g2 sec">
-  <div><h2><span class="n">2</span>Данные и цель <span class="ctag">кейс</span></h2>
-   <p style="margin-bottom:1.6mm">Хронометраж 20 поставок от ворот до ячейки:</p>
-   <div class="hb"><span>Разгрузка и пересчёт</span><div class="tr"><i style="width:14%;background:var(--blue2)"></i></div><b>0,5 дн.</b></div>
-   <div class="hb"><span>Документы: подписи, проверка</span><div class="tr"><i style="width:100%;background:var(--bad)"></i></div><b>3,5 дн.</b></div>
-   <div class="hb"><span>Входной контроль</span><div class="tr"><i style="width:14%;background:var(--blue2)"></i></div><b>0,5 дн.</b></div>
-   <div class="hb"><span>Оприходование, размещение</span><div class="tr"><i style="width:14%;background:var(--blue2)"></i></div><b>0,5 дн.</b></div>
-   <div class="card s" style="margin-top:1.6mm"><b>Цель по SMART:</b> сократить срок приёмки МТР на центральном складе с 5 до 2 рабочих дней к 31 марта. Формулируем позитивно.</div></div>
-  <div><h2><span class="n">3</span>Исикава <span class="ctag">кейс</span></h2>
-   <div class="fish">
-    <div><b>Люди</b>инженер ВК один на склад; новички не знают порядок</div><div><b>Оборудование</b>один погрузчик на две зоны; нет сканеров</div><div class="main"><b>Технологии, методы</b>акт по очереди, на бумаге; порядок не описан</div>
-    <div><b>Окружающая среда</b>поставок +40%; в конце месяца всё разом</div><div><b>Измерения</b>время этапов не меряют; нет показателя</div><div><b>Материалы</b>нет сертификатов; ошибки в накладных</div>
-   </div>
-   <p class="small" style="margin-top:1.4mm">Направления как в шаблоне А3. Для офиса НМД допускает 6П. Не причина: «приёмка медленная» (это сама проблема) и «кладовщики медленные» (поиск виноватого).</p></div>
- </div>
-
- <div class="g2">
-  <div><h2><span class="n">3</span>5 почему по главной ветке</h2>
-   <div class="why"><div><b>Почему документы ждут 3,5 дня?</b> Акт подписывают по очереди три человека</div><div><b>Почему по очереди?</b> Экземпляр один, бумажный, его носят по кабинетам</div>
-    <div><b>Почему так?</b> Порядок согласования нигде не описан</div><div><b>Почему не описан?</b> При росте поставок порядок приёмки не пересматривали</div>
-    <div class="root"><b>Корень:</b> нет регламента приёмки с параллельным согласованием и сроками этапов</div></div></div>
-  <div><h2>Проверка и приоритеты</h2>
-   <div class="card s" style="margin-bottom:1.6mm"><b>Проверка звена по НМД:</b> причина прямо влияет на проблему и проявлялась в этом случае? Два «да»: звено верное. <b>Проверка цепочки:</b> прочитайте снизу вверх через «поэтому».</div>
-   
-   <div class="card"><b>Какие причины первыми:</b> вероятность влияния, сложность и эффект оценивают как V, S или N. Порядок: VVV, затем VSV, SVV, VVS. Сортируем по данным, а не по мнению.</div></div>
- </div>
- <div class="foot"><span>Кейс учебный, цифры условные</span><span>4 / 5</span></div>
+ <div class="band"><img class="pic" src="img/pm/razdel5-cut.png" alt=""><span class="k">Шаги 4–8</span><h1>Решить и закрепить</h1><p>Решение работает, когда оно стало обычным порядком</p></div>
+ <div class="in" style="gap:4mm;padding-top:6mm">
+  <div class="g2" style="flex:1">
+   <div class="card tool"><div class="hd"><span class="n">4</span><div><h3>Мозговой штурм</h3><small>чтобы набрать много вариантов</small></div></div>
+    <ul><li>Соберите 6–12 человек на 40–60 минут</li><li>Сначала количество, оценка в самом конце</li><li>Никакой критики, пока идут идеи</li><li>Записывайте слово в слово</li><li>Говорите по очереди, от младшего к старшему</li></ul>
+    <div class="yes"><b>Группа молчит?</b> Возьмите брейнрайтинг: каждый пишет идеи на листе и передаёт его соседу.</div></div>
+   <div class="card tool"><div class="hd"><span class="n">5</span><div><h3>Матрица 2×2</h3><small>чтобы выбрать, с чего начать</small></div></div>
+    <div class="mx"><span class="y">Эффект →</span><div class="q t"><b>Сделать сразу</b>легко, эффект большой</div><div class="q"><b>Запланировать</b>сложно, эффект большой</div><div class="q"><b>Попутно</b>легко, эффект малый</div><div class="q f"><b>Отказаться</b>сложно, эффект малый</div><span class="xx" style="grid-row:3">Сложность →</span></div></div></div>
+  <div class="card tool"><div class="hd"><span class="n o">6</span><div><h3>План мероприятий</h3><small>одно действие, один ответственный, один срок</small></div></div>
+   <table><tr><th style="width:9mm">№</th><th>Действие</th><th style="width:42mm">Ответственный</th><th style="width:24mm">Срок</th><th style="width:20mm">Статус</th></tr><tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td></tr></table>
+   <div style="font-size:9.4pt;color:var(--mut)"><span class="dot"></span>запланировано &nbsp; <span class="dot h"></span>в работе &nbsp; <span class="dot f"></span>выполнено &nbsp; <span class="dot g"></span>результат подтверждён</div></div>
+  <div class="g2" style="flex:.9">
+   <div class="card tool"><div class="hd"><span class="n o">7</span><div><h3>«Было – стало»</h3><small>чтобы увидеть результат в цифрах</small></div></div>
+    <ul><li>Измерьте тот же показатель, что на шаге 2, и тем же способом</li><li>Сравните с целью, а не с ощущениями</li><li>Цель достигнута: переходите к шагу 8</li><li>Не достигнута: вернитесь к шагу 1 или 2</li></ul><div class="nums"><div>Было</div><div>Цель</div><div>Стало</div></div></div>
+   <div class="card tool"><div class="hd"><span class="n o">8</span><div><h3>СОП</h3><small>стандартная операционная процедура</small></div></div>
+    <div class="six"><div><i></i>Цель</div><div><i></i>Ресурсы</div><div><i></i>Область</div><div><i></i>Шаги по порядку</div><div><i></i>Ответственные</div><div><i></i>Контроль результата</div></div>
+    <div>Пишите вместе с теми, кто делает работу. Где ещё пригодится это решение?</div>
+    <div class="yes"><b>«Пиши, как делаешь. Делай, как написано».</b></div></div></div>
+  <div class="note"><b>Задание после тренинга.</b> Пройдите шаги 1–3 на своей проблеме, в шаблоне А3.</div>
+ </div><div class="foot" style="margin-top:4.5mm"><span>НМД: М-00.05-10 «8-шаговый метод решения проблем», шаблон А3 Ш-00.05-21, материалы СУОД «Эталон»</span><b>4</b></div>
 </div>
-
-<!-- ======== 5 ======== -->
-<div class="page">
- <div class="top"><img src="img/logo.svg" alt=""><div class="br">8 шагов<br>решения проблем</div><div class="pg">Шаги 4–8 на кейсе</div></div>
- <div class="g2 sec">
-  <div><h2><span class="n">4</span>Варианты решений</h2>
-   <div class="card"><h3>Правила мозгового штурма</h3><ul><li>6–12 человек, 40–60 минут</li><li>сначала количество, оценка в конце</li><li>никакой критики, пока идут идеи</li><li>записываем слово в слово, идеи можно развивать</li><li>говорим по очереди, от младшего к старшему</li></ul>
-    <p class="small" style="margin-top:1mm">Ещё по НМД: брейнрайтинг и «6 шляп». Простые сильные решения: визуализация, СОП, быстрая переналадка, пока-ёкэ.</p></div></div>
-  <div><h2><span class="n">5</span>Матрица 2×2 <span class="ctag">кейс</span></h2>
-   <div class="mx"><div class="pri"><b>Приоритет · легко, эффект высокий</b>регламент приёмки; электронное согласование акта; сканы сертификатов заранее</div>
-    <div><b>Проект · сложно, эффект высокий</b>второй инженер входного контроля</div>
-    <div><b>Попутно · легко, эффект низкий</b>схема приёмки у ворот; рассылка поставщикам</div>
-    <div class="off"><b>Отказаться · сложно, эффект низкий</b>сканеры штрихкодов; расширение зоны приёмки</div></div>
-   <p class="small" style="margin-top:1.2mm">Как в шаблоне А3: слева «легко», справа «сложно». Ещё способ по НМД: голосование.</p></div>
- </div>
-
- <h2><span class="n o">6</span>План мероприятий <span class="ctag">кейс</span></h2>
- <div class="tbl sec"><table>
-  <tr><th style="width:7mm">№</th><th>Действие</th><th style="width:40mm">Ответственный</th><th style="width:20mm">Срок</th><th style="width:15mm">Статус</th></tr>
-  <tr><td>1</td><td>Регламент приёмки: этапы, сроки, параллельное согласование акта</td><td>начальник склада</td><td>1 неделя</td><td><span class="dot g"></span></td></tr>
-  <tr><td>2</td><td>Электронное согласование акта в учётной системе</td><td>специалист по учёту</td><td>2 недели</td><td><span class="dot g"></span></td></tr>
-  <tr><td>3</td><td>Сканы сертификатов от поставщиков до отгрузки</td><td>специалист отдела закупок</td><td>3 недели</td><td><span class="dot f"></span></td></tr>
-  <tr><td>4</td><td>Обучить кладовщиков и МОЛ новому порядку приёмки</td><td>лидер команды</td><td>1 неделя</td><td><span class="dot h"></span></td></tr>
- </table></div>
- <p class="small sec">Статусы: <span class="dot"></span> запланировано · <span class="dot h"></span> в работе · <span class="dot f"></span> выполнено · <span class="dot g"></span> результаты подтверждены. Затраты согласуют до начала работ.</p>
-
- <div class="g2 sec">
-  <div><h2><span class="n o">7</span>Мониторинг «было – стало» <span class="ctag">кейс</span></h2>
-   <div class="hb"><span>До проекта</span><div class="tr"><i style="width:100%;background:var(--bad)"></i></div><b>5 дн.</b></div>
-   <div class="hb"><span>Через месяц</span><div class="tr"><i style="width:60%;background:var(--amber)"></i></div><b>3 дн.</b></div>
-   <div class="hb"><span>Через два месяца</span><div class="tr"><i style="width:40%;background:var(--ok)"></i></div><b>2 дн.</b></div>
-   <p style="font-size:8.3pt;margin-top:1mm">Цель не достигнута, значит, по НМД назад к шагу 1 или 2. Подробный хронометраж нашёл ещё 1 день: документы ждут единственного инженера ВК. Новые решения: запись на входной контроль по слотам, простые позиции по чек-листу принимает кладовщик.</p></div>
-  <div><h2><span class="n o">8</span>Стандарт и тиражирование</h2>
-   <div class="card"><p>По НМД стандартизируют: стандарты и НМД · <b>СОП</b> · рабочие и должностные инструкции · разметку и визуализацию.</p>
-    <p style="margin-top:1mm">На складе: СОП приёмки, дополнение в инструкцию кладовщика, разметка зон приёмки и карантина, доска записи на входной контроль. Тиражирование: другие склады и филиалы, опыт на портал знаний.</p></div></div>
- </div>
-
- <h2>СОП «Приёмка МТР» <span class="ctag">кейс</span></h2>
- <div class="tbl sec sop"><table>
-  <tr><th style="width:7mm">№</th><th style="width:44mm">Что делаем</th><th style="width:40mm">Кто</th><th style="width:13mm">Время</th><th>Ключевая точка</th></tr>
-  <tr><td>1</td><td>Разгрузка поставки</td><td>кладовщик, водитель погрузчика</td><td>1 ч</td><td>поддоны только в зону приёмки, не в проход</td></tr>
-  <tr><td>2</td><td>Пересчёт и сканирование</td><td>кладовщик</td><td>2 ч</td><td>сверка с накладной; расхождение сразу в акт</td></tr>
-  <tr><td>3</td><td>Входной контроль по слоту</td><td>инженер ВК</td><td>4 ч</td><td>запись на доске слотов; простые позиции по чек-листу</td></tr>
-  <tr><td>4</td><td>Согласование акта</td><td>МОЛ, начальник смены</td><td>4 ч</td><td>в системе, параллельно, без очереди за подписью</td></tr>
-  <tr><td>5</td><td>Размещение на хранение</td><td>кладовщик</td><td>2 ч</td><td>адрес ячейки сразу в учётной системе</td></tr>
- </table></div>
- <p class="small sec">Итого 13 часов, около 1,6 дня при нормативе 2. Разделы СОП: цель, область, ответственные, ресурсы, шаги, контроль результата. «Пиши, как делаешь. Делай, как написано».</p>
-
- <div class="task"><h2>Задание после тренинга</h2><p>Возьмите одну рабочую проблему и заполните по ней шаги 1–3 в шаблоне А3 Ш-00.05-21: 5W1H, данные и цель по SMART, корневые причины. Пример А3 по кейсу: «Пример_А3_приёмка_МТР.pdf».</p></div>
- <div class="foot"><span>НМД: М-00.05-10 v1.1 (2025), шаблон А3 Ш-00.05-21; материалы СУОД «Эталон». Кейс учебный, цифры условные.</span><span>5 / 5</span></div>
-</div>
-</body>
-</html>
+</body></html>
