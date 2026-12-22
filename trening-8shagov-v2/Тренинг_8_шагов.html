@@ -702,4 +702,4 @@ let idleT;const wake=()=>{document.body.classList.remove('idle');clearTimeout(id
 ['pointermove','pointerdown','keydown'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
 const h=+location.hash.slice(1);show(h>0?h-1:0);
 })();
-</script></body></html>
+</script><script>document.querySelectorAll('video.fv').forEach(v=>{v.controls=false;v.preload='auto';v.addEventListener('play',()=>{v.controls=true});v.addEventListener('emptied',()=>{v.controls=false})});</script></body></html>

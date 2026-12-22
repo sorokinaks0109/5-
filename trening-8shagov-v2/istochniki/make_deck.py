@@ -737,7 +737,7 @@ html = ('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="
         '<div id="nav"><button id="tocb" title="Оглавление (T)">☰</button><button id="pv">‹</button><span id="cnt"></span><button id="nx">›</button></div>'
         '<div id="toc"><div class="box"><div class="hd"><b>Оглавление</b><button id="tocx">✕</button></div><div class="cols" id="toclist"></div></div></div>'
         '<script>window.A5="' + A + '";window.IM=function(n){return window.AS?window.AS[n]:window.A5+n};window.EXD=' + json.dumps(exd, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
-        '<script>' + inter + '</script><script>' + JS2 + '</script><script>' + ENGINE + '</script></body></html>')
+        '<script>' + inter + '</script><script>' + JS2 + '</script><script>' + ENGINE + '</script><script>document.querySelectorAll(\'video.fv\').forEach(v=>{v.controls=false;v.preload=\'auto\';v.addEventListener(\'play\',()=>{v.controls=true});v.addEventListener(\'emptied\',()=>{v.controls=false})});</script></body></html>')
 open(os.path.join(H, 'deck.html'), 'w', encoding='utf-8').write(html)
 
 MIME = {'.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4'}

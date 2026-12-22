@@ -1106,4 +1106,5 @@ window.init_eff_old=function(all){const sv=document.getElementById('effsvg');sv.
 show((parseInt(location.hash.slice(1))||1)-1);
 })();
 </script>
+<script>document.querySelectorAll('video.fv').forEach(v=>{v.controls=false;v.preload='auto';v.addEventListener('play',()=>{v.controls=true});v.addEventListener('emptied',()=>{v.controls=false})});</script>
 </body></html>
