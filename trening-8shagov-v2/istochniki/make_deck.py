@@ -700,7 +700,8 @@ for k, h in enumerate(SL):
 assert PROBA or sum('class="ctag"' in h for h in SL) == len(CASE)
 BODY = "\n".join(SL)
 if PROBA:
-    JS2 = open(os.path.join(H, 'kont_mesta.js'), encoding='utf-8').read() + N.JS
+    rd = lambda f: open(os.path.join(H, f), encoding='utf-8').read()
+    JS2 = rd('vendor/three.min.js') + '\n' + rd('vendor/OrbitControls.js') + '\nwindow.LYUDI=' + rd('vendor/lyudi.json') + ';\n' + rd('kont3d.js') + '\n' + rd('kont_mesta.js') + N.JS
     ENGINE = ENGINE.replace("function next(){", "function next(){const st=window['step_'+slides[i].id];if(st&&st())return;") \
         .replace("if(e.key==='t'", "{const kf=window['key_'+slides[i].id];if(kf&&/^[1-9]$/.test(e.key)){kf(+e.key);return}}if(e.key==='t'") \
         .replace("document.getElementById('go').onclick=()=>show(1);", "")

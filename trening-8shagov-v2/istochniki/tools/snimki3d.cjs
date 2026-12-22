@@ -1,0 +1,10 @@
+// снимки 3D-контейнера «до» и «после» и картинки предметов -> img/k_scena_*.webp, img/k_t_*.webp
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');const D=path.join(__dirname,'..')+'/';(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1600,height:700}});p.on('pageerror',e=>console.log('E',e.message));
+await p.setContent('<div id=stage style="width:3200px"><div id=sc style="width:1118px;height:629px"></div></div>');await p.evaluate(()=>{window.requestAnimationFrame=f=>{window._f=f;return 1};window.K3SNAP=1;Object.defineProperty(window,'devicePixelRatio',{value:1})});
+for(const f of ['vendor/three.min.js','vendor/OrbitControls.js'])await p.addScriptTag({path:D+f});await p.addScriptTag({content:'window.LYUDI='+fs.readFileSync(D+'vendor/lyudi.json','utf8')});await p.addScriptTag({path:D+'kont3d.js'});
+const sv=(n,u)=>{fs.writeFileSync(D+'img/k_'+n+'.png',Buffer.from(u.split(',')[1],'base64'))};
+await p.evaluate(()=>{K3.mount(document.getElementById('sc'))});
+const sh=n=>p.evaluate(n=>{const {cam,ctl,VW,R}=K3._();if(n==='posle')K3.neat();cam.position.set(.7,2.9,9.5);ctl.target.set(.08,1.2,0);ctl.update();K3.shot();return R.domElement.toDataURL('image/png')},n);
+sv('scena_do',await sh('do'));sv('scena_posle',await sh('posle'));
+for(const [n,id,v] of [['zh','zh',1],['sin1','sin1',1],['korobki','korobki'],['rvany','rvany'],['lenta','lenta'],['bezb','bezb'],['motor','motor'],['tryap','tryap'],['skoby','skoby'],['lest','lest']])sv('t_'+n,await p.evaluate(([i,v])=>K3.thumb(i,v),[id,v]));
+await b.close();execFileSync('python3',['-c',"import glob,os\nfrom PIL import Image\nfor f in glob.glob('"+D+"img/k_scena*.png')+glob.glob('"+D+"img/k_t_*.png'):\n i=Image.open(f);i=i.convert('RGB') if 'scena' in f else i.convert('RGBA');i.save(f[:-3]+'webp',quality=90,method=6);os.remove(f)"])})()

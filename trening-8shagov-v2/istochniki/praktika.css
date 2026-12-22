@@ -67,3 +67,9 @@ body:has(.prk.active) #nav{top:104px;bottom:auto;right:60px}
 #pot .bs{grid-template-columns:repeat(4,minmax(0,1fr))}#ysh .s5 .kt{min-height:154px}#ysh .s5 svg{height:206px}
 #pot .bs .nb{font-size:20px;min-width:0;gap:12px;padding:12px 14px}#kon.srt .it.rd{filter:none}
 .nb,.gob{white-space:normal}#kon .res .pic img{object-position:0 50%}
+
+/* 3D-контейнер */
+#kon.d3 .sc{background:#DCE8F5}#kon .k3{position:absolute;inset:0;cursor:grab}#kon .k3:active{cursor:grabbing}#kon .ov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#kon .mk{position:absolute;width:52px;height:52px;border-radius:50%;border:4px solid #fff;background:var(--orange);color:#fff;font:800 24px/44px var(--f);padding:0;text-align:center;transform:translate(-50%,-50%) scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s;box-shadow:0 6px 14px rgba(10,42,87,.35)}#kon .ov.on .mk{transform:translate(-50%,-50%);pointer-events:auto}#kon .mk.miss{background:var(--bad)}
+#kon.d3 .lb{transform:translate(-50%,-50%) scale(.6)}#kon .ov.st .lb{opacity:1;transform:translate(-50%,-50%)}
+#kon .tip,#kon .how{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px;padding:10px 20px;font:700 20px/1.3 var(--f);opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:75}#kon .tip{top:20px;background:var(--bad);color:#fff}#kon .how{bottom:16px;background:rgba(10,42,87,.88);color:#fff;font-size:18px}#kon .tip.on,#kon .how.on{opacity:1}

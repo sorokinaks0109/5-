@@ -38,15 +38,18 @@ window.step_pot=function(){if(pn>=S.length)return false;if(!pd)potAns(S[pn][1]);
 window.key_pot=function(k){if(pn<S.length&&!pd&&k>=1&&k<=8)potAns(k)};
 
 /* ================= 5С: контейнер ================= */
-const C=window.KONT;let kp,ki,kt0,ktm,T1,T2,busy,els,ktime=[];
+const C=window.KONT,D3=window.K3;let kp,ki,kt0,ktm,T1,T2,busy,els,ktime=[];
 const K=()=>$('#kon');
 function klater(f,ms){ktime.push(setTimeout(f,ms))}
-window.init_kon=function(){ktime.forEach(clearTimeout);ktime=[];clearInterval(ktm);T1=T2=0;busy=false;const k=K();k.className=k.className.replace(/\b(op|srt|std|cln|fin)\b/g,'').trim();
- $('.pb',k).innerHTML='<div class="sc"><img class="fon" src="'+KI.fon+'" alt=""><div class="gz" style="'+C.gz+'">'+'<img style="width:100%;display:block" src="'+KI.gryaz+'" alt=""></div><div class="rz" style="'+C.rz+'"><b>Красный ярлык</b></div><div class="its"></div>'+
+const th=id=>D3?'<img src="'+KI['t_'+id]+'" alt="">':'';
+const pick3=v=>{if(kp!=='s1'&&kp!=='z1'||busy)return;if(v==='zh')return grid('zh');if(typeof v==='number')return grid(v);if(v)tip('Это не он. У нужного стропа жёлтая бирка.')};
+let tipT;function tip(t){const e=$('#kon .tip');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>e.classList.remove('on'),1600)}
+window.init_kon=function(){ktime.forEach(clearTimeout);ktime=[];clearInterval(ktm);T1=T2=0;busy=false;show3.z=0;const k=K();k.className=k.className.replace(/\b(op|srt|std|cln|fin)\b/g,'').trim();k.classList.toggle('d3',!!D3);
+ $('.pb',k).innerHTML=(D3?'<div class="sc"><div class="k3"></div><div class="tip"></div><div class="how">Мышью можно повернуть контейнер, колёсиком приблизить</div><div class="bl">Закройте глаза</div></div>':'<div class="sc"><img class="fon" src="'+KI.fon+'" alt=""><div class="gz" style="'+C.gz+'">'+'<img style="width:100%;display:block" src="'+KI.gryaz+'" alt=""></div><div class="rz" style="'+C.rz+'"><b>Красный ярлык</b></div><div class="its"></div>'+
  C.lb.map(l=>'<div class="lb" style="left:'+l[1]+'px;top:'+l[2]+'px">'+l[0]+'</div>').join('')+'<div class="em" style="'+C.em+'"></div><img class="mt" style="'+C.mt+'" src="'+KI.metla+'" alt="">'+
- '<div class="gr">'+Array.from({length:18},(_,i)=>'<button data-n="'+(i+1)+'"><span>'+(i+1)+'</span></button>').join('')+'</div><div class="sh a"></div><div class="sh b"></div><div class="bl">Закройте глаза</div></div>'+
+ '<div class="gr">'+Array.from({length:18},(_,i)=>'<button data-n="'+(i+1)+'"><span>'+(i+1)+'</span></button>').join('')+'</div><div class="sh a"></div><div class="sh b"></div><div class="bl">Закройте глаза</div></div>')+
  '<div class="ph">'+['1 Сортировка','2 Порядок','3 Чистота','4 Стандарт','5 Совершенствование'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="sd"></div><div class="res"></div>';
- els={};const box=$('.its',k);C.it.forEach((o,n)=>{const d=document.createElement('div');d.className='it';d.innerHTML='<img src="'+KI[o.p]+'" alt="">';d.style.cssText='left:'+o.x+'px;top:'+o.y+'px;width:'+o.w+'px;transform:rotate('+(o.r||0)+'deg);z-index:'+(o.z||n+5);box.appendChild(d);els[o.id]=d});
+ ansd=false;els={};if(D3){D3.mount($('.k3',k));kp='s0';ki=0;kshow();return}const box=$('.its',k);C.it.forEach((o,n)=>{const d=document.createElement('div');d.className='it';d.innerHTML='<img src="'+KI[o.p]+'" alt="">';d.style.cssText='left:'+o.x+'px;top:'+o.y+'px;width:'+o.w+'px;transform:rotate('+(o.r||0)+'deg);z-index:'+(o.z||n+5);box.appendChild(d);els[o.id]=d});
  $$('.gr button',k).forEach(b=>b.onclick=()=>grid(+b.dataset.n));kp='s0';ki=0;kshow()};
 function side(h){$('#kon .sd').innerHTML=h;const g=$('#kon .sd .gob');if(g)g.onclick=()=>window.step_kon()}
 function ph(n){$$('#kon .ph span').forEach((s,i)=>s.className=i+1<n?'dn':i+1===n?'cur':'')}
@@ -61,43 +64,52 @@ const PQ=[['Канатные стропы с бирками',0,'zh_visit','Ст�
  ['Скобы и конусы',2,'skoby_rovno','Мелочь лежит на полке на уровне рук. Её видно всю сразу.',['skoby','konusy']],
  ['Лестница',3,'lestnica','На кронштейне она не падает и не лежит в проходе.',['lest']]];
 function go(id,o){const d=els[id];if(o.p)setTimeout(()=>d.firstChild.src=KI[o.p],350);d.style.left=o.x+'px';d.style.top=o.y+'px';d.style.width=o.w+'px';d.style.transform='rotate('+(o.r||0)+'deg)';if(o.z)d.style.zIndex=o.z}
-function kshow(){const k=K(),gr=$('.gr',k);
- if(kp==='s0'){ph(0);side('<div class="crd"><div class="k">Задание</div><h3>Кран ждёт строп с жёлтой биркой</h3>'+im('zh_visit')+'<p>Мы откроем контейнер. Найдите строп и напишите в чат номер квадрата.</p></div><div class="ckl"><span>0:00</span><small>время поиска</small></div><button class="gob push">Открыть контейнер</button>')}
+function kshow(){const k=K();if(D3)show3(k);const gr=$('.gr',k)||{classList:{add(){},remove(){}}};
+ if(kp==='s0'){ph(0);side('<div class="crd"><div class="k">Задание</div><h3>Кран ждёт строп с жёлтой биркой</h3>'+(D3?th('zh'):im('zh_visit'))+'<p>Мы откроем контейнер. Найдите строп и напишите в чат номер, рядом с которым он лежит.</p></div><div class="ckl"><span>0:00</span><small>время поиска</small></div><button class="gob push">Открыть контейнер</button>')}
  if(kp==='s1'||kp==='z1'){k.classList.add('op');gr.classList.add('on');kt0=performance.now();ktm=setInterval(tick,200);
-  side('<div class="crd"><div class="k">'+(kp==='s1'?'Идёт время':'Ищем ещё раз')+'</div><h3>Где строп с жёлтой биркой?</h3>'+im('zh_visit')+'<p>'+(kp==='s1'?'Напишите номер квадрата в чат.':'Контейнер тот же, но теперь в нём порядок.')+'</p></div><div class="ckl"><span>0:00</span><small>время поиска</small></div>')}
- if(kp==='s2'){side('<div class="fb"><b>Нашли в квадрате '+C.hit1[0]+'</b>Строп лежал под другими.</div><div class="ckl"><span>'+mmss(T1)+'</span><small>время поиска</small></div><div class="crd"><p style="margin:0">А если искать не на картинке? Надо разобрать клубок, растащить железо и проверить каждую бирку. И кран всё это время ждёт.</p></div><button class="gob push">Навести порядок</button>')}
- if(kp==='q'){k.classList.add('srt');$('.rz',k).classList.add('on');ph(1);const q=QS[ki];Object.values(els).forEach(e=>e.classList.remove('fc'));els[q[0]].classList.add('fc');
-  side('<div class="crd"><div class="k">Предмет '+(ki+1)+' из '+QS.length+'</div><h3>'+q[2]+'</h3>'+im(C.it.find(o=>o.id===q[0]).p)+'</div>'+AN.map((a,i)=>'<button class="nb"><i>'+(i+1)+'</i>'+a+'</button>').join('')+'<div class="fbx"></div>');
+  side('<div class="crd"><div class="k">'+(kp==='s1'?'Идёт время':'Ищем ещё раз')+'</div><h3>Где строп с жёлтой биркой?</h3>'+(D3?th('zh'):im('zh_visit'))+'<p>'+(kp==='s1'?'Напишите номер в чат. Подскажите ведущему, куда повернуть контейнер.':'Контейнер тот же, но теперь в нём порядок.')+'</p></div><div class="ckl"><span>0:00</span><small>время поиска</small></div>')}
+ if(kp==='s2'){side('<div class="fb"><b>Нашли у номера '+(D3?8:C.hit1[0])+'</b>'+(D3?'Строп лежал в коробке за лестницей.':'Строп лежал под другими.')+'</div><div class="ckl"><span>'+mmss(T1)+'</span><small>время поиска</small></div><div class="crd"><p style="margin:0">А если искать не на картинке? Надо переставить коробки, разобрать тросы и проверить каждую бирку. И кран всё это время ждёт.</p></div><button class="gob push">Навести порядок</button>')}
+ if(kp==='q'){ph(1);const q=QS[ki];if(!D3){k.classList.add('srt');$('.rz',k).classList.add('on');Object.values(els).forEach(e=>e.classList.remove('fc'));els[q[0]].classList.add('fc')}
+  side('<div class="crd"><div class="k">Предмет '+(ki+1)+' из '+QS.length+'</div><h3>'+q[2]+'</h3>'+(D3?th(q[0]):im(C.it.find(o=>o.id===q[0]).p))+'</div>'+AN.map((a,i)=>'<button class="nb"><i>'+(i+1)+'</i>'+a+'</button>').join('')+'<div class="fbx"></div>');
   $$('.sd .nb',k).forEach((b,i)=>b.onclick=()=>sortAns(i))}
- if(kp==='o0'){k.classList.remove('srt');Object.values(els).forEach(e=>e.classList.remove('fc'));ph(2);side('<div class="crd"><div class="k">Порядок</div><h3>Осталось только нужное</h3><p>Теперь каждой вещи нужно своё место. Чем чаще её берут, тем ближе она должна быть.</p></div><button class="gob push">Выбрать места</button>');['rvany','bezb','motor'].forEach((x,i)=>klater(()=>els[x].classList.add('no'),900+i*200));klater(()=>$('.rz',k).classList.remove('on'),1700)}
- if(kp==='o'){const q=PQ[ki];side('<div class="crd"><div class="k">Место '+(ki+1)+' из '+PQ.length+'</div><h3>'+q[0]+'</h3>'+im(q[2])+'</div>'+PL.map((a,i)=>'<button class="nb"><i>'+(i+1)+'</i>'+a+'</button>').join('')+'<div class="fbx"></div>');$$('.sd .nb',k).forEach((b,i)=>b.onclick=()=>ordAns(i))}
+ if(kp==='o0'){k.classList.remove('srt');Object.values(els).forEach(e=>e.classList.remove('fc'));ph(2);side('<div class="crd"><div class="k">Порядок</div><h3>Осталось только нужное</h3><p>Теперь каждой вещи нужно своё место. Чем чаще её берут, тем ближе она должна быть.</p></div><button class="gob push">Выбрать места</button>');if(!D3){['rvany','bezb','motor'].forEach((x,i)=>klater(()=>els[x].classList.add('no'),900+i*200));klater(()=>$('.rz',k).classList.remove('on'),1700)}}
+ if(kp==='o'){const q=PQ[ki];side('<div class="crd"><div class="k">Место '+(ki+1)+' из '+PQ.length+'</div><h3>'+q[0]+'</h3>'+(D3?th(q[4][0]):im(q[2]))+'</div>'+PL.map((a,i)=>'<button class="nb"><i>'+(i+1)+'</i>'+a+'</button>').join('')+'<div class="fbx"></div>');$$('.sd .nb',k).forEach((b,i)=>b.onclick=()=>ordAns(i))}
  if(kp==='c0'){ph(3);side('<div class="crd"><div class="k">Чистота</div><h3>Метём и сразу осматриваем</h3><p>На полу остались песок и масло. Что расскажет масляное пятно?</p></div><button class="gob push">Подмести</button>')}
- if(kp==='c1'){k.classList.add('cln');side('<div class="fb"><b>Масло натекло из двигателя</b>Пока он лежал под стропами, пятна никто не видел. Уборка в 5С нужна как раз для этого: мы осматриваем место и находим неисправность.</div><button class="gob push">Закрепить порядок</button>')}
- if(kp==='d'){ph(4);k.classList.add('std');side('<div class="crd"><div class="k">Стандарт</div><h3>Каждое место подписано</h3><p>Любой сменщик вернёт вещь туда, откуда её взяли. Ему не надо никого спрашивать.</p><p>Рядом вешают фото «как должно быть».</p></div><button class="gob push">Через неделю →</button>')}
- if(kp==='e0'){ph(5);side('<div class="crd"><div class="k">Совершенствование</div><h3>Проверяем за секунду</h3><p>Закройте глаза. За это время из контейнера кое-что возьмут.</p></div>');$('.bl',k).classList.add('on');busy=true;klater(()=>els.sin2.classList.add('no'),600);klater(()=>{$('.bl',k).classList.remove('on');busy=false;kp='e1';kshow()},3200)}
+ if(kp==='c1'){k.classList.add('cln');side('<div class="fb"><b>Масло натекло из двигателя</b>Пока вокруг лежал хлам, пятна никто не видел. Уборка в 5С нужна как раз для этого: мы осматриваем место и находим неисправность.</div><button class="gob push">Закрепить порядок</button>')}
+ if(kp==='d'){ph(4);if(!D3)k.classList.add('std');side('<div class="crd"><div class="k">Стандарт</div><h3>Каждое место подписано</h3><p>Любой сменщик вернёт вещь туда, откуда её взяли. Ему не надо никого спрашивать.</p><p>Рядом вешают фото «как должно быть».</p></div><button class="gob push">Через неделю →</button>')}
+ if(kp==='e0'){ph(5);side('<div class="crd"><div class="k">Совершенствование</div><h3>Проверяем за секунду</h3><p>Закройте глаза. За это время из контейнера кое-что возьмут.</p></div>');$('.bl',k).classList.add('on');busy=true;klater(()=>D3?D3.vis('sin2',false):els.sin2.classList.add('no'),600);klater(()=>{$('.bl',k).classList.remove('on');busy=false;kp='e1';kshow()},3200)}
  if(kp==='e1'){side('<div class="crd"><div class="k">Вопрос в чат</div><h3>Что пропало?</h3><p>Напишите, какой вещи нет на месте.</p></div><button class="gob push">Показать ответ</button>')}
- if(kp==='e2'){$('.em',k).classList.add('on');side('<div class="fb"><b>Нет стропа с синей биркой</b>Пустой крюк видно сразу. Значит, строп взяли и не вернули.</div><div class="crd"><p style="margin:0">Раз в неделю место сверяют с фото. Порядок держится на привычке, а не на уборке перед проверкой.</p></div><button class="gob push">Искать строп ещё раз</button>')}
- if(kp==='z0'){$('.em',k).classList.remove('on');k.classList.remove('std');k.classList.remove('op');els.sin2.classList.remove('no');klater(()=>k.classList.add('std'),700);side('<div class="crd"><div class="k">То же задание</div><h3>Кран снова ждёт строп с жёлтой биркой</h3>'+im('zh_visit')+'<p>Напишите в чат номер квадрата.</p></div><div class="ckl"><span>0:00</span><small>время поиска</small></div><button class="gob push">Открыть контейнер</button>')}
+ if(kp==='e2'){if(!D3)$('.em',k).classList.add('on');side('<div class="fb"><b>Нет стропа с синей биркой</b>Пустой крюк видно сразу. Значит, строп взяли и не вернули.</div><div class="crd"><p style="margin:0">Раз в неделю место сверяют с фото. Порядок держится на привычке, а не на уборке перед проверкой.</p></div><button class="gob push">Искать строп ещё раз</button>')}
+ if(kp==='z0'){if(!D3){$('.em',k).classList.remove('on');k.classList.remove('std');k.classList.remove('op');els.sin2.classList.remove('no');klater(()=>k.classList.add('std'),700)}side('<div class="crd"><div class="k">То же задание</div><h3>Кран снова ждёт строп с жёлтой биркой</h3>'+(D3?th('zh'):im('zh_visit'))+'<p>Напишите в чат номер места.</p></div><div class="ckl"><span>0:00</span><small>время поиска</small></div><button class="gob push">Открыть контейнер</button>')}
  if(kp==='f'){ph(6);k.classList.add('fin');$('.res',k).innerHTML='<div class="pic">'+im('scena_posle')+'</div><div class="r"><div class="crd"><div class="k">Наш поиск на картинке</div><div class="vs"><div><b>'+mmss(T1)+'</b><span>в беспорядке</span></div><em>→</em><div><b>'+mmss(T2)+'</b><span>в порядке</span></div></div></div><div class="crd"><div class="k">Реальный проект компании</div><div class="vs"><div><b>10 мин</b><span>искали строп раньше</span></div><em>→</em><div><b>2 мин</b><span>ищут теперь</span></div></div><p>В контейнере для грузозахватных приспособлений навели порядок по 5С.</p></div><div class="qq"><i>?</i><span>Где у вас на работе дольше всего ищут нужную вещь или документ?</span></div></div>'}
 }
-function grid(n){if(kp!=='s1'&&kp!=='z1')return;const h=kp==='s1'?C.hit1:C.hit2,b=$('#kon .gr button[data-n="'+n+'"]');if(!h.includes(n)){b.classList.add('miss');setTimeout(()=>b.classList.remove('miss'),700);return}
+function show3(k){const h=$('.how',k);h.classList.toggle('on',kp==='s1');
+ if(kp==='s1'||kp==='z1'){D3.open();{const w=kp;klater(()=>{if(kp===w&&!busy)D3.marks(true,pick3,w==='z1')},1300)};if(kp==='z1')D3.labels(true)}
+ if(kp==='q'){if(!ki&&!show3.z){show3.z=1;D3.unhint()}D3.focus(QS[ki][0])}
+ if(kp==='o0'){show3.z=0;D3.redClear()}
+ if(kp==='o')D3.ask(PQ[ki][4][0]);
+ if(kp==='c0')D3.floor();if(kp==='c1')D3.sweep();if(kp==='d'){D3.view('norm');D3.labels(true)}
+ if(kp==='e2')D3.em(true);if(kp==='z0'){D3.em(false);D3.vis('sin2',true);D3.labels(false);D3.shut()}}
+function grid3(n){const a=kp==='s1',w=a?8:1,h=n==='zh'||n===w;if(!h){const m=D3.mk(n);if(m){m.classList.add('miss');setTimeout(()=>m.classList.remove('miss'),700)}tip('Здесь его нет');return}
+ clearInterval(ktm);const t=Math.max(1,Math.round((performance.now()-kt0)/1000));if(a)T1=t;else T2=t;tick();D3.marks(false);busy=true;if(a){D3.hint('zh');klater(()=>{busy=false;kp='s2';kshow()},1700)}else{D3.focus('zh');klater(()=>{D3.focus(null);busy=false;kp='f';kshow()},2100)}}
+function grid(n){if(D3)return (kp==='s1'||kp==='z1')&&!busy?grid3(n):undefined;if(kp!=='s1'&&kp!=='z1')return;const h=kp==='s1'?C.hit1:C.hit2,b=$('#kon .gr button[data-n="'+n+'"]');if(!h.includes(n)){b.classList.add('miss');setTimeout(()=>b.classList.remove('miss'),700);return}
  clearInterval(ktm);const t=Math.max(1,Math.round((performance.now()-kt0)/1000));b.classList.add('hit');busy=true;if(kp==='s1')T1=t;else T2=t;tick();
  klater(()=>{b.classList.remove('hit');$('#kon .gr').classList.remove('on');busy=false;kp=kp==='s1'?'s2':'f';kshow()},1500)}
 function verdict(g,h,t){const d=$('#kon .fbx');d.innerHTML='<div class="fb'+(g?'':' no')+'"><b>'+h+'</b>'+t+'</div>';const b=document.createElement('button');b.className='gob push';b.textContent='Дальше →';b.onclick=()=>window.step_kon();$('#kon .sd').appendChild(b)}
 let ansd=false;
 function mark(i,r){ansd=true;$$('#kon .sd .nb').forEach((b,j)=>{b.disabled=true;if(j===r)b.classList.add('ok');else if(j===i)b.classList.add('no');else b.style.display='none'})}
-function sortAns(i){if(ansd)return;const q=QS[ki],r=q[1];mark(i,r);const d=els[q[0]];
+function sortAns(i){if(ansd)return;const q=QS[ki],r=q[1];mark(i,r);if(D3){D3[r===1?'trash':r===2?'red':'keep'](q[0]);verdict(i===r,i===r?'Верно':'Правильный ответ: '+AN[r].toLowerCase(),q[3]);return}const d=els[q[0]];
  if(r===1){d.style.transform='scale(.3) rotate(40deg)';d.style.top='640px';d.classList.add('no')}
  if(r===2){const n=['rvany','bezb','motor'].indexOf(q[0]);d.classList.add('rd');go(q[0],C.red[n]);d.insertAdjacentHTML('beforeend','<img src="'+KI.yarlyk+'" alt="" style="position:absolute;width:46px;right:-6px;top:-14px">')}
  verdict(i===r,i===r?'Верно':'Правильный ответ: '+AN[r].toLowerCase(),q[3])}
-function ordAns(i){if(ansd)return;const q=PQ[ki],r=q[1];mark(i,r);q[4].forEach((id,n)=>klater(()=>go(id,C.pl[id]),n*220));verdict(i===r,i===r?'Верно':'Лучше так: '+PL[r].toLowerCase(),q[3])}
+function ordAns(i){if(ansd)return;const q=PQ[ki],r=q[1];mark(i,r);if(D3)D3.place(q[4]);else q[4].forEach((id,n)=>klater(()=>go(id,C.pl[id]),n*220));verdict(i===r,i===r?'Верно':'Лучше так: '+PL[r].toLowerCase(),q[3])}
 window.step_kon=function(){if(busy)return true;
  const N={s0:'s1',s2:'q',o0:'o',c0:'c1',c1:'d',d:'e0',e1:'e2',e2:'z0',z0:'z1'};
- if(kp==='s1'){grid(C.hit1[0]);return true}if(kp==='z1'){grid(C.hit2[0]);return true}
+ if(kp==='s1'){grid(D3?8:C.hit1[0]);return true}if(kp==='z1'){grid(D3?1:C.hit2[0]);return true}
  if(kp==='q'){if(!ansd)sortAns(QS[ki][1]);else{ansd=false;if(++ki>=QS.length){ki=0;kp='o0'}kshow()}return true}
  if(kp==='o'){if(!ansd)ordAns(PQ[ki][1]);else{ansd=false;if(++ki>=PQ.length){ki=0;kp='c0'}kshow()}return true}
  if(N[kp]){kp=N[kp];ki=0;ansd=false;kshow();return true}return false};
-window.key_kon=function(k){if(kp==='q'&&k<=3)sortAns(k-1);if(kp==='o'&&k<=4)ordAns(k-1)};
+window.key_kon=function(k){if(D3&&(kp==='s1'||kp==='z1'))grid(k);if(kp==='q'&&k<=3)sortAns(k-1);if(kp==='o'&&k<=4)ordAns(k-1)};
 
 /* ================= СОП: один ящик ================= */
 /* рисунок «ручкой», слои по шагам; cur: какой шаг выделен */
