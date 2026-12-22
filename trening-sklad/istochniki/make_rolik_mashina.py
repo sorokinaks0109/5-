@@ -9,7 +9,7 @@ s = '<svg width="0" height="0" style="position:absolute"><defs>' + sc + '</defs>
 def crop(vb): return '<svg viewBox="%s" preserveAspectRatio="xMidYMid slice"><use href="#sc"/></svg>' % vb
 F = 'font-family="Manrope"'
 # 0. Водитель торопит
-s += fon('0-9.2', 'vorota', 'half', '50% 30%')
+s += fon('0-9.2', 'vorota_zast', 'full', '50% 50%;left:6%')
 s += zag('0.3-9', 80, 110, 'Приёмка груза', 'Машина<br>у ворот', 78, 560)
 s += wh('2.2-9', 80, 370, 560, '<span class="by">Водитель</span>«Подпиши скорее, мне ещё триста километров ехать!»', 36)
 s += wh('5.6-9', 80, 640, 560, 'Подпись ставят последней', 38, 'fromB', 'k')
@@ -55,7 +55,7 @@ for t0, x, n, usl, zon, kto, a in [(62.6, 60, 'karantin', 'Не сошлось �
     s += box('%s-76' % t0, x + 34, 570, 660, 110, '<p style="font-weight:500;font-size:28px;color:#51647A">%s</p><b style="font-weight:700;font-size:44px;color:#0A2A57">%s</b>' % (usl, zon), 'fade')
     s += box('%s-76' % (t0 + 3.4), x + 34, 700, 650, 110, av(a) + '<span>Пишем %s</span>' % kto, 'fromB', 'ln', 'font-size:28px;font-weight:600;color:#0A2A57;line-height:1.25;border-top:1px solid #DCE7F3')
 # 6. Повредили при разгрузке
-s += fon('76-89.2', 'razgruzka')
+s += fon('76-89.2', 'razgruzka_shir')
 s += zag('76.3-89', 80, 90, 'Особый случай', 'Груз повредили<br>при разгрузке', 60, 700)
 for t0, y, z, tx in [(78.6, 300, 1, 'Останавливаем работу'), (81.4, 440, 2, 'Сразу звоним руководителю объекта'), (85, 610, 3, 'Он собирает комиссию, и она осматривает груз')]:
     s += wh('%s-89' % t0, 80, y, 580, ln(z, tx), 32, 'fromL')

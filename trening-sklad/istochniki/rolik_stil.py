@@ -11,8 +11,8 @@ CSS = '''<style>
 .pop{transform:translateY(22px) scale(.96)}.pop.on{transform:none}.fromL{transform:translateX(-70px)}.fromL.on{transform:none}.fromR{transform:translateX(70px)}.fromR.on{transform:none}
 .fromT{transform:translateY(-36px)}.fromT.on{transform:none}.fromB{transform:translateY(46px)}.fromB.on{transform:none}
 .fon{z-index:3;inset:0;overflow:hidden;transition:opacity .8s}.fon img{position:absolute;object-fit:cover}.fon.on img{animation:zm 16s ease-out both}@keyframes zm{from{transform:scale(1.02)}to{transform:scale(1.09)}}
-.fon.full img{inset:0;width:100%;height:100%}.fon.full:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0B4183 var(--e,44%),rgba(11,65,131,0) calc(var(--e,44%) + 7%))}
-.fon.half img{right:0;top:0;width:1000px;height:900px}.fon.half:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0B4183 38%,rgba(11,65,131,0) 47%)}
+.fon.full img{inset:0;width:100%;height:100%}.fon.full:after{content:'';position:absolute;inset:0;background:linear-gradient(97deg,rgb(8,48,108) 14%,rgba(9,56,124,.95) 24%,rgba(10,62,136,.88) 32%,rgba(12,69,148,.76) 38%,rgba(13,76,160,.57) 43.5%,rgba(15,83,172,.36) 48.5%,rgba(17,90,182,.18) 53%,rgba(19,96,192,.06) 57.5%,rgba(20,98,194,0) 62%)}
+.fon.half img{right:0;top:0;width:1000px;height:900px}.fon.half:after{content:'';position:absolute;inset:0;background:linear-gradient(97deg,rgb(8,48,108) 0,rgb(10,62,136) 36%,rgba(11,66,143,.93) 41%,rgba(12,70,150,.76) 46%,rgba(14,78,163,.5) 51%,rgba(16,86,176,.26) 57%,rgba(18,92,186,.09) 63%,rgba(18,92,186,0) 70%)}
 .fon.dim img{inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);filter:blur(7px)}.fon.dim:after{content:'';position:absolute;inset:0;background:linear-gradient(130deg,rgba(13,72,146,.9),rgba(10,42,87,.93))}
 .ey{color:#FFC79F;font-weight:700;font-size:19px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .zg{color:#fff;font-weight:700;line-height:1.12;letter-spacing:-.015em}
@@ -34,8 +34,7 @@ CSS = '''<style>
 art = lambda n: 'art/hd/%s.webp' % n
 def box(t, x, y, w, h, html, anim='fade', cls='', st=''):
     return '<div class="el %s" data-t="%s" style="left:%dpx;top:%dpx;width:%dpx;height:%dpx"><div class="%s" style="width:100%%;height:100%%;%s">%s</div></div>\n' % (anim, t, x, y, w, h, cls, st, html)
-KR = dict(zavis=44, zvonok=44, nachalnik=41.5, proverka=43, razgruzka=50.5)   # где у картинки кончается синее поле, %
-def fon(t, n, vid='full', pos='50% 50%'): return '<div class="el fon %s" data-t="%s" style="--e:%s%%"><img src="%s" alt="" style="object-position:%s"></div>\n' % (vid, t, KR.get(n, 44), art(n), pos)
+def fon(t, n, vid='full', pos='50% 50%'): return '<div class="el fon %s" data-t="%s"><img src="%s" alt="" style="object-position:%s"></div>\n' % (vid, t, art(n), pos)
 def zag(t, x, y, ey, html, size=58, w=1400): return '<div class="el fromB" data-t="%s" style="left:%dpx;top:%dpx;width:%dpx">%s<div class="zg" style="font-size:%dpx">%s</div></div>\n' % (t, x, y, w, '<div class="ey" style="margin-bottom:12px">%s</div>' % ey if ey else '', size, html)
 def wh(t, x, y, w, html, size=34, anim='pop', cls='', st=''): return '<div class="el %s" data-t="%s" style="left:%dpx;top:%dpx;width:%dpx"><div class="wh %s" style="font-size:%dpx;%s">%s</div></div>\n' % (anim, t, x, y, w, cls, size, st, html)
 def pic(t, x, y, w, h, n, pos='50% 40%', anim='pop'): return box(t, x, y, w, h, '<img src="%s" alt="" style="object-position:%s">' % (art(n), pos), anim, 'pc')

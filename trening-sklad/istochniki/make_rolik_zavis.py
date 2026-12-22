@@ -2,7 +2,7 @@
 from rolik_stil import *
 DUR = 84
 # 0. На складе есть, в системе нет
-s = fon('0-9.2', 'zavis')
+s = fon('0-9.2', 'zavis_shir')
 s += zag('0.3-9', 80, 90, 'Оприходование', 'Груз завис', 78, 640)
 s += wh('1.2-9', 80, 240, 580, ln('✓', 'На складе груз есть', 'v'), 34, 'fromL')
 row = lambda a, b, bad='': '<div style="display:flex;justify-content:space-between;padding:12px 18px;border-radius:12px;margin-top:8px;font-size:27px;font-weight:600;background:%s;color:%s"><span>%s</span><span>%s</span></div>' % (('#FDEDEA', '#B3361F') + (a, b) if bad else ('#F1F6FC', '#0A2A57') + (a, b))
