@@ -1,10 +1,10 @@
-# zvonok.html и mashina.html -> ../*.html (каждое упражнение в одном файле: шрифты и картинки внутри)
+# zvonok.html, mashina.html, zavis.html -> ../*.html (каждое упражнение в одном файле: шрифты и картинки внутри)
 import base64,os
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.join(H,'..','..')
 b=lambda p,m:'data:%s;base64,'%m+base64.b64encode(open(os.path.join(R,p),'rb').read()).decode()
 rd=lambda n:open(os.path.join(H,n),encoding='utf-8').read()
 z=rd('zvonok.html');css=z[z.index('<style>')+7:z.index('</style>')]
-for src,out in (('zvonok.html','Звонок_на_склад.html'),('mashina.html','Машина_у_ворот.html')):
+for src,out in (('zvonok.html','Звонок_на_склад.html'),('mashina.html','Машина_у_ворот.html'),('zavis.html','Почему_груз_завис.html')):
     s=rd(src).replace('/*ОБЩИЙ СТИЛЬ*/',css)
     s=s.replace('FONTCYR',b('trening-8shagov-v2/istochniki/fonts/manrope-cyr.woff2','font/woff2')).replace('FONTLAT',b('trening-8shagov-v2/istochniki/fonts/manrope-lat.woff2','font/woff2'))
     s=s.replace('<img src="IMG_kladovshchik"','<img id="i0"').replace("$('b0').onclick=call;","$('i0').src=IMG.kladovshchik;$('b0').onclick=call;")
