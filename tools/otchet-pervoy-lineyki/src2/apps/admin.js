@@ -513,7 +513,9 @@
       '<label>Сбор<select id="plan_on"><option value="0">выключен</option><option value="1"' + (P.on ? ' selected' : '') + '>включён</option></select></label>' +
       '<label>Срок<input type="date" id="plan_due" value="' + esc(P.due || '') + '"></label>' +
       '<label class="wide">Текст для руководителей' + View.ta('id="plan_text"', P.text || 'Прошу проверить мероприятия по своим показателям на следующий год: подтвердить или поправить, указать ответственных и сроки.') + '</label></div>' +
-      '<div class="row"><button class="primary" data-act="planCfg">Сохранить</button></div></div>';
+      '<div class="row"><button class="primary" data-act="planCfg">Сохранить</button>' +
+      (P.on ? '<button data-act="planClose">Завершить сбор</button>' : P.closed ? '<button data-act="planReopen">Возобновить сбор</button>' : '') + '</div>' +
+      (!P.on && P.closed ? '<div class="msg ok small">Сбор завершён ' + esc(Model.fmtISO(P.closed)) + '. В выгрузку идут ответы руководителей, а где ответа нет — предложенные мероприятия. Начать год можно позже, когда план утвердят.</div>' : '') + '</div>';
     // ход сбора
     if (P.on) {
       const rows = S.reg.people.map((p) => ({ p, g: Model.planProgress(S.reg, S.data, p.id), bi: ((S.data[p.id] && S.data[p.id].data && S.data[p.id].data.planBI) || []).length })).filter((x) => x.g.total || x.bi);
@@ -590,6 +592,7 @@
     const I = S.planInfo; if (!I) return '';
     const list = (t, a) => (a && a.length ? '<div class="small" style="margin-top:4px"><b>' + t + ' (' + a.length + '):</b> ' + a.map(esc).join('; ') + '</div>' : '');
     return '<div class="msg ok">' + (I.refresh ? 'Проект обновлён по «' + esc(I.file) + '»: показателей ' + I.total + ', мероприятий ' + I.events + '. Ответы, которые уже дали руководители, сохранены.' +
+        (I.fileEvents ? '<div class="small" style="margin-top:4px"><b>Из листа «Мероприятия» добавлено: ' + I.fileEvents + '</b> — они у заполняющих в «Заполнить цели УПЦ» с пометкой «предложено — проверьте».</div>' : '') +
         list('Остались, цели обновлены', I.updated) + list('Новые', I.added) +
         list('Убраны', (I.removed || []).map((x) => x.name + (x.answered.length ? ' — отвечали: ' + x.answered.join(', ') : '')))
       : 'Загружено из «' + esc(I.file) + '»: показателей ' + I.total + ', из них ' + I.matched + ' найдены в карте текущего года (мероприятия перенесены), мероприятий всего ' + I.events + '.') +
@@ -606,15 +609,17 @@
       if (P.kpis.length) {
         const r = Model.planRefresh(S.reg, S.data, card, P.year);
         const lost = r.removed.filter((x) => x.answered.length);
-        if (!confirm('Обновить проект по новому файлу?\n\nОстаются и обновляются (ответы сохраняются): ' + r.updated.length + '\nНовые: ' + r.added.length + '\nУбираются: ' + r.removed.length +
+        if (!confirm('Обновить проект по новому файлу?\n\nОстаются и обновляются (ответы сохраняются): ' + r.updated.length + '\nНовые: ' + r.added.length + '\nУбираются: ' + r.removed.length + (card.fileEvents ? '\nМероприятий из листа «Мероприятия»: ' + card.fileEvents + ' (добавятся к предложенным)' : '') + (card.repl ? '\nЗамены в исполнителях: ' + card.repl : '') +
           (lost.length ? '\n\nВнимание: по убираемым показателям уже отвечали — ' + lost.map((x) => x.name + ' (' + x.answered.join(', ') + ')').join('; ') + '. Их ответы останутся в отчётах, но в проекте и выгрузке не будут видны.' : ''))) return;
         P.kpis = r.kpis; P.events = r.events; P.source = { file: file.name, title: card.title, at: today() };
-        S.planInfo = { file: file.name, refresh: true, total: r.kpis.length, updated: r.updated, added: r.added, removed: r.removed, events: r.events.length, noLeader: r.noLeader, noFill: r.noFill, matched: r.matched };
+        if (card.repl) S.reg.settings.planRepl = card.repl;
+        S.planInfo = { file: file.name, refresh: true, fileEvents: card.fileEvents || 0, total: r.kpis.length, updated: r.updated, added: r.added, removed: r.removed, events: r.events.length, noLeader: r.noLeader, noFill: r.noFill, matched: r.matched };
         if (await saveReg('Проект обновлён: ' + r.kpis.length + ' показателей. Ответы сохранены.')) render();
         return;
       }
       const r = Model.planFromCard(S.reg, card, P.year);
       P.kpis = r.kpis; P.events = r.events; P.source = { file: file.name, title: card.title, at: today() };
+      if (card.repl) S.reg.settings.planRepl = card.repl;
       S.planInfo = { file: file.name, total: r.kpis.length, matched: r.matched, events: r.events.length, noLeader: r.noLeader, noFill: r.noFill };
       if (await saveReg('Проект загружен: ' + r.kpis.length + ' показателей, ' + r.events.length + ' мероприятий')) render();
     } catch (e) { View.toast('Файл не прочитан: ' + e.message, 'bad'); }
@@ -1115,6 +1120,16 @@
     }
     else if (a === 'planExport') planExport();
     else if (a === 'planKpiAdd') { const P = planOf(); P.kpis.push({ id: Model.uid('P'), name: 'Новый показатель', type: 'БИ', goal: '', leader: null }); if (await saveReg()) render(); }
+    else if (a === 'planClose') {
+      const P = planOf();
+      const open = P.kpis.filter((k) => { const f = Model.planFinal(S.reg, S.data, k); return f.st !== 'ok' && f.st !== 'edit'; });
+      if (!confirm('Завершить сбор мероприятий на ' + P.year + ' год?\n\nУ руководителей пропадёт кнопка «Заполнить цели УПЦ».' +
+        (open.length ? '\nНе подтверждены: ' + open.length + ' показател(ей) — по ним в выгрузку пойдут предложенные мероприятия.' : '\nВсе показатели подтверждены.') +
+        '\n\nВозобновить можно в любой момент.')) return;
+      P.on = false; P.closed = today();
+      if (await saveReg('Сбор завершён. Выгрузите форму Приложения 3.')) render();
+    }
+    else if (a === 'planReopen') { const P = planOf(); P.on = true; delete P.closed; if (await saveReg('Сбор снова включён')) render(); }
     else if (a === 'planCfg') {
       const P = planOf(); P.year = +$('#plan_year').value || P.year; P.on = $('#plan_on').value === '1'; P.due = $('#plan_due').value; P.text = $('#plan_text').value.trim();
       if (P.on && !P.kpis.length) { View.toast('Сначала добавьте показатели: «Взять показатели и мероприятия текущего года»', 'bad'); P.on = false; }

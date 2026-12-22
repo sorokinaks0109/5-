@@ -382,9 +382,12 @@
   function planMine(reg, data, k, pid) {
     const d = data[pid] && data[pid].data;
     const own = d && d.planK && d.planK[k.id];
-    if (own) return { events: own.events || [], st: own.st || 'edit', at: own.at };
     const fs = planFillers(k);
-    return { events: planProposed(reg, k).filter((e) => (e.who && fs.includes(e.who) ? e.who === pid : pid === fs[0])), st: '' };
+    const prop = planProposed(reg, k).filter((e) => (e.who && fs.includes(e.who) ? e.who === pid : pid === fs[0]));
+    // ответ без единого мероприятия не закрывает предложенные позже (например, из файла после окончания срока)
+    if (own && !(own.events || []).some((e) => (e.text || '').trim()) && prop.length && (prop[0].at || 0) > (own.at || 0)) return { events: prop, st: '' };
+    if (own) return { events: own.events || [], st: own.st || 'edit', at: own.at };
+    return { events: prop, st: '' };
   }
   // Итог по показателю — все заполняющие вместе; st: '' никто не ответил, 'part' — часть, 'ok' / 'edit' — все
   function planFinal(reg, data, k) {
@@ -424,6 +427,37 @@
       return { text: m ? x.slice(0, m.index).trim() : x, executors: '', due: m ? parseDue(m[1]) : '' };
     });
   }
+  // Дополнительные листы проекта карты: «Мероприятия» (Идентификатор | Показатель | Мероприятие | Ответственный исполнитель | Срок | Ресурсы | Кто проверяет)
+  // и «Замены» (Было | Стало) — замены фамилий в исполнителях при выгрузке
+  function parsePlanExtra(wb, main, kpis) {
+    let n = 0, repl = '';
+    for (const ws of wb.worksheets) {
+      if (ws === main) continue;
+      const isEv = /мероприят/i.test(ws.name), isRepl = /замен/i.test(ws.name);
+      if (!isEv && !isRepl) continue;
+      let head = 0, cols = {};
+      for (let r = 1; r <= Math.min(ws.rowCount, 10) && !head; r++) {
+        const cells = []; const row = ws.getRow(r);
+        for (let c = 1; c <= Math.max(row.cellCount, 1); c++) cells.push(cellText(row.getCell(c).value));
+        const find = (re) => cells.findIndex((x) => re.test(x)) + 1;
+        if (isEv && find(/^мероприятие/i)) { head = r; cols = { id: find(/^идентификатор/i), kpi: find(/^показатель/i), text: find(/^мероприятие/i), ex: find(/^ответственн/i), due: find(/^срок/i), res: find(/^ресурс/i), who: find(/^кто проверяет|^заполняет/i) }; }
+        if (isRepl && find(/^было/i)) { head = r; cols = { a: find(/^было/i), b: find(/^стало/i) }; }
+      }
+      if (!head) continue;
+      const pairs = [];
+      for (let r = head + 1; r <= ws.rowCount; r++) {
+        const row = ws.getRow(r); const g = (k) => (cols[k] > 0 ? cellText(row.getCell(cols[k]).value).trim() : '');
+        if (isRepl) { if (g('a') && g('b')) pairs.push(g('a') + ' → ' + g('b')); continue; }
+        if (!g('text')) continue;
+        const k = kpis.find((x) => g('id') && x.code === g('id')) || kpis.find((x) => g('kpi') && kpiCore(x.name) === kpiCore(g('kpi')));
+        if (!k) continue;
+        (k.events = k.events || []).push({ text: g('text'), executors: g('ex'), due: parseDue(g('due')) || g('due'), res: g('res'), checker: g('who') });
+        n++;
+      }
+      if (pairs.length) repl = pairs.join('; ');
+    }
+    return { n, repl };
+  }
   function parsePlanCard(wb) {
     for (const ws of wb.worksheets) {
       let head = 0, cols = {}, title = '';
@@ -457,7 +491,7 @@
         if (!kpis.length) throw new Error('В файле показатели всей компании, а карты Восточной Сибири среди них нет');
       }
       kpis.forEach((k) => delete k.card);
-      if (kpis.length) return { year, title, kpis };
+      if (kpis.length) { const extra = parsePlanExtra(wb, ws, kpis); return { year, title, kpis, repl: extra.repl, fileEvents: extra.n }; }
     }
     throw new Error('В файле не нашлась таблица с колонкой «Показатель»');
   }
@@ -475,14 +509,17 @@
         reg.kpis.find((k) => { const kc = kpiCore(k.name); return !cores.has(kc) && Math.min(kc.length, cc.length) >= 15 && (kc.startsWith(cc) || cc.startsWith(kc)); }));
       const lp = /уточн/i.test(c.leaderName) ? null : personByName(reg, c.leaderName);
       if (!lp) noLeader.push(shortKpi(c.name) + ' — ' + (c.leaderName || 'лидер не указан'));
-      const fromStretch = bi ? splitEvents(c.stretch) : [];
+      const fromStretch = bi && !(c.events || []).length ? splitEvents(c.stretch) : [];
+      const checkers = Array.from(new Set((c.events || []).map((e) => personByName(reg, e.checker)).filter(Boolean).map((p) => p.id)));
       // заполняют: лидер (если он в списке) и те, кто в текущем году заполнял мероприятия этого показателя
       const srcEv = src ? reg.events.filter((x) => x.kpi === src.id) : [];
-      const fillers = Array.from(new Set([...(lp ? [lp.id] : []), ...srcEv.map((e) => e.speaker).filter((x) => x && personById(reg, x))]));
+      const fillers = Array.from(new Set([...(lp ? [lp.id] : []), ...checkers, ...srcEv.map((e) => e.speaker).filter((x) => x && personById(reg, x))]));
       if (!fillers.length) noFill.push(shortKpi(c.name));
       kpis.push({ id, src: src ? src.id : '', code: c.code, name: c.name, type: bi ? 'БИ' : 'ФОП', goal: c.goal, stretch: fromStretch.length ? '' : c.stretch, unit: c.unit, note: c.note, team: c.team, leader: lp ? lp.id : null, leaderName: c.leaderName, top3: c.top3, fillers });
       for (const e of srcEv) events.push({ id: uid('pe'), kpi: id, text: e.text, executors: e.executors || '', due: shift(e.due), res: e.res || '', who: fillers.includes(e.speaker) ? e.speaker : fillers[0] || '' });
       for (const e of fromStretch) events.push({ id: uid('pe'), kpi: id, ...e, who: fillers[0] || '' });
+      for (const e of c.events || []) { const cp = personByName(reg, e.checker); events.push({ id: uid('pe'), kpi: id, text: e.text, executors: e.executors, due: e.due, res: e.res, who: cp && fillers.includes(cp.id) ? cp.id : fillers[0] || '', file: true, at: Date.now() }); }
+      kpis[kpis.length - 1].checkers = checkers;
     }
     return { kpis, events, noLeader, noFill, matched: kpis.filter((k) => k.src).length };
   }
@@ -511,11 +548,16 @@
       used.add(o.id);
       const fs = planFillers(o).slice();
       if (k.leader && !fs.includes(k.leader)) fs.unshift(k.leader);
+      for (const pid of k.checkers || []) if (!fs.includes(pid)) fs.push(pid);
       const nk = { ...o, ...k, id: o.id, src: k.src || o.src || '', leader: k.leader || o.leader || null, fillers: fs.length ? fs : k.fillers };
       kpis.push(nk); updated.push(shortKpi(k.name));
       const keepOld = oldEv.filter((e) => e.kpi === o.id);
-      const take = k.type === 'БИ' && evNew.length ? evNew : keepOld.length ? keepOld : evNew;
-      events.push(...take.map((e) => ({ ...e, kpi: o.id, who: e.who && nk.fillers.includes(e.who) ? e.who : nk.fillers[0] || '' })));
+      const fileEv = evNew.filter((e) => e.file), cardEv = evNew.filter((e) => !e.file);
+      const take = k.type === 'БИ' && cardEv.length ? cardEv : keepOld.length ? keepOld : cardEv;
+      const same = (a, b) => norm(a.text) === norm(b.text);
+      const all = take.concat(fileEv.filter((e) => !take.some((x) => same(x, e))));
+      events.push(...all.map((e) => ({ ...e, kpi: o.id, who: e.who && nk.fillers.includes(e.who) ? e.who : nk.fillers[0] || '' })));
+      if (fileEv.length) (nk.fromFile = fileEv.length);
     }
     const removed = old.filter((o) => !used.has(o.id)).map((o) => ({
       name: shortKpi(o.name),
