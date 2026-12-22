@@ -354,7 +354,7 @@ html,body{height:100%;overflow:hidden;background:#DCE6F2;font-family:var(--f);co
 .fhead small{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.9}.fhead b{font-size:42px;font-weight:800;margin:6px 0 10px;letter-spacing:-.02em}.fhead span{font-size:20px;line-height:1.35}
 .st3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.st3>div{display:flex;align-items:center;gap:18px;background:#F2F7FD;border-radius:20px;padding:22px 24px}.st3 i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;font:800 24px/52px var(--f);text-align:center}
 .st3 b{display:block;font-size:24px;color:var(--navy)}.st3 span{display:block;font-size:19px;color:var(--ink);margin-top:3px}
-</style></head><body><div id="stage">
+.vbox .fp{top:77%}</style></head><body><div id="stage">
 <section class="slide" id="cover" data-title="Титул">
  <div class="panel"></div>
  <svg class="gl" viewBox="0 0 1600 900"><path d="M930 0 L1600 620" stroke="#fff" stroke-opacity=".14" stroke-width="2"/><path d="M1100 0 L1600 420" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
@@ -680,7 +680,7 @@ const pend=s=>[...s.querySelectorAll('.f:not(.on)')].sort((a,b)=>(+a.dataset.o||
 function auto(){clearTimeout(autoT);const p=pend(slides[i]);if(!p.length)return;const e=p[0];autoT=setTimeout(()=>{e.classList.add('on');auto()},+(e.dataset.d||420))}
 function show(n,all){clearTimeout(autoT);slides[i].classList.remove('active');i=Math.max(0,Math.min(slides.length-1,n));const s=slides[i];s.classList.add('active');
  s.querySelectorAll('.f').forEach(f=>f.classList.toggle('on',!!all));document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));
- document.querySelectorAll('video.fv').forEach(v=>{if(!s.contains(v))v.pause()});{const fv=s.querySelector('video.fv'),fp=s.querySelector('.fp');if(fv){fv.pause();fv.currentTime=0;fp.style.display='block'}}
+ document.querySelectorAll('video.fv').forEach(v=>{if(!s.contains(v))v.pause()});{const fv=s.querySelector('video.fv'),fp=s.querySelector('.fp');if(fv){fv.pause();if(fv.currentTime>0||fv.ended)fv.load();fp.style.display='block'}}
  const fr=s.querySelector('iframe[data-ex]');if(fr&&!fr.dataset.ok){fr.dataset.ok=1;fr.srcdoc=window.EXD[fr.dataset.ex]}
  const fn=window['init_'+s.id];if(fn)fn(!!all);if(!all)auto()}
 function next(){const f=pend(slides[i]);if(f.length){clearTimeout(autoT);f.forEach(x=>x.classList.add('on'));return}show(i+1)}

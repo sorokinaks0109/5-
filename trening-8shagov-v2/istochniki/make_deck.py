@@ -552,6 +552,7 @@ CSS2 += r'''
 .st3 b{display:block;font-size:24px;color:var(--navy)}.st3 span{display:block;font-size:19px;color:var(--ink);margin-top:3px}
 '''
 
+CSS2 += ".vbox .fp{top:77%}"
 JS2 = r'''
 /* ===== 5С: квиз по предметам + шаги одной кнопкой ===== */
 (function(){
