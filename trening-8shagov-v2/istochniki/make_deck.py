@@ -665,8 +665,10 @@ button{border-radius:30px;font-weight:700}.card{border-radius:12px}.why{border-r
 .fcard{background:#FFF3EA!important;border-color:#F36F21!important;font-size:26px!important;color:#0A2A57}.fcard.done{background:#E8F7EF!important;border-color:#1E9E62!important}
 .why{font-size:20px!important}
 .fish .fhead{background:linear-gradient(140deg,#F68B47,#F36F21 55%,#D9570E)!important;color:#fff;font-size:18px!important}.fish .fhead small{color:#fff!important;opacity:.9}
-.zone{min-height:176px!important;border-radius:16px!important}.zone .zh{font-size:21px!important}.zone .zd{font-size:16px!important}.zone .chip2{font-size:16px!important}.trash{font-size:21px}
-.mxwrap .pool .card{font-size:15.5px}
+.zone{min-height:164px!important;border-radius:16px!important}.zone .zh{font-size:21px!important}.zone .zd{font-size:16px!important}.zone .chip2{font-size:16px!important}.trash{font-size:21px}
+.embed .big{padding:6px 10px!important}.embed .opt{min-height:82px;padding:14px 20px}
+.progress i.ok{background:#1E9E62!important}.progress i.bad{background:#D9432F!important}
+.embed main{gap:9px!important}.mxwrap .pool{min-height:0!important}.mx{min-height:392px!important;grid-template-rows:minmax(150px,auto) minmax(150px,auto) 30px!important}
 </style>"""
 
 # ===== сборка =====
