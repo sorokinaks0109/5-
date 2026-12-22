@@ -885,7 +885,7 @@ function show(n,all){clearTimeout(autoT);slides[i].classList.remove('active');i=
  document.querySelectorAll('video:not(.fv)').forEach(v=>{v.pause();if(s.contains(v))v.currentTime=0});
  const fn=window['init_'+s.id];if(fn)fn(!!all);
  document.querySelectorAll('video.fv').forEach(v=>{if(!s.contains(v))v.pause()});
- {const fv=s.querySelector('video.fv'),fp=s.querySelector('.fp');if(fv){fv.pause();fv.currentTime=0;fp.style.display='block'}}
+ {const fv=s.querySelector('video.fv'),fp=s.querySelector('.fp');if(fv){fv.pause();if(fv.currentTime>0||fv.ended)fv.load();fp.style.display='block'}}
  if(!all)auto()}
 function next(){const f=pend(slides[i]);if(f.length){clearTimeout(autoT);f[0].classList.add('on');auto();return}show(i+1)}
 function prev(){show(i-1,true)}
