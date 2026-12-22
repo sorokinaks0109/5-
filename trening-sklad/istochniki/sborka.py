@@ -8,15 +8,20 @@ rd=lambda n:open(os.path.join(H,n),encoding='utf-8').read()
 def pic(n,h):
     m=Image.open(os.path.join(R,'trening-krd-svet/istochniki/rolik3',n+'.png')).convert('RGBA');m=m.crop(m.getbbox());m.thumbnail((3000,h));o=io.BytesIO();m.save(o,'webp',quality=88);return 'data:image/webp;base64,'+base64.b64encode(o.getvalue()).decode()
 def art(n,w):   # иллюстрации fal: art/hd (большие), мелкие размеры для карточек
-    p=os.path.join(H,'art','hd',n+'.webp');m=Image.open(p).convert('RGB');m=m.resize((w,round(m.height*w/m.width)),Image.LANCZOS) if m.width>w else m
+    p=os.path.join(H,'art','hd',n+'.webp');p=p if os.path.exists(p) or 'chern' not in sys.argv else os.path.join(H,'art','hd','hranenie.webp');m=Image.open(p).convert('RGB');m=m.resize((w,round(m.height*w/m.width)),Image.LANCZOS) if m.width>w else m
     o=io.BytesIO();m.save(o,'webp',quality=88 if w>1300 else 84,method=6);return 'data:image/webp;base64,'+base64.b64encode(o.getvalue()).decode()
 z=rd('zvonok.html');css=z[z.index('<style>')+7:z.index('/* только «Звонок» */')]
 LOGO=b('trening-8shagov-v2/istochniki/img/logo.svg','image/svg+xml')
 LUDI='kladovshchik logist master nachalnik proveryayushchiy'.split()
 OB={'FC':b('trening-8shagov-v2/istochniki/fonts/manrope-cyr.woff2','font/woff2'),'FL':b('trening-8shagov-v2/istochniki/fonts/manrope-lat.woff2','font/woff2')}
 OB.update({'I_'+n:b('trening-krd-svet/istochniki/assets/p_%s.webp'%n,'image/webp') for n in LUDI})
+SEC=dict(re.findall(r'<!--([a-z0-9]+)-->\n(.*?)(?=<!--[a-z0-9]+-->|\Z)',rd('teoriya.html'),re.S))   # слайды теории
+def qr():   # узор «как QR» для учебного ярлыка
+    import random;r=random.Random(7);N=17;eye=lambda x,y:any(a<=x<a+5 and c<=y<c+5 for a,c in ((0,0),(12,0),(0,12)))
+    d=''.join('M%d %dh1v1h-1z'%(x,y) for y in range(N) for x in range(N) if not eye(x,y) and r.random()<.48)+''.join('M%d %dh5v5h-5zm1 1v3h3v-3z'%(a,c) for a,c in ((0,0),(12,0),(0,12)))
+    return '<svg viewBox="0 0 17 17" fill="#0A2A57" fill-rule="evenodd"><path d="%s"/></svg>'%d
 def sob(src):   # всё, кроме шрифтов и портретов: их метки #...# подставляются в конце
-    s=rd(src).replace('/*ОБЩИЙ СТИЛЬ*/',css).replace('/*ЦИКЛ*/',rd('cikl.js')).replace('/*СВЯЗЬ*/',rd('oblik.js')+rd('svyaz.js')).replace('/*ОБЛИК*/',rd('oblik.js')).replace('</style></head>',rd('oblik.css')+'</style></head>',1).replace('LOGO_GPN',LOGO).replace('FONTCYR','#FC#').replace('FONTLAT','#FL#')
+    s=re.sub('<!--SEC:([a-z0-9]+)-->',lambda m:SEC[m.group(1)],rd(src)).replace('QR_KOD',qr()).replace('/*ОБЩИЙ СТИЛЬ*/',css).replace('/*ЦИКЛ*/',rd('cikl.js')).replace('/*СВЯЗЬ*/',rd('oblik.js')+rd('svyaz.js')).replace('/*ОБЛИК*/',rd('oblik.js')).replace('</style></head>',rd('oblik.css')+'</style></head>',1).replace('LOGO_GPN',LOGO).replace('FONTCYR','#FC#').replace('FONTLAT','#FL#')
     for n in LUDI: s=s.replace('IMG_'+n,'#I_%s#'%n)
     assert '—' not in s,src
     def ar(m):   # картинка хранится в файле один раз, на месте остаётся метка #A_имя_ширина#
