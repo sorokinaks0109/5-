@@ -65,7 +65,7 @@ const h=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('[data-i]');if(b)f(+b
 $('tm').onclick=()=>{clearInterval(tmr);let n=+$('tm').dataset.s;$('tm').className='tm run';const f=()=>{$('tm').textContent=n>0?`Осталось ${n} с`:'Время вышло';if(n--<=0)clearInterval(tmr)};f();tmr=setInterval(f,1000)};
 addEventListener('keydown',e=>{const on=document.querySelector('.v.on').id,d=+e.key;if(on=='h1'&&d>=2&&d<=4)open_(d-1);else if(on=='c1'&&d>=1&&d<=5)pick(d-1);else if((e.key=='Enter'||e.key=='ArrowRight')&&!['BUTTON','VIDEO'].includes(e.target.tagName)){const g={s0:start,s3:hub,r2:film,v1:filmKey,t1:check,p1:apply}[on];if(g)g();else if(on=='h1'&&cnt()==4)fin()}});
 /*ЦИКЛ*/
-const P1=[['ART_uchet@900','50% 25%'],['ART_hranenie@900','50% 62%']];
+const P1=[['ART_uchet@1200','50% 25%'],['ART_hranenie@1200','50% 62%']];
 const BLOK='Блок 2';
 /*СВЯЗЬ*/
 </script></body></html>
