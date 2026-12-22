@@ -1,5 +1,6 @@
 # zvonok, mashina, zavis -> отдельные упражнения; trening.html + три блока -> ../Тренинг_Груз_под_контролем.html (всё внутри одного файла)
-import base64,io,json,os,re
+import base64,io,json,os,re,sys
+POKAZ='pokaz' in sys.argv;MEDIA='media_hq' if POKAZ else 'media'   # python3 sborka.py: для почты; python3 sborka.py pokaz: весь тренинг с роликами в лучшем качестве
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.join(H,'..','..')
 b=lambda p,m:'data:%s;base64,'%m+base64.b64encode(open(os.path.join(R,p),'rb').read()).decode()
@@ -23,13 +24,14 @@ def sob(src):   # всё, кроме шрифтов и портретов: их 
         if k not in OB: OB[k]=art(m.group(1),int(m.group(2) or 2000))
         return '#'+k+'#'
     s=re.sub('ART_([a-z]+(?:_[a-z]+|_1)?)(?:@([0-9]+))?',ar,s)
-    for n in set(re.findall('VIDEO_([a-z]+)',s)): s=s.replace('VIDEO_'+n,b('trening-sklad/istochniki/media/rolik-%s.mp4'%n,'video/mp4')).replace('POSTER_'+n,b('trening-sklad/istochniki/media/rolik-%s.jpg'%n,'image/jpeg'))
+    for n in set(re.findall('VIDEO_([a-z]+)',s)): s=s.replace('VIDEO_'+n,b('trening-sklad/istochniki/'+MEDIA+'/rolik-%s.mp4'%n,'video/mp4')).replace('POSTER_'+n,b('trening-sklad/istochniki/media/rolik-%s.jpg'%n,'image/jpeg'))
     return s
 pod=lambda s:re.sub('#(FC|FL|I_[a-z]+|A_[a-z0-9_]+)#',lambda m:OB[m.group(1)],s)
 def pishi(out,s): open(os.path.join(H,'..',out),'w',encoding='utf-8').write(s);print(out,round(len(s)/1e6,2),'МБ')
 bl={}
 for f,src,out in (('f1','mashina.html','Машина_у_ворот.html'),('f2','zavis.html','Почему_груз_завис.html'),('f3','zvonok.html','Звонок_на_склад.html')):
-    bl[f]=sob(src);pishi(out,pod(bl[f]))
+    bl[f]=sob(src)
+    if not POKAZ: pishi(out,pod(bl[f]))
 t=pod(re.sub(r'src="#(A_[a-z0-9_]+)#"',r'data-a="\1"',sob('trening.html'))).replace('PIC_fura',pic('o_fura',620)).replace('PIC_poddon',pic('o_poddon',420)).replace('PIC_pogruzchik',pic('o_pogruzchik',420)).replace('PIC_master',pic('p_master',900)).replace('/*ЗНАЧКИ*/','')
 t=t.replace('/*БЛОКИ*/',json.dumps({'obsh':OB,'html':bl},ensure_ascii=False).replace('</','<\\/').replace('<!--','<\\!--'))
-pishi('Тренинг_Груз_под_контролем.html',t)
+pishi('Тренинг_Груз_под_контролем_для_показа.html' if POKAZ else 'Тренинг_Груз_под_контролем.html',t)
