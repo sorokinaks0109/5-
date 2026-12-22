@@ -681,7 +681,7 @@ if PROBA:
     SL = [N.poteri(hdr, C2)]
     slide('5С', C2, '02 · 5С', '5С: сделать потери видимыми',
           '<div class="c2" style="grid-template-columns:1fr 1fr"><div class="s5th">' + ''.join('<div class="f" data-d="350"><i>%d</i><div><b>%s</b><span>%s</span></div></div>' % (k + 1, a, b) for k, (a, b) in enumerate(S5)) + '</div>'
-          '<div class="stack"><div class="dp f" style="flex:1"><img src="img/k_scena_do.webp" alt=""><span class="tg bad">Кран ждёт строп</span></div>' +
+          '<div class="stack"><div class="dp f" style="flex:1"><img src="img/k_kont_do.webp" alt=""><span class="tg bad">Кран ждёт строп</span></div>' +
           qq('Стропальщик ищет в контейнере нужный строп. Сколько минут на это уходит?') + '</div></div>')
     add(N.kont(hdr, C2))
     slide('СОП', C5, '05 · Шаг 8', 'СОП: закрепляем лучший способ', SOP_BODY.replace('Сейчас соберём СОП «Приёмка МТР» по шагам', 'Сейчас проверим, зачем нужна СОП. Возьмите лист и ручку'))

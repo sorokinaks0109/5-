@@ -66,7 +66,7 @@
 body:has(.prk.active) #nav{top:104px;bottom:auto;right:60px}
 #pot .bs{grid-template-columns:repeat(4,minmax(0,1fr))}#ysh .s5 .kt{min-height:154px}#ysh .s5 svg{height:206px}
 #pot .bs .nb{font-size:20px;min-width:0;gap:12px;padding:12px 14px}#kon.srt .it.rd{filter:none}
-.nb,.gob{white-space:normal}#kon .res .pic img{object-position:0 50%}
+.nb,.gob{white-space:normal}#kon .res .pic img{object-position:50% 50%}
 
 /* 3D-контейнер */
 #kon.d3 .sc{background:#DCE8F5}#kon .k3{position:absolute;inset:0;cursor:grab}#kon .k3:active{cursor:grabbing}#kon .ov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
