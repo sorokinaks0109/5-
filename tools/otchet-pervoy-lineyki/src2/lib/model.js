@@ -409,7 +409,13 @@
   // Нумерация «1.», «2)» или многоуровневая «1.1.», «4.2.»; каждый пункт с новой строки или подряд в одной строке
   const NUM = /^\s*\d{1,2}(?:\.\d{1,2})*[.)]\s+/;
   function splitEvents(text) {
-    const t = String(text || '').trim(); if (!NUM.test(t)) return [];
+    const t = String(text || '').trim();
+    if (!NUM.test(t)) {
+      // без нумерации: «Сделано А, срок: 31.3.2027, Сделано Б, срок: 31.5.2027»
+      const out = []; const re = /([\s\S]*?),?\s*срок\s*:?\s*(\d{1,2}\.\d{1,2}\.\d{2,4})\s*[,.;]?/gi; let m;
+      while ((m = re.exec(t))) { const x = m[1].replace(/^[\s,;]+/, '').trim(); if (x) out.push({ text: x, executors: '', due: parseDue(m[2]) }); }
+      return out;
+    }
     const lines = t.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
     const parts = lines.length > 1 && lines.every((l) => NUM.test(l)) ? lines.map((l) => l.replace(NUM, ''))
       : t.split(/(?:^|\s)\d{1,2}(?:\.\d{1,2})*[.)]\s+/);
@@ -428,19 +434,29 @@
         if (cells.some((x) => /^показатель$/i.test(x))) {
           head = r;
           const find = (re) => cells.findIndex((x) => re.test(x)) + 1;
-          cols = { id: find(/^идентификатор$/i), name: find(/^показатель$/i), goal: find(/^цель$/i), stretch: find(/^напряж[её]нная цель$/i), note: find(/^источник|^комментарий/i),
-            team: find(/^команда/i), leader: find(/^лидер/i), unit: find(/^ед/i), type: find(/^тип$/i), top3: find(/^топ ?3$/i) };
+          // «показатели_в_карте_упц»: Показатель = код, Наименование = название, колонки «Показатель.Цель» и т. п., карты всей компании
+          cols = { id: find(/^идентификатор$/i), name: find(/^показатель$/i), title: find(/^наименование$/i), goal: find(/^(показатель\.)?цель$/i), stretch: find(/^(показатель\.)?напряж[её]нная цель/i), note: find(/^источник|^комментарий/i),
+            team: find(/^команда|^ответственные по показателю/i), leader: find(/^лидер/i), unit: find(/^ед/i), type: find(/^(показатель\.)?тип$/i), top3: find(/^топ ?3$/i), card: find(/^карты упц$/i), cycle: find(/^(показатель\.)?цикл$/i) };
         }
       }
       if (!head) continue;
-      const year = +((title.match(/на\s+(\d{4})/) || [])[1]) || 0;
-      const kpis = [];
+      let year = +((title.match(/на\s+(\d{4})/) || [])[1]) || 0;
+      let kpis = [];
       for (let r = head + 1; r <= ws.rowCount; r++) {
         const row = ws.getRow(r);
         const g = (k) => (cols[k] > 0 ? cellText(row.getCell(cols[k]).value) : '');
         if (!g('name')) continue;
-        kpis.push({ code: g('id'), name: g('name'), goal: g('goal'), stretch: g('stretch'), note: g('note'), team: g('team'), leaderName: g('leader'), unit: g('unit'), type: g('type'), top3: /да/i.test(g('top3')) });
+        const coded = cols.title > 0 && /^[A-ZА-Я]\d{5,}$/.test(g('name').trim()) && g('title');
+        if (!year && /^\d{4}$/.test(g('cycle'))) year = +g('cycle');
+        kpis.push({ code: coded ? g('name').trim() : g('id'), name: coded ? g('title') : g('name'), goal: g('goal'), stretch: g('stretch'), note: g('note'), team: g('team'), leaderName: g('leader'), unit: g('unit'), type: g('type'), top3: /да/i.test(g('top3')), card: g('card') });
       }
+      // файл по всей компании — берём только карту Восточной Сибири
+      const VS = /восточн\S*\s+сибир/i;
+      if (cols.card > 0 && new Set(kpis.map((k) => k.card)).size > 1) {
+        kpis = kpis.filter((k) => VS.test(k.card));
+        if (!kpis.length) throw new Error('В файле показатели всей компании, а карты Восточной Сибири среди них нет');
+      }
+      kpis.forEach((k) => delete k.card);
       if (kpis.length) return { year, title, kpis };
     }
     throw new Error('В файле не нашлась таблица с колонкой «Показатель»');
