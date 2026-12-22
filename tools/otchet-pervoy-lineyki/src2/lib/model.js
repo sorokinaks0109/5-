@@ -547,8 +547,8 @@
       if (!o) { kpis.push(k); events.push(...evNew); added.push(shortKpi(k.name)); continue; }
       used.add(o.id);
       const fs = planFillers(o).slice();
-      if (k.leader && !fs.includes(k.leader)) fs.unshift(k.leader);
-      for (const pid of k.checkers || []) if (!fs.includes(pid)) fs.push(pid);
+      // кто заполняет — как настроено в «Плане на год»; из файла (лидер, «Кто проверяет») — только если никого нет
+      if (!fs.length) { if (k.leader) fs.push(k.leader); for (const pid of k.checkers || []) if (!fs.includes(pid)) fs.push(pid); }
       const nk = { ...o, ...k, id: o.id, src: k.src || o.src || '', leader: k.leader || o.leader || null, fillers: fs.length ? fs : k.fillers };
       kpis.push(nk); updated.push(shortKpi(k.name));
       const keepOld = oldEv.filter((e) => e.kpi === o.id);
