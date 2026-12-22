@@ -372,39 +372,40 @@ let sopB=false;window.init_sop=function(){if(!sopB){sopB=true;sopBuild()}};
 })();
 '''
 
-html = ('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>8 шагов решения проблем · пилот нового оформления</title><style>' + CSS + '</style></head><body><div id="stage">\n'
-        + '\n'.join(S) + '\n</div><div id="nav"><button id="pv">‹</button><span id="cnt"></span><button id="nx">›</button></div>'
-        '<script>window.A5="' + A + '";' + JS + '</script></body></html>')
-open(os.path.join(H, 'pilot.html'), 'w', encoding='utf-8').write(html)
+if __name__ == '__main__':
+    html = ('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>8 шагов решения проблем · пилот нового оформления</title><style>' + CSS + '</style></head><body><div id="stage">\n'
+            + '\n'.join(S) + '\n</div><div id="nav"><button id="pv">‹</button><span id="cnt"></span><button id="nx">›</button></div>'
+            '<script>window.A5="' + A + '";' + JS + '</script></body></html>')
+    open(os.path.join(H, 'pilot.html'), 'w', encoding='utf-8').write(html)
 
-# --- один файл
-MIME = {'.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg'}
-miss = []
-
-
-def emb(m):
-    rel = m.group(1); p = os.path.normpath(os.path.join(H, rel))
-    if not os.path.exists(p):
-        miss.append(rel); return 'data:image/gif;base64,R0lGODlhAQABAAAAACw='
-    return 'data:%s;base64,%s' % (MIME[os.path.splitext(p)[1].lower()], base64.b64encode(open(p, 'rb').read()).decode())
+    # --- один файл
+    MIME = {'.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg'}
+    miss = []
 
 
-one = re.sub(r'((?:fonts|img)/[\w.\-]+)', emb, html)
-# картинки 5С/СОП подставляются из JS по имени: вшиваем словарь
-assets = {}
-ad = os.path.normpath(os.path.join(H, A))
-if os.path.isdir(ad):
-    for fn in sorted(os.listdir(ad)):
-        if fn.endswith('.png') or fn.endswith('.webp'):
-            from PIL import Image; import io
-            im = Image.open(os.path.join(ad, fn)).convert('RGBA'); bio = io.BytesIO(); im.save(bio, 'WEBP', quality=86, method=6)
-            assets[fn] = 'data:image/webp;base64,' + base64.b64encode(bio.getvalue()).decode()
-one = re.sub(re.escape(A) + r'([\w.\-]+)', lambda m: assets.get(m.group(1), 'data:image/gif;base64,R0lGODlhAQABAAAAACw='), one)
-one = one.replace('window.A5="' + 'data:image/gif;base64,R0lGODlhAQABAAAAACw=' + '";', 'window.A5="";')
-one = one.replace("const A=window.A5||'';", "const A='';const AS=" + json.dumps(assets) + ";")
-one = one.replace("'+A+'s5_'+o.id+'.png", "'+AS['s5_'+o.id+'.png']+'").replace("A+'s5_'+o.swap+'.png'", "AS['s5_'+o.swap+'.png']") \
-         .replace("'+A+'s5_yarlyk.png", "'+AS['s5_yarlyk.png']+'").replace("'+A+'sop_'+o.id+'.png", "'+AS['sop_'+o.id+'.png']+'")
-out = os.path.join(H, '..', 'Пилот_8_шагов.html')
-open(out, 'w', encoding='utf-8').write(one)
-print('pilot.html и', os.path.abspath(out), len(one) // 1024, 'КБ', ('нет файлов: ' + ', '.join(miss)) if miss else '', 'картинок fal:', len(assets))
+    def emb(m):
+        rel = m.group(1); p = os.path.normpath(os.path.join(H, rel))
+        if not os.path.exists(p):
+            miss.append(rel); return 'data:image/gif;base64,R0lGODlhAQABAAAAACw='
+        return 'data:%s;base64,%s' % (MIME[os.path.splitext(p)[1].lower()], base64.b64encode(open(p, 'rb').read()).decode())
+
+
+    one = re.sub(r'((?:fonts|img)/[\w.\-]+)', emb, html)
+    # картинки 5С/СОП подставляются из JS по имени: вшиваем словарь
+    assets = {}
+    ad = os.path.normpath(os.path.join(H, A))
+    if os.path.isdir(ad):
+        for fn in sorted(os.listdir(ad)):
+            if fn.endswith('.png') or fn.endswith('.webp'):
+                from PIL import Image; import io
+                im = Image.open(os.path.join(ad, fn)).convert('RGBA'); bio = io.BytesIO(); im.save(bio, 'WEBP', quality=86, method=6)
+                assets[fn] = 'data:image/webp;base64,' + base64.b64encode(bio.getvalue()).decode()
+    one = re.sub(re.escape(A) + r'([\w.\-]+)', lambda m: assets.get(m.group(1), 'data:image/gif;base64,R0lGODlhAQABAAAAACw='), one)
+    one = one.replace('window.A5="' + 'data:image/gif;base64,R0lGODlhAQABAAAAACw=' + '";', 'window.A5="";')
+    one = one.replace("const A=window.A5||'';", "const A='';const AS=" + json.dumps(assets) + ";")
+    one = one.replace("'+A+'s5_'+o.id+'.png", "'+AS['s5_'+o.id+'.png']+'").replace("A+'s5_'+o.swap+'.png'", "AS['s5_'+o.swap+'.png']") \
+             .replace("'+A+'s5_yarlyk.png", "'+AS['s5_yarlyk.png']+'").replace("'+A+'sop_'+o.id+'.png", "'+AS['sop_'+o.id+'.png']+'")
+    out = os.path.join(H, '..', 'Пилот_8_шагов.html')
+    open(out, 'w', encoding='utf-8').write(one)
+    print('pilot.html и', os.path.abspath(out), len(one) // 1024, 'КБ', ('нет файлов: ' + ', '.join(miss)) if miss else '', 'картинок fal:', len(assets))

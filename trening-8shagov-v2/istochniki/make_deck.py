@@ -30,8 +30,10 @@ def foot(t):
 
 def slide(title, crumbs, k, h, body, sub='', ft='', sid='', cls=''):
     g = P.GLASS % {'i': len(SL) + 1}
+    body, col = re.subn(r'(<div class="c2" style=")position:absolute;left:0;right:0;top:\d+px;bottom:0;', r'\1', body)
+    sub_cls = ' col' if col else ''
     add('<section class="slide %s"%s data-title="%s">%s%s%s<div class="body%s">%s</div>%s</section>'
-        % (cls, ' id="%s"' % sid if sid else '', title, g, hdr(crumbs), ttl(k, h, sub), ' sub' if sub else '', body, foot(ft)))
+        % (cls, ' id="%s"' % sid if sid else '', title, g, hdr(crumbs), ttl(k, h, sub), (' sub' if sub else '') + sub_cls, body, foot(ft)))
 
 
 def card(h, p, cls='', ic='', st=''):
@@ -105,7 +107,7 @@ slide('История: Тайити Оно', C1, '01 · Историческая
       '<div class="stack">' + img('ono', 'height:300px') + hist('Круг мелом', 'Оно рисовал мелом круг на полу цеха, ставил туда молодого инженера и просил наблюдать за процессом несколько часов. Вернувшись, спрашивал: «Что ты увидел?». Пока инженер не видел потерь сам, он продолжал стоять в круге.') + '</div></div>')
 slide('Что такое проблема', C1, '01 · Определение', 'Что такое проблема',
       '<div class="c2" style="grid-template-columns:1.2fr 1fr"><div class="stack">' +
-      card('Проблема', 'Препятствие на пути к цели или отклонение от регламентов, нормативов и стандартов, которое требует управленческого решения и <b>одновременно является возможностью для улучшения</b>.', 'big') +
+      card('Проблема', 'Препятствие на пути к цели или отклонение от регламентов, нормативов и стандартов, которое требует управленческого решения и <b>одновременно является возможностью для улучшения</b>.', 'huge') +
       '<div class="eq f">Проблема = возможность</div><div class="lbl f">Почему проблемы не поднимают:</div><div class="chips">' +
       ''.join('<span class="chip f">%s</span>' % x for x in ['«Мне попадёт за проблему»', '«Все проблемы из-за других служб»', '«Инициатива наказуема»', '«Всё равно не решится»']) +
       '</div></div>' + img('vozmozhnost', 'height:100%') + '</div>', ft='НМД: [1] М-00.05-10; [4] «Решение проблем», СУОД «Эталон»')
@@ -155,7 +157,7 @@ slide('8 видов потерь', C2, '02 · Потери', '8 видов по�
       qq('Какая из восьми потерь чаще всего встречается у вас? Номер в чат') + '</div></div>')
 PD = [('p1', 1, 'Перепроизводство', 'Сделано больше или раньше, чем нужно клиенту. Оно считал её главной: она порождает остальные.', 'отчёт, который никто не читает; материал на объект «с запасом»', 'СССР: план «по валу» в тоннах и рублях. Toyota: «точно вовремя».'),
       ('p2', 2, 'Избыточные запасы', 'Замороженные деньги. Запас как вода в реке: прячет камни, то есть проблемы процесса.', 'неликвиды, страховой запас «на всякий случай»', 'Toyota: канбан, пополняют только то, что уже забрали.'),
-      ('p3', 3, 'Лишняя транспортировка', 'Груз или документ перемещают, а ценности не прибавляется. Каждая перевалка — риск повреждения.', 'груз через промежуточный склад вместо прямой поставки', 'Канторович: линейное программирование против встречных перевозок, Нобелевская премия 1975.'),
+      ('p3', 3, 'Лишняя транспортировка', 'Груз или документ перемещают, а ценности не прибавляется. Каждая перевалка добавляет риск повреждения.', 'груз через промежуточный склад вместо прямой поставки', 'Канторович: линейное программирование против встречных перевозок, Нобелевская премия 1975.'),
       ('p4', 4, 'Лишние движения', 'Поиск, лишние шаги, неудобное место. Перемещается человек, а не груз.', 'кладовщик ищет инструмент; документ в одной из трёх папок', 'Гастев, ЦИТ (1921): у инструмента своё место. Сегодня это 5С.'),
       ('p5', 5, 'Лишняя обработка', 'Работа, за которую клиент не платит: лишние согласования, проверки, точность выше нужной.', 'реестр и в Excel, и в системе; согласование в пять подписей', 'Маяковский, «Прозаседавшиеся» (1922).'),
       ('p6', 6, 'Дефекты', 'Исправление, переделка, повреждения. Чем позже найден дефект, тем он дороже.', 'повреждение МТР при перевалке; ошибка в номенклатуре и возврат', 'Саратовская система БИП (1955). Toyota: дзидока, стоп при первом дефекте.'),
@@ -179,7 +181,7 @@ S5 = [('Сортировка', 'Убрать с рабочего места вс
 slide('5С', C2, '02 · 5С', '5С: сделать потери видимыми',
       '<div class="c2" style="grid-template-columns:1fr 1fr"><div class="s5th">' + ''.join('<div class="f" data-d="350"><i>%d</i><div><b>%s</b><span>%s</span></div></div>' % (k + 1, a, b) for k, (a, b) in enumerate(S5)) + '</div>'
       '<div class="stack"><div class="dp f" style="flex:1"><img src="img/s5-do.webp" alt=""><span class="tg bad">Типичный стол</span></div>' +
-      qq('Найдите на этом столе красный степлер. Сколько секунд ушло?') + '</div></div>')
+      qq('Найдите на этом столе степлер. Сколько секунд ушло?') + '</div></div>')
 exercise('Упражнение: найди потерю', C2, 'Найди потерю', '01-poteri', 'номер потери в чат')
 # ================= раздел 3 =================
 section(3, '8 шагов: проблема и данные', ['весь путь на одном примере', 'шаг 1: формулировка, 5W1H', 'шаг 2: хронометраж и цель по SMART'], 'razdel3')
@@ -213,7 +215,7 @@ slide('Шаг 2 на кейсе: хронометраж', C3, '03 · Шаг 2 ·
       + '<div class="card f pad hbars">' + bars + '<div class="tot f"><span>Итого</span><b>5 рабочих дней</b><em>при нормативе 2</em></div></div></div><div class="stack">' +
       '<div class="card f pad kpi hl"><div class="big">70%</div><p>времени груз ждёт документов. Люди на разгрузке и пересчёте тратят полдня: «нужны ещё люди» эту потерю не уберёт.</p></div>' +
       card('Цель по SMART, согласовали', 'Сократить срок приёмки МТР на центральном складе <b>с 5 до 2 рабочих дней к 31 марта</b>.', 'acc') + '</div></div>',
-      sub='', ft='Цифры учебные. Хронометраж и наблюдение — источники данных по [1] М-00.05-10, шаг 2')
+      sub='', ft='Цифры учебные. Хронометраж и наблюдение: источники данных по [1] М-00.05-10, шаг 2')
 # ================= раздел 4 =================
 section(4, 'Корневые причины', ['диаграмма Исикавы', '5 почему', 'какие причины устранять первыми'], 'razdel4')
 slide('Шаг 3: корни проблемы', C4, '04 · Шаг 3', 'Поиск корневых причин',
@@ -222,17 +224,27 @@ slide('Шаг 3: корни проблемы', C4, '04 · Шаг 3', 'Поиск
       hist('Принцип Парето', 'В 1890-х итальянский экономист Вильфредо Парето заметил, что около 80% земли в Италии принадлежит 20% населения. В 1940-х Джозеф Джуран перенёс идею на качество: большую часть проблем дают немногие важные причины.') + '</div></div>',
       ft='НМД: [1] М-00.05-10; [4] «Решение проблем»')
 video('Ролик: история диаграммы Исикавы', C4, '04 · Ролик', 'Как появилась диаграмма Исикавы', 'ishikava', 'poster-ishikava', '0:58')
-bones = [('Люди', 'up', 300), ('Оборудование (машины)', 'up', 590), ('Технологии, процессы, методы', 'up', 880), ('Окружающая среда', 'dn', 300), ('Измерения, контроль, метрология', 'dn', 590), ('Материалы', 'dn', 880)]
-fish = '<svg viewBox="0 0 1100 420" class="fishs f"><path d="M40 210 H930" stroke="#0B5CAD" stroke-width="7"/><path d="M915 192 L945 210 L915 228" fill="none" stroke="#0B5CAD" stroke-width="7"/>'
-for t, sd, x in bones:
-    y = 50 if sd == 'up' else 370
-    fish += '<path d="M%d %d L%d 210" stroke="#1673D1" stroke-width="4"/>' % (x - 120, y, x)
-fish += '</svg><div class="fhd f">Проблема</div>' + ''.join('<div class="fb f" style="left:%dpx;top:%dpx">%s</div>' % (x - 250, 8 if sd == 'up' else 384, t) for t, sd, x in bones)
+IC = {'people': '<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 3-6.4 6.5-6.4s6.5 2.4 6.5 6.4"/><path d="M15.5 5.2a3.2 3.2 0 0 1 0 5.8M18 14.3c2.2.8 3.6 2.8 3.6 5.7"/>',
+      'gear': '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+      'flow': '<rect x="2.5" y="3.5" width="7" height="6" rx="1.5"/><rect x="14.5" y="14.5" width="7" height="6" rx="1.5"/><path d="M9.5 6.5h5a3 3 0 0 1 3 3v5M15 12l2.5 2.5L20 12"/>',
+      'env': '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 2.8 4.2 6 4.2 9.500s-1.200 6.700-4.200 9.500c-3-2.800-4.200-6-4.200-9.500s1.200-6.700 4.200-9.500"/>',
+      'meas': '<path d="M3 17a9 9 0 1 1 18 0"/><path d="M12 17l4.500-6"/><path d="M3 20.500h18"/>',
+      'mat': '<path d="M12 2.500l9 4.700v9.600l-9 4.700-9-4.700V7.200z"/><path d="M3 7.200l9 4.700 9-4.700M12 11.900v9.600"/>'}
+BN = [('people', 'Люди', 'знания, навыки, загрузка', 0, 0), ('env', 'Окружающая среда', 'внешние условия, сезонность', 0, 1), ('gear', 'Оборудование', 'машины, техника, ИТ-системы', 1, 0),
+      ('meas', 'Измерения и контроль', 'учёт, показатели, метрология', 1, 1), ('flow', 'Технологии и методы', 'процессы, порядок работы', 2, 0), ('mat', 'Материалы', 'входящие МТР и документы', 2, 1)]
+ln0 = '<path class="f dr sp0" data-o="1" pathLength="1" data-d="300" d="M46 236 H1120" stroke="url(#fg)" stroke-width="10"/><path class="f dr" data-o="2" pathLength="1" data-d="500" d="M4 186 L46 236 L4 286" stroke="#1673D1" stroke-width="10"/>'
+ln = ''
+cd = '<div class="fhead f zm" data-o="3" data-d="600"><small>Голова рыбы</small><b>Проблема</b><span>формулировка с&nbsp;шага&nbsp;1: что, где, когда, сколько</span></div>'
+for q, (ic, t, d, x, dn) in enumerate(BN):
+    cx = 40 + x * 350 + 160
+    y0, y1 = (356, 246) if dn else (116, 226)
+    ln += '<path class="f dr" data-o="%d" pathLength="1" data-d="330" d="M%d %d C%d %d %d %d %d %d" stroke="#8DB9E6" stroke-width="6"/>' % (5 + q * 2, cx, y0, cx, (y0 + 236) // 2, cx + 60, 236, cx + 140, 236)
+    cd += '<div class="fbn f" data-o="%d" data-d="300" style="left:%dpx;top:%dpx"><i><svg viewBox="0 0 24 24">%s</svg></i><div><b>%s</b><span>%s</span></div></div>' % (4 + q * 2, 40 + x * 350, 356 if dn else 0, IC[ic], t, d)
+ST3 = [('1', 'Проблему в голову', 'одна проблема на одну рыбу'), ('2', 'Гипотезы на кости', 'все возможные причины, без критики'), ('3', 'Главные проверяем', 'методом «5 почему», по данным')]
 slide('Шаг 3: диаграмма Исикавы', C4, '04 · Шаг 3', 'Диаграмма Исикавы',
-      '<div class="fishw">' + fish + '</div>' +
-      '<div class="c2" style="position:absolute;left:0;right:0;top:462px;bottom:0;grid-template-columns:1.6fr 1fr">' +
-      card('Как строим', 'Проблема в «голову» · гипотезы раскладываем по шести направлениям, как в шаблоне А3 · главные гипотезы проверяем методом «5 почему». Для офиса подойдёт 6П: персонал, процесс, политики, процедуры, цена, продукт.') + img('ryba', 'height:100%') + '</div>',
-      ft='НМД: [1] М-00.05-10, приложение 2; [2] шаблон А3 Ш-00.05-21, лист «Исикавы»')
+      '<div class="fish2"><svg viewBox="0 0 1472 472"><defs><linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="46" y1="0" x2="1120" y2="0"><stop offset="0" stop-color="#1673D1"/><stop offset=".6" stop-color="#0B5CAD"/><stop offset="1" stop-color="#F36F21"/></linearGradient></defs>' + ln + ln0 + '</svg>' + cd + '</div>'
+      '<div class="st3">' + ''.join('<div class="f" data-o="20"><i>%s</i><div><b>%s</b><span>%s</span></div></div>' % x for x in ST3) + '</div>',
+      ft='НМД: [1] М-00.05-10, приложение 2; [2] шаблон А3 Ш-00.05-21. Для офиса можно 6П: персонал, процесс, политики, процедуры, цена, продукт')
 exercise('Упражнение: диаграмма Исикавы', C4, 'Диаграмма Исикавы', '03-ishikava', 'на какую кость?')
 video('Ролик: история «5 почему»', C4, '04 · Ролик', 'Как появились «5 почему»', '5-pochemu', 'poster-5pochemu', '1:19')
 W5 = [('Почему документы ждут 3,5 дня?', 'Акт приёмки подписывают по очереди три человека'), ('Почему по очереди?', 'Экземпляр один, бумажный: его носят из кабинета в кабинет'),
@@ -273,17 +285,17 @@ slide('Шаг 6: план мероприятий', C5, '05 · Шаг 6 · кей
       '<div class="tbl f"><table><tr><th>№</th><th>Действие</th><th>Ответственный</th><th>Срок</th><th>Статус</th></tr>' +
       ''.join('<tr><td><b>%d</b></td><td>%s</td><td>%s</td><td>%s</td><td><span class="stt s%d"></span></td></tr>' % (k + 1, a, b, c, k % 4) for k, (a, b, c) in enumerate(PL)) +
       '</table></div><div class="c2" style="position:absolute;left:0;right:0;top:400px;bottom:0;grid-template-columns:1fr 1fr 1fr">' +
-      card('Статусы, как в шаблоне', '<span class="stt s0"></span> запланировано · <span class="stt s1"></span> в работе · <span class="stt s2"></span> выполнено · <span class="stt s3"></span> результаты подтверждены') +
+      card('Статусы, как в шаблоне', '<span class="nb"><span class="stt s0"></span> запланировано</span> <span class="nb"><span class="stt s1"></span> в работе</span> <span class="nb"><span class="stt s2"></span> выполнено</span> <span class="nb"><span class="stt s3"></span> результаты подтверждены</span>') +
       card('Ресурсы', 'Если решению нужны деньги или люди, затраты согласуют до начала работ.', 'acc') + img('plan', 'height:100%') + '</div>',
       ft='НМД: [1] М-00.05-10, шаг 6; [2] шаблон А3, блок 6')
 BS = [('До проекта', 5, '#D9432F'), ('Через месяц', 3, '#E6A800'), ('Через два месяца', 2, '#1E9E62')]
 slide('Шаг 7: реализация и мониторинг', C5, '05 · Шаг 7 · кейс', 'Реализация и мониторинг',
       '<div class="c2" style="grid-template-columns:1.2fr 1fr"><div class="stack">' +
-      card('Через месяц', 'Регламент работает, акт подписывают параллельно. Приёмка: <b>3 дня вместо 5</b>. А цель — 2 дня.') +
+      card('Через месяц', 'Регламент работает, акт подписывают параллельно. Приёмка: <b>3 дня вместо 5</b>. Цель была 2 дня.') +
       band('НМД: «Если цель не была достигнута, то команда возвращается к шагу 1 или 2»') +
       '<div class="g2 in">' + card('Назад к шагу 2', 'Хронометраж подробнее: 1 день документы ждут, пока освободится единственный инженер входного контроля.', ic='↩') +
       card('Новые решения', 'Запись на входной контроль по слотам · простые позиции по чек-листу принимает кладовщик.', ic='✓') + '</div></div>'
-      '<div class="card f pad hbars"><h3>Было — стало, рабочих дней</h3>' + ''.join('<div class="hb f" data-d="500"><span>%s</span><div class="tr"><i style="--w:%d%%;background:%s"></i></div><b>%d</b></div>' % (a, v * 20, c, v) for a, v, c in BS) +
+      '<div class="card f pad hbars"><h3>Было – стало, рабочих дней</h3>' + ''.join('<div class="hb f" data-d="500"><span>%s</span><div class="tr"><i style="--w:%d%%;background:%s"></i></div><b>%d</b></div>' % (a, v * 20, c, v) for a, v, c in BS) +
       '<div class="ok f">Цель достигнута, результат подтверждён данными</div></div></div>',
       ft='НМД: [1] М-00.05-10, шаг 7')
 slide('Шаг 8: стандартизация', C5, '05 · Шаг 8 · кейс', 'Стандартизация и тиражирование',
@@ -296,7 +308,7 @@ slide('СОП', C5, '05 · Шаг 8', 'СОП: закрепляем лучший
       '<div class="c2" style="grid-template-columns:1fr 1fr"><div class="stack">' +
       card('Стандартная операционная процедура', 'Пошаговое описание лучшего способа выполнить повторяющуюся операцию, составленное <b>вместе с исполнителями</b>. Результат не зависит от того, кто работает.', 'big') +
       '<div class="eq f">«Пиши, как делаешь. Делай, как написано»</div>' +
-      card('СОП живая', 'Работа идёт не так, как написано? Не работать «как привыкли», а сообщить и обновить СОП. Устаревшую СОП — тоже на стенд как проблему.', 'acc') + '</div>'
+      card('СОП живая', 'Работа идёт не так, как написано? Не работать «как привыкли», а сообщить и обновить СОП. Устаревшую СОП тоже выносим на стенд как проблему.', 'acc') + '</div>'
       '<div class="stack"><div class="lbl f">Разделы СОП</div><div class="g2 in">' + ''.join('<div class="card f pad sec6" data-d="280"><i>%d</i>%s</div>' % (k + 1, x) for k, x in enumerate(['Цель', 'Область применения', 'Ответственные', 'Ресурсы и оборудование', 'Пошаговое описание', 'Контроль результата'])) +
       '</div>' + qq('Сейчас соберём СОП «Приёмка МТР» по шагам') + '</div></div>')
 add(P.S[5].replace('<div class="num"><b>43</b> / 52</div>', '<div class="num"><b>{N}</b> / {T}</div>'))
@@ -305,7 +317,7 @@ slide('Формат А3', C5, '05 · Отчёт', 'Отчёт А3: весь ке
       card('Шаблон Ш-00.05-21', 'Слева шаги 1–3: проблема, информация, корневые причины. Справа 4–8: варианты, решения, мероприятия, результаты, стандартизация. Ещё три листа: 5W1H, Исикава, 5 почему.', ic='А3') +
       card('Заполняем после каждого шага', 'А не в конце проекта. Кружки статуса 1–8 в шапке показывают, на каком шаге команда.', 'acc') +
       hist('Почему А3', 'В Toyota отчёт о решении проблемы должен был уместиться на одном листе А3. Не помещается: значит, команда ещё не разобралась в проблеме.') + '</div></div>',
-      ft='НМД: [1] М-00.05-10, раздел 4.4; [2] шаблон А3 Ш-00.05-21. Пример заполнения по кейсу — в памятке')
+      ft='НМД: [1] М-00.05-10, раздел 4.4; [2] шаблон А3 Ш-00.05-21. Пример заполнения по кейсу в памятке')
 TOOLS = [('0', 'Видим проблему', '8 видов потерь, 5С, стенд визуального управления'), ('1', 'Формулировка проблемы', '5W1H'), ('2', 'Сбор информации, цель', 'хронометраж, наблюдение, интервью, SMART'),
          ('3', 'Корневые причины', 'диаграмма Исикавы, затем 5 почему'), ('4', 'Варианты решений', 'мозговой штурм, брейнрайтинг, «6 шляп»'), ('5', 'Выбор решения', 'матрица 2×2, голосование, оценка рисков'),
          ('6–8', 'План, реализация, стандарт', 'план со статусами, «было – стало», СОП, отчёт А3')]
@@ -316,12 +328,12 @@ section(6, 'Проверим себя', ['упражнение: соберите
 exercise('Упражнение: соберите 8 шагов', C6, 'Соберите 8 шагов', '05-8-shagov', 'по порядку')
 PD4 = [('P', 'Планируй', 'Шаги 1–6', 'проблема, данные, причины, решения, план', 'Целеполагание · Проведение совещаний', '#0B5CAD'), ('D', 'Делай', 'Шаг 7', 'реализация мероприятий', 'Делегирование · Обратная связь', '#1673D1'),
        ('C', 'Проверяй', 'Шаг 7', 'мониторинг «было – стало»', 'Визуальное управление · Линейный обход · Обсуждение эффективности', '#F36F21'), ('A', 'Улучшай', 'Шаг 8', 'стандарт и тиражирование', 'СОП · разметка · 5С', '#0A2A57')]
-slide('8 шагов и PDCA', C6, '06 · Связь с практиками', '8 шагов — это цикл PDCA',
+slide('8 шагов и PDCA', C6, '06 · Связь с практиками', '8 шагов и цикл PDCA',
       '<div class="g4 pdca">' + ''.join('<div class="card f pc4" data-d="400"><div class="lt" style="background:%s">%s</div><h3>%s</h3><div class="sh">%s</div><p>%s</p><div class="pr">%s</div></div>' % (c, l, n, s, d, p) for l, n, s, d, p, c in PD4) + '</div>' +
-      band('Практики регулярного менеджмента — это рабочие ритуалы, а 8 шагов — способ решить проблему, которую эти ритуалы помогли увидеть', 'position:absolute;left:0;right:0;bottom:0'))
+      band('Практики регулярного менеджмента помогают увидеть проблему, а 8 шагов помогают её решить', 'position:absolute;left:0;right:0;bottom:0'))
 MAIN = ['<b>Проблема = возможность.</b> Первый шаг: признать, что она есть.', '<b>70% проблем простые</b>, 25% сложные, для них 8 шагов, 5% комплексные.',
         '<b>Потери подсказывают</b>, где искать проблемы. 5W1H превращает жалобу «нужны ещё люди» в проблему с цифрами.', '<b>Сначала данные, потом причины:</b> Исикава собирает гипотезы, 5 почему доводит главную до корня.',
-        '<b>Цель не достигнута</b> — возвращаемся к шагу 1 или 2. Достигнута — закрепляем в СОП и тиражируем.']
+        '<b>Цель не достигнута?</b> Возвращаемся к шагу 1 или 2. Достигнута? Закрепляем в СОП и тиражируем.']
 slide('Итоги', C6, '06 · Итоги', 'Главное',
       '<div class="c2" style="grid-template-columns:1.4fr 1fr"><div class="mainl">' + ''.join('<div class="ml f" data-d="450"><i>%d</i><span>%s</span></div>' % (k + 1, x) for k, x in enumerate(MAIN)) + '</div>'
       '<div class="stack">' + img('itogi', 'height:330px', 'top') + card('Задание', 'Выберите одну рабочую проблему и заполните по ней шаги 1–3 в шаблоне А3 Ш-00.05-21.', 'acc') + '</div></div>')
@@ -333,8 +345,7 @@ exercise('Итоговый тест', C6, 'Итоговый тест', '06-test'
 add('''<section class="slide" id="thx" data-title="Спасибо"><div class="panel"></div>
  <svg class="gl" viewBox="0 0 1600 900"><path d="M930 0 L1600 620" stroke="#fff" stroke-opacity=".14" stroke-width="2"/><path d="M1250 900 L1600 520" stroke="#FFB37E" stroke-opacity=".5" stroke-width="2"/></svg>
  <div class="l"><div class="brand f"><img src="img/logo.svg" alt="">8 шагов решения проблем</div><h1 class="f">Спасибо<span>за работу!</span></h1>
- <div class="sub f">Вопросы по методу и инструментам: блок программ по операционной эффективности ООО «Газпромнефть-Снабжение»</div>
- <div class="who f">Диана Овчаренко · Ксения Сорокина</div></div><img class="bulb f zm" src="img/spasibo-cut.webp" alt=""></section>''')
+ <div class="sub f">Вопросы по методу и инструментам: блок программ по операционной эффективности ООО «Газпромнефть-Снабжение»</div></div><img class="bulb f zm" src="img/spasibo-cut.webp" alt=""></section>''')
 
 # ================= CSS дополнительно =================
 CSS2 = r'''
@@ -522,6 +533,25 @@ CSS2 += r'''
 .casebox .cn{font-size:20.5px;opacity:.9}.casebox .cn b{color:#FFB37E}
 '''
 
+CSS2 += r'''
+/* ===== 22.12: колонка без наложений, единые справки, новая рыба ===== */
+.body.col{display:flex;flex-direction:column;gap:20px}.body.col>*{flex:none}.body.col>.c2{flex:1 1 0;min-height:0;height:auto}.body.col>.c2 .im{min-height:0}
+.c2>.stack>.card.hist{flex:0 0 auto}.card.hist{justify-content:flex-start!important}.body .card.hist{padding:24px 28px}.body .card.hist h3{margin-top:4px}.body .card.hist p{font-size:20.5px!important}
+.g2.in>.card,.g3.in>.card{justify-content:flex-start}.g3.rl>.card{justify-content:flex-start;padding-top:40px}.c2>.stack>.g2.in>.card.sec6{justify-content:center}
+.body .card.huge h3{font-size:38px}.body .card.huge p{font-size:29px;line-height:1.42;margin-top:14px}
+.tbl td:nth-last-child(2),.tbl td:last-child{white-space:nowrap}
+.fish2{position:relative;height:472px}.fish2 svg{overflow:visible}.fish2>svg{position:absolute;inset:0;width:1472px;height:472px}.fish2>svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dr.f{transform:none;opacity:1;stroke-dasharray:1;stroke-dashoffset:1.02;transition:stroke-dashoffset .7s ease-out}.dr.sp0.f{transition-duration:1.1s}.dr.f.on{stroke-dashoffset:0}
+.fbn{position:absolute;width:320px;height:116px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 34px rgba(11,53,112,.12);display:flex;align-items:center;gap:16px;padding:0 18px}
+.fbn i{flex:none;width:64px;height:64px;border-radius:18px;background:linear-gradient(140deg,#1673D1,#0B5CAD);display:flex;align-items:center;justify-content:center}.fbn svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fbn b{display:block;font-size:22px;line-height:1.15;color:var(--navy)}.fbn span{display:block;font-size:17px;line-height:1.3;color:var(--muted);margin-top:5px}
+.fhead{position:absolute;left:1112px;top:86px;width:360px;height:300px;border-radius:46px 150px 150px 46px;background:linear-gradient(140deg,#F68B47,#F36F21 55%,#D9570E);color:#fff;box-shadow:0 24px 50px rgba(243,111,33,.35);display:flex;flex-direction:column;justify-content:center;padding:0 70px 0 40px}
+.nb{white-space:nowrap;margin-right:16px;display:inline-block}.body.col .stack>.qq{flex:1}.s5th{gap:10px}.s5th>div{padding:7px 22px;min-height:0}.s5th span{line-height:1.28}.dp img{position:absolute;inset:0}
+.fhead small{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.9}.fhead b{font-size:42px;font-weight:800;margin:6px 0 10px;letter-spacing:-.02em}.fhead span{font-size:20px;line-height:1.35}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.st3>div{display:flex;align-items:center;gap:18px;background:#F2F7FD;border-radius:20px;padding:22px 24px}.st3 i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;font:800 24px/52px var(--f);text-align:center}
+.st3 b{display:block;font-size:24px;color:var(--navy)}.st3 span{display:block;font-size:19px;color:var(--ink);margin-top:3px}
+'''
+
 JS2 = r'''
 /* ===== 5С: квиз по предметам + шаги одной кнопкой ===== */
 (function(){
@@ -583,7 +613,7 @@ function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);st.style.transf
 addEventListener('resize',fit);fit();
 const slides=[...st.querySelectorAll('.slide')];let i=0,autoT;
 slides.forEach((s,k)=>{const n=s.querySelector('.hdr .num');if(n)n.innerHTML='<b>'+String(k+1).padStart(2,'0')+'</b> / '+slides.length});
-const pend=s=>[...s.querySelectorAll('.f:not(.on)')];
+const pend=s=>[...s.querySelectorAll('.f:not(.on)')].sort((a,b)=>(+a.dataset.o||0)-(+b.dataset.o||0));
 function auto(){clearTimeout(autoT);const p=pend(slides[i]);if(!p.length)return;const e=p[0];autoT=setTimeout(()=>{e.classList.add('on');auto()},+(e.dataset.d||420))}
 function show(n,all){clearTimeout(autoT);slides[i].classList.remove('active');i=Math.max(0,Math.min(slides.length-1,n));const s=slides[i];s.classList.add('active');
  s.querySelectorAll('.f').forEach(f=>f.classList.toggle('on',!!all));document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));
@@ -626,7 +656,18 @@ button{border-radius:30px!important;background:#0B5CAD!important;font-weight:700
 EXCSS = """<style>@font-face{font-family:'Manrope';font-weight:400 800;src:url(FONTCYR) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Manrope';font-weight:400 800;src:url(FONTLAT) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
 .task{border-radius:12px;background:#FFF6F0!important;border-left-color:#F36F21!important;color:#0A2A57;font-weight:600}
-button{border-radius:30px;font-weight:700}.card{border-radius:12px}.why{border-radius:14px}.col,.pool{border-radius:16px}html.embed{zoom:1!important}</style>"""
+button{border-radius:30px;font-weight:700}.card{border-radius:12px}.why{border-radius:14px}.col,.pool{border-radius:16px}html.embed{zoom:1!important}
+.cs{display:flex;align-items:center;gap:20px;background:linear-gradient(120deg,#0A2A57,#0B5CAD);color:#fff;border-radius:18px;padding:16px 24px}.cs em{flex:none;font-style:normal;background:#F36F21;border-radius:30px;padding:8px 18px;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.cs b{display:block;font-size:25px;line-height:1.25;font-weight:800;color:#fff}.cs span{display:block;font-size:18.5px;line-height:1.35;margin-top:3px;opacity:.92}
+.act{background:linear-gradient(120deg,#0A2A57,#0B5CAD)!important;color:#fff;font-size:32px!important;font-weight:700;min-height:150px!important;border-radius:20px}.act small{color:#FFB37E!important;font-size:16px!important;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.act.right{background:linear-gradient(120deg,#14704A,#1E9E62)!important}.act.wrong{background:linear-gradient(120deg,#A5281A,#D9432F)!important}.act.right small,.act.wrong small{color:#fff!important}
+.asks{font-size:21px;font-weight:700;color:#0A2A57}.bin{font-size:24px!important;min-height:128px!important;border-radius:20px!important;border-width:2px!important;background:#fff!important}.bin small{font-size:15px!important}
+.fcard{background:#FFF3EA!important;border-color:#F36F21!important;font-size:26px!important;color:#0A2A57}.fcard.done{background:#E8F7EF!important;border-color:#1E9E62!important}
+.why{font-size:20px!important}
+.fish .fhead{background:linear-gradient(140deg,#F68B47,#F36F21 55%,#D9570E)!important;color:#fff;font-size:18px!important}.fish .fhead small{color:#fff!important;opacity:.9}
+.zone{min-height:176px!important;border-radius:16px!important}.zone .zh{font-size:21px!important}.zone .zd{font-size:16px!important}.zone .chip2{font-size:16px!important}.trash{font-size:21px}
+.mxwrap .pool .card{font-size:15.5px}
+</style>"""
 
 # ===== сборка =====
 CASE = ['Упражнение: найди потерю', 'Кейс: центральный склад', 'Упражнение: 5W1H', 'Шаг 2 на кейсе: хронометраж', 'Упражнение: диаграмма Исикавы', 'Шаг 3: 5 почему',
@@ -651,6 +692,12 @@ BODY = BODY.replace('Нажимайте шаги по очереди и наве
 BODY = BODY.replace('Перетащите операции по порядку: строка заполнится сама', 'Нажимайте операции справа в том порядке, в каком их выполняют')
 inter = inter.replace('перетащите операцию', 'нажмите операцию справа')
 
+EXDASH = (('«Нужны люди» — это уже решение, «кладовщики не успевают» — оценка людей', '«Нужны люди»: это уже решение, «кладовщики не успевают»: оценка людей'), ('электронный вид» — решение, ему', 'электронный вид»: это решение, ему'),
+    ('начальства — не последствие', 'начальства не считается последствием'), ('Цель — меньше', 'Цель: меньше'), ('контроль результата — и обучить', 'контроль результата, и обучить'))
+EXCASE = {
+    '02': ('Кейс', '«Склад медленно принимает МТР, нужны ещё люди»', 'Команда опросила сотрудников центрального склада. Какой из трёх ответов подходит для формулировки проблемы?'),
+    '03': ('Кейс', 'Приёмка МТР на центральном складе занимает 5 рабочих дней при нормативе 2', 'На какую кость положить причину? Две карточки лишние: их в корзину «Не причина».'),
+    '04': ('Кейс', 'Корень: нет регламента приёмки с параллельным согласованием. Цель: с 5 до 2 дней', 'Слева легко, справа сложно. Нажмите на карточку, потом на квадрант.')}
 fontc = 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(H, 'fonts/manrope-cyr.woff2'), 'rb').read()).decode()
 fontl = 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(H, 'fonts/manrope-lat.woff2'), 'rb').read()).decode()
 exd = {}
@@ -658,8 +705,19 @@ for fn in sorted(os.listdir(os.path.join(H, 'ex'))):
     d = open(os.path.join(H, 'ex', fn), encoding='utf-8').read()
     for a, b in (('#00478D', '#0B5CAD'), ('#0094DF', '#1673D1'), ('"Segoe UI",Arial', "'Manrope','Segoe UI',Arial"), ('#F2F2F2', '#F4F8FC')):
         d = d.replace(a, b).replace(a.lower(), b)
+    for a, b in EXDASH:
+        d = d.replace(a, b)
+    assert '—' not in d, re.findall('.{20}—.{20}', d)
     d = d.replace('</head>', EXCSS.replace('FONTCYR', fontc).replace('FONTLAT', fontl) + '</head>', 1)
     d = d.replace('<html lang="ru">', '<html lang="ru" class="embed">', 1)
+    if fn[:2] in EXCASE:
+        tag, head, ask = EXCASE[fn[:2]]
+        d = re.sub(r'<div class="task">.*?</div>', lambda m: '<div class="cs"><em>%s</em><div><b>%s</b><span>%s</span></div></div>' % (tag, head, ask), d, count=1)
+    if fn.startswith('01'):
+        d = re.sub(r'<div class="task">(.*?)</div>', '', d, count=1)
+        a = '<div class="act" id="act"></div>'; pb = '<div class="bar"><div class="progress" id="prog"'
+        assert a in d and pb in d
+        d = d.replace(a, '', 1).replace(pb, a + '<div class="asks">Какой это вид потерь? Называйте номер или название.</div>' + pb, 1)
     if fn.startswith('05'):
         d = d.replace("r.querySelector('.up').onclick=()=>{if(r.previousElementSibling)box.insertBefore(r,r.previousElementSibling);num()};", "r.querySelector('.up').onclick=()=>mv(()=>{if(r.previousElementSibling)box.insertBefore(r,r.previousElementSibling)},r);")
         d = d.replace("r.querySelector('.dn').onclick=()=>{if(r.nextElementSibling)box.insertBefore(r.nextElementSibling,r);num()};", "r.querySelector('.dn').onclick=()=>mv(()=>{if(r.nextElementSibling)box.insertBefore(r.nextElementSibling,r)},r);")
@@ -695,8 +753,8 @@ from PIL import Image
 assets = {}
 ad = os.path.normpath(os.path.join(H, A))
 for fn in sorted(os.listdir(ad)):
-    if fn.endswith('.png'):
-        im = Image.open(os.path.join(ad, fn)).convert('RGBA'); bio = io.BytesIO(); im.save(bio, 'WEBP', quality=84, method=6)
+    if fn.endswith('.png') and fn.startswith('sop_'):
+        im = Image.open(os.path.join(ad, fn)).convert('RGBA'); im.thumbnail((420, 420), Image.LANCZOS); bio = io.BytesIO(); im.save(bio, 'WEBP', quality=84, method=6)
         assets[fn] = 'data:image/webp;base64,' + base64.b64encode(bio.getvalue()).decode()
 one = one.replace('window.A5="' + A + '";', 'window.A5="";window.AS=' + json.dumps(assets) + ';', 1)
 one = re.sub(re.escape(A) + r'([\w.\-]+\.png)', lambda m: assets.get(m.group(1), m.group(0)), one)
