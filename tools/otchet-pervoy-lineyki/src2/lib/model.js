@@ -465,7 +465,7 @@
       const fillers = Array.from(new Set([...(lp ? [lp.id] : []), ...srcEv.map((e) => e.speaker).filter((x) => x && personById(reg, x))]));
       if (!fillers.length) noFill.push(shortKpi(c.name));
       kpis.push({ id, src: src ? src.id : '', code: c.code, name: c.name, type: bi ? 'БИ' : 'ФОП', goal: c.goal, stretch: fromStretch.length ? '' : c.stretch, unit: c.unit, note: c.note, team: c.team, leader: lp ? lp.id : null, leaderName: c.leaderName, top3: c.top3, fillers });
-      for (const e of srcEv) events.push({ id: uid('pe'), kpi: id, text: e.text, executors: e.executors || '', due: shift(e.due), who: fillers.includes(e.speaker) ? e.speaker : fillers[0] || '' });
+      for (const e of srcEv) events.push({ id: uid('pe'), kpi: id, text: e.text, executors: e.executors || '', due: shift(e.due), res: e.res || '', who: fillers.includes(e.speaker) ? e.speaker : fillers[0] || '' });
       for (const e of fromStretch) events.push({ id: uid('pe'), kpi: id, ...e, who: fillers[0] || '' });
     }
     return { kpis, events, noLeader, noFill, matched: kpis.filter((k) => k.src).length };

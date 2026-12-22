@@ -145,7 +145,7 @@ pre.summary, pre.log { white-space: pre-wrap; background: #f6f8fa; border: 1px s
 
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px; opacity: 0; transition: .2s; pointer-events: none; z-index: 50; max-width: 90vw; }
 #toast.show { opacity: 1; transform: translateX(-50%); }
-#toast.bad { background: var(--fail); } #toast.ok { background: var(--done); }
+#toast.bad { background: var(--fail); } #toast.ok { background: var(--done); } #toast.warn { background: #b7791f; }
 
 body.present header.top, body.present nav.tabs, body.present .people-bar .tools { display: none; }
 body.present main { max-width: none; padding: 24px 36px; }

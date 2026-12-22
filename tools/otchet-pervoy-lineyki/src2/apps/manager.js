@@ -110,10 +110,11 @@
   // kind: 'k' — показатель (key = код), 'b' — предложенная инициатива (key = номер)
   function planEvTable(list, kind, key, addAttr) {
     const at = (i, f) => 'data-pv="' + kind + '|' + esc(key) + '|' + i + '|' + f + '"';
-    return '<table class="grid edit plan-ev"><thead><tr><th class="c-no">№</th><th>Мероприятие</th><th class="c-resp">Ответственные</th><th class="c-due">Срок</th><th class="c-act"></th></tr></thead><tbody>' +
+    return '<table class="grid edit plan-ev"><thead><tr><th class="c-no">№</th><th>Мероприятие</th><th class="c-resp">Ответственные</th><th class="c-due">Срок</th><th class="c-resp">Ресурсы (если нужны)</th><th class="c-act"></th></tr></thead><tbody>' +
       (list.length ? list.map((e, i) => '<tr><td class="c-no">' + (i + 1) + '</td><td>' + View.ta(at(i, 'text'), e.text || '', 'Что сделаем') + '</td>' +
         '<td>' + View.ta(at(i, 'executors'), e.executors || '', 'Фамилии') + '</td><td><input ' + at(i, 'due') + ' value="' + esc(Model.fmtISO(e.due || '')) + '" placeholder="дд.мм.гггг или «постоянно»"></td>' +
-        '<td class="c-act"><button class="mini danger" data-pvdel="' + kind + '|' + esc(key) + '|' + i + '" title="Удалить">✕</button></td></tr>').join('') : '<tr><td colspan="5" class="muted">Мероприятий нет</td></tr>') +
+        '<td>' + View.ta(at(i, 'res'), e.res || '', 'Кто помогает, что нужно') + '</td>' +
+        '<td class="c-act"><button class="mini danger" data-pvdel="' + kind + '|' + esc(key) + '|' + i + '" title="Удалить">✕</button></td></tr>').join('') : '<tr><td colspan="6" class="muted">Мероприятий нет</td></tr>') +
       '</tbody></table><button class="mini" ' + addAttr + '>+ мероприятие</button>';
   }
   // Экран сбора целей: только проект на следующий год и кнопка «назад»
@@ -161,7 +162,7 @@
     S.draft.planK = S.draft.planK || {};
     if (!S.draft.planK[kid]) {
       const k = Model.planOn(S.reg).kpis.find((x) => x.id === kid);
-      S.draft.planK[kid] = { st: 'edit', events: Model.planMine(S.reg, viewData(), k, S.me).events.map((e) => ({ text: e.text || '', executors: e.executors || '', due: e.due || '' })) };
+      S.draft.planK[kid] = { st: 'edit', events: Model.planMine(S.reg, viewData(), k, S.me).events.map((e) => ({ text: e.text || '', executors: e.executors || '', due: e.due || '', res: e.res || '' })) };
     }
     return S.draft.planK[kid];
   }
@@ -175,10 +176,10 @@
   }
   function planClick(b) {
     if (b.dataset.pvdel) { const [kind, key, i] = b.dataset.pvdel.split('|'); planList(kind, key).splice(+i, 1); planTouch(kind, key); return true; }
-    if (b.dataset.pkadd) { const pk = planK(b.dataset.pkadd); pk.events.push({ text: '', executors: '', due: '' }); pk.st = 'edit'; pk.at = Date.now(); return true; }
+    if (b.dataset.pkadd) { const pk = planK(b.dataset.pkadd); pk.events.push({ text: '', executors: '', due: '', res: '' }); pk.st = 'edit'; pk.at = Date.now(); return true; }
     if (b.dataset.pkok) { const pk = planK(b.dataset.pkok); pk.st = 'ok'; pk.at = Date.now(); View.toast('Подтверждено. Не забудьте «Сохранить».', 'ok'); return true; }
-    if (b.dataset.pbnew) { S.draft.planBI = S.draft.planBI || []; S.draft.planBI.push({ name: '', goal: '', measure: '', due: '', events: [{ text: '', executors: '', due: '' }] }); return true; }
-    if (b.dataset.pbadd !== undefined) { S.draft.planBI[+b.dataset.pbadd].events.push({ text: '', executors: '', due: '' }); return true; }
+    if (b.dataset.pbnew) { S.draft.planBI = S.draft.planBI || []; S.draft.planBI.push({ name: '', goal: '', measure: '', due: '', events: [{ text: '', executors: '', due: '', res: '' }] }); return true; }
+    if (b.dataset.pbadd !== undefined) { S.draft.planBI[+b.dataset.pbadd].events.push({ text: '', executors: '', due: '', res: '' }); return true; }
     if (b.dataset.pbdel !== undefined) { if (!confirm('Удалить предложенную инициативу?')) return false; S.draft.planBI.splice(+b.dataset.pbdel, 1); return true; }
     return false;
   }

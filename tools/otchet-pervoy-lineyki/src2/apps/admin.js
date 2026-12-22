@@ -526,6 +526,7 @@
     h += '<div class="panel"><div class="row between"><h2>Показатели и мероприятия на ' + esc(P.year) + ' год: ' + P.kpis.length + '</h2><span class="row">' +
       '<label class="button">Загрузить проект карты УПЦ (xlsx)<input type="file" id="planCardFile" accept=".xlsx" hidden></label><button data-act="planCopy">Взять показатели и мероприятия текущего года</button><button data-act="planKpiAdd">+ Показатель</button>' +
       '<button class="primary" data-act="planExport">Выгрузить в форму Приложения 3</button></span></div>' +
+      '<div class="row small"><label>Подпись в конце формы: директор (И.О. Фамилия) <input id="planSign" value="' + esc(S.reg.settings.planSign || '') + '" placeholder="И.О. Фамилия"></label></div>' +
       planInfoPanel() +
       '<p class="muted small">Проект карты на следующий год (xlsx с колонками «Показатель», «Цель», «Напряженная цель», «Лидер команды») загружается кнопкой «Загрузить проект карты УПЦ»: показатели и цели берутся из файла, мероприятия — из карты текущего года по тому же показателю (сроки сдвигаются на год), у БИ — из текста цели. Карту текущего года и отчёты это не меняет. ' +
       'Цель — для ФОП из присланной таблицы кроссфункциональных показателей. Лидер — кто проверяет мероприятия по показателю. Мероприятия ниже — то, что увидит лидер; после его ответа показывается его вариант.</p>';
@@ -551,9 +552,9 @@
       } else {
         const evs = P.events.filter((e) => e.kpi === k.id);
         const whoSel = (e) => fs.length > 1 ? '<select data-pef="' + esc(e.id) + '|who">' + fs.map((pid) => '<option value="' + esc(pid) + '"' + ((e.who && fs.includes(e.who) ? e.who : fs[0]) === pid ? ' selected' : '') + '>' + esc(fio(pid)) + '</option>').join('') + '</select>' : '';
-        h += '<details' + (evs.length ? '' : ' open') + '><summary class="small">Предложенные мероприятия: ' + evs.length + '</summary><table class="grid edit"><thead><tr><th>Мероприятие</th><th class="c-resp">Исполнители</th><th class="c-due">Срок</th>' + (fs.length > 1 ? '<th class="c-resp">Заполняет</th>' : '') + '<th class="c-act"></th></tr></thead><tbody>' +
+        h += '<details' + (evs.length ? '' : ' open') + '><summary class="small">Предложенные мероприятия: ' + evs.length + '</summary><table class="grid edit"><thead><tr><th>Мероприятие</th><th class="c-resp">Исполнители</th><th class="c-due">Срок</th><th class="c-resp">Ресурсы</th>' + (fs.length > 1 ? '<th class="c-resp">Заполняет</th>' : '') + '<th class="c-act"></th></tr></thead><tbody>' +
           evs.map((e) => '<tr><td>' + View.ta('data-pef="' + esc(e.id) + '|text"', e.text) + '</td><td class="c-resp">' + View.ta('data-pef="' + esc(e.id) + '|executors"', e.executors || '') + '</td>' +
-            '<td class="c-due"><input data-pef="' + esc(e.id) + '|due" value="' + esc(Model.fmtISO(e.due || '')) + '"></td>' + (fs.length > 1 ? '<td>' + whoSel(e) + '</td>' : '') + '<td class="c-act"><button class="mini danger" data-pedel="' + esc(e.id) + '">✕</button></td></tr>').join('') +
+            '<td class="c-due"><input data-pef="' + esc(e.id) + '|due" value="' + esc(Model.fmtISO(e.due || '')) + '"></td><td class="c-resp">' + View.ta('data-pef="' + esc(e.id) + '|res"', e.res || '') + '</td>' + (fs.length > 1 ? '<td>' + whoSel(e) + '</td>' : '') + '<td class="c-act"><button class="mini danger" data-pedel="' + esc(e.id) + '">✕</button></td></tr>').join('') +
           '</tbody></table><button class="mini" data-peadd="' + esc(k.id) + '">+ мероприятие</button></details>';
       }
       h += '</div>';
@@ -662,44 +663,65 @@
       const evs = S.reg.events.filter((x) => x.kpi === k.id);
       const fillers = Array.from(new Set([...(k.reporter ? [k.reporter] : []), ...evs.map((e) => e.speaker).filter((x) => x && Model.personById(S.reg, x))]));
       P.kpis.push({ id, src: k.id, name: k.name, type: k.type || 'ФОП', goal: '', leader: k.reporter || null, leaderName: k.leader || '', fillers });
-      for (const e of evs) P.events.push({ id: Model.uid('pe'), kpi: id, text: e.text, executors: e.executors || '', due: shift(e.due), who: fillers.includes(e.speaker) ? e.speaker : fillers[0] || '' });
+      for (const e of evs) P.events.push({ id: Model.uid('pe'), kpi: id, text: e.text, executors: e.executors || '', due: shift(e.due), res: e.res || '', who: fillers.includes(e.speaker) ? e.speaker : fillers[0] || '' });
     }
     saveReg('Взято показателей: ' + P.kpis.length + ', мероприятий: ' + P.events.length + '. Поправьте список и цели, затем включите сбор.').then(() => render());
   }
+  // Форма — как лист дивизиона в «Приложение 3 к приказу» (образец УПЦ): колонки A–F, Arial, полоса показателя — только его название
   async function planExport() {
     const P = planOf();
     const wb = new ExcelJS.Workbook();
-    const ws = wb.addWorksheet('Дивизион "Восточная сибирь"', { pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
-    [8.7, 71, 45, 22, 30, 40].forEach((w, i) => (ws.getColumn(i + 1).width = w));
-    const thin = { style: 'thin', color: { argb: 'FF808080' } }; const border = { top: thin, left: thin, bottom: thin, right: thin };
-    ws.getCell('D1').value = 'Приложение 3'; ws.getCell('D2').value = 'к приказу № 1-П';
-    ws.mergeCells('A4:F4'); ws.getCell('A4').value = 'План мероприятий по достижению целевых показателей на ' + P.year + 'г.'; ws.getCell('A4').font = { bold: true, size: 13 }; ws.getCell('A4').alignment = { horizontal: 'center' };
-    ws.getCell('A5').value = 'Дивизион "Восточная сибирь"'; ws.getCell('A5').font = { bold: true };
+    const ws = wb.addWorksheet('Дивизион "Восточная сибирь"', { pageSetup: { orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
+    [8.7, 71.6, 57, 22.1, 23.6, 57.4].forEach((w, i) => (ws.getColumn(i + 1).width = w));
+    const thin = { style: 'thin', color: { argb: 'FF000000' } }; const border = { top: thin, left: thin, bottom: thin, right: thin };
+    const F = (sz, b) => ({ name: 'Arial', size: sz, bold: !!b });
+    const fill = (argb) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
+    ws.getCell('F1').value = 'Приложение 3'; ws.getCell('F1').font = F(11); ws.getCell('F1').alignment = { horizontal: 'center' };
+    ws.mergeCells('C2:F2'); ws.getCell('C2').value = 'к приказу ООО "Газпромнефть-Снабжение"\nот ____________ № ______';
+    ws.getCell('C2').font = F(11); ws.getCell('C2').alignment = { horizontal: 'right', wrapText: true }; ws.getRow(2).height = 30;
+    ws.mergeCells('A4:F4'); ws.getCell('A4').value = 'План мероприятий по достижению целевых показателей на ' + P.year + 'г. ';
+    ws.mergeCells('A5:F5'); ws.getCell('A5').value = 'Дивизион "Восточная сибирь"';
+    for (const a of ['A4', 'A5']) { ws.getCell(a).font = F(12, true); ws.getCell(a).alignment = { horizontal: 'center' }; }
     const hr = ws.getRow(6); hr.values = ['№ п/п', 'Мероприятие', 'Ответственный исполнитель', 'Срок исполнения', 'Примечания', 'Ресурсы на реализацию мероприятия (при необходимости)'];
-    hr.eachCell((c) => { c.font = { bold: true }; c.border = border; c.alignment = { wrapText: true, vertical: 'middle', horizontal: 'center' }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFDCE6F1' } }; });
-    const band = (text, argb) => { const r = ws.addRow([text]); ws.mergeCells(r.number, 1, r.number, 6); r.getCell(1).font = { bold: true }; r.getCell(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb } }; r.getCell(1).border = border; r.getCell(1).alignment = { wrapText: true }; };
-    const evRows = (evs, note) => evs.forEach((e, i) => { const r = ws.addRow([i + 1, e.text, e.executors || '', Model.fmtISO(e.due || ''), i === 0 && note ? note : '', '']); r.eachCell({ includeEmpty: true }, (c) => { c.border = border; c.alignment = { wrapText: true, vertical: 'top' }; }); });
+    hr.eachCell((c) => { c.font = F(10, true); c.border = border; c.alignment = { wrapText: true, vertical: 'middle', horizontal: 'center' }; c.fill = fill('FFD9E1F2'); });
+    const band = (text, argb) => { const r = ws.addRow([text]); ws.mergeCells(r.number, 1, r.number, 6); const c = r.getCell(1); c.font = F(10, true); c.fill = fill(argb); c.alignment = { wrapText: true, vertical: 'middle', horizontal: 'center' }; for (let i = 1; i <= 6; i++) r.getCell(i).border = border; };
+    const evRow = (vals, gap) => { const r = ws.addRow(vals); for (let i = 1; i <= 6; i++) { const c = r.getCell(i); c.border = border; c.font = F(10); c.alignment = { wrapText: true, vertical: 'top', horizontal: i === 1 || i === 4 ? 'center' : 'left' }; if (gap) c.fill = fill('FFFFF2CC'); } };
     const blocks = [['Блок ФОП', P.kpis.filter((k) => k.type !== 'БИ')], ['Блок БИ', P.kpis.filter((k) => k.type === 'БИ')]];
-    let n = 0;
+    let n = 0; const empty = [];
     for (const [title, ks] of blocks) {
-      band(title, 'FFBDD7EE');
+      if (!ks.length) continue;
+      band(title, 'FFD9E1F2');
       for (const k of ks) {
-        const g = planG(k);
-        band(k.name + (k.goal ? ' (цель: ' + k.goal + (k.stretch ? ', напряжённая: ' + k.stretch : '') + ')' : '') + g.map((x) => '\nПредложение (' + x.fio + '): ' + planGText(x)).join(''), 'FFF2F2F2'); const f = Model.planFinal(S.reg, S.data, k); evRows(f.events); n += f.events.length; }
-      if (title === 'Блок БИ') {
-        for (const p of S.reg.people) for (const b of ((S.data[p.id] && S.data[p.id].data && S.data[p.id].data.planBI) || [])) {
-          if (!(b.name || '').trim()) continue;
-          band(b.name + ' (предложено: ' + p.fio + ')', 'FFFFF2CC');
-          evRows(b.events || [], [b.goal ? 'Цель: ' + b.goal : '', b.measure ? 'Как оцениваем: ' + b.measure : '', b.due ? 'Срок: ' + Model.fmtISO(b.due) : ''].filter(Boolean).join('\n'));
-          n += (b.events || []).length;
-        }
+        band(k.name, 'FFF2F2F2');
+        const evs = Model.planFinal(S.reg, S.data, k).events.filter((e) => (e.text || '').trim());
+        if (!evs.length) { empty.push(Model.shortKpi(k.name)); evRow([1, '', '', '', '', ''], true); continue; }
+        evs.forEach((e, i) => evRow([i + 1, e.text, e.executors || '', Model.fmtISO(e.due || ''), '', e.res || '']));
+        n += evs.length;
       }
     }
+    ws.addRow([]);
+    const sr = ws.addRow(['', 'Директор филиала "Дивизион Восточная Сибирь"', '', '', S.reg.settings.planSign || '', '']);
+    sr.getCell(2).font = F(11); sr.getCell(5).font = F(11);
+    // Второй лист — для себя: предложения руководителей по целям и новым БИ (в форму не входят)
+    const w2 = wb.addWorksheet('Предложения (не для сдачи)');
+    [40, 70, 30, 50].forEach((w, i) => (w2.getColumn(i + 1).width = w));
+    w2.addRow(['Предложения руководителей по целям и новым БИ — в Приложение 3 не входят, нужны для согласования карты']).font = F(11, true);
+    const h2 = w2.addRow(['Показатель / инициатива', 'Предложение', 'Кто предложил', 'Мероприятия']); h2.font = F(10, true);
+    let props = 0;
+    for (const k of P.kpis) for (const x of planG(k)) { w2.addRow([Model.shortKpi(k.name), planGText(x), x.fio, '']); props++; }
+    for (const p of S.reg.people) for (const b of ((S.data[p.id] && S.data[p.id].data && S.data[p.id].data.planBI) || [])) {
+      if (!(b.name || '').trim()) continue;
+      w2.addRow([b.name, [b.goal ? 'Цель: ' + b.goal : '', b.measure ? 'Как оцениваем: ' + b.measure : '', b.due ? 'Срок: ' + Model.fmtISO(b.due) : ''].filter(Boolean).join('\n'), p.fio,
+        (b.events || []).filter((e) => (e.text || '').trim()).map((e, i) => (i + 1) + '. ' + e.text + (e.executors ? ' — ' + e.executors : '') + (e.due ? ', срок: ' + Model.fmtISO(e.due) : '')).join('\n')]);
+      props++;
+    }
+    if (!props) w2.addRow(['Предложений нет']);
+    w2.eachRow((r, i) => { if (i > 1) r.eachCell((c) => { c.alignment = { wrapText: true, vertical: 'top' }; }); });
     const bytes = new Uint8Array(await wb.xlsx.writeBuffer());
     const name = 'План мероприятий на ' + P.year + ' — Восточная Сибирь.xlsx';
     if (!S.demo) { try { await Store.writeBytes(S.dir, ['Своды', name], bytes); } catch (e) { S.log.push('В «Своды» не записалось: ' + e.message); } }
     await View.saveFile(bytes, name, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.xlsx', 'Excel');
-    View.toast('Выгружено мероприятий: ' + n + '. Файл — в папке «Своды»', 'ok');
+    View.toast('Выгружено мероприятий: ' + n + (empty.length ? '. Без мероприятий: ' + empty.length + ' (строки выделены жёлтым): ' + empty.join('; ') : '') + '. Файл — в папке «Своды»', empty.length ? 'warn' : 'ok');
   }
 
   // ---------- показатель вручную (пока его нет в выгрузке карты) ----------
@@ -986,7 +1008,7 @@
     }
     if (b.dataset.pkdel) { const P = planOf(); if (!confirm('Убрать показатель из проекта?')) return; P.kpis = P.kpis.filter((k) => k.id !== b.dataset.pkdel); P.events = P.events.filter((e) => e.kpi !== b.dataset.pkdel); if (await saveReg('Убрано')) render(); return; }
     if (b.dataset.pedel) { const P = planOf(); P.events = P.events.filter((e) => e.id !== b.dataset.pedel); if (await saveReg()) render(); return; }
-    if (b.dataset.peadd) { const P = planOf(); P.events.push({ id: Model.uid('pe'), kpi: b.dataset.peadd, text: '', executors: '', due: '' }); if (await saveReg()) render(); return; }
+    if (b.dataset.peadd) { const P = planOf(); P.events.push({ id: Model.uid('pe'), kpi: b.dataset.peadd, text: '', executors: '', due: '', res: '' }); if (await saveReg()) render(); return; }
     if (b.dataset.avrExcl !== undefined) {
       const r = S.avr.rows[+b.dataset.avrExcl];
       if (r.exclude) { r.exclude = ''; r.how = r.eventId ? 'manual' : ''; r.learned = false; }
@@ -1111,6 +1133,7 @@
     if (t.id === 'memoPerson') { S.memoPerson = t.value; render(); }
     if (t.id === 'upcPerson') { S.upcPerson = t.value; render(); }
     if (t.id === 'lastMeeting') { S.reg.settings.lastMeeting = t.value; delete S.reg.settings.lastMeetingAt; if (await saveReg('Дата совещания сохранена')) render(); }
+    if (t.id === 'planSign') { S.reg.settings.planSign = t.value.trim(); saveReg('Подпись сохранена'); }
     if (t.id === 'dirEmail') { S.reg.settings.directorEmail = t.value.trim(); saveReg('Почта сохранена'); }
     if (t.id === 'cardFile' && t.files[0]) loadCard(t.files[0]);
     if (t.id === 'avrFile' && t.files[0]) avrLoad(t.files[0]);
