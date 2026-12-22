@@ -58,7 +58,7 @@ const QS=[['korobki',1,'Пустые коробки','Это мусор, он т
  ['lenta',0,'Красные ленточные стропы','Они целые, ими работают каждый день.'],['bezb',2,'Строп без бирки','Мы не знаем, сколько он поднимает и когда его проверяли. Без бирки в работу нельзя.'],
  ['motor',2,'Старый двигатель','Непонятно, чей он и нужен ли. Вешаем ярлык и ищем хозяина.'],['tryap',1,'Рваные перчатки и ветошь','Это мусор. Промасленную ветошь выбрасывают в отдельный бак.'],['skoby',0,'Такелажные скобы','Скобы нужны для работы.']];
 const AN=['Нужно для работы','Выбросить','Красный ярлык'];
-const PL=['Крюк на рейке','Подписанный ящик','Полка стеллажа','Кронштейн на стене'];
+const PL=['Крюк на рейке','Ящик','Полка стеллажа','Кронштейн на стене'];
 const PQ=[['Канатные стропы с бирками',0,'zh_visit','Стропы висят ровно и не путаются. Бирки видны, и трос легко осмотреть.',['zh','sin1','sin2','zel1','zel2']],
  ['Ленточные стропы',1,'lenta_rovno','В ящике ленты сухие и чистые, их не протрёт о железо.',['lenta']],
  ['Скобы и конусы',2,'skoby_rovno','Мелочь лежит на полке на уровне рук. Её видно всю сразу.',['skoby','konusy']],
@@ -123,20 +123,25 @@ function ris(upto,cur,num){const L=['<path d="M22 23C90 20 200 22 279 21C281 100
  (num?P.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="12" fill="#F36F21"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-family="Manrope,Arial" font-weight="800" font-size="14" fill="#fff">'+(i+1)+'</text>').join(''):'')+'</svg>'}
 const ST=[['Рисуем ящик','Стороны квадрата равны. Он занимает почти всё место.'],['Ставим знак «хрупкое»','Бокал стоит в левом верхнем углу ящика.'],['Ставим знак «верх»','Две стрелки смотрят вверх, под ними одна черта. Знак стоит справа от бокала.'],['Клеим наклейку','Прямоугольник стоит в центре. Внутри него три строки.'],['Пишем номер места','Цифры 2/5 стоят под наклейкой, посередине.']];
 const SIX=['Ящик квадратный','Бокал в левом верхнем углу','Две стрелки над чертой, справа от бокала','Наклейка в центре ящика','В наклейке три строки','Номер 2/5 под наклейкой'];
-let yp,ytm,ysc;const LIM=60;
-window.init_ysh=function(){clearInterval(ytm);yp=0;ysc=[null,null,null];yshow()};
+let yp,ytm,yv;const LIM=60;
+window.init_ysh=function(){clearInterval(ytm);yp=0;yv=[[0,0],[0,0]];yshow()};
 function clock(e){clearInterval(ytm);let s=LIM;const t0=performance.now();e.textContent=mmss(s);ytm=setInterval(()=>{s=Math.max(0,LIM-(performance.now()-t0)/1000);e.textContent=mmss(Math.ceil(s));if(s<=0){clearInterval(ytm);e.textContent='Стоп'}},200)}
 const att=(pic,k,h,t,btn,ck)=>'<div class="st at on"><div class="pic">'+im(pic)+'</div><div class="r"><div class="crd"><div class="k">'+k+'</div><h3>'+h+'</h3>'+t.map(x=>'<p>'+x+'</p>').join('')+'</div>'+(ck?'<div class="ckl"><span>1:00</span></div>':'')+'<button class="gob">'+btn+'</button></div></div>';
+const mini=()=>'<div class="mn">'+ris(5,0)+'</div>';
+function check(n){return '<div class="st ch on"><div class="crd"><div class="k">Образец</div>'+ris(5,0,1)+'</div><div class="r"><div class="hq">'+(n?'А теперь у вас получилось вот так?':'У вас получилось вот так?')+'</div><div class="six">'+SIX.map((x,i)=>'<div><i>'+(i+1)+'</i>'+x+'</div>').join('')+'</div><div class="ask">Сверьте рисунок по шести пунктам и напишите в чат: «да», если совпало всё, или «нет», если хоть что-то не совпало.</div><div class="cnt">'+['Да','Нет'].map((x,i)=>'<div class="c'+i+'"><button class="mi" data-i="'+i+'" data-d="-1">−</button><button class="pl" data-i="'+i+'" data-d="1"><b>'+yv[n][i]+'</b><span>'+x+'</span></button></div>').join('')+'</div><button class="gob">'+(n?'Сравнить попытки →':'Дать инструкцию →')+'</button></div></div>'}
+function vote(i,d){const n=yp===2?0:yp===4?1:-1;if(n<0)return;yv[n][i]=Math.max(0,yv[n][i]+d);$$('#ysh .cnt .pl b')[i].textContent=yv[n][i]}
+function itog(){const t=yv.map(v=>v[0]+v[1]),has=t[0]&&t[1],sh=yv.map((v,i)=>t[i]?v[0]/t[i]:0),up=!has||sh[1]>sh[0];
+ const res=n=>t[n]?'<div class="big">'+yv[n][0]+' из '+t[n]+'</div><small>ответили «да»</small>':'';
+ return '<div class="st fin on"><div class="crd"><div class="k">Попытка 1. На слух</div><div class="pc">'+im('ris_otkr')+'</div><div class="bt"><p>Каждый додумал то, чего не услышал.</p><div>'+res(0)+'</div></div></div><div class="crd"><div class="k">Попытка 2. По инструкции</div><div class="pc two">'+mini()+mini()+'</div><div class="bt"><p>Порядок шагов и ключевые точки видны всем.</p><div class="g">'+res(1)+'</div></div></div><div class="vyv">'+(up?'<b>Люди те же, ящик тот же. Изменилась только инструкция.</b>Какую работу у вас каждый делает по-своему? Напишите в чат.':'<b>Инструкция не помогла? Значит, её надо доработать.</b>Какой пункт не совпал? Перепишем этот шаг вместе. С рабочими СОП поступают так же.')+'</div></div>'}
 function yshow(){const b=$('#ysh .pb');clearInterval(ytm);
- if(yp===0)b.innerHTML=att('ris_list','Задание','Нарисуем один и тот же ящик три раза',['Разделите лист на три части и подпишите их: 1, 2, 3.','Рисуем сами и к соседям не подглядываем. Рисовать красиво не нужно.'],'Первая попытка →');
- if(yp===1)b.innerHTML=att('ris_a1','Попытка 1','Закройте глаза и слушайте',['Рисуйте то, что услышите. Описание прозвучит один раз.'],'Открыть глаза →',1);
- if(yp===2)b.innerHTML=att('ris_zakr','Покажите рисунки в камеру','Одинаковые ли у нас ящики?',['Сравните свой рисунок с соседними.','Сейчас нам мешали закрытые глаза. Попробуем ещё раз с открытыми.'],'Вторая попытка →');
- if(yp===3)b.innerHTML=att('ris_a2','Попытка 2','Глаза открыты, описание то же самое',['Рисуйте во второй части листа. Описание снова прозвучит один раз.'],'Готово →',1);
- if(yp===4)b.innerHTML=att('ris_otkr','Снова покажите рисунки','А теперь ящики одинаковые?',['Глаза были открыты, и все старались. Что каждому пришлось додумать самому?'],'Дать инструкцию →');
- if(yp===5)b.innerHTML='<div class="st sop on"><div class="hd"><div><small>СОП</small>Маркировка ящика</div><div><small>Цель</small>У всех получается одинаковый ящик</div><div><small>Время</small>1 минута</div></div><div class="s5">'+ST.map((s,i)=>'<div><div class="n"><i>'+(i+1)+'</i>'+s[0]+'</div>'+ris(i+1,i+1)+'<div class="kt"><b>Ключевая точка</b>'+s[1]+'</div></div>').join('')+'</div><div class="ft"><div class="ckl"><span>1:00</span></div><p>Попытка 3. Рисуйте в третьей части листа, идите по шагам слева направо.</p><button class="gob">Проверить →</button></div></div>';
- if(yp===6){b.innerHTML='<div class="st ch on"><div class="crd"><div class="k">Образец</div>'+ris(5,0,1)+'</div><div class="r"><div class="six">'+SIX.map((x,i)=>'<div><i>'+(i+1)+'</i>'+x+'</div>').join('')+'</div><div class="k" style="font-size:19px;font-weight:700;color:var(--navy)">Сколько пунктов совпало у большинства? Напишите три числа в чат.</div><div class="rows">'+['1. Глаза закрыты','2. Глаза открыты','3. По СОП'].map((x,r)=>'<div class="rw"><span>'+x+'</span><div class="b">'+[0,1,2,3,4,5,6].map(n=>'<button data-r="'+r+'" data-n="'+n+'">'+n+'</button>').join('')+'</div></div>').join('')+'</div><div class="vyv z">Отметьте ответы группы, и здесь появится вывод.</div></div></div>';
-  $$('.rw button',b).forEach(x=>x.onclick=()=>{const r=+x.dataset.r,n=+x.dataset.n;ysc[r]=n;$$('.rw button[data-r="'+r+'"]',b).forEach(y=>y.classList.toggle('fl',+y.dataset.n<=n));if(ysc.every(v=>v!==null))vyvod()})}
+ if(yp===0)b.innerHTML=att('ris_list','Задание','Нарисуем один и тот же ящик два раза',['Возьмите лист и ручку. Разделите лист на две части и подпишите их: 1 и 2.','Рисовать красиво не нужно.'],'Первая попытка →');
+ if(yp===1)b.innerHTML=att('ris_a2','Попытка 1','Слушайте и рисуйте',['Рисуйте в первой части листа то, что услышите. Описание прозвучит один раз.','Вопросы пока не задаём.'],'Показать образец →',1);
+ if(yp===2)b.innerHTML=check(0);
+ if(yp===3)b.innerHTML='<div class="st sop on"><div class="hd"><div><small>СОП</small>Маркировка ящика</div><div><small>Цель</small>У всех получается одинаковый ящик</div><div><small>Время</small>1 минута</div></div><div class="s5">'+ST.map((s,i)=>'<div><div class="n"><i>'+(i+1)+'</i>'+s[0]+'</div>'+ris(i+1,i+1)+'<div class="kt"><b>Ключевая точка</b>'+s[1]+'</div></div>').join('')+'</div><div class="ft"><div class="ckl"><span>1:00</span></div><p>Попытка 2. Рисуйте во второй части листа, идите по шагам слева направо.</p><button class="gob">Проверить →</button></div></div>';
+ if(yp===4)b.innerHTML=check(1);
+ if(yp===5)b.innerHTML=itog();
+ $$('.cnt button',b).forEach(x=>x.onclick=()=>vote(+x.dataset.i,+x.dataset.d));
  const c=$('.ckl span',b);if(c)clock(c);const g=$('.gob',b);if(g)g.onclick=()=>window.step_ysh()}
-function vyvod(){const v=$('#ysh .vyv');v.className='vyv';v.innerHTML=ysc[2]>Math.max(ysc[0],ysc[1])?'<b>Люди те же, ящик тот же. Изменилась только инструкция.</b>СОП показывает порядок шагов и ключевые точки, поэтому никому не нужно додумывать.':'<b>Инструкция не помогла? Значит, её надо доработать.</b>Какой пункт не совпал? Перепишем этот шаг вместе. С рабочими СОП поступают так же.'}
-window.step_ysh=function(){if(yp<6){yp++;yshow();return true}return false};
+window.key_ysh=function(k){if(k<3)vote(k-1,1)};
+window.step_ysh=function(){if(yp<5){yp++;yshow();return true}return false};
 })();

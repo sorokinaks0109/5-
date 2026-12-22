@@ -18,7 +18,7 @@ def kont(hdr, c):
 
 
 def yashik(hdr, c):
-    return prk(hdr, c, 'ysh', 'Упражнение СОП: один ящик', 'Практика · возьмите лист и ручку', 'Один ящик, три попытки', '')
+    return prk(hdr, c, 'ysh', 'Упражнение СОП: один ящик', 'Практика · возьмите лист и ручку', 'Один ящик, две попытки', '')
 
 
 CSS = open(os.path.join(H, 'praktika.css'), encoding='utf-8').read()
