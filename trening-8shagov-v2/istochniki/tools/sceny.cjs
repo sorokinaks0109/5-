@@ -1,0 +1,5 @@
+// снимки контейнера «до» и «после» из самого упражнения -> img/k_scena_*.png
+const {chromium}=require('playwright'),path=require('path');(async()=>{const b=await chromium.launch();const f='file://'+path.join(__dirname,'..','proba.html')+'#3';const p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1.5});await p.goto(f);await p.waitForTimeout(700);
+await p.addStyleTag({content:'#kon .sh,#kon .gr,#nav{display:none!important}#kon .sc{border-radius:0!important}'});await p.locator('#kon .sc').screenshot({path:path.join(__dirname,'..','img','k_scena_do.png')});
+await p.evaluate(()=>{const C=KONT;document.querySelectorAll('#kon .it').forEach((d,i)=>{const o=C.it[i],q=C.pl[o.id];d.style.transition='none';if(!q){d.style.display='none';return}if(q.p)d.firstChild.src=KI[q.p];d.style.left=q.x+'px';d.style.top=q.y+'px';d.style.width=q.w+'px';d.style.transform='none';d.style.zIndex=q.z});document.querySelector('#kon .gz').style.display='none';document.querySelector('#kon').classList.add('std')});await p.waitForTimeout(700);
+await p.locator('#kon .sc').screenshot({path:path.join(__dirname,'..','img','k_scena_posle.png')});await b.close()})()
