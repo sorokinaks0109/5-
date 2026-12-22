@@ -384,8 +384,8 @@
     const own = d && d.planK && d.planK[k.id];
     const fs = planFillers(k);
     const prop = planProposed(reg, k).filter((e) => (e.who && fs.includes(e.who) ? e.who === pid : pid === fs[0]));
-    // ответ без единого мероприятия не закрывает предложенные позже (например, из файла после окончания срока)
-    if (own && !(own.events || []).some((e) => (e.text || '').trim()) && prop.length && (prop[0].at || 0) > (own.at || 0)) return { events: prop, st: '' };
+    // мероприятия из файла, загруженные ПОСЛЕ ответа руководителя (новая редакция), — снова на проверку
+    if (own && prop.some((e) => e.file && (e.at || 0) > (own.at || 0))) return { events: prop, st: '' };
     if (own) return { events: own.events || [], st: own.st || 'edit', at: own.at };
     return { events: prop, st: '' };
   }
@@ -553,9 +553,17 @@
       kpis.push(nk); updated.push(shortKpi(k.name));
       const keepOld = oldEv.filter((e) => e.kpi === o.id);
       const fileEv = evNew.filter((e) => e.file), cardEv = evNew.filter((e) => !e.file);
-      const take = k.type === 'БИ' && cardEv.length ? cardEv : keepOld.length ? keepOld : cardEv;
+      let take = k.type === 'БИ' && cardEv.length ? cardEv : keepOld.length ? keepOld : cardEv;
       const same = (a, b) => norm(a.text) === norm(b.text);
-      const all = take.concat(fileEv.filter((e) => !take.some((x) => same(x, e))));
+      let all = take;
+      if (fileEv.length) {
+        // лист «Мероприятия» — действующая редакция: прежние мероприятия из файла заменяются,
+        // неизменённые сохраняют свой id и время (ответы на них остаются в силе)
+        const oldFile = keepOld.filter((e) => e.file);
+        const fileNow = fileEv.map((e) => { const o = oldFile.find((x) => same(x, e) && (x.executors || '') === (e.executors || '') && (x.due || '') === (e.due || '')); return o ? { ...e, id: o.id, at: o.at } : e; });
+        take = take.filter((e) => !e.file);
+        all = take.filter((e) => !fileNow.some((x) => same(x, e))).concat(fileNow);
+      }
       events.push(...all.map((e) => ({ ...e, kpi: o.id, who: e.who && nk.fillers.includes(e.who) ? e.who : nk.fillers[0] || '' })));
       if (fileEv.length) (nk.fromFile = fileEv.length);
     }
