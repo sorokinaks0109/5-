@@ -1,13 +1,26 @@
-# zvonok.html, mashina.html, zavis.html -> ../*.html (каждое упражнение в одном файле: шрифты и картинки внутри)
-import base64,os,re
+# zvonok, mashina, zavis -> отдельные упражнения; trening.html + три блока -> ../Тренинг_Груз_под_контролем.html (всё внутри одного файла)
+import base64,io,json,os,re
+from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.join(H,'..','..')
 b=lambda p,m:'data:%s;base64,'%m+base64.b64encode(open(os.path.join(R,p),'rb').read()).decode()
 rd=lambda n:open(os.path.join(H,n),encoding='utf-8').read()
-z=rd('zvonok.html');css=z[z.index('<style>')+7:z.index('</style>')]
-for src,out in (('zvonok.html','Звонок_на_склад.html'),('mashina.html','Машина_у_ворот.html'),('zavis.html','Почему_груз_завис.html')):
-    s=rd(src).replace('/*ОБЩИЙ СТИЛЬ*/',css).replace('/*ЦИКЛ*/',rd('cikl.js'))
-    s=s.replace('FONTCYR',b('trening-8shagov-v2/istochniki/fonts/manrope-cyr.woff2','font/woff2')).replace('FONTLAT',b('trening-8shagov-v2/istochniki/fonts/manrope-lat.woff2','font/woff2'))
-    for n in 'kladovshchik logist master nachalnik proveryayushchiy'.split(): s=s.replace('IMG_'+n,b('trening-krd-svet/istochniki/assets/p_%s.webp'%n,'image/webp'))
-    assert '—' not in s
-    for n in re.findall('VIDEO_([a-z]+)',s): s=s.replace('VIDEO_'+n,b('trening-sklad/istochniki/media/rolik-%s.mp4'%n,'video/mp4')).replace('POSTER_'+n,b('trening-sklad/istochniki/media/rolik-%s.jpg'%n,'image/jpeg'))
-    open(os.path.join(H,'..',out),'w',encoding='utf-8').write(s);print(out,round(len(s)/1e6,2),'МБ')
+def pic(n,h):
+    m=Image.open(os.path.join(R,'trening-krd-svet/istochniki/rolik3',n+'.png')).convert('RGBA');m=m.crop(m.getbbox());m.thumbnail((3000,h));o=io.BytesIO();m.save(o,'webp',quality=88);return 'data:image/webp;base64,'+base64.b64encode(o.getvalue()).decode()
+z=rd('zvonok.html');css=z[z.index('<style>')+7:z.index('/* только «Звонок» */')]
+LUDI='kladovshchik logist master nachalnik proveryayushchiy'.split()
+OB={'FC':b('trening-8shagov-v2/istochniki/fonts/manrope-cyr.woff2','font/woff2'),'FL':b('trening-8shagov-v2/istochniki/fonts/manrope-lat.woff2','font/woff2')}
+OB.update({'I_'+n:b('trening-krd-svet/istochniki/assets/p_%s.webp'%n,'image/webp') for n in LUDI})
+def sob(src):   # всё, кроме шрифтов и портретов: их метки #...# подставляются в конце
+    s=rd(src).replace('/*ОБЩИЙ СТИЛЬ*/',css).replace('/*ЦИКЛ*/',rd('cikl.js')).replace('/*СВЯЗЬ*/',rd('svyaz.js')).replace('FONTCYR','#FC#').replace('FONTLAT','#FL#')
+    for n in LUDI: s=s.replace('IMG_'+n,'#I_%s#'%n)
+    assert '—' not in s,src
+    for n in set(re.findall('VIDEO_([a-z]+)',s)): s=s.replace('VIDEO_'+n,b('trening-sklad/istochniki/media/rolik-%s.mp4'%n,'video/mp4')).replace('POSTER_'+n,b('trening-sklad/istochniki/media/rolik-%s.jpg'%n,'image/jpeg'))
+    return s
+pod=lambda s:re.sub('#(FC|FL|I_[a-z]+)#',lambda m:OB[m.group(1)],s)
+def pishi(out,s): open(os.path.join(H,'..',out),'w',encoding='utf-8').write(s);print(out,round(len(s)/1e6,2),'МБ')
+bl={}
+for f,src,out in (('f1','mashina.html','Машина_у_ворот.html'),('f2','zavis.html','Почему_груз_завис.html'),('f3','zvonok.html','Звонок_на_склад.html')):
+    bl[f]=sob(src);pishi(out,pod(bl[f]))
+t=pod(sob('trening.html')).replace('PIC_fura',pic('o_fura',620)).replace('PIC_poddon',pic('o_poddon',420)).replace('PIC_pogruzchik',pic('o_pogruzchik',420)).replace('PIC_master',pic('p_master',900)).replace('/*ЗНАЧКИ*/','')
+t=t.replace('/*БЛОКИ*/',json.dumps({'obsh':OB,'html':bl},ensure_ascii=False).replace('</','<\\/').replace('<!--','<\\!--'))
+pishi('Тренинг_Груз_под_контролем.html',t)

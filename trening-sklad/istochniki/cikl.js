@@ -3,5 +3,5 @@ const fromTo=(con)=>con.map(c=>`<div><small>${c.q} Вы решили:</small><b>
 const checks=(a)=>a.map(c=>`<div><div class="an1 ${c.ok?'ok':'bad'}"><b>${c.ok?'Вы решили верно':'Вы решили'}</b>${c.b}</div><h3>${c.ok?'Почему это верно':nb('Правильно: '+c.r)}</h3><p>${nb(c.y)}</p></div>`).join('');
 function film(){const v=$('vid');v.pause();v.load();v.controls=false;$('plb').style.display='';show('v1')}
 function scheme(){$('vid').pause();show('t1')}
-$('plb').onclick=()=>{$('plb').style.display='none';$('vid').controls=true;$('vid').play()};$('bv').onclick=scheme;
+$('plb').onclick=()=>{$('plb').style.display='none';$('vid').controls=true;$('vid').play().catch(()=>{})};$('bv').onclick=scheme;
 const filmKey=()=>$('plb').style.display?scheme():$('plb').click();
