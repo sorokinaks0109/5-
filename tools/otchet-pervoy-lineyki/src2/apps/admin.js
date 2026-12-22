@@ -526,7 +526,8 @@
     h += '<div class="panel"><div class="row between"><h2>Показатели и мероприятия на ' + esc(P.year) + ' год: ' + P.kpis.length + '</h2><span class="row">' +
       '<label class="button">Загрузить проект карты УПЦ (xlsx)<input type="file" id="planCardFile" accept=".xlsx" hidden></label><button data-act="planCopy">Взять показатели и мероприятия текущего года</button><button data-act="planKpiAdd">+ Показатель</button>' +
       '<button class="primary" data-act="planExport">Выгрузить в форму Приложения 3</button></span></div>' +
-      '<div class="row small"><label>Подпись в конце формы: директор (И.О. Фамилия) <input id="planSign" value="' + esc(S.reg.settings.planSign || '') + '" placeholder="И.О. Фамилия"></label></div>' +
+      '<div class="row small"><label>Подпись в конце формы: директор (И.О. Фамилия) <input id="planSign" value="' + esc(S.reg.settings.planSign || '') + '" placeholder="И.О. Фамилия"></label>' +
+      '<label>Замена в исполнителях при выгрузке <input id="planRepl" size="40" value="' + esc(S.reg.settings.planRepl || '') + '" placeholder="Иванов И.И. → Петров П.П.; …"></label></div>' +
       planInfoPanel() +
       '<p class="muted small">Проект карты на следующий год (xlsx с колонками «Показатель», «Цель», «Напряженная цель», «Лидер команды») загружается кнопкой «Загрузить проект карты УПЦ»: показатели и цели берутся из файла, мероприятия — из карты текущего года по тому же показателю (сроки сдвигаются на год), у БИ — из текста цели. Карту текущего года и отчёты это не меняет. ' +
       'Цель — для ФОП из присланной таблицы кроссфункциональных показателей. Лидер — кто проверяет мероприятия по показателю. Мероприятия ниже — то, что увидит лидер; после его ответа показывается его вариант.</p>';
@@ -667,6 +668,23 @@
     }
     saveReg('Взято показателей: ' + P.kpis.length + ', мероприятий: ' + P.events.length + '. Поправьте список и цели, затем включите сбор.').then(() => render());
   }
+  // «Иванов И.И. → Петров П.П.; …» — замены фамилий в «Ответственный исполнитель» (сменился человек, а мероприятия перенесены со старыми фамилиями)
+  const L = 'А-Яа-яЁё';
+  function planReplFn() {
+    const pairs = String(S.reg.settings.planRepl || '').split(/[;\n]/).map((x) => x.split(/\s*(?:→|->|=>|=)\s*/)).filter((x) => x.length === 2 && x[0].trim() && x[1].trim());
+    return (txt) => {
+      let t = String(txt || '');
+      for (const [a, b] of pairs) {
+        const sur = a.trim().split(/\s+/)[0];
+        t = t.replace(new RegExp('(^|[^' + L + '])' + sur + '(?:\\s+[' + L + ']\\.\\s*(?:[' + L + ']\\.)?)?(?=$|[^' + L + '])', 'g'), (m, pre) => pre + b.trim());
+      }
+      // одинаковые фамилии подряд после замены — оставляем одну
+      const seen = new Set();
+      return t.split(/\s*,\s*/).filter((x) => { const k = x.trim().toLowerCase(); if (!k || seen.has(k)) return false; seen.add(k); return true; }).join(', ');
+    };
+  }
+  // «Суходолов Александр Геннадьевич» → «Суходолов А.Г.»
+  const shortFio = (f) => { const p = String(f || '').trim().split(/\s+/); return p.length >= 3 ? p[0] + ' ' + p[1][0] + '.' + p[2][0] + '.' : String(f || '').trim(); };
   // Форма — как лист дивизиона в «Приложение 3 к приказу» (образец УПЦ): колонки A–F, Arial, полоса показателя — только его название
   async function planExport() {
     const P = planOf();
@@ -687,15 +705,18 @@
     const band = (text, argb) => { const r = ws.addRow([text]); ws.mergeCells(r.number, 1, r.number, 6); const c = r.getCell(1); c.font = F(10, true); c.fill = fill(argb); c.alignment = { wrapText: true, vertical: 'middle', horizontal: 'center' }; for (let i = 1; i <= 6; i++) r.getCell(i).border = border; };
     const evRow = (vals, gap) => { const r = ws.addRow(vals); for (let i = 1; i <= 6; i++) { const c = r.getCell(i); c.border = border; c.font = F(10); c.alignment = { wrapText: true, vertical: 'top', horizontal: i === 1 || i === 4 ? 'center' : 'left' }; if (gap) c.fill = fill('FFFFF2CC'); } };
     const blocks = [['Блок ФОП', P.kpis.filter((k) => k.type !== 'БИ')], ['Блок БИ', P.kpis.filter((k) => k.type === 'БИ')]];
-    let n = 0; const empty = [];
+    let n = 0; const empty = []; const repl = planReplFn();
     for (const [title, ks] of blocks) {
       if (!ks.length) continue;
       band(title, 'FFD9E1F2');
       for (const k of ks) {
         band(k.name, 'FFF2F2F2');
-        const evs = Model.planFinal(S.reg, S.data, k).events.filter((e) => (e.text || '').trim());
+        // одинаковые мероприятия (подтвердили двое заполняющих) — один раз
+        const seenEv = new Set();
+        const evs = Model.planFinal(S.reg, S.data, k).events.filter((e) => { const key = (e.text || '').trim().toLowerCase() + '|' + (e.due || ''); if (!(e.text || '').trim() || seenEv.has(key)) return false; seenEv.add(key); return true; });
+        const lead = shortFio(k.leaderName || ((Model.personById(S.reg, k.leader) || {}).fio) || '');
         if (!evs.length) { empty.push(Model.shortKpi(k.name)); evRow([1, '', '', '', '', ''], true); continue; }
-        evs.forEach((e, i) => evRow([i + 1, e.text, e.executors || '', Model.fmtISO(e.due || ''), '', e.res || '']));
+        evs.forEach((e, i) => evRow([i + 1, e.text, repl(e.executors || '') || repl(lead), Model.fmtISO(e.due || ''), '', e.res || '']));
         n += evs.length;
       }
     }
@@ -1133,6 +1154,7 @@
     if (t.id === 'memoPerson') { S.memoPerson = t.value; render(); }
     if (t.id === 'upcPerson') { S.upcPerson = t.value; render(); }
     if (t.id === 'lastMeeting') { S.reg.settings.lastMeeting = t.value; delete S.reg.settings.lastMeetingAt; if (await saveReg('Дата совещания сохранена')) render(); }
+    if (t.id === 'planRepl') { S.reg.settings.planRepl = t.value.trim(); saveReg('Замена сохранена — будет при выгрузке'); }
     if (t.id === 'planSign') { S.reg.settings.planSign = t.value.trim(); saveReg('Подпись сохранена'); }
     if (t.id === 'dirEmail') { S.reg.settings.directorEmail = t.value.trim(); saveReg('Почта сохранена'); }
     if (t.id === 'cardFile' && t.files[0]) loadCard(t.files[0]);
