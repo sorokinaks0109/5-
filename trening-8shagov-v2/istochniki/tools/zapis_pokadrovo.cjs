@@ -5,6 +5,7 @@ const [page, out, DUR, A = 0, B = DUR, K = 1.2] = process.argv.slice(2); const F
 (async () => {
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: +K }); const p = await ctx.newPage();
   await p.addInitScript(() => {
+    let sd = 7; Math.random = () => (sd = (sd * 16807) % 2147483647) / 2147483647;   // одинаковый «случай» при каждом запуске
     let now = 0, q = []; const real = setTimeout; performance.now = () => now; window.requestAnimationFrame = f => { q.push(f); return q.length }; window.cancelAnimationFrame = () => { };
     const seen = new WeakMap();
     const sync = () => { document.getAnimations().forEach(a => { if (!seen.has(a)) { seen.set(a, now); a.pause() }
