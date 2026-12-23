@@ -9,11 +9,13 @@ from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT as VA
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 from PIL import Image
-H = os.path.dirname(os.path.abspath(__file__)); SHOTS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, 'snimki')
+H = os.path.dirname(os.path.abspath(__file__)); ODNA = 'odna' in sys.argv   # python3 make_scen.py odna: сценарий для одной ведущей (замены в scenarij_odna.py)
+SHOTS = os.path.join(H, 'snimki')
 K, D = '0B5CAD', '0F766E'                    # Ксения синяя, Диана бирюзовая
 OR, OK, NAVY, GREY = 'F36F21', '15803D', '0A2A57', '5D6E82'
 SEC = [('Открытие', 'Диана', '1–3', 3), ('1. Что такое проблема', 'Диана', '4–10', 10), ('2. Где прячутся проблемы', 'Ксения', '11–20', 22), ('3. Проблема и данные', 'Диана', '21–28', 17),
        ('4. Корневые причины', 'Ксения', '29–36', 17), ('5. От решения к стандарту', 'Диана', '37–47', 23), ('6. Проверим себя', 'Ксения', '48–54', 13)]
+if ODNA: SEC = [(a, 'Ксения', b, c) for a, _, b, c in SEC]
 COL = {'Ксения': K, 'Диана': D}
 def ex(f):
     s = open(os.path.join(H, 'ex', f + '.html'), encoding='utf-8').read(); return json.loads(re.search(r'const DATA=(\{.*?\});\n', s, re.S).group(1))
@@ -121,17 +123,18 @@ def plaque(n, title, mins, who, exr):
     p = b.paragraphs[0]
     if exr: run(p, 'УПРАЖНЕНИЕ', b=True, c='C2410C', z=9); p = b.add_paragraph(); p.paragraph_format.space_after = Pt(0)
     run(p, title, b=True, c=NAVY, z=14); p = b.add_paragraph(); p.paragraph_format.space_after = Pt(0); run(p, mins, c=GREY, z=10)
-    if exr: run(p, ' · читает и нажимает Ксения, чат смотрит Диана' if who == 'Ксения' else ' · читает Диана, нажимает и смотрит чат Ксения', b=True, c='C2410C', z=10)
+    if exr and not ODNA: run(p, ' · читает и нажимает Ксения, чат смотрит Диана' if who == 'Ксения' else ' · читает Диана, нажимает и смотрит чат Ксения', b=True, c='C2410C', z=10)
     f = os.path.join(SHOTS, n.zfill(2) + '.jpg')
     if SHOTS and os.path.exists(f):
         im = Image.open(f).convert('RGB').resize((480, 270), Image.LANCZOS); bio = io.BytesIO(); im.save(bio, 'JPEG', quality=80); bio.seek(0); p = d.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.RIGHT; p.add_run().add_picture(bio, width=Cm(3.2))
     keep(t); gap(6, True)
 
 def banner(name, who, sl, mins):
-    s = doc.add_section(); s.header.is_linked_to_previous = False; h = s.header.paragraphs[0]; h.text = ''; run(h, 'ГОВОРИТ ' + who.upper(), b=True, c=COL[who], z=11); run(h, '   ' + name + ' · слайды ' + sl, c=GREY, z=10)
+    s = doc.add_section(); s.header.is_linked_to_previous = False; h = s.header.paragraphs[0]; h.text = ''; run(h, '' if ODNA else 'ГОВОРИТ ' + who.upper() + '   ', b=True, c=COL[who], z=11); run(h, name + ' · слайды ' + sl, c=GREY, z=10)
     t = table(1, [W]); c = t.rows[0].cells[0]; fill(c, COL[who]); p = c.paragraphs[0]; p.paragraph_format.space_before = Pt(8)
-    run(p, 'ГОВОРИТ ' + who.upper(), b=True, c='FFFFFF', z=12); p = c.add_paragraph(style='Heading 1'); p.paragraph_format.space_before = Pt(2); p.paragraph_format.space_after = Pt(2); run(p, name, b=True, c='FFFFFF', z=24)
-    p = c.add_paragraph(); p.paragraph_format.space_after = Pt(8); run(p, 'Слайды %s · %d минут' % (sl, mins), c='FFFFFF', z=12); gap(10)
+    if not ODNA: run(p, 'ГОВОРИТ ' + who.upper(), b=True, c='FFFFFF', z=12)
+    p = c.add_paragraph(style='Heading 1'); p.paragraph_format.space_before = Pt(2); p.paragraph_format.space_after = Pt(2); run(p, name, b=True, c='FFFFFF', z=24)
+    p = c.add_paragraph(); p.paragraph_format.space_after = Pt(8); run(p, 'Слайды %s · %d %s' % (sl, mins, 'минуты' if mins % 10 in (2, 3, 4) and mins not in (12, 13, 14) else 'минут'), c='FFFFFF', z=12); gap(10)
 
 # ---------- первая страница ----------
 h = s0.header.paragraphs[0]; run(h, '8 шагов решения проблем · сценарий', c=GREY, z=10)
@@ -142,10 +145,14 @@ for t_, x in (('begin', None), (None, 'PAGE'), ('end', None)):
     else: e.text = x
     r._r.append(e)
 p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(2); run(p, '8 шагов решения проблем', b=True, c=NAVY, z=26)
-p = doc.add_paragraph(); run(p, 'Сценарий тренинга на двоих, 105 минут онлайн', c=GREY, z=13)
-t = table(len(SEC) + 1, [3.2, 8.2, 3.2, 2.8], 'CBD5E1'); head(t.rows[0], 'ГОВОРИТ', 'РАЗДЕЛ', 'СЛАЙДЫ', 'МИНУТ')
-for r_, (n, w, sl, m) in zip(t.rows[1:], SEC):
-    c = r_.cells; fill(c[0], COL[w]); run(c[0].paragraphs[0], w, b=True, c='FFFFFF', z=13); run(c[1].paragraphs[0], n, b=True, c=NAVY, z=12.5); run(c[2].paragraphs[0], sl); run(c[3].paragraphs[0], str(m))
+p = doc.add_paragraph(); run(p, 'Сценарий для одной ведущей, 105 минут онлайн' if ODNA else 'Сценарий тренинга на двоих, 105 минут онлайн', c=GREY, z=13)
+if ODNA:
+    t = table(len(SEC) + 1, [9.4, 4, 4], 'CBD5E1'); head(t.rows[0], 'РАЗДЕЛ', 'СЛАЙДЫ', 'МИНУТ')
+    for r_, (n, w, sl, m) in zip(t.rows[1:], SEC): c = r_.cells; run(c[0].paragraphs[0], n, b=True, c=NAVY, z=12.5); run(c[1].paragraphs[0], sl); run(c[2].paragraphs[0], str(m))
+else:
+    t = table(len(SEC) + 1, [3.2, 8.2, 3.2, 2.8], 'CBD5E1'); head(t.rows[0], 'ГОВОРИТ', 'РАЗДЕЛ', 'СЛАЙДЫ', 'МИНУТ')
+    for r_, (n, w, sl, m) in zip(t.rows[1:], SEC):
+        c = r_.cells; fill(c[0], COL[w]); run(c[0].paragraphs[0], w, b=True, c='FFFFFF', z=13); run(c[1].paragraphs[0], n, b=True, c=NAVY, z=12.5); run(c[2].paragraphs[0], sl); run(c[3].paragraphs[0], str(m))
 gap(6); km = sum(x[3] for x in SEC if x[1] == 'Ксения'); dm = sum(x[3] for x in SEC if x[1] == 'Диана')
 FRONT = ['Полный маршрут занимает %d минут: у Ксении %d, у Дианы %d.' % (km + dm, km, dm),
  '**Если есть только 90 минут,** сократите 15 минут так: «Найди потерю» до 4 ситуаций из 10 (минус 3), слайды 5–6 и 15–16 без исторических примеров (минус 3), ролики на слайдах 31 и 34 не показывайте, а перескажите одной фразой (минус 3), слайд 36 одной фразой (минус 0,5), слайд 47 пропустите, таблица есть в памятке (минус 1), «Соберите 8 шагов» на слайде 49 пропустите (минус 2), в тесте оставьте 4 вопроса из 8 (минус 2,5). «Найди строп», «Один ящик» и кейс не сокращайте.',
@@ -154,10 +161,11 @@ FRONT = ['Полный маршрут занимает %d минут: у Ксе�
  '**Ответы.** Каждое упражнение начинается с новой страницы. В таблице слева то, что вы видите на экране, справа на цветном фоне правильный ответ. Нажимайте вариант, за который большинство, даже если он неверный: упражнение само покажет правильный.',
  '**Управление.** F разворачивает на весь экран, → и пробел ведут вперёд, ← назад, T открывает оглавление. В упражнениях стрелки только листают слайды и ответов не показывают: ответ появляется, когда вы нажали кнопку или цифру на клавиатуре. Если перелистнули случайно, вернитесь стрелкой ←, упражнение откроется на том же месте. Ролики запускаются кнопкой «Смотреть ролик» (слайды 23, 31 и 34), в видеосвязи включите передачу звука компьютера.',
  '**Перед началом** обновите страницу клавишей F5, пройдите все упражнения и ролики, проверьте звук у участников и ещё раз нажмите F5, чтобы упражнения начались с начала. Контейнер на слайде 19 покрутите с включённым показом экрана. Приготовьте для рассылки памятку и пример отчёта А3.']
+if ODNA: from scenarij_odna import front, tekst; FRONT = front(FRONT)
 for x in FRONT: para(x)
 
 # ---------- разделы ----------
-md = open(os.path.join(H, 'scenarij.md'), encoding='utf-8').read(); assert '—' not in md
+md = open(os.path.join(H, 'scenarij.md'), encoding='utf-8').read(); md = tekst(md) if ODNA else md; assert '—' not in md
 parts = re.split(r'^# (.+)$', md, flags=re.M)[1:]; k = 0; used = []; FIRST = {x[2].split('–')[0] for x in SEC}
 for name, body in zip(parts[::2], parts[1::2]):
     if name.startswith('Если'):
@@ -180,4 +188,4 @@ for name, body in zip(parts[::2], parts[1::2]):
             if tk and x.startswith('*\\['): block(tk.pop()[2:])
         assert not tk, m.group(2)
 assert used == list(range(1, 55)), used
-doc.save(os.path.join(H, '..', 'Сценарий_тренинга_8_шагов.docx')); print('готово, слайдов', len(used), '| Ксения', km, 'Диана', dm)
+doc.save(os.path.join(H, '..', 'Сценарий_тренинга_8_шагов%s.docx' % ('_одна_ведущая' if ODNA else ''))); print('готово, слайдов', len(used), '| Ксения', km, 'Диана', dm)
