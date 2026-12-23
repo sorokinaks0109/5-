@@ -3,6 +3,7 @@
 import os, re, base64, json, io
 import sys
 import make_pilot as P
+GEROI = 'geroi' in sys.argv     # python3 make_deck.py geroi: проба героев и окна А3 отдельным файлом
 PROBA = 'proba' in sys.argv     # python3 make_deck.py proba: только новые практики отдельным файлом
 import praktika as N
 H = os.path.dirname(os.path.abspath(__file__))
@@ -615,6 +616,11 @@ if PROBA:
     SL = [h for h in SL if re.search(r'data-title="(5С|СОП|Упражнение 5С: найди строп|Упражнение: найди потерю|Упражнение СОП: один ящик)"', h)]
 CSS2 += N.CSS + '#cover .l{top:96px}#cover .l .brand{gap:30px;line-height:1.5}#cover .l .brand img{height:104px;flex:none}#cover h1{margin-top:46px}'
 # ===== сборка =====
+if GEROI:
+    import geroi as GR
+    PROBA = True
+    SL = [GR.znakomstvo(hdr, C3), GR.knopka(next(h for h in SL if 'data-title="Упражнение: 5W1H"' in h), 1)]
+    CSS2 += GR.CSS
 CASE = ['Упражнение: найди потерю', 'Кейс: центральный склад', 'Упражнение: 5W1H', 'Шаг 2 на кейсе: хронометраж', 'Упражнение: диаграмма Исикавы', 'Шаг 3: 5 почему', 'Шаг 3: приоритизация причин',
         'Упражнение: матрица 2×2', 'Шаг 6: план мероприятий', 'Шаг 7: реализация и мониторинг', 'Шаг 8: стандартизация', 'Формат А3']
 for k, h in enumerate(SL):
@@ -628,7 +634,7 @@ assert PROBA or sum('class="ctag"' in h for h in SL) == len(CASE)
 BODY = "\n".join(SL)
 if 1:
     rd = lambda f: open(os.path.join(H, f), encoding='utf-8').read()
-    JS2 = rd('vendor/three.min.js') + '\n' + rd('vendor/OrbitControls.js') + '\n' + rd('vendor/GLTFLoader.js') + '\n' + rd('vendor/RoomEnvironment.js') + '\nwindow.MODELI={' + ','.join("%s:'%s'" % (f[:-4], base64.b64encode(open(os.path.join(H, 'modeli', f), 'rb').read()).decode()) for f in sorted(os.listdir(os.path.join(H, 'modeli'))) if f.endswith('.glb')) + '};' + '\nwindow.LYUDI=' + rd('vendor/lyudi.json') + ';\n' + rd('kont3d.js') + '\n' + rd('kont_mesta.js') + N.JS
+    JS2 = rd('vendor/three.min.js') + '\n' + rd('vendor/OrbitControls.js') + '\n' + rd('vendor/GLTFLoader.js') + '\n' + rd('vendor/RoomEnvironment.js') + '\nwindow.MODELI={' + ','.join("%s:'%s'" % (f[:-4], base64.b64encode(open(os.path.join(H, 'modeli', f), 'rb').read()).decode()) for f in sorted(os.listdir(os.path.join(H, 'modeli'))) if f.endswith('.glb')) + '};' + '\nwindow.LYUDI=' + rd('vendor/lyudi.json') + ';\n' + rd('kont3d.js') + '\n' + rd('kont_mesta.js') + N.JS + (GR.JS if GEROI else '')
     ENGINE = ENGINE.replace("const fn=window['init_'+s.id];if(fn)fn(!!all);", "const fn=window['init_'+s.id];if(fn){if(!s.dataset.ok){s.dataset.ok=1;fn(!!all)}else{const rs=window['resume_'+s.id];if(rs)rs()}}") \
         .replace("if(e.key==='t'", "{const kf=window['key_'+slides[i].id];if(kf&&/^[1-9]$/.test(e.key)){kf(+e.key);return}}if(e.key==='t'") \
         .replace("document.getElementById('go').onclick=()=>show(1);", "{const g=document.getElementById('go');if(g)g.onclick=()=>show(1)}")
@@ -641,7 +647,7 @@ EXCASE = {
 fontc = 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(H, 'fonts/manrope-cyr.woff2'), 'rb').read()).decode()
 fontl = 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(H, 'fonts/manrope-lat.woff2'), 'rb').read()).decode()
 exd = {}
-for fn in ([] if PROBA else [f for f in sorted(os.listdir(os.path.join(H, 'ex'))) if f[:2] != '01']):
+for fn in (['02-5w1h.html'] if GEROI else [] if PROBA else [f for f in sorted(os.listdir(os.path.join(H, 'ex'))) if f[:2] != '01']):
     d = open(os.path.join(H, 'ex', fn), encoding='utf-8').read()
     for a, b in (('#00478D', '#0B5CAD'), ('#0094DF', '#1673D1'), ('"Segoe UI",Arial', "'Manrope','Segoe UI',Arial"), ('#F2F2F2', '#F4F8FC')):
         d = d.replace(a, b).replace(a.lower(), b)
@@ -670,7 +676,7 @@ html = ('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="
         '<div id="toc"><div class="box"><div class="hd"><b>Оглавление</b><button id="tocx">✕</button></div><div class="cols" id="toclist"></div></div></div>'
         '<script>window.EXD=' + json.dumps(exd, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
         '<script>' + JS2 + '</script><script>' + ENGINE + '</script><script>document.querySelectorAll(\'video.fv\').forEach(v=>{v.controls=false;v.preload=\'auto\';v.addEventListener(\'play\',()=>{v.controls=true});v.addEventListener(\'emptied\',()=>{v.controls=false})});</script></body></html>')
-open(os.path.join(H, 'proba.html' if PROBA else 'deck.html'), 'w', encoding='utf-8').write(html)
+open(os.path.join(H, 'geroi.html' if GEROI else 'proba.html' if PROBA else 'deck.html'), 'w', encoding='utf-8').write(html)
 
 MIME = {'.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4'}
 miss = []
@@ -687,6 +693,6 @@ def emb(m):
 
 
 one = re.sub(r'(?<![\w/.])((?:fonts|img|media)/[\w.\-]+\.(?:woff2|svg|png|webp|jpg|mp4))', emb, html)
-out = os.path.normpath(os.path.join(H, '..', 'Проба_потери_5С_СОП.html')) if PROBA else os.path.normpath(os.path.join(H, '..', 'Тренинг_8_шагов%s.html' % ('_для_показа' if HQ else '')))
+out = os.path.normpath(os.path.join(H, '..', 'Проба_герои_и_А3.html' if GEROI else 'Проба_потери_5С_СОП.html')) if PROBA else os.path.normpath(os.path.join(H, '..', 'Тренинг_8_шагов%s.html' % ('_для_показа' if HQ else '')))
 open(out, 'w', encoding='utf-8').write(one)
 print('слайдов', len(SL), '|', out, round(len(one.encode()) / 1048576, 2), 'МБ', ('нет файлов: ' + ', '.join(sorted(set(miss)))) if miss else '')
