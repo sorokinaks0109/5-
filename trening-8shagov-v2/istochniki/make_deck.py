@@ -3,7 +3,7 @@
 import os, re, base64, json, io
 import sys
 import make_pilot as P
-GEROI = 'geroi' in sys.argv     # python3 make_deck.py geroi: проба героев и окна А3 отдельным файлом
+GEROI = 'geroi' in sys.argv     # python3 make_deck.py geroi: тренинг с героями кейса и листом А3 отдельным файлом
 PROBA = 'proba' in sys.argv     # python3 make_deck.py proba: только новые практики отдельным файлом
 import praktika as N
 H = os.path.dirname(os.path.abspath(__file__))
@@ -618,8 +618,7 @@ CSS2 += N.CSS + '#cover .l{top:96px}#cover .l .brand{gap:30px;line-height:1.5}#c
 # ===== сборка =====
 if GEROI:
     import geroi as GR
-    PROBA = True
-    SL = [GR.znakomstvo(hdr, C3), GR.knopka(next(h for h in SL if 'data-title="Упражнение: 5W1H"' in h), 1)]
+    GR.primenit(SL, hdr, C3)
     CSS2 += GR.CSS
 CASE = ['Упражнение: найди потерю', 'Кейс: центральный склад', 'Упражнение: 5W1H', 'Шаг 2 на кейсе: хронометраж', 'Упражнение: диаграмма Исикавы', 'Шаг 3: 5 почему', 'Шаг 3: приоритизация причин',
         'Упражнение: матрица 2×2', 'Шаг 6: план мероприятий', 'Шаг 7: реализация и мониторинг', 'Шаг 8: стандартизация', 'Формат А3']
@@ -647,7 +646,7 @@ EXCASE = {
 fontc = 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(H, 'fonts/manrope-cyr.woff2'), 'rb').read()).decode()
 fontl = 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(H, 'fonts/manrope-lat.woff2'), 'rb').read()).decode()
 exd = {}
-for fn in (['02-5w1h.html'] if GEROI else [] if PROBA else [f for f in sorted(os.listdir(os.path.join(H, 'ex'))) if f[:2] != '01']):
+for fn in ([] if PROBA else [f for f in sorted(os.listdir(os.path.join(H, 'ex'))) if f[:2] != '01']):
     d = open(os.path.join(H, 'ex', fn), encoding='utf-8').read()
     for a, b in (('#00478D', '#0B5CAD'), ('#0094DF', '#1673D1'), ('"Segoe UI",Arial', "'Manrope','Segoe UI',Arial"), ('#F2F2F2', '#F4F8FC')):
         d = d.replace(a, b).replace(a.lower(), b)
@@ -693,6 +692,6 @@ def emb(m):
 
 
 one = re.sub(r'(?<![\w/.])((?:fonts|img|media)/[\w.\-]+\.(?:woff2|svg|png|webp|jpg|mp4))', emb, html)
-out = os.path.normpath(os.path.join(H, '..', 'Проба_герои_и_А3.html' if GEROI else 'Проба_потери_5С_СОП.html')) if PROBA else os.path.normpath(os.path.join(H, '..', 'Тренинг_8_шагов%s.html' % ('_для_показа' if HQ else '')))
+out = os.path.normpath(os.path.join(H, '..', 'Проба_потери_5С_СОП.html')) if PROBA else os.path.normpath(os.path.join(H, '..', 'Тренинг_8_шагов%s.html' % ('_с_героями' if GEROI else '_для_показа' if HQ else '')))
 open(out, 'w', encoding='utf-8').write(one)
 print('слайдов', len(SL), '|', out, round(len(one.encode()) / 1048576, 2), 'МБ', ('нет файлов: ' + ', '.join(sorted(set(miss)))) if miss else '')
