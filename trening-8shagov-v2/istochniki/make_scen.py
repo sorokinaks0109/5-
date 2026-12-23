@@ -10,11 +10,13 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__)); ODNA = 'odna' in sys.argv   # python3 make_scen.py odna: сценарий для одной ведущей (замены в scenarij_odna.py)
+from voprosy import V, OBSH, SLOVA, ud
+SPR = 'spravka' in sys.argv; ODNA = ODNA or SPR   # python3 make_scen.py spravka: шпаргалка ведущей (кнопки, ударения, вопросы)
 SHOTS = os.path.join(H, 'snimki')
 K, D = '0B5CAD', '0F766E'                    # Ксения синяя, Диана бирюзовая
 OR, OK, NAVY, GREY = 'F36F21', '15803D', '0A2A57', '5D6E82'
-SEC = [('Открытие', 'Диана', '1–3', 3), ('1. Что такое проблема', 'Диана', '4–10', 10), ('2. Где прячутся проблемы', 'Ксения', '11–20', 22), ('3. Проблема и данные', 'Диана', '21–28', 17),
-       ('4. Корневые причины', 'Ксения', '29–36', 17), ('5. От решения к стандарту', 'Диана', '37–47', 23), ('6. Проверим себя', 'Ксения', '48–54', 13)]
+SEC = [('Открытие', 'Диана', '1–3', 3), ('1. Что такое проблема', 'Диана', '4–10', 10), ('2. Где прячутся проблемы', 'Ксения', '11–20', 22), ('3. Проблема и данные', 'Диана', '21–28', 18),
+       ('4. Корневые причины', 'Ксения', '29–36', 20), ('5. От решения к стандарту', 'Диана', '37–47', 26), ('6. Проверим себя', 'Ксения', '48–54', 13)]
 if ODNA: SEC = [(a, 'Ксения', b, c) for a, _, b, c in SEC]
 COL = {'Ксения': K, 'Диана': D}
 def ex(f):
@@ -60,6 +62,7 @@ def keep(t):
         for c in r.cells:
             for p in c.paragraphs: p.paragraph_format.keep_with_next = True
 def rich(p, t):
+    t = ud(t)
     """**жирный**, *\\[действие\\]*, вопросы группе не трогаем"""
     for x in re.split(r'(\*\\\[.*?\\\]\*|\*\*.*?\*\*)', t):
         if x.startswith('*\\['): run(p, '[' + x[3:-3] + ']', i=True, c=GREY, z=11)
@@ -73,6 +76,22 @@ def para(t):
     if m and '\\[' not in m.group(1):
         rich(p, t[:m.start()]); r = run(p, ' ' + m.group(1).strip() + ' ', b=True, c='B45309'); shade(r._r.get_or_add_rPr(), 'FFEFD9'); run(p, ' '); rich(p, m.group(2) + t[m.end():])
     else: rich(p, t)
+def knopka(t):
+    """оранжевая плашка: что нажать"""
+    x = table(1, [W], OR); c = x.rows[0].cells[0]; fill(c, 'FFE3CF'); p = c.paragraphs[0]; assert t.startswith('НАЖМИТЕ '), t
+    run(p, '► НАЖМИТЕ ', b=True, c='C2410C', z=13.5); run(p, t[8:], b=True, c=NAVY, z=13.5); gap(6)
+def dalshe(n, title):
+    for el in list(doc.element.body)[-4:-1]:   # синяя плашка не отрывается от последнего абзаца
+        for q in el.iter(qn('w:p')):
+            pp = q.get_or_add_pPr()
+            if pp.find(qn('w:keepNext')) is None: pp._insert_keepNext(OxmlElement('w:keepNext'))
+    x = table(1, [W]); c = x.rows[0].cells[0]; fill(c, K); p = c.paragraphs[0]; run(p, '→ ДАЛЬШЕ: слайд %d. ' % n, b=True, c='FFFFFF', z=13.5); run(p, title, c='FFFFFF', z=12); gap(6)
+def sprosyat(L, zag='ЕСЛИ СПРОСЯТ'):
+    x = table(len(L) + (1 if zag else 0), [5.6, W - 5.6], 'CBD5E1')
+    if zag: a = x.rows[0].cells; m = a[0].merge(a[1]); fill(m, 'E7ECF3'); run(m.paragraphs[0], zag, b=True, c=NAVY, z=10.5); run(m.paragraphs[0], '   читать не нужно, это подсказка для вас', c=GREY, z=9.5); m.paragraphs[0].paragraph_format.keep_with_next = True
+    for r_, (q, a) in zip(x.rows[1 if zag else 0:], L):
+        fill(r_.cells[0], 'F6F8FB'); run(r_.cells[0].paragraphs[0], ud(q), b=True, c=NAVY, z=10.5); run(r_.cells[1].paragraphs[0], ud(a), z=11)
+    gap(8)
 def head(r, *cells, fillc=NAVY):
     for c, t in zip(r.cells, cells): fill(c, fillc); run(c.paragraphs[0], t, b=True, c='FFFFFF', z=10)
     x = OxmlElement('w:tblHeader'); r._tr.get_or_add_trPr().append(x)
@@ -145,7 +164,7 @@ for t_, x in (('begin', None), (None, 'PAGE'), ('end', None)):
     else: e.text = x
     r._r.append(e)
 p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(2); run(p, '8 шагов решения проблем', b=True, c=NAVY, z=26)
-p = doc.add_paragraph(); run(p, 'Сценарий для одной ведущей, 105 минут онлайн' if ODNA else 'Сценарий тренинга на двоих, 105 минут онлайн', c=GREY, z=13)
+p = doc.add_paragraph(); run(p, 'Сценарий для одной ведущей, 112 минут онлайн' if ODNA else 'Сценарий тренинга на двоих, 112 минут онлайн', c=GREY, z=13)
 if ODNA:
     t = table(len(SEC) + 1, [9.4, 4, 4], 'CBD5E1'); head(t.rows[0], 'РАЗДЕЛ', 'СЛАЙДЫ', 'МИНУТ')
     for r_, (n, w, sl, m) in zip(t.rows[1:], SEC): c = r_.cells; run(c[0].paragraphs[0], n, b=True, c=NAVY, z=12.5); run(c[1].paragraphs[0], sl); run(c[2].paragraphs[0], str(m))
@@ -155,18 +174,18 @@ else:
         c = r_.cells; fill(c[0], COL[w]); run(c[0].paragraphs[0], w, b=True, c='FFFFFF', z=13); run(c[1].paragraphs[0], n, b=True, c=NAVY, z=12.5); run(c[2].paragraphs[0], sl); run(c[3].paragraphs[0], str(m))
 gap(6); km = sum(x[3] for x in SEC if x[1] == 'Ксения'); dm = sum(x[3] for x in SEC if x[1] == 'Диана')
 FRONT = ['Полный маршрут занимает %d минут: у Ксении %d, у Дианы %d.' % (km + dm, km, dm),
- '**Если есть только 90 минут,** сократите 15 минут так: «Найди потерю» до 4 ситуаций из 10 (минус 3), слайды 5–6 и 15–16 без исторических примеров (минус 3), ролики на слайдах 31 и 34 не показывайте, а перескажите одной фразой (минус 3), слайд 36 одной фразой (минус 0,5), слайд 47 пропустите, таблица есть в памятке (минус 1), «Соберите 8 шагов» на слайде 49 пропустите (минус 2), в тесте оставьте 4 вопроса из 8 (минус 2,5). «Найди строп», «Один ящик» и кейс не сокращайте.',
+ '**Если есть только 90 минут,** сократите 22 минуты так: «Найди потерю» до 4 ситуаций из 10 (минус 3), слайды 5–6 и 15–16 без исторических примеров (минус 3), ролики на слайдах 31 и 34 не показывайте, а перескажите одной фразой (минус 3), слайд 36 одной фразой (минус 2), лист А3 открывайте только на слайдах 26, 40 и 46 (минус 2,5), сцену на слайде 38 пропустите (минус 1), слайды 12 и 24 без исторических примеров (минус 2), слайд 47 пропустите, таблица есть в памятке (минус 1), «Соберите 8 шагов» на слайде 49 пропустите (минус 2), в тесте оставьте 4 вопроса из 8 (минус 2,5). «Найди строп», «Один ящик» и кейс не сокращайте.',
  '**Экран показывает Ксения** и переключает все слайды. В разделах Дианы Ксения листает по ходу речи, нажимает ответы и читает чат. В разделах Ксении чат читает Диана.',
- '**Как читать сценарий.** Цвет показывает, кто говорит: синий Ксения, бирюзовый Диана. Имя повторяется вверху каждой страницы. Справа в плашке стоит картинка слайда. Обычный текст произносите, *\\[серый курсив в скобках\\]* обозначает действие, а оранжевым выделены вопросы группе.',
+ '**Как читать сценарий.** Цвет показывает, кто говорит: синий Ксения, бирюзовый Диана. Имя повторяется вверху каждой страницы. Справа в плашке стоит картинка слайда. Обычный текст произносите, *\\[серый курсив в скобках\\]* это подсказка, её можно не читать, а оранжевым выделены вопросы группе. Плашка «► НАЖМИТЕ» показывает, какую кнопку нажать именно сейчас. Синяя плашка «→ ДАЛЬШЕ» означает, что пора листать слайд стрелкой. Ударения в трудных словах уже стоят. Таблицы «Если спросят» вслух не читайте, они для ответов на вопросы.',
  '**Ответы.** Каждое упражнение начинается с новой страницы. В таблице слева то, что вы видите на экране, справа на цветном фоне правильный ответ. Нажимайте вариант, за который большинство, даже если он неверный: упражнение само покажет правильный.',
- '**Управление.** F разворачивает на весь экран, → и пробел ведут вперёд, ← назад, T открывает оглавление. В упражнениях стрелки только листают слайды и ответов не показывают: ответ появляется, когда вы нажали кнопку или цифру на клавиатуре. Если перелистнули случайно, вернитесь стрелкой ←, упражнение откроется на том же месте. Ролики запускаются кнопкой «Смотреть ролик» (слайды 23, 31 и 34), в видеосвязи включите передачу звука компьютера.',
- '**Перед началом** обновите страницу клавишей F5, пройдите все упражнения и ролики, проверьте звук у участников и ещё раз нажмите F5, чтобы упражнения начались с начала. Контейнер на слайде 19 покрутите с включённым показом экрана. Приготовьте для рассылки памятку и пример отчёта А3.']
+ '**Управление.** F разворачивает на весь экран, → и пробел ведут вперёд, ← назад, T открывает оглавление. В упражнениях стрелки только листают слайды и ответов не показывают: ответ появляется, когда вы нажали кнопку или цифру на клавиатуре. Если перелистнули случайно, вернитесь стрелкой ←, упражнение откроется на том же месте. Если на слайде открыто окно с листом А3 или сценой, первое нажатие стрелки закрывает окно, а второе листает слайд. Если на обычном слайде ещё не всё появилось, первое нажатие покажет всё сразу. Ролики запускаются кнопкой «Смотреть ролик» (слайды 23, 31 и 34), в видеосвязи включите передачу звука компьютера.',
+ '**Перед началом** откройте файл «Тренинг_8_шагов_с_героями» и обновите страницу клавишей F5, пройдите все упражнения и ролики, проверьте звук у участников и ещё раз нажмите F5, чтобы упражнения начались с начала. Контейнер на слайде 19 покрутите с включённым показом экрана. Приготовьте для рассылки памятку и пример отчёта А3.']
 if ODNA: from scenarij_odna import front, tekst; FRONT = front(FRONT)
 for x in FRONT: para(x)
 
 # ---------- разделы ----------
 md = open(os.path.join(H, 'scenarij.md'), encoding='utf-8').read(); md = tekst(md) if ODNA else md; assert '—' not in md
-parts = re.split(r'^# (.+)$', md, flags=re.M)[1:]; k = 0; used = []; FIRST = {x[2].split('–')[0] for x in SEC}
+parts = re.split(r'^# (.+)$', md, flags=re.M)[1:]; k = 0; used = []; KN = []; TT = {int(a): b for a, b in re.findall(r'СЛАЙД (\d+) · (.+?) · [\d,]+ (?:мин|секунд)\n', md)}; FIRST = {x[2].split('–')[0] for x in SEC}
 for name, body in zip(parts[::2], parts[1::2]):
     if name.startswith('Если'):
         s = doc.add_section(); s.header.is_linked_to_previous = False; run(s.header.paragraphs[0], 'Если что-то пошло не так', c=GREY, z=10)
@@ -178,14 +197,40 @@ for name, body in zip(parts[::2], parts[1::2]):
     n, who, sl, mins = SEC[k]; k += 1; banner(n, who, sl, mins)
     for m in re.finditer(r'::: \{custom-style="(\w+)"\}\nСЛАЙД (\d+) · (.+?) · ([\d,]+ (?:мин|секунд))\n:::\n(.*?)(?=\n:::|\Z)', body, re.S):
         exr = m.group(1) == 'Exercise'; used.append(int(m.group(2)))
-        if exr and m.group(2) != '49': doc.add_paragraph().paragraph_format.page_break_before = True; doc.paragraphs[-1].paragraph_format.space_after = Pt(0); doc.paragraphs[-1].paragraph_format.line_spacing = Pt(1)
-        if m.group(2) not in FIRST and not (exr and m.group(2) != '49'): gap(9)
+        nov = (exr and m.group(2) != '49') or m.group(2) in ('9', '23', '34', '41', '47', '50', '54')   # с новой страницы: упражнения и слайды, чья плашка отрывалась от текста
+        if nov: doc.add_paragraph().paragraph_format.page_break_before = True; doc.paragraphs[-1].paragraph_format.space_after = Pt(0); doc.paragraphs[-1].paragraph_format.line_spacing = Pt(1)
+        if m.group(2) not in FIRST and not nov: gap(9)
         plaque(m.group(2), re.sub(r'^(Упражнение|Практика) ', '', m.group(3)), m.group(4), who, exr)
         ps = [x.strip() for x in m.group(5).split('\n\n') if x.strip()]; IN = ('@@KON', '@@YSH'); tk = [x for x in ps if x.startswith('@@') and not x.startswith(IN)]; ps = [x for x in ps if x not in tk]
         for x in ps:
             if x.startswith(IN): block(x[2:]); continue
+            if x.startswith('>> '):
+                knopka(x[3:]); KN.append((int(m.group(2)), m.group(3), x[3:]))
+                if tk: block(tk.pop()[2:])
+                continue
             para(x)
-            if tk and x.startswith('*\\['): block(tk.pop()[2:])
         assert not tk, m.group(2)
+        nn = int(m.group(2))
+        if 1 < nn < 54: dalshe(nn + 1, TT[nn + 1])
+        if nn in V: sprosyat(V[nn])
 assert used == list(range(1, 55)), used
+if SPR:   # шпаргалка: новый документ теми же средствами
+    doc = Document(); st = doc.styles['Normal']; st.font.name = 'Arial'; st.font.size = Pt(11.5); st.element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial'); st.paragraph_format.space_after = Pt(6)
+    s0 = doc.sections[0]; s0.page_width, s0.page_height = Cm(21), Cm(29.7); s0.left_margin = s0.right_margin = Cm(1.8); s0.top_margin = Cm(1.6); s0.bottom_margin = Cm(1.4)
+    def zag(t, brk=False):
+        p = doc.add_paragraph(style='Heading 1'); p.paragraph_format.page_break_before = brk; p.paragraph_format.space_before = Pt(6); p.paragraph_format.space_after = Pt(6); run(p, t, b=True, c=NAVY, z=20)
+    p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(2); run(p, 'Шпаргалка ведущей', b=True, c=NAVY, z=26); p = doc.add_paragraph(); run(p, '8 шагов решения проблем: ударения, кнопки и ответы на сложные вопросы', c=GREY, z=13)
+    zag('1. Как это произносить')
+    t = table(len(SLOVA) + 1, [6.4, 8.4, 2.6], 'CBD5E1'); head(t.rows[0], 'КАК СКАЗАТЬ', 'ЧТО ЭТО', 'СЛАЙДЫ')
+    for r_, x in zip(t.rows[1:], SLOVA): run(r_.cells[0].paragraphs[0], x[0], b=True, c=NAVY, z=13); run(r_.cells[1].paragraphs[0], x[1], z=11); run(r_.cells[2].paragraphs[0], x[2], c=GREY, z=11)
+    zag('2. Что нажимать', True); p = doc.add_paragraph(); run(p, 'На остальных слайдах нажимать ничего не нужно, только листать стрелкой.', c=GREY)
+    ns = sorted({x[0] for x in KN}); t = table(len(ns) + 1, [2, 4.9, 10.5], 'CBD5E1'); head(t.rows[0], 'СЛАЙД', 'НАЗВАНИЕ', 'ЧТО НАЖАТЬ, ПО ПОРЯДКУ')
+    for r_, n in zip(t.rows[1:], ns):
+        L = [x for x in KN if x[0] == n]; c = r_.cells; fill(c[0], OR); run(c[0].paragraphs[0], str(n), b=True, c='FFFFFF', z=16); c[0].paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER; run(c[1].paragraphs[0], re.sub(r'^Упражнение ', '', L[0][1]), b=True, c=NAVY, z=11)
+        for j, x in enumerate(L):
+            p = c[2].paragraphs[0] if not j else c[2].add_paragraph(); p.paragraph_format.space_after = Pt(2); p.paragraph_format.line_spacing = 1.03; run(p, (str(j + 1) + '. ' if len(L) > 1 else ''), b=True, c='C2410C', z=11); y = x[2][8:]; run(p, y[0].upper() + y[1:], z=11)
+    zag('3. Если спросят', True)
+    for n in sorted(V): p = doc.add_paragraph(); p.paragraph_format.keep_with_next = True; p.paragraph_format.space_after = Pt(3); run(p, 'Слайд %d. ' % n, b=True, c='C2410C', z=13); run(p, TT[n], b=True, c=NAVY, z=13); sprosyat(V[n], '')
+    p = doc.add_paragraph(); p.paragraph_format.keep_with_next = True; run(p, 'Общее', b=True, c=NAVY, z=13); sprosyat(OBSH, '')
+    doc.save(os.path.join(H, '..', 'Шпаргалка_ведущей_8_шагов.docx')); print('шпаргалка готова, слов', len(SLOVA), 'вопросов', sum(map(len, V.values()))); raise SystemExit
 doc.save(os.path.join(H, '..', 'Сценарий_тренинга_8_шагов%s.docx' % ('_одна_ведущая' if ODNA else ''))); print('готово, слайдов', len(used), '| Ксения', km, 'Диана', dm)

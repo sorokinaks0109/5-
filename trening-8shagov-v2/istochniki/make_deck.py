@@ -619,6 +619,8 @@ CSS2 += N.CSS + '#cover .l{top:96px}#cover .l .brand{gap:30px;line-height:1.5}#c
 if GEROI:
     import geroi as GR
     GR.primenit(SL, hdr, C3)
+    assert '<b>105</b>' in SL[0] and '105 минут' in SL[1]
+    SL[0] = SL[0].replace('<b>105</b>', '<b>112</b>'); SL[1] = SL[1].replace('105 минут', '112 минут')
     CSS2 += GR.CSS
 CASE = ['Упражнение: найди потерю', 'Кейс: центральный склад', 'Упражнение: 5W1H', 'Шаг 2 на кейсе: хронометраж', 'Упражнение: диаграмма Исикавы', 'Шаг 3: 5 почему', 'Шаг 3: приоритизация причин',
         'Упражнение: матрица 2×2', 'Шаг 6: план мероприятий', 'Шаг 7: реализация и мониторинг', 'Шаг 8: стандартизация', 'Формат А3']
@@ -627,7 +629,7 @@ for k, h in enumerate(SL):
     if t in CASE:
         SL[k] = h.replace('<div class="num">', '<div class="ctag">Кейс «Центральный склад»</div><div class="num">', 1)
     if t == 'Цель и программа':
-        TM = iter(['13 мин', '22 мин', '17 мин', '17 мин', '23 мин', '13 мин'])
+        TM = iter(['13 мин', '22 мин', '18 мин', '20 мин', '26 мин', '13 мин'] if GEROI else ['13 мин', '22 мин', '17 мин', '17 мин', '23 мин', '13 мин'])
         SL[k] = re.sub(r'<div class="t">[^<]*</div>', lambda m: '<div class="t">%s</div>' % next(TM), SL[k])
 assert PROBA or sum('class="ctag"' in h for h in SL) == len(CASE)
 BODY = "\n".join(SL)
