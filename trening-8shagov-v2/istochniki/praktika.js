@@ -146,4 +146,47 @@ function yshow(){const b=$('#ysh .pb');clearInterval(ytm);
  const c=$('.ckl span',b);if(c)clock(c);const g=$('.gob',b);if(g)g.onclick=()=>window.step_ysh()}
 window.key_ysh=function(k){if(k<3)vote(k-1,1)};
 window.step_ysh=function(){if(yp<5){yp++;yshow();return true}return false};
+
+/* ================= 5 ПОЧЕМУ: ВЕТКИ ================= */
+const HI={flow:'<rect x="2.5" y="3.5" width="7" height="6" rx="1.5"/><rect x="14.5" y="14.5" width="7" height="6" rx="1.5"/><path d="M9.5 6.5h5a3 3 0 0 1 3 3v5M15 12l2.5 2.5L20 12"/>',man:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20.500c0-4.300 3.200-6.800 7-6.800s7 2.500 7 6.800"/>',doc:'<path d="M6 2.500h8.500L19 7v14.500H6z"/><path d="M14 2.500V7.500h5M9 12h7M9 16h7"/>'};
+const PB=[
+ {ic:'man',n:['Инженер входного контроля один на весь склад','Поставок стало больше, а загрузку инженера никто не пересчитал'],r:'время инженера никто не планирует',
+  no:'Инженер подписывает акт одним из трёх. Если добавить второго инженера, очередь из подписей всё равно останется.'},
+ {ic:'flow',n:['Акт приёмки по очереди подписывают три человека','Экземпляр один, бумажный: его носят из кабинета в кабинет','Порядок согласования нигде не описан, делают «как всегда»','Поставок стало больше, но порядок приёмки не пересматривали'],r:'нет регламента приёмки с параллельным согласованием и сроками этапов'},
+ {ic:'doc',n:['Сертификаты приходят не со всеми партиями','О нехватке узнают, когда машина уже приехала','Сканы документов заранее не запрашивают'],r:'с поставщиками нет договорённости о сканах до отгрузки',
+  no:'Сертификатов не хватает только у части партий, а подписи ждёт каждая поставка.'}];
+const PCH=['','Поставок стало больше, но порядок приёмки не пересматривали,','<i>поэтому</i> он нигде не описан,','<i>поэтому</i> единственный бумажный акт носят из кабинета в кабинет,','<i>поэтому</i> три человека подписывают его по очереди,','<i>поэтому</i> документы ждут 3,5 дня.'];
+const PX=c=>c*501,PY=l=>112+(l-1)*100,PH=66;
+let ps,pT=[];
+const later=(f,t)=>pT.push(setTimeout(f,t));
+window.init_pch=function(){pT.forEach(clearTimeout);pT=[];ps=0;
+ let s='',h='<div class="pr0">Почему документы ждут 3,5 дня?</div>';
+ PB.forEach((b,c)=>{const x=PX(c)+235;
+  s+='<path class="b'+c+' l1" pathLength="1" d="'+(c===1?'M736 66V112':c?'M1066 33H1160Q1237 33 1237 112':'M406 33H312Q235 33 235 112')+'"/>';
+  b.n.forEach((t,k)=>{const y=PY(k+1);h+='<div class="nd b'+c+' l'+(k+1)+'" data-c="'+c+'" style="left:'+PX(c)+'px;top:'+y+'px">'+(k?'':'<em><svg viewBox="0 0 24 24">'+HI[b.ic]+'</svg></em>')+'<span>'+t+'</span>'+(k?'':'<b class="no">'+(c+1)+'</b>')+'<u>✓</u></div>';
+   s+='<path class="b'+c+' l'+(k+2)+'" pathLength="1" d="M'+x+' '+(y+PH)+'V'+(y+100)+'"/>';
+   if(k<b.n.length-1)h+='<div class="wy b'+c+' l'+(k+2)+'" style="left:'+(x+12)+'px;top:'+(y+PH+4)+'px">почему?</div>'});
+  h+='<div class="nd rt b'+c+' l'+(b.n.length+1)+'" data-c="'+c+'" style="left:'+PX(c)+'px;top:'+PY(b.n.length+1)+'px"><span><strong>Корень:</strong> '+b.r+'</span></div>'});
+ $('#pch .pb').innerHTML='<div class="tr"><svg viewBox="0 0 1472 580">'+s+'</svg>'+h+'</div><div class="pbr"></div>';
+ $$('#pch .nd').forEach(n=>n.onclick=()=>pick(+n.dataset.c));
+ pbar('Почему так происходит? Назовите причины голосом или в чат.','Показать ветки')};
+function pbar(t,g){const b=$('#pch .pbr');b.innerHTML='<p>'+t+'</p>'+(g?'<button class="gob">'+g+'</button>':'');const q=$('.gob',b);if(q)q.onclick=pnext}
+const lv=(l,on)=>$$('#pch .l'+l).forEach(e=>e.classList.add(on||'on'));
+function pnext(){
+ if(ps===0){ps=1;lv(1);pbar('На один вопрос нашлось три верных ответа, и цепочка разветвилась. Теперь спрашиваем «почему?» по каждой ветке.','Копать глубже')}
+ else if(ps===1){ps=2;[2,3,4,5].forEach((l,k)=>later(()=>lv(l),k*900));pbar('Спрашиваем «почему?», пока не дойдём до корня.');later(ask,3700)}
+ else if(ps===4){ps=5;chk()}}
+function ask(){ps=3;const b=$('#pch .pbr');b.innerHTML='<p>Где-то хватило двух вопросов, где-то понадобилось четыре. <strong>Какую ветку берём первой?</strong></p>'+[1,2,3].map(k=>'<button class="vb">'+k+'</button>').join('');$$('.vb',b).forEach((x,k)=>x.onclick=()=>pick(k));$('#pch .tr').classList.add('ask')}
+function pick(c){if(ps!==3)return;const t=$('#pch .tr');
+ if(c!==1){$$('#pch .b'+c).forEach(e=>e.classList.add('dim'));$$('#pch .vb')[c].disabled=true;$('#pch .pbr p').innerHTML=PB[c].no+' <strong>Какую ветку берём первой?</strong>';return}
+ ps=4;t.classList.remove('ask');t.classList.add('go');[0,2].forEach(k=>$$('#pch .b'+k).forEach(e=>e.classList.add('dim')));
+ pbar('<strong>Верно, вторую.</strong> Подписи ждёт каждая поставка, поэтому здесь теряется больше всего времени. К другим веткам вернёмся позже.','Проверить словом «поэтому»')}
+function chk(){const t=$('#pch .tr');t.classList.add('up');$('#pch .pbr').innerHTML='<p class="ch"></p>';let s='';
+ [4,3,2,1,0].forEach((l,k)=>later(()=>{$$('#pch .cur').forEach(e=>e.classList.remove('cur'));
+  const n=l?$('#pch .nd.b1.l'+l):$('#pch .pr0');n.classList.add('cur','ok');
+  if(k){const w=$('#pch .wy.b1.l'+(l+1)),q=$('path.b1.l'+(l+1),t);if(w){w.textContent='поэтому';w.classList.add('th')}q.classList.add('th')}
+  s+=(s?' ':'')+PCH[k+1];$('#pch .ch').innerHTML=s},300+k*2300));
+ later(()=>{ps=6;$$('#pch .cur').forEach(e=>e.classList.remove('cur'));$('#pch .nd.rt.b1').classList.add('cur');
+  $('#pch .pbr').innerHTML='<p><strong>Цепочка верна.</strong> По НМД каждое звено проверяем ещё двумя вопросами:</p><div class="qv"><i>✓</i>Влияет на проблему напрямую?</div><div class="qv"><i>✓</i>Проявилась в нашем случае?</div>'},300+5*2300+1500)}
+window.key_pch=k=>{if(k<=3)pick(k-1)};
 })();

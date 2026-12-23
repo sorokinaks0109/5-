@@ -21,5 +21,10 @@ def yashik(hdr, c):
     return prk(hdr, c, 'ysh', 'Упражнение СОП: один ящик', 'Практика · возьмите лист и ручку', 'Один ящик, две попытки', '')
 
 
+
+def pochemu(hdr, c):
+    return prk(hdr, c, 'pch', 'Шаг 3: 5 почему', '04 · Шаг 3 · кейс', '5 почему: от проблемы к корню', '')
+
+
 CSS = open(os.path.join(H, 'praktika.css'), encoding='utf-8').read()
 JS = 'window.KI={%s};\n' % ','.join("%s:'img/k_%s.webp'" % (n, n) for n in KI) + open(os.path.join(H, 'praktika.js'), encoding='utf-8').read()

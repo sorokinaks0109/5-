@@ -437,6 +437,26 @@ body:has(.prk.active) #nav{top:104px;bottom:auto;right:60px}
 #ysh .fin{grid-template-columns:1fr 1fr;grid-template-rows:1fr 150px;gap:20px 26px}#ysh .fin .crd{display:flex;flex-direction:column;min-height:0;padding:20px 24px}#ysh .fin .crd .k{font-size:19px}#ysh .fin .pc{flex:1;min-height:0;border-radius:18px;overflow:hidden;margin:12px 0;background:#EEF4FB}#ysh .fin .pc img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
 #ysh .fin .two{display:flex;flex-direction:row!important;align-items:center;justify-content:center;gap:34px}#ysh .mn{background:#fff;border-radius:10px;box-shadow:var(--sh);padding:14px;width:264px;height:264px}#ysh .mn+.mn{transform:rotate(2deg)}#ysh .mn svg{width:100%;height:100%;display:block}
 #ysh .fin .bt{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}#ysh .fin .bt p{margin:0;font-size:22px}#ysh .fin .big{font-size:44px;line-height:1;font-weight:800;color:var(--bad);white-space:nowrap}#ysh .fin .g .big{color:var(--ok)}#ysh .fin small{font-size:16px;color:var(--muted);font-weight:700}#ysh .fin .vyv{grid-column:1/3}
+
+/* 5 почему: ветки */
+#pch .tr{position:absolute;left:0;top:0;width:1472px;height:580px}#pch .tr>svg{position:absolute;inset:0;width:1472px;height:580px;overflow:visible}
+#pch .tr>svg path{fill:none;stroke:#8DB9E6;stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1.03;opacity:0;transition:stroke-dashoffset .6s ease-out,stroke .4s,opacity .3s}#pch .tr>svg path.on{stroke-dashoffset:0;opacity:1}
+#pch .pr0{position:absolute;left:406px;top:0;width:660px;height:66px;border-radius:22px;background:var(--navy);color:#fff;font-size:29px;font-weight:800;display:flex;align-items:center;justify-content:center;transition:.4s;z-index:2}
+#pch .nd{position:absolute;width:470px;height:66px;box-sizing:border-box;background:#fff;border:2px solid #DCE8F5;border-radius:18px;box-shadow:0 10px 24px rgba(11,53,112,.1);display:flex;align-items:center;gap:14px;padding:0 16px;font-size:20.5px;font-weight:600;line-height:1.2;color:var(--navy);opacity:0;transform:translateY(-18px);transition:opacity .5s .25s,transform .5s .25s,background .4s,border-color .4s,box-shadow .4s;pointer-events:none}
+#pch .nd.on{opacity:1;transform:none}#pch .nd span{flex:1}#pch .nd em{flex:none;width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,#1673D1,#0B5CAD);display:flex;align-items:center;justify-content:center}#pch .nd em svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#pch .nd .no{flex:none;width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;font:800 22px/40px var(--f);text-align:center;display:none}#pch .ask .nd .no{display:block}#pch .ask .nd{pointer-events:auto;cursor:pointer}
+#pch .nd u{display:none;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ok);color:#fff;font:800 21px/36px var(--f);text-align:center;text-decoration:none}#pch .nd.ok u{display:block}
+#pch .nd.rt{background:#EAF3FC;border:2px solid #1673D1;box-shadow:none}#pch .nd.rt strong{color:#0B5CAD}
+#pch .wy{position:absolute;font-size:17px;line-height:26px;font-weight:700;color:var(--muted);opacity:0;transition:opacity .4s .3s,color .3s}#pch .wy.on{opacity:1}
+#pch .nd.dim.on,#pch .wy.dim.on,#pch svg path.dim.on{opacity:.36}
+#pch .go .nd.b1{border-color:var(--orange);background:#FFF8F3}#pch .go .nd.b1 em{background:var(--orange)}#pch .go .nd.rt.b1{background:var(--orange);color:#fff}#pch .go .nd.rt.b1 strong{color:#fff}#pch .go svg path.b1{stroke:var(--orange)}#pch .go .wy.b1{color:#C9500F}
+#pch .up .nd.b1.ok{border-color:var(--ok);background:#F1FAF4}#pch .up svg path.b1.th{stroke:var(--ok)}#pch .up .wy.b1.th{color:var(--ok);font-weight:800;font-size:20px}#pch .pr0.ok{background:var(--ok)}
+#pch .nd.cur,#pch .pr0.cur{box-shadow:0 0 0 6px rgba(21,128,61,.2),0 14px 30px rgba(11,53,112,.18)}#pch .nd.rt.cur{box-shadow:0 0 0 7px rgba(243,111,33,.28)}
+#pch .pbr{position:absolute;left:0;right:0;bottom:0;height:92px;box-sizing:border-box;background:#F2F7FD;border-radius:20px;display:flex;align-items:center;gap:16px;padding:0 16px 0 26px}#pch .pbr p{flex:1;margin:0;font-size:22px;line-height:1.32;color:var(--ink)}#pch .pbr strong{color:var(--navy)}#pch .pbr .gob{width:auto;flex:none;padding:17px 26px;font-size:22px}
+#pch .vb{flex:none;width:72px;height:62px;border:0;border-radius:16px;background:var(--orange);color:#fff;font:800 28px var(--f)}#pch .vb:disabled{background:#CBD8E6;cursor:default}
+#pch .ch{font-size:21px!important}#pch .ch i{font-style:normal;font-weight:800;color:var(--ok)}
+#pch .qv{flex:none;display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:14px 16px;font-size:19px;font-weight:700;color:var(--navy)}#pch .qv i{width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;font:800 17px/30px var(--f);text-align:center}
+#pch .nd.rt.b1{left:406px!important;width:660px}
 #cover .l{top:96px}#cover .l .brand{gap:30px;line-height:1.5}#cover .l .brand img{height:104px;flex:none}#cover h1{margin-top:46px}</style></head><body><div id="stage">
 <section class="slide" id="cover" data-title="Титул">
  <div class="panel"></div>
@@ -569,10 +589,7 @@ body:has(.prk.active) #nav{top:104px;bottom:auto;right:60px}
 <polygon points="300,0 560,0 560,250" fill="url(#gg34)"/><polygon points="420,0 560,0 560,140" fill="#0B5CAD" fill-opacity=".10"/>
 <polygon points="180,0 330,0 560,300 560,330" fill="url(#gg34)" opacity=".7"/>
 <path d="M240 0 L560 290" stroke="#1673D1" stroke-opacity=".25" stroke-width="1.5"/><path d="M380 0 L560 160" stroke="#F36F21" stroke-opacity=".45" stroke-width="2"/></svg><div class="hdr"><div class="br">8 шагов<br>решения проблем</div><div class="crumbs">04 · Корневые <b>причины</b></div><div class="num"><b>{N}</b> / {T}</div></div><div class="ttl"><div class="k">04 · Ролик</div><h2>Как появились «5 почему»</h2></div><div class="vbox"><video class="fv" src="media/5-pochemu.mp4" poster="img/poster-5pochemu.webp" playsinline controls></video><button class="btn fp">▶ Смотреть ролик · 1:19</button></div></section>
-<section class="slide " data-title="Шаг 3: 5 почему"><svg class="glass" viewBox="0 0 560 330"><defs><linearGradient id="gg35" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1673D1" stop-opacity=".22"/><stop offset="1" stop-color="#0B5CAD" stop-opacity=".02"/></linearGradient></defs>
-<polygon points="300,0 560,0 560,250" fill="url(#gg35)"/><polygon points="420,0 560,0 560,140" fill="#0B5CAD" fill-opacity=".10"/>
-<polygon points="180,0 330,0 560,300 560,330" fill="url(#gg35)" opacity=".7"/>
-<path d="M240 0 L560 290" stroke="#1673D1" stroke-opacity=".25" stroke-width="1.5"/><path d="M380 0 L560 160" stroke="#F36F21" stroke-opacity=".45" stroke-width="2"/></svg><div class="hdr"><div class="br">8 шагов<br>решения проблем</div><div class="crumbs">04 · Корневые <b>причины</b></div><div class="ctag">Кейс «Центральный склад»</div><div class="num"><b>{N}</b> / {T}</div></div><div class="ttl"><div class="k">04 · Шаг 3 · кейс</div><h2>5 почему: копаем главную ветку</h2></div><div class="body"><div class="c2" style="grid-template-columns:1.35fr 1fr"><div class="stack"><div class="pill f">Ветка «Технологии, процессы, методы»: документы ждут 3,5 дня</div><div class="why5"><div class="wq f" data-d="500" style="margin-left:0px"><b>Почему документы ждут 3,5 дня?</b><span>Акт приёмки подписывают по очереди три человека</span></div><div class="wq f" data-d="500" style="margin-left:26px"><b>Почему по очереди?</b><span>Экземпляр один, бумажный: его носят из кабинета в кабинет</span></div><div class="wq f" data-d="500" style="margin-left:52px"><b>Почему так?</b><span>Порядок согласования нигде не описан, делают «как всегда»</span></div><div class="wq f" data-d="500" style="margin-left:78px"><b>Почему не описан?</b><span>Когда поставок стало больше, порядок приёмки никто не пересматривал</span></div></div><div class="root f">Корень: нет регламента приёмки с параллельным согласованием и сроками этапов. Это можно устранить.</div></div><div class="stack"><div class="card f pad acc" style=""><h3>Проверка звена по НМД</h3><p>Причина напрямую влияет на проблему? Она действительно проявлялась в этом случае? Два «да»: звено верное. У нас оба «да» подтверждает хронометраж.</p></div><div class="card f pad bad" style=""><h3>Типичные ошибки</h3><p>5 проблем × 1 «почему» вместо 1 проблемы × 5 «почему» · остановились раньше корня · ищем виноватого · анализ из кабинета, без «иди и смотри».</p></div><div class="card f pad " style=""><p>Корень нашёлся за четыре «почему». Цепочка может быть короче или длиннее пяти: спрашиваем, пока не дойдём до причины, которую можно устранить.</p></div></div></div></div><div class="foot"><span>НМД: [1] М-00.05-10, приложение 3; [2] шаблон А3, лист «5 Почему»</span><span></span></div></section>
+<section class="slide prk" id="pch" data-title="Шаг 3: 5 почему"><div class="hdr"><div class="br">8 шагов<br>решения проблем</div><div class="crumbs">04 · Корневые <b>причины</b></div><div class="ctag">Кейс «Центральный склад»</div><div class="num"><b>{N}</b> / {T}</div></div><div class="ttl ex"><div class="k">04 · Шаг 3 · кейс</div><h2>5 почему: от проблемы к корню</h2></div><div class="pb"></div></section>
 <section class="slide " data-title="Шаг 3: приоритизация причин"><svg class="glass" viewBox="0 0 560 330"><defs><linearGradient id="gg36" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1673D1" stop-opacity=".22"/><stop offset="1" stop-color="#0B5CAD" stop-opacity=".02"/></linearGradient></defs>
 <polygon points="300,0 560,0 560,250" fill="url(#gg36)"/><polygon points="420,0 560,0 560,140" fill="#0B5CAD" fill-opacity=".10"/>
 <polygon points="180,0 330,0 560,300 560,330" fill="url(#gg36)" opacity=".7"/>
@@ -6060,6 +6077,49 @@ function yshow(){const b=$('#ysh .pb');clearInterval(ytm);
  const c=$('.ckl span',b);if(c)clock(c);const g=$('.gob',b);if(g)g.onclick=()=>window.step_ysh()}
 window.key_ysh=function(k){if(k<3)vote(k-1,1)};
 window.step_ysh=function(){if(yp<5){yp++;yshow();return true}return false};
+
+/* ================= 5 ПОЧЕМУ: ВЕТКИ ================= */
+const HI={flow:'<rect x="2.5" y="3.5" width="7" height="6" rx="1.5"/><rect x="14.5" y="14.5" width="7" height="6" rx="1.5"/><path d="M9.5 6.5h5a3 3 0 0 1 3 3v5M15 12l2.5 2.5L20 12"/>',man:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20.500c0-4.300 3.200-6.800 7-6.800s7 2.500 7 6.800"/>',doc:'<path d="M6 2.500h8.500L19 7v14.500H6z"/><path d="M14 2.500V7.500h5M9 12h7M9 16h7"/>'};
+const PB=[
+ {ic:'man',n:['Инженер входного контроля один на весь склад','Поставок стало больше, а загрузку инженера никто не пересчитал'],r:'время инженера никто не планирует',
+  no:'Инженер подписывает акт одним из трёх. Если добавить второго инженера, очередь из подписей всё равно останется.'},
+ {ic:'flow',n:['Акт приёмки по очереди подписывают три человека','Экземпляр один, бумажный: его носят из кабинета в кабинет','Порядок согласования нигде не описан, делают «как всегда»','Поставок стало больше, но порядок приёмки не пересматривали'],r:'нет регламента приёмки с параллельным согласованием и сроками этапов'},
+ {ic:'doc',n:['Сертификаты приходят не со всеми партиями','О нехватке узнают, когда машина уже приехала','Сканы документов заранее не запрашивают'],r:'с поставщиками нет договорённости о сканах до отгрузки',
+  no:'Сертификатов не хватает только у части партий, а подписи ждёт каждая поставка.'}];
+const PCH=['','Поставок стало больше, но порядок приёмки не пересматривали,','<i>поэтому</i> он нигде не описан,','<i>поэтому</i> единственный бумажный акт носят из кабинета в кабинет,','<i>поэтому</i> три человека подписывают его по очереди,','<i>поэтому</i> документы ждут 3,5 дня.'];
+const PX=c=>c*501,PY=l=>112+(l-1)*100,PH=66;
+let ps,pT=[];
+const later=(f,t)=>pT.push(setTimeout(f,t));
+window.init_pch=function(){pT.forEach(clearTimeout);pT=[];ps=0;
+ let s='',h='<div class="pr0">Почему документы ждут 3,5 дня?</div>';
+ PB.forEach((b,c)=>{const x=PX(c)+235;
+  s+='<path class="b'+c+' l1" pathLength="1" d="'+(c===1?'M736 66V112':c?'M1066 33H1160Q1237 33 1237 112':'M406 33H312Q235 33 235 112')+'"/>';
+  b.n.forEach((t,k)=>{const y=PY(k+1);h+='<div class="nd b'+c+' l'+(k+1)+'" data-c="'+c+'" style="left:'+PX(c)+'px;top:'+y+'px">'+(k?'':'<em><svg viewBox="0 0 24 24">'+HI[b.ic]+'</svg></em>')+'<span>'+t+'</span>'+(k?'':'<b class="no">'+(c+1)+'</b>')+'<u>✓</u></div>';
+   s+='<path class="b'+c+' l'+(k+2)+'" pathLength="1" d="M'+x+' '+(y+PH)+'V'+(y+100)+'"/>';
+   if(k<b.n.length-1)h+='<div class="wy b'+c+' l'+(k+2)+'" style="left:'+(x+12)+'px;top:'+(y+PH+4)+'px">почему?</div>'});
+  h+='<div class="nd rt b'+c+' l'+(b.n.length+1)+'" data-c="'+c+'" style="left:'+PX(c)+'px;top:'+PY(b.n.length+1)+'px"><span><strong>Корень:</strong> '+b.r+'</span></div>'});
+ $('#pch .pb').innerHTML='<div class="tr"><svg viewBox="0 0 1472 580">'+s+'</svg>'+h+'</div><div class="pbr"></div>';
+ $$('#pch .nd').forEach(n=>n.onclick=()=>pick(+n.dataset.c));
+ pbar('Почему так происходит? Назовите причины голосом или в чат.','Показать ветки')};
+function pbar(t,g){const b=$('#pch .pbr');b.innerHTML='<p>'+t+'</p>'+(g?'<button class="gob">'+g+'</button>':'');const q=$('.gob',b);if(q)q.onclick=pnext}
+const lv=(l,on)=>$$('#pch .l'+l).forEach(e=>e.classList.add(on||'on'));
+function pnext(){
+ if(ps===0){ps=1;lv(1);pbar('На один вопрос нашлось три верных ответа, и цепочка разветвилась. Теперь спрашиваем «почему?» по каждой ветке.','Копать глубже')}
+ else if(ps===1){ps=2;[2,3,4,5].forEach((l,k)=>later(()=>lv(l),k*900));pbar('Спрашиваем «почему?», пока не дойдём до корня.');later(ask,3700)}
+ else if(ps===4){ps=5;chk()}}
+function ask(){ps=3;const b=$('#pch .pbr');b.innerHTML='<p>Где-то хватило двух вопросов, где-то понадобилось четыре. <strong>Какую ветку берём первой?</strong></p>'+[1,2,3].map(k=>'<button class="vb">'+k+'</button>').join('');$$('.vb',b).forEach((x,k)=>x.onclick=()=>pick(k));$('#pch .tr').classList.add('ask')}
+function pick(c){if(ps!==3)return;const t=$('#pch .tr');
+ if(c!==1){$$('#pch .b'+c).forEach(e=>e.classList.add('dim'));$$('#pch .vb')[c].disabled=true;$('#pch .pbr p').innerHTML=PB[c].no+' <strong>Какую ветку берём первой?</strong>';return}
+ ps=4;t.classList.remove('ask');t.classList.add('go');[0,2].forEach(k=>$$('#pch .b'+k).forEach(e=>e.classList.add('dim')));
+ pbar('<strong>Верно, вторую.</strong> Подписи ждёт каждая поставка, поэтому здесь теряется больше всего времени. К другим веткам вернёмся позже.','Проверить словом «поэтому»')}
+function chk(){const t=$('#pch .tr');t.classList.add('up');$('#pch .pbr').innerHTML='<p class="ch"></p>';let s='';
+ [4,3,2,1,0].forEach((l,k)=>later(()=>{$$('#pch .cur').forEach(e=>e.classList.remove('cur'));
+  const n=l?$('#pch .nd.b1.l'+l):$('#pch .pr0');n.classList.add('cur','ok');
+  if(k){const w=$('#pch .wy.b1.l'+(l+1)),q=$('path.b1.l'+(l+1),t);if(w){w.textContent='поэтому';w.classList.add('th')}q.classList.add('th')}
+  s+=(s?' ':'')+PCH[k+1];$('#pch .ch').innerHTML=s},300+k*2300));
+ later(()=>{ps=6;$$('#pch .cur').forEach(e=>e.classList.remove('cur'));$('#pch .nd.rt.b1').classList.add('cur');
+  $('#pch .pbr').innerHTML='<p><strong>Цепочка верна.</strong> По НМД каждое звено проверяем ещё двумя вопросами:</p><div class="qv"><i>✓</i>Влияет на проблему напрямую?</div><div class="qv"><i>✓</i>Проявилась в нашем случае?</div>'},300+5*2300+1500)}
+window.key_pch=k=>{if(k<=3)pick(k-1)};
 })();
 </script><script>
 (function(){
