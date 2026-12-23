@@ -14,4 +14,5 @@ def knopka(slide, blok):
 
 
 CSS = open(os.path.join(H, 'geroi.css'), encoding='utf-8').read()
-JS = open(os.path.join(H, 'geroi.js'), encoding='utf-8').read()
+GI = sorted(f[2:-5] for f in os.listdir(os.path.join(H, 'img')) if f.startswith('g_'))
+JS = 'window.KG={%s};\n' % ','.join("%s:'img/g_%s.webp'" % (n, n) for n in GI) + open(os.path.join(H, 'geroi.js'), encoding='utf-8').read()

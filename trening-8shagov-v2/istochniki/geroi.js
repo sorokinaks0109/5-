@@ -2,7 +2,8 @@
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 /* имена вымышленные */
 const G={lider:['Андрей','начальник смены','лидер команды'],kladovshchik:['Тимур','кладовщик','участник'],inzhener:['Ольга','инженер входного контроля','участник'],mol:['Нина Петровна','материально ответственное лицо','участник'],moderator:['Вера','специалист по операционной эффективности','модератор']};
-const pic=n=>KI['g_'+n]||'';
+const FC={lider:[.52,.27],kladovshchik:[.5,.28],inzhener:[.52,.34],mol:[.52,.27],moderator:[.6,.33]};
+const pic=n=>KG[n]||'';
 /* ===== знакомство ===== */
 window.init_znk=function(){
  $('#znk .pb').innerHTML='<div class="zs"><img src="'+pic('scena')+'" alt=""><div class="bb b1">Склад медленно принимает МТР. Нам нужны ещё люди!</div><div class="bb b2">А если время теряется в другом месте?</div><div class="bb b3">Давайте разберёмся по 8 шагам!</div></div>'+
@@ -10,7 +11,7 @@ window.init_znk=function(){
  '<div class="zb"><p><strong>Что не так с этой просьбой?</strong> Ответьте голосом или в чат.</p><button class="gob">Что ответит команда?</button></div>';
  setTimeout(()=>$('#znk .b1').classList.add('on'),700);
  $('#znk .gob').onclick=()=>{$('#znk .b2').classList.add('on');setTimeout(()=>$('#znk .b3').classList.add('on'),1500);
-  $('#znk .zr').innerHTML=Object.keys(G).map((k,j)=>'<div class="pgr" style="animation-delay:'+(1.6+j*.35)+'s"><span class="av"><img src="'+pic(k)+'" alt=""></span><div><b>'+G[k][0]+'</b><span>'+G[k][1]+'</span><em>'+G[k][2]+'</em></div></div>').join('');
+  $('#znk .zr').innerHTML=Object.keys(G).map((k,j)=>'<div class="pgr" style="animation-delay:'+(1.6+j*.35)+'s"><span class="av"><img src="'+pic(k)+'" alt="" style="left:'+(44-FC[k][0]*200)+'px;top:'+(44-FC[k][1]*200)+'px"></span><div><b>'+G[k][0]+'</b><span>'+G[k][1]+'</span><em>'+G[k][2]+'</em></div></div>').join('');
   $('#znk .zb').innerHTML='<p><strong>Это готовое решение, а не проблема.</strong> Люди не помогут, если время теряется в другом месте. Заказчик команды: объекты, которые ждут МТР.</p>'}};
 /* ===== лист А3 ===== */
 const BL=[['1','Формулировка проблемы'],['2','Информация и цель'],['3','Корневые причины'],['4','Варианты решений'],['5','Выбранные решения'],['6','Мероприятия'],['7','Результаты'],['8','Стандартизация']];
