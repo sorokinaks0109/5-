@@ -26,5 +26,10 @@ def pochemu(hdr, c):
     return prk(hdr, c, 'pch', 'Шаг 3: 5 почему', '04 · Шаг 3 · кейс', '5 почему: от проблемы к корню', '')
 
 
+
+def svetofor(hdr, c):
+    return prk(hdr, c, 'svt', 'Шаг 3: приоритизация причин', '04 · Шаг 3 · кейс', 'Какую причину устранять первой', '')
+
+
 CSS = open(os.path.join(H, 'praktika.css'), encoding='utf-8').read()
 JS = 'window.KI={%s};\n' % ','.join("%s:'img/k_%s.webp'" % (n, n) for n in KI) + open(os.path.join(H, 'praktika.js'), encoding='utf-8').read()

@@ -189,4 +189,26 @@ function chk(){const t=$('#pch .tr');t.classList.add('up');$('#pch .pbr').innerH
  later(()=>{ps=6;$$('#pch .cur').forEach(e=>e.classList.remove('cur'));$('#pch .nd.rt.b1').classList.add('cur');
   $('#pch .pbr').innerHTML='<p><strong>Цепочка верна.</strong> По НМД каждое звено проверяем ещё двумя вопросами:</p><div class="qv"><i>✓</i>Влияет на проблему напрямую?</div><div class="qv"><i>✓</i>Проявилась в нашем случае?</div>'},300+5*2300+1500)}
 window.key_pch=k=>{if(k<=3)pick(k-1)};
+
+/* ================= СВЕТОФОР ПРИЧИН ================= */
+const SQ=[['Часто мешает?','влияние на проблему'],['Легко устранить?','сколько времени нужно'],['Много даст?','эффект от устранения']];
+const SR=[
+ {ic:'man',t:'Инженер входного контроля один на весь склад',a:[['g','Часто','почти каждой поставке'],['y','Не сразу','до двух месяцев'],['g','Много','большой эффект']],m:1},
+ {ic:'flow',t:'Акт приёмки по очереди подписывают три человека',a:[['g','Часто','каждой поставке'],['g','Легко','до двух недель'],['g','Много','большой эффект']],m:0},
+ {ic:'doc',t:'Сертификаты приходят не со всеми партиями',a:[['y','Иногда','части поставок'],['g','Легко','до двух недель'],['g','Много','большой эффект']],m:2}];
+let sd;
+window.init_svt=function(){sd=false;
+ $('#svt .pb').innerHTML='<div class="sg"><div class="sh"><span class="lg"><i class="g"></i>да<i class="y"></i>средне<i class="r"></i>нет</span>'+SQ.map(q=>'<div><b>'+q[0]+'</b><small>'+q[1]+'</small></div>').join('')+'</div>'+
+ SR.map((r,k)=>'<div class="sr" style="top:'+(96+k*164)+'px"><div class="cz"><em><svg viewBox="0 0 24 24">'+HI[r.ic]+'</svg></em><span>'+r.t+'</span></div>'+
+  r.a.map((x,j)=>'<button class="sl" data-r="'+k+'" data-j="'+j+'"><span class="tl"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="tx"><b>?</b><small></small></span></button>').join('')+'</div>').join('')+
+ '<div class="por"><h3>Как ставить оценку по данным</h3><table><tr><th></th><th><i class="g"></i>V, высокая</th><th><i class="y"></i>S, средняя</th><th><i class="r"></i>N, низкая</th></tr>'+
+ [['Часто мешает?','от 30% случаев','10–30% случаев','меньше 10%'],['Легко устранить?','до 2 недель','от 2 недель до 2 месяцев','дольше 2 месяцев'],['Много даст?','больше 1 млн руб. в год','от 100 тыс. до 1 млн руб.','меньше 100 тыс. руб.']].map(r=>'<tr>'+r.map((c,k)=>k?'<td>'+c+'</td>':'<td><b>'+c+'</b></td>').join('')+'</tr>').join('')+
+ '</table><p>Порядок: сначала VVV, затем VSV, SVV и VVS. Буквы идут в том же порядке, что и вопросы.</p><small>СУОД «Эталон», «Решение проблем»</small></div></div><div class="pbr"></div>';
+ $$('#svt .sl').forEach(b=>b.onclick=()=>lamp(b));sbar()};
+function lamp(b){const x=SR[b.dataset.r].a[b.dataset.j];if(b.classList.contains('on'))return;b.classList.add('on',x[0]);$('.tx b',b).textContent=x[1];$('.tx small',b).textContent=x[2];if(!$('#svt .sl:not(.on)'))sbar()}
+function sbar(){const all=!$('#svt .sl:not(.on)'),b=$('#svt .pbr');
+ b.innerHTML='<p>'+(sd?'<strong>Начинаем там, где три зелёных.</strong> Если есть жёлтый, причина ждёт своей очереди.':all?'Все оценки стоят. <strong>С какой причины начнём?</strong>':'Отвечайте в чат: <strong>да, средне или нет.</strong> Оценки в примере условные, в работе их ставят по данным.')+'</p><button class="ot">Откуда оценки</button>'+(sd?'':all?'<button class="gob">Расставить по очереди</button>':'');
+ $('.ot',b).onclick=()=>{const o=$('#svt .por').classList.toggle('on');$('.ot',b).textContent=o?'Вернуться к причинам':'Откуда оценки'};
+ const g=$('.gob',b);if(g)g.onclick=()=>{sd=true;$('#svt .por').classList.remove('on');$$('#svt .sr').forEach((r,k)=>{const m=SR[k].m;r.style.top=(96+m*164)+'px';r.classList.add('m'+m);const n=document.createElement('b');n.className='mn';n.textContent=m+1;$('.cz',r).prepend(n)});sbar()}}
+window.key_svt=k=>{const b=$$('#svt .sl')[k-1];if(b)lamp(b)};
 })();
