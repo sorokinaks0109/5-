@@ -103,7 +103,7 @@ def replika(n,cap,name,text):
 def table(rows,w,kr=None):
     if kr:
         assert len(kr)==len(rows)-1,(len(kr),rows[0]);m=2.7 if len(rows)>12 else 3.3
-        rows=[['Картинка']+rows[0]]+[['#'+k]+x for k,x in zip(kr,rows[1:])];w=[m]+[x*(17-m)/sum(w) for x in w]
+        rows=[['Картинка']+rows[0]]+[['#'+k]+x for k,x in zip(kr,rows[1:])];uz=sum(x for x in w if x<=3.3);sh=sum(x for x in w if x>3.3);w=[m]+[x if x<=3.3 else x*(17-m-uz)/sh for x in w]
     t=d.add_table(len(rows),len(w));t.style='Table Grid';t.autofit=False;t.alignment=WD_TABLE_ALIGNMENT.CENTER
     for j,x in enumerate(w): t.columns[j].width=Cm(x)
     for i,rw in enumerate(rows):
