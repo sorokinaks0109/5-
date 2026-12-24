@@ -1,0 +1,118 @@
+# -*- coding: utf-8 -*-
+import os
+from docx import Document
+from docx.shared import Pt,Cm,RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
+from PIL import Image
+import io
+from scenarij import DNI
+H=os.path.dirname(os.path.abspath(__file__));BL='0B4F8A';OR='D9600F'
+d=Document();s=d.sections[0];s.page_width=Cm(21);s.page_height=Cm(29.7);s.left_margin=s.right_margin=Cm(2);s.top_margin=s.bottom_margin=Cm(1.8)
+st=d.styles
+def sty(n,sz,c=None,b=None,sb=0,sa=6):
+    x=st[n];x.font.name='Calibri';x.font.size=Pt(sz);rf=x.element.get_or_add_rPr().get_or_add_rFonts()
+    for a in list(rf.attrib):
+        if 'heme' in a: del rf.attrib[a]
+    for a in('ascii','hAnsi','cs','eastAsia'): rf.set(qn('w:'+a),'Calibri')
+    if c: x.font.color.rgb=RGBColor.from_string(c)
+    if b is not None: x.font.bold=b
+    x.paragraph_format.space_before=Pt(sb);x.paragraph_format.space_after=Pt(sa)
+sty('Normal',11.5);sty('Title',30,BL,True,0,4);sty('Heading 1',22,BL,True,0,8);sty('Heading 2',15,OR,True,16,6);sty('Heading 3',12,BL,True,8,3)
+for n in('List Bullet','List Number'): sty(n,11.5,sa=3)
+st['Heading 1'].paragraph_format.page_break_before=True
+b=st['Title'].element.find(qn('w:pPr')).find(qn('w:pBdr'))
+if b is not None: b.getparent().remove(b)
+def shade(c,col):
+    p=c._tc.get_or_add_tcPr();e=OxmlElement('w:shd');e.set(qn('w:val'),'clear');e.set(qn('w:color'),'auto');e.set(qn('w:fill'),col);p.append(e)
+def P(t,style=None): return d.add_paragraph(t,style)
+def nosplit(row):
+    e=OxmlElement('w:cantSplit');row._tr.get_or_add_trPr().append(e)
+def plate(name,text,col,nc,kn=False):
+    t=d.add_table(1,1);t.cell(0,0).paragraphs[0].paragraph_format.keep_with_next=kn;t.alignment=WD_TABLE_ALIGNMENT.CENTER;c=t.cell(0,0);shade(c,col);nosplit(t.rows[0]);p=c.paragraphs[0];p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(5)
+    r=p.add_run(name+': ');r.bold=True;r.font.color.rgb=RGBColor.from_string(nc);p.add_run('«'+text+'»' if '«' not in text else text)
+    q=P('');q.paragraph_format.space_after=Pt(0);q.paragraph_format.line_spacing=Pt(6);q.paragraph_format.keep_with_next=kn
+def table(rows,w):
+    t=d.add_table(len(rows),len(w));t.style='Table Grid';t.autofit=False;t.alignment=WD_TABLE_ALIGNMENT.CENTER
+    for j,x in enumerate(w): t.columns[j].width=Cm(x)
+    for i,rw in enumerate(rows):
+        nosplit(t.rows[i])
+        for j,x in enumerate(rw):
+            c=t.cell(i,j);c.width=Cm(w[j]);p=c.paragraphs[0];p.paragraph_format.space_after=Pt(2);p.paragraph_format.space_before=Pt(2);r=p.add_run(x);r.font.size=Pt(10.5)
+            if i==0: r.bold=True;r.font.color.rgb=RGBColor(255,255,255);shade(c,BL)
+            elif i<len(rows)-1: p.paragraph_format.keep_with_next=True
+    e=OxmlElement('w:tblHeader');t.rows[0]._tr.get_or_add_trPr().append(e);t.cell(0,0).paragraphs[0].paragraph_format.keep_with_next=True
+    q=P('');q.paragraph_format.space_after=Pt(0);q.paragraph_format.line_spacing=Pt(8)
+num=[0]
+def numbered(it):
+    # своя нумерация с единицы для каждого списка
+    npart=d.part.numbering_part.element;base=st['List Number'].element.pPr.numPr.numId.val
+    absid=[n for n in npart.findall(qn('w:num')) if n.numId==base][0].abstractNumId.val
+    n=npart.add_num(absid);o=n.add_lvlOverride(0);o.add_startOverride(1)
+    for x in it:
+        p=P(x,'List Number');pr=p._p.get_or_add_pPr().get_or_add_numPr();pr.get_or_add_ilvl().val=0;pr.get_or_add_numId().val=n.numId
+def blok(c):
+    k=c[0]
+    if k=='p':P(c[1])
+    elif k=='e':plate('Эврика',c[1],'FDEBDD',OR,True)
+    elif k=='r':plate(c[1],c[2],'E6F0F8' if c[1]!='Эврика' else 'FDEBDD',BL if c[1]!='Эврика' else OR)
+    elif k=='h':P(c[1],'Heading 3')
+    elif k=='b':
+        for x in c[1]:P(x,'List Bullet')
+    elif k=='n':numbered(c[1])
+    elif k=='t':table(c[1],c[2])
+def pic(n,w=17,ratio=.3):
+    f=f'{H}/img/{n}.jpg'
+    if not os.path.exists(f):return
+    im=Image.open(f).convert('RGB');W,hh=im.size;h=int(W*ratio);y=max(0,int((hh-h)*.45));im=im.crop((0,y,W,y+h)).resize((1500,int(1500*ratio)),Image.LANCZOS);b=io.BytesIO();im.save(b,'JPEG',quality=86);b.seek(0)
+    d.add_picture(b,Cm(w));d.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER
+P('Неделя на базе «Междуречье»','Title');p=P('Сценарий отборочного тура Идейных игр. Ведущая: Эврика');p.runs[0].font.size=Pt(14);pic('oblozhka')
+P('Коротко об игре','Heading 2')
+P('Игрок на одну неделю остаётся за начальника базы снабжения «Междуречье». Каждый день он вместе с Эврикой чинит один участок: проходит два коротких задания и видит, как меняется показатель на доске. На выходных игрок подаёт инициативу о своей настоящей работе.')
+P('Игра одинаково подходит офису и складу. Одну и ту же беду мы показываем с двух сторон: на складе ищут груз без адреса, а в офисе ищут верную версию файла. Знать складские нормы не нужно, все правила есть на экране.')
+P('Роли','Heading 2')
+table([['Кто','Роль в игре'],['Игрок','Главный герой. Это любой сотрудник, который остался на базе вместо Громова. У него нет имени и внешности: все обращаются к нему на «ты».'],['Эврика','Ведущая. Она сопровождает игрока всю неделю: вводит в каждое задание, даёт подсказки и подводит итог дня.'],['Громов','Начальник базы. Появляется в начале недели и в финале, иногда звонит.'],['Нина Сергеевна','Опытный кладовщик. Всё знает и всё держит в голове.'],['Лена','Диспетчер. На ней все звонки, заявки и машины.'],['Мастер с куста 14','Заказчик. Ждёт задвижку, его голос звучит в четверг.']],[4,13])
+P('База, герои второго плана и все цифры вымышленные.')
+P('Правила','Heading 2')
+for x in ['Каждый день открываются два задания, каждое занимает от 5 до 7 минут. Играть можно с телефона или компьютера с 10:00 до 23:59.','На каждое задание даётся одна попытка.','Пропущенный день можно доиграть до 23:59 пятницы, но баллы за него умножаются на 0,8.','За неделю можно взять две подсказки Эврики. Каждая стоит 1 балл.','У каждого игрока свои числа и расположение предметов, поэтому пересылать ответы бесполезно. В сценарии приведён один вариант.','Верные ответы и итог дня открываются на следующее утро.']:P(x,'List Bullet')
+P('Баллы','Heading 2')
+table([['За что','Сколько'],['Десять заданий, по 10 баллов','до 100'],['Своя инициатива, оценивает жюри','до 50'],['Всего','до 150']],[12,5])
+P('В финал проходят только те, кто подал инициативу. При равенстве баллов выше тот, у кого лучше оценена инициатива, затем тот, кто взял меньше подсказок.')
+P('Доска базы','Heading 2')
+P('Доска видна на главном экране всю неделю. Каждый показатель меняется по баллам за свои задания: полный балл приводит его к цели, половина баллов проходит половину пути. Например, если за понедельник набрано 10 баллов из 20, время приёмки снизится со 120 до 75 минут.')
+table([['Показатель','Было','Цель','Какие задания его меняют'],['Время приёмки машины, минут','120','30','1 и 2'],['Лишнее на складе и в папках, единиц','14','0','3 и 4'],['Время поиска груза, минут','12','2','5'],['Срок заявки, дней','34','20','6'],['Отгрузки вовремя, процентов','75','95','7 и 8']],[7.5,2.3,2.3,4.9])
+P('Вступление','Heading 1').paragraph_format.page_break_before=False
+P('Игрок видит его в понедельник перед первым заданием. Длится 40 секунд. Место действия: диспетчерская базы, на стене доска, все пять показателей красные.')
+plate('Громов, по телефону','Меня на неделю вызвали в командировку, остаёшься за меня. Доску видишь? Всё красное, а в пятницу планёрка. Каждый день берись за один участок. Всё, связь плохая, до пятницы!','E6F0F8',BL)
+plate('Эврика','Привет! Я Эврика, и всю неделю я рядом. Ты теперь за начальника базы. Не волнуйся, если склад для тебя в новинку: правила я покажу. Нужны только внимание и здравый смысл. Пойдём, у ворот уже ждёт машина.','FDEBDD',OR)
+P('Игрок нажимает «Начать смену».')
+for D in DNI:
+    P(D['n']+'. '+D['t'],'Heading 1');pic(D['img']);p=P('');r=p.add_run('Показатель дня. ');r.bold=True;p.add_run(D['pok']+'.')
+    for z in D['zad']:
+        P(z['t'],'Heading 2');p=P('');r=p.add_run('Время: '+z['m']+'. Максимум 10 баллов.');r.italic=True;p.paragraph_format.keep_with_next=True
+        for c in z['c']:blok(c)
+    P('Итог дня','Heading 2');plate('Эврика',D['itog'],'FDEBDD',OR)
+P('Финал недели','Heading 2')
+P('Громов возвращается и смотрит на доску игрока. Его слова зависят от числа зелёных показателей.')
+table([['На доске','Что говорит Громов'],['5 зелёных','«За неделю сделано то, до чего у меня год не доходили руки. В понедельник покажем это всем участкам».'],['3 или 4 зелёных','«Хорошо. Остальное доделаем вместе. Теперь хотя бы понятно, с чего начинать».'],['От 0 до 2 зелёных','«Теперь ты знаешь, каково мне. Разберём всё на понедельничной планёрке, начало положено».']],[4,13])
+P('Выходные. Своя инициатива','Heading 1');pic('d5b')
+plate('Эврика','Целую неделю ты чинишь чужую базу. А что бы ты поправил у себя на работе? Возьми одну вещь, которая мешает тебе чаще всего.','FDEBDD',OR)
+P('Что делает игрок','Heading 2');P('Заполняет четыре поля о своей настоящей работе:');numbered(['Что мешает? Одно предложение о проблеме.','Что я предлагаю? Конкретное действие.','Какой будет эффект? Время, деньги, безопасность или качество, хотя бы примерно.','Что нужно, чтобы это внедрить?'])
+P('Фото можно приложить по желанию. На нём не должно быть лиц, документов и экранов.')
+P('Как оценивает жюри','Heading 2')
+table([['Что оцениваем','Баллы'],['Проблема понятна человеку из другого отдела','до 10'],['Решение конкретное','до 15'],['Эффект объяснён или посчитан','до 15'],['Можно внедрить силами своего подразделения','до 10'],['Всего','до 50']],[12,5])
+P('Жюри читает инициативы без фамилий. Офис и склад оцениваются отдельно, чтобы не сравнивать разные условия.')
+P('Награды','Heading 2')
+for x in ['Лучшие игроки по сумме баллов выходят в очный финал.','Лучшая инициатива офиса.','Лучшая инициатива склада.','Самое активное подразделение: у кого больше доля сотрудников, подавших инициативу.','Отдельная награда за инициативы, поданные в течение года. Баллов в игре она не даёт, чтобы новички начинали наравне со всеми.']:P(x,'List Bullet')
+P('Что нужно согласовать','Heading 2')
+for x in ['Поля инициативы: сверить с действующей формой подачи, чтобы человек не заполнял её дважды.','Список наград и число мест в финале.','Проверку заданий 1, 3, 5 и 7 специалистом склада, а заданий 4 и 6 специалистом закупки.','Правила хранения персональных данных участников.']:P(x,'List Bullet')
+P('Сроки, состав команды, требования к платформе и программа очного финала остались в исходном документе, сюда они намеренно не вошли.')
+f=s.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.CENTER;r=f.add_run()
+for ty,tx in(('begin',None),(None,'PAGE'),('end',None)):
+    if ty:e=OxmlElement('w:fldChar');e.set(qn('w:fldCharType'),ty)
+    else:e=OxmlElement('w:instrText');e.text=tx
+    r._r.append(e)
+d.core_properties.title='Неделя на базе «Междуречье»: сценарий';d.core_properties.author='';d.core_properties.language='ru-RU'
+d.save(H+'/../Сценарий_Неделя_на_базе_Междуречье.docx')
