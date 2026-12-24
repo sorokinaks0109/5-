@@ -24,4 +24,9 @@ def crate(n,x,y,kind=''):
 crate('1',178,270,'udar');crate('2',393,270,'gryaz');crate('3',608,270,'doska');crate('4',198,64);crate('6',404,64);crate('4',601,64)
 d=ImageDraw.Draw(im)  # пломба на двери
 d.arc([944*K,478*K,980*K,530*K],0,360,fill=(200,210,220),width=6);d.rounded_rectangle([945*K,524*K,987*K,546*K],8,fill=(250,200,70),outline=(50,35,10),width=4)
+for f,t in(('4a',('№ 4','Прокладки','12 кг')),('4b',('№ 4','Фильтры','18 кг'))):  # два ящика № 4 крупно
+    c=Image.new('RGB',(1000,667),(70,92,108));z=sp.resize((sp.width*2,sp.height*2),Image.LANCZOS);c.paste(z,(110,-120),z);d=ImageDraw.Draw(c);d.rectangle((255,170,745,540),fill=(246,246,244),outline=(60,42,30),width=6)
+    for i,(x,h) in enumerate(zip(t,(104,82,82))):d.text((500,235+i*118),x,font=ImageFont.truetype(F,h),fill=(22,50,74),anchor='mm')
+    c.save(f'art/yash{f}.jpg',quality=88)
+d=ImageDraw.Draw(im)
 im.save('art/kuzov.jpg',quality=86);im.resize((1000,667)).save('/tmp/claude-0/s/087486114843/scratchpad/igry/kz.png')
