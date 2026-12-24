@@ -78,7 +78,32 @@ def istorii(L):
         nosplit(rw);a,b=rw.cells;a.width=Cm(4);b.width=Cm(13);shade(a,FI);shade(b,FF);a.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
         x=a.paragraphs[0].add_run(n);x.bold=True;x.font.color.rgb=RGBColor(255,255,255);stroki(b,S,10.5)
     t.columns[0].width=Cm(4);t.columns[1].width=Cm(13);otstup()
-def table(rows,w):
+KS=set()
+def kart(p,n,cm,cap=''):
+    # картинка ситуации из папки img/k; размер зависит от места, чтобы файл не разбух
+    f=f'{H}/img/k/{n}.jpg'
+    if not n: return
+    if not os.path.exists(f): KS.add(n);p.add_run('[рисуется]');return
+    im=Image.open(f).convert('RGB');W=min(im.width,int(cm*62));im=im.resize((W,W*im.height//im.width),Image.LANCZOS);b=io.BytesIO();im.save(b,'JPEG',quality=84);b.seek(0)
+    podpis(p.add_run().add_picture(b,Cm(cm)),cap)
+def ryad(L):
+    w={1:9.5,2:8.2,3:5.5}[len(L)]
+    t=d.add_table(1,len(L));t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.autofit=False;nosplit(t.rows[0])
+    for c,(n,cap) in zip(t.rows[0].cells,L):
+        c.width=Cm(17/len(L));bezpoley(c);p=c.paragraphs[0];p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.space_after=Pt(2);p.paragraph_format.keep_with_next=True;kart(p,n,w,cap)
+        p=c.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.space_after=Pt(2);r=p.add_run(cap);r.italic=True;r.font.size=Pt(10)
+    otstup()
+def replika(n,cap,name,text):
+    # итог истории: слева картинка, справа подпись и реплика
+    t=d.add_table(1,2);t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.autofit=False;nosplit(t.rows[0]);a,b=t.rows[0].cells
+    for x,w in((a,6.4),(b,10.6)): x.width=Cm(w);shade(x,'E6F0F8');x.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
+    t.columns[0].width=Cm(6.4);t.columns[1].width=Cm(10.6);bezpoley(a);p=a.paragraphs[0];p.paragraph_format.space_after=Pt(0);p.alignment=WD_ALIGN_PARAGRAPH.CENTER;kart(p,n,6.2,cap)
+    p=b.paragraphs[0];p.paragraph_format.space_after=Pt(4);r=p.add_run(cap);r.bold=True;r.font.size=Pt(12);r.font.color.rgb=RGBColor.from_string(FI)
+    p=b.add_paragraph();p.paragraph_format.space_after=Pt(4);r=p.add_run(name+': ');r.bold=True;r.font.color.rgb=RGBColor.from_string(BL);p.add_run('«'+text+'»');otstup()
+def table(rows,w,kr=None):
+    if kr:
+        assert len(kr)==len(rows)-1,(len(kr),rows[0]);m=2.7 if len(rows)>12 else 3.3
+        rows=[['Картинка']+rows[0]]+[['#'+k]+x for k,x in zip(kr,rows[1:])];w=[m]+[x*(17-m)/sum(w) for x in w]
     t=d.add_table(len(rows),len(w));t.style='Table Grid';t.autofit=False;t.alignment=WD_TABLE_ALIGNMENT.CENTER
     for j,x in enumerate(w): t.columns[j].width=Cm(x)
     for i,rw in enumerate(rows):
@@ -86,9 +111,11 @@ def table(rows,w):
         for j,x in enumerate(rw):
             c=t.cell(i,j);c.width=Cm(w[j]);p=c.paragraphs[0];p.paragraph_format.space_after=Pt(2);p.paragraph_format.space_before=Pt(2)
             if x.startswith('@'): bezpoley(c);p.alignment=WD_ALIGN_PARAGRAPH.CENTER;avatar(p,x[1:],1.3);continue
+            if x.startswith('#'): bezpoley(c);p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(1);kart(p,x[1:],w[0]-.1,rw[1]);continue
+            if kr and i: c.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
             r=p.add_run(x);r.font.size=Pt(10.5)
             if i==0: r.bold=True;r.font.color.rgb=RGBColor(255,255,255);shade(c,BL)
-            elif i<len(rows)-1: p.paragraph_format.keep_with_next=True
+            elif i<len(rows)-1 and not(kr and len(rows)>5): p.paragraph_format.keep_with_next=True
     e=OxmlElement('w:tblHeader');t.rows[0]._tr.get_or_add_trPr().append(e);t.cell(0,0).paragraphs[0].paragraph_format.keep_with_next=True
     q=P('');q.paragraph_format.space_after=Pt(0);q.paragraph_format.line_spacing=Pt(8)
 num=[0]
@@ -108,7 +135,10 @@ def blok(c):
     elif k=='b':
         for x in c[1]:P(x,'List Bullet')
     elif k=='n':numbered(c[1])
-    elif k=='t':table(c[1],c[2])
+    elif k=='t':table(*c[1:])
+    elif k=='k':ryad(c[1])
+    elif k=='z':pic(c[1],8.5)
+    elif k=='rk':replika(*c[1:])
     elif k=='th':plate(c[1],c[2],'E6F4EA','237A46',True,False,False)
     elif k=='w':P('Что происходит','Heading 3');P(c[1])
     elif k=='s':svyaz(c[1])
@@ -154,6 +184,7 @@ P('Доска базы','Heading 2')
 P('Доска видна на главном экране всю неделю. Каждый показатель меняется по баллам за свои задания: полный балл приводит его к цели, половина баллов проходит половину пути. Например, если за понедельник набрано 10 баллов из 20, время приёмки снизится со 120 до 75 минут.')
 table([['Показатель','Было','Цель','Какие задания его меняют'],['Время приёмки машины, минут','120','30','1 и 2'],['Лишнее на складе и в офисе, единиц','14','0','3 и 4'],['Время поиска груза, минут','12','2','5'],['Срок заявки, дней','34','20','6'],['Отгрузки вовремя, процентов','75','95','7 и 8']],[7.5,2.3,2.3,4.9])
 h=P('Вступление','Heading 1');h.paragraph_format.page_break_before=True
+pic('vstuplenie',9,.75)
 P('Игрок видит его в понедельник перед первым заданием. Длится 40 секунд. Место действия: диспетчерская базы, на стене доска, все пять показателей красные.')
 plate('Громов, по телефону','Меня на неделю отправили на соседнюю базу, у них там путаница с грузами. Остаёшься за меня. Доску видишь? Всё красное, а в пятницу планёрка. Каждый день берись за один участок. Всё, связь плохая, до пятницы!','E6F0F8',BL)
 plate('Эврика','Привет! Я Эврика, и всю неделю я рядом. Ты теперь за начальника базы. Не волнуйся, если склад для тебя в новинку: правила я покажу. Нужны только внимание и здравый смысл. Пойдём, у ворот уже ждёт машина.','FDEBDD',OR)
@@ -165,6 +196,7 @@ for D in DNI:
         for c in z['c']:blok(c)
     P('Итог дня','Heading 2');plate('Эврика',D['itog'],'FDEBDD',OR)
 P('Финал недели','Heading 2')
+ryad([('fin_gromov','Громов вернулся с ящиком № 5')])
 plate('Громов, входит с ящиком','Принимайте пропажу, ваш ящик № 5! Всю неделю разбирался, как он попал к соседям. Ну, показывай доску.','E6F0F8',BL)
 P('Громов смотрит на доску игрока. Его слова зависят от числа зелёных показателей.').paragraph_format.keep_with_next=True
 table([['На доске','Что говорит Громов'],['5 зелёных','«За неделю сделано то, до чего у меня год не доходили руки. В понедельник покажем это всем участкам».'],['3 или 4 зелёных','«Хорошо. Остальное доделаем вместе. Теперь хотя бы понятно, с чего начинать».'],['От 0 до 2 зелёных','«Теперь ты знаешь, каково мне. Разберём всё на понедельничной планёрке, начало положено».']],[4,13])
@@ -210,4 +242,5 @@ for e in d.settings.element.iter(qn('w:themeFontLang')): e.set(qn('w:val'),'ru-R
 for p in d.part.package.iter_parts():
     if 'stylesWithEffects' in str(p.partname): p._blob=p.blob.replace(b'w:val="en-US"',b'w:val="ru-RU"')
 d.core_properties.title='Неделя на базе «Междуречье»: сценарий';d.core_properties.author='';d.core_properties.language='ru-RU'
+if KS: print('НЕТ КАРТИНОК:',len(KS),sorted(KS))
 d.save(H+'/../Сценарий_Неделя_на_базе_Междуречье.docx')
