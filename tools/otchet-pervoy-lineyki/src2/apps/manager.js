@@ -135,8 +135,11 @@
         '<div class="muted small">Лидер: ' + esc(Model.planLeaderName(S.reg, k) || '—') + (others.length ? ' · мероприятия по показателю пишут также: ' + esc(others.join(', ')) + ' — здесь только ваши' : '') + '</div>' +
         '<div class="kpi-vals">' + (k.goal ? '<span><b>Цель ' + esc(p.year) + ':</b> ' + esc(k.goal) + '</span>' : '<span class="muted">цель не задана</span>') + (k.stretch ? '<span><b>Напряжённая:</b> ' + esc(k.stretch) + '</span>' : '') + (k.unit ? '<span class="muted">' + esc(k.unit) + '</span>' : '') + '</div>' +
         (k.note ? '<div class="muted small">Источник: ' + esc(k.note) + '</div>' : '') + '</div>' + planGEdit(k) +
-        planEvTable(f.events, 'k', k.id, 'data-pkadd="' + esc(k.id) + '"') +
-        (f.st !== 'ok' ? ' <button class="mini primary" data-pkok="' + esc(k.id) + '">Подтвердить</button>' : '') + '</div>';
+        (k.fixed
+          ? '<div class="msg ok small">Итоговый план от ' + esc(Model.fmtISO(k.fixed)) + ' — в таком виде мероприятия войдут в приказ. Если нужно что-то поменять, напишите ответственному за отчёт.</div><ol class="small">' +
+            f.events.map((e) => '<li>' + esc(e.text) + (e.executors ? ' — <i>' + esc(e.executors) + '</i>' : '') + (e.due ? ' · ' + esc(Model.fmtISO(e.due)) : '') + '</li>').join('') + '</ol>'
+          : planEvTable(f.events, 'k', k.id, 'data-pkadd="' + esc(k.id) + '"') +
+            (f.st !== 'ok' ? ' <button class="mini primary" data-pkok="' + esc(k.id) + '">Подтвердить</button>' : '')) + '</div>';
     }
     h += '<h3 class="sec">Бизнес-инициативы на ' + esc(p.year) + ' год <span class="muted">предложите свои, если есть</span></h3>';
     (S.draft.planBI || []).forEach((b, bi) => {

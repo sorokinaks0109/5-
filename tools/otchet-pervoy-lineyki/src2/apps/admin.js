@@ -556,17 +556,17 @@
         '<label class="small">Напряж. <input data-pkf="' + esc(k.id) + '|stretch" value="' + esc(k.stretch || '') + '" style="width:110px"></label>' + (k.unit ? '<span class="muted small">' + esc(k.unit) + '</span>' : '') +
         '<label class="small">Лидер <select data-pkf="' + esc(k.id) + '|leader">' + ppl(k.leader).replace('— не назначен —', k.leaderName && !k.leader ? esc(k.leaderName) : '— не назначен —') + '</select></label>' + PST[f.st || ''] +
         '<button class="mini danger" data-pkdel="' + esc(k.id) + '">✕</button></div>' +
-        fillersHtml(k, f) + (k.fixed ? '<div class="msg ok small">Итоговый план от ' + esc(Model.fmtISO(k.fixed)) + ': мероприятия из файла, ответы руководителей не учитываются. Изменить — поправьте Excel и загрузите снова.</div>' : '') +
+        fillersHtml(k, f) + (k.fixed ? '<div class="msg ok small">Итоговый план от ' + esc(Model.fmtISO(k.fixed)) + ': мероприятия из файла, ответы руководителей не учитываются. Править можно в таблице ниже (сохраняется само) или загрузить исправленный Excel.</div>' : '') +
         (k.note ? '<div class="muted small">Источник: ' + esc(k.note) + '</div>' : '') + planGHtml(k);
       const fs = Model.planFillers(k);
-      if (f.st) {
+      if (f.st && !k.fixed) {
         h += '<div class="small" style="margin-top:6px">' + f.parts.map((x) => '<b>' + esc(fio(x.pid)) + '</b> — ' + (x.st ? (x.st === 'ok' ? 'подтвердил' : 'изменил') : 'ещё не ответил, ниже — предложенное') + ':<ol>' +
           x.events.map((e) => '<li>' + esc(e.text) + (e.executors ? ' — <i>' + esc(e.executors) + '</i>' : '') + (e.due ? ' · ' + esc(Model.fmtISO(e.due)) : '') + '</li>').join('') + '</ol>').join('') + '</div>';
       }
-      if (!f.st || f.st === 'part') {
+      if (!f.st || f.st === 'part' || k.fixed) {
         const evs = P.events.filter((e) => e.kpi === k.id);
         const whoSel = (e) => fs.length ? '<select data-pef="' + esc(e.id) + '|who">' + fs.map((pid) => '<option value="' + esc(pid) + '"' + ((e.who && fs.includes(e.who) ? e.who : fs[0]) === pid ? ' selected' : '') + '>' + esc(fio(pid)) + '</option>').join('') + '</select>' : '';
-        h += '<details' + (evs.length ? '' : ' open') + '><summary class="small">' + (f.st ? 'Предложенные — для тех, кто ещё не ответил: ' : 'Предложенные мероприятия: ') + evs.length + '</summary><table class="grid edit"><thead><tr><th>Мероприятие</th><th class="c-resp">Исполнители</th><th class="c-due">Срок</th><th class="c-resp">Ресурсы</th>' + (fs.length ? '<th class="c-resp">Заполняет</th>' : '') + '<th class="c-act"></th></tr></thead><tbody>' +
+        h += '<details' + (evs.length ? '' : ' open') + '><summary class="small">' + (k.fixed ? 'Мероприятия итогового плана (можно править): ' : f.st ? 'Предложенные — для тех, кто ещё не ответил: ' : 'Предложенные мероприятия: ') + evs.length + '</summary><table class="grid edit"><thead><tr><th>Мероприятие</th><th class="c-resp">Исполнители</th><th class="c-due">Срок</th><th class="c-resp">Ресурсы</th>' + (fs.length ? '<th class="c-resp">Заполняет</th>' : '') + '<th class="c-act"></th></tr></thead><tbody>' +
           evs.map((e) => '<tr><td>' + View.ta('data-pef="' + esc(e.id) + '|text"', e.text) + '</td><td class="c-resp">' + View.ta('data-pef="' + esc(e.id) + '|executors"', e.executors || '') + '</td>' +
             '<td class="c-due"><input data-pef="' + esc(e.id) + '|due" value="' + esc(Model.fmtISO(e.due || '')) + '"></td><td class="c-resp">' + View.ta('data-pef="' + esc(e.id) + '|res"', e.res || '') + '</td>' + (fs.length ? '<td>' + whoSel(e) + '</td>' : '') + '<td class="c-act"><button class="mini danger" data-pedel="' + esc(e.id) + '">✕</button></td></tr>').join('') +
           '</tbody></table><button class="mini" data-peadd="' + esc(k.id) + '">+ мероприятие</button></details>';
