@@ -380,6 +380,7 @@
   const planProposed = (reg, k) => ((reg.plan && reg.plan.events) || []).filter((e) => e.kpi === k.id);
   // Мероприятия одного заполняющего: его ответ, если он уже ответил, иначе — предложенные ему
   function planMine(reg, data, k, pid) {
+    if (k.fixed) { const fs0 = planFillers(k); return { events: planProposed(reg, k).filter((e) => (e.who && fs0.includes(e.who) ? e.who === pid : pid === fs0[0])), st: 'ok', at: 0 }; }
     const d = data[pid] && data[pid].data;
     const own = d && d.planK && d.planK[k.id];
     const fs = planFillers(k);
@@ -391,6 +392,8 @@
   }
   // Итог по показателю — все заполняющие вместе; st: '' никто не ответил, 'part' — часть, 'ok' / 'edit' — все
   function planFinal(reg, data, k) {
+    // итоговый план из файла — мероприятия ровно как в файле, ответы руководителей не учитываются
+    if (k.fixed) return { events: planProposed(reg, k), st: 'ok', parts: planFillers(k).map((pid) => ({ pid, ...planMine(reg, data, k, pid) })), fixed: k.fixed };
     const fs = planFillers(k);
     const parts = fs.map((pid) => ({ pid, ...planMine(reg, data, k, pid) }));
     const events = [].concat(...parts.map((x) => x.events.map((e) => ({ ...e, who: x.pid }))));
@@ -457,6 +460,37 @@
       if (pairs.length) repl = pairs.join('; ');
     }
     return { n, repl };
+  }
+  // Итоговый план — лист в форме Приложения 3 (как его выгружает «План на год»): полоса показателя, ниже строки «№ | Мероприятие | Исполнитель | Срок | Примечания | Ресурсы»
+  function parsePlan3(wb) {
+    for (const ws of wb.worksheets) {
+      let head = 0;
+      for (let r = 1; r <= Math.min(ws.rowCount, 20) && !head; r++) if (/^№/.test(cellText(ws.getRow(r).getCell(1).value)) && /^мероприятие/i.test(cellText(ws.getRow(r).getCell(2).value))) head = r;
+      if (!head) continue;
+      const out = []; let cur = null;
+      for (let r = head + 1; r <= ws.rowCount; r++) {
+        const row = ws.getRow(r); const g = (c) => cellText(row.getCell(c).value).trim();
+        const a = g(1), b = g(2);
+        if (/^директор/i.test(b)) break;
+        if (a && !/^\d+[.)]?$/.test(a) && (!b || b === a)) { if (!/^блок\s+(фоп|би)$/i.test(a)) out.push((cur = { name: a, events: [] })); continue; }
+        if (cur && b) cur.events.push({ text: b, executors: g(3), due: parseDue(g(4)) || g(4), note: g(5), res: g(6) });
+      }
+      if (out.length) return out;
+    }
+    throw new Error('В файле не нашлась форма Приложения 3: строка «№ п/п | Мероприятие» и полосы показателей');
+  }
+  function planApplyFinal(reg, sections, day) {
+    const P = reg.plan; const matched = [], notFound = [], used = new Set(); let n = 0;
+    for (const sec of sections) {
+      const k = P.kpis.find((x) => !used.has(x.id) && norm(x.name) === norm(sec.name)) || P.kpis.find((x) => !used.has(x.id) && kpiCore(x.name) === kpiCore(sec.name));
+      if (!k) { notFound.push(sec.name); continue; }
+      used.add(k.id); matched.push(shortKpi(k.name));
+      const fs = planFillers(k);
+      P.events = P.events.filter((e) => e.kpi !== k.id).concat(sec.events.map((e) => ({ id: uid('pe'), kpi: k.id, ...e, who: fs[0] || '' })));
+      k.fixed = day; n += sec.events.length;
+    }
+    const untouched = P.kpis.filter((k) => !used.has(k.id)).map((k) => shortKpi(k.name));
+    return { matched, notFound, untouched, events: n };
   }
   function parsePlanCard(wb) {
     for (const ws of wb.worksheets) {
@@ -795,7 +829,7 @@
   root.Model = {
     STATUSES, NO_STATUS, statusLabel, isFinal, ISO, todayISO, fmtISO, parseDue, isOverdue, fmtDateTime, uid, norm, surname,
     personById, reportPeople, personByName, inTeam, shortKpi, memoStatus, eventStatus, respName, personView, countFlags, freshness,
-    respsOf, isResp, combineFlags, coNotes, mergeReport, sameVersion, stOf, sections, avrReq, avrqKey, avrqText, avrqProgress, planOn, planFinal, planProgress, planMine, planRefresh, startYear, planFillers, planLeaderName, recordWeek,
+    respsOf, isResp, combineFlags, coNotes, mergeReport, sameVersion, stOf, sections, avrReq, avrqKey, avrqText, avrqProgress, planOn, planFinal, parsePlan3, planApplyFinal, planProgress, planMine, planRefresh, startYear, planFillers, planLeaderName, recordWeek,
     parsePlanCard, planFromCard, splitEvents, kpiCore,
     NOTE_TYPES, dirAnswer, noteState, dirNotes, noteItem, dirCode, parseDirMail, addDirNote, updateTrack, takeSnap, attention, changes, discipline,
     cellText, parseCard, diffCard, applyCard, kpiValuesLost, restoreKpiValues, defaultReporter, buildSummary, summaryText,

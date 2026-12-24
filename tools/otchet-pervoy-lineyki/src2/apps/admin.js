@@ -16,6 +16,7 @@
   async function load() {
     const all = await Base.loadAll(S.dir);
     S.reg = all.reg; S.data = all.data; S.regModified = all.regModified ? all.regModified.getTime() : 0;
+    S.regText = await regText();
     S.restored = all.restored || [];
     if (!S.demo && !conn.readOnly && !S.restored.length) {
       Base.weeklyBackup(S.dir, S.reg);
@@ -63,17 +64,25 @@
   async function reloadData() { if (S.dir) { await load(); View.toast('Данные обновлены', 'ok'); } }
 
   // Любое изменение реестра сразу записывается. Если реестр поменяли в другом месте — сначала перечитываем.
-  async function saveReg(msg) {
+  // Текст реестра на диске — чтобы отличать чужую запись от своей: на сетевой папке время изменения файла
+  // иногда обновляется с опозданием, и своё же сохранение выглядело как «изменили на другом компьютере»
+  async function regText() { try { return new TextDecoder().decode((await Store.readBytes(S.dir, [Store.DATA, Store.REG])).bytes); } catch (e) { return null; } }
+  // записи по очереди: автосохранение при наборе не должно пересекаться с предыдущей записью
+  let saveQueue = Promise.resolve(true);
+  function saveReg(msg) { const p = saveQueue.then(() => saveRegNow(msg)); saveQueue = p.catch(() => false); return p; }
+  async function saveRegNow(msg) {
     try {
       const cur = await Store.readBytes(S.dir, [Store.DATA, Store.REG]);
-      if (S.regModified && cur.modified.getTime() > S.regModified + 1000) {
+      const curText = new TextDecoder().decode(cur.bytes);
+      const changed = S.regText !== null && S.regText !== undefined ? curText !== S.regText : S.regModified && cur.modified.getTime() > S.regModified + 1000;
+      if (changed) {
         alert('Реестр только что изменили на другом компьютере. Страница перечитает его — повторите последнее действие.');
         await load(); return false;
       }
       await Store.dailyBackup(S.dir, [Store.DATA, Store.REG], 'реестр', 30);
       await Store.writeJSON(S.dir, [Store.DATA, Store.REG], S.reg);
       const after = await Store.readBytes(S.dir, [Store.DATA, Store.REG]);
-      S.regModified = after.modified.getTime();
+      S.regModified = after.modified.getTime(); S.regText = new TextDecoder().decode(after.bytes);
       snapshotSoon();
       if (msg) View.toast(msg, 'ok');
       return true;
@@ -526,7 +535,8 @@
     h += yearPanel();
     // показатели проекта
     h += '<div class="panel"><div class="row between"><h2>Показатели и мероприятия на ' + esc(P.year) + ' год: ' + P.kpis.length + '</h2><span class="row">' +
-      '<label class="button">Загрузить проект карты УПЦ (xlsx)<input type="file" id="planCardFile" accept=".xlsx" hidden></label><button data-act="planCopy">Взять показатели и мероприятия текущего года</button><button data-act="planKpiAdd">+ Показатель</button>' +
+      '<label class="button">Загрузить проект карты УПЦ (xlsx)<input type="file" id="planCardFile" accept=".xlsx" hidden></label>' +
+      '<label class="button">Загрузить итоговый план (форма Приложения 3)<input type="file" id="planFinalFile" accept=".xlsx" hidden></label><button data-act="planCopy">Взять показатели и мероприятия текущего года</button><button data-act="planKpiAdd">+ Показатель</button>' +
       '<button class="primary" data-act="planExport">Выгрузить в форму Приложения 3</button></span></div>' +
       '<div class="row small"><label>Подпись в конце формы: директор (И.О. Фамилия) <input id="planSign" value="' + esc(S.reg.settings.planSign || '') + '" placeholder="И.О. Фамилия"></label>' +
       '<label>Замена в исполнителях при выгрузке <input id="planRepl" size="40" value="' + esc(S.reg.settings.planRepl || '') + '" placeholder="Иванов И.И. → Петров П.П.; …"></label></div>' +
@@ -546,7 +556,7 @@
         '<label class="small">Напряж. <input data-pkf="' + esc(k.id) + '|stretch" value="' + esc(k.stretch || '') + '" style="width:110px"></label>' + (k.unit ? '<span class="muted small">' + esc(k.unit) + '</span>' : '') +
         '<label class="small">Лидер <select data-pkf="' + esc(k.id) + '|leader">' + ppl(k.leader).replace('— не назначен —', k.leaderName && !k.leader ? esc(k.leaderName) : '— не назначен —') + '</select></label>' + PST[f.st || ''] +
         '<button class="mini danger" data-pkdel="' + esc(k.id) + '">✕</button></div>' +
-        fillersHtml(k, f) +
+        fillersHtml(k, f) + (k.fixed ? '<div class="msg ok small">Итоговый план от ' + esc(Model.fmtISO(k.fixed)) + ': мероприятия из файла, ответы руководителей не учитываются. Изменить — поправьте Excel и загрузите снова.</div>' : '') +
         (k.note ? '<div class="muted small">Источник: ' + esc(k.note) + '</div>' : '') + planGHtml(k);
       const fs = Model.planFillers(k);
       if (f.st) {
@@ -599,6 +609,22 @@
       : 'Загружено из «' + esc(I.file) + '»: показателей ' + I.total + ', из них ' + I.matched + ' найдены в карте текущего года (мероприятия перенесены), мероприятий всего ' + I.events + '.') +
       ((I.noFill || []).length ? '<div class="small" style="margin-top:6px"><b>Некому заполнять (' + I.noFill.length + '):</b> ' + I.noFill.map(esc).join('; ') + '. Отметьте у показателя «Заполняют».</div>' : '') +
       (I.noLeader.length ? '<div class="small muted" style="margin-top:6px">Лидер из файла не найден в списке руководителей (' + I.noLeader.length + '): ' + I.noLeader.map(esc).join('; ') + '. Это не мешает: лидер — подпись, мероприятия пишут те, кто отмечен в «Заполняют». Если лидер сам должен писать — добавьте его в «Настройках» с отметкой «нет — только план и УПЦ».</div>' : '') + '</div>';
+  }
+  // Итоговый план: форма Приложения 3, отредактированная в Excel, — мероприятия встают как окончательные
+  async function planFinalImport(file) {
+    try {
+      const wb = new ExcelJS.Workbook(); await wb.xlsx.load(new Uint8Array(await file.arrayBuffer()));
+      const secs = Model.parsePlan3(wb);
+      const P = planOf(); if (!P.kpis.length) { View.toast('В «Плане на год» нет показателей', 'bad'); return; }
+      const probe = JSON.parse(JSON.stringify(S.reg)); const r = Model.planApplyFinal(probe, secs, today());
+      if (!confirm('Загрузить итоговый план из «' + file.name + '»?\n\nПоказателей в файле: ' + secs.length + ', найдено в «Плане на год»: ' + r.matched.length + ', мероприятий: ' + r.events +
+        (r.notFound.length ? '\n\nНЕ найдены (пропущены): ' + r.notFound.join('; ') : '') +
+        (r.untouched.length ? '\n\nНет в файле (останутся как есть): ' + r.untouched.join('; ') : '') +
+        '\n\nПо найденным показателям мероприятия станут ровно как в файле — ответы руководителей заменятся. С них же начнётся новый год.')) return;
+      const res = Model.planApplyFinal(S.reg, secs, today());
+      S.planInfo = null;
+      if (await saveReg('Итоговый план загружен: ' + res.matched.length + ' показателей, ' + res.events + ' мероприятий')) render();
+    } catch (e) { View.toast('Файл не прочитан: ' + e.message, 'bad'); }
   }
   async function planImport(file) {
     try {
@@ -722,7 +748,7 @@
         const evs = Model.planFinal(S.reg, S.data, k).events.filter((e) => { const key = (e.text || '').trim().toLowerCase() + '|' + (e.due || ''); if (!(e.text || '').trim() || seenEv.has(key)) return false; seenEv.add(key); return true; });
         const lead = shortFio(k.leaderName || ((Model.personById(S.reg, k.leader) || {}).fio) || '');
         if (!evs.length) { empty.push(Model.shortKpi(k.name)); evRow([1, '', '', '', '', ''], true); continue; }
-        evs.forEach((e, i) => evRow([i + 1, e.text, repl(e.executors || '') || repl(lead), Model.fmtISO(e.due || ''), '', e.res || '']));
+        evs.forEach((e, i) => evRow([i + 1, e.text, repl(e.executors || '') || repl(lead), Model.fmtISO(e.due || ''), e.note || '', e.res || '']));
         n += evs.length;
       }
     }
@@ -1176,6 +1202,7 @@
     if (t.id === 'cardFile' && t.files[0]) loadCard(t.files[0]);
     if (t.id === 'avrFile' && t.files[0]) avrLoad(t.files[0]);
     if (t.id === 'planCardFile' && t.files[0]) planImport(t.files[0]);
+    if (t.id === 'planFinalFile' && t.files[0]) planFinalImport(t.files[0]);
     if (t.dataset.pkfill) {
       const [kid, pid] = t.dataset.pkfill.split('|'); const k = planOf().kpis.find((x) => x.id === kid);
       const fs = Model.planFillers(k).slice();
