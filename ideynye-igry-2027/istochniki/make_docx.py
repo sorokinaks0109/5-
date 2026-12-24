@@ -30,24 +30,36 @@ def shade(c,col):
 def P(t,style=None): return d.add_paragraph(t,style)
 def nosplit(row):
     e=OxmlElement('w:cantSplit');row._tr.get_or_add_trPr().append(e)
+def podpis(x,t):
+    x._inline.docPr.set('descr',t)
+    for a in('distT','distB','distL','distR'): x._inline.set(a,'0')
+def bezpoley(c):
+    m=OxmlElement('w:tcMar')
+    for a in('left','right'):
+        e=OxmlElement('w:'+a);e.set(qn('w:w'),'0');e.set(qn('w:type'),'dxa');m.append(e)
+    pr=c._tc.get_or_add_tcPr();v=pr.find(qn('w:vAlign'))
+    if v is not None: v.addprevious(m)
+    else: pr.append(m)
 LICA=(('Эврика','evrika.png'),('Громов','p_gromov.jpg'),('Нина','p_nina.jpg'),('Лена','p_lena.jpg'),('Мастер','p_master.jpg'))
 def lico(name):
     """Портрет в кружке для реплики или None."""
     for k,f in LICA:
         if name.startswith(k) and os.path.exists(f'{H}/img/{f}'):
-            im=Image.open(f'{H}/img/{f}').convert('RGBA').resize((720,720),Image.LANCZOS)
+            im=Image.open(f'{H}/img/{f}').convert('RGBA')
+            if f.endswith('jpg'): im=im.crop((70,35,730,695))
+            im=im.resize((720,720),Image.LANCZOS)
             if f.endswith('jpg'):
                 m=Image.new('L',(720,720),0);ImageDraw.Draw(m).ellipse((4,4,715,715),fill=255);im.putalpha(m)
                 ImageDraw.Draw(im).ellipse((4,4,715,715),outline=(11,79,138,255),width=18)
             b=io.BytesIO();im.resize((240,240),Image.LANCZOS).save(b,'PNG');b.seek(0);return b
 def avatar(p,name,cm):
     b=lico(name)
-    if b: x=p.add_run().add_picture(b,Cm(cm));x._inline.docPr.set('descr',name.split(',')[0])
+    if b: x=p.add_run().add_picture(b,Cm(cm));podpis(x,name.split(',')[0])
 def plate(name,text,col,nc,kn=False,kav=True,face=True):
     t=d.add_table(1,2 if face else 1);t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.autofit=False;nosplit(t.rows[0]);c=t.rows[0].cells[-1]
     for x,w in zip(t.rows[0].cells,(1.9,15.1) if face else (17,)): x.width=Cm(w);shade(x,col);x.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER;x.paragraphs[0].paragraph_format.keep_with_next=kn
     if face:
-        t.columns[0].width=Cm(1.9);t.columns[1].width=Cm(15.1);a=t.cell(0,0).paragraphs[0];a.alignment=WD_ALIGN_PARAGRAPH.CENTER;a.paragraph_format.space_before=a.paragraph_format.space_after=Pt(3);avatar(a,name,1.45)
+        t.columns[0].width=Cm(1.9);t.columns[1].width=Cm(15.1);bezpoley(t.cell(0,0));a=t.cell(0,0).paragraphs[0];a.alignment=WD_ALIGN_PARAGRAPH.CENTER;a.paragraph_format.space_before=a.paragraph_format.space_after=Pt(3);avatar(a,name,1.45)
     p=c.paragraphs[0];p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(5)
     r=p.add_run(name+': ');r.bold=True;r.font.color.rgb=RGBColor.from_string(nc);p.add_run('«'+text+'»' if kav and '«' not in text else text)
     q=P('');q.paragraph_format.space_after=Pt(0);q.paragraph_format.line_spacing=Pt(5);q.paragraph_format.keep_with_next=kn
@@ -58,7 +70,7 @@ def table(rows,w):
         nosplit(t.rows[i])
         for j,x in enumerate(rw):
             c=t.cell(i,j);c.width=Cm(w[j]);p=c.paragraphs[0];p.paragraph_format.space_after=Pt(2);p.paragraph_format.space_before=Pt(2)
-            if x.startswith('@'): avatar(p,x[1:],1.3);continue
+            if x.startswith('@'): bezpoley(c);p.alignment=WD_ALIGN_PARAGRAPH.CENTER;avatar(p,x[1:],1.3);continue
             r=p.add_run(x);r.font.size=Pt(10.5)
             if i==0: r.bold=True;r.font.color.rgb=RGBColor(255,255,255);shade(c,BL)
             elif i<len(rows)-1: p.paragraph_format.keep_with_next=True
@@ -93,7 +105,7 @@ def pic(n,w=10,ratio=.53):
     d.add_picture(b,Cm(w));d.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER
 def shema(n,cap):
     p=P('');p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.keep_with_next=True;p.paragraph_format.space_after=Pt(2)
-    x=p.add_run().add_picture(f'{H}/img/{n}.png',Cm(17));x._inline.docPr.set('descr',cap)
+    x=p.add_run().add_picture(f'{H}/img/{n}.png',Cm(17));podpis(x,cap)
     q=P('');q.alignment=WD_ALIGN_PARAGRAPH.CENTER;q.paragraph_format.space_after=Pt(8);r=q.add_run(cap);r.italic=True;r.font.size=Pt(10)
 P('Неделя на базе «Междуречье»','Title');p=P('Сценарий отборочного тура Идейных игр. Ведущая: Эврика');p.runs[0].font.size=Pt(14);pic('oblozhka')
 P('Коротко об игре','Heading 2')
