@@ -10,7 +10,7 @@ from PIL import Image
 import io
 from scenarij import DNI
 H=os.path.dirname(os.path.abspath(__file__));BL='0B4F8A';OR='D9600F'
-d=Document();s=d.sections[0];s.page_width=Cm(21);s.page_height=Cm(29.7);s.left_margin=s.right_margin=Cm(2);s.top_margin=s.bottom_margin=Cm(1.8)
+d=Document();s=d.sections[0];s.page_width=Cm(21);s.page_height=Cm(29.7);s.left_margin=s.right_margin=Cm(2);s.top_margin=s.bottom_margin=Cm(1.4)
 st=d.styles
 def sty(n,sz,c=None,b=None,sb=0,sa=6):
     x=st[n];x.font.name='Calibri';x.font.size=Pt(sz);rf=x.element.get_or_add_rPr().get_or_add_rFonts()
@@ -20,8 +20,8 @@ def sty(n,sz,c=None,b=None,sb=0,sa=6):
     if c: x.font.color.rgb=RGBColor.from_string(c)
     if b is not None: x.font.bold=b
     x.paragraph_format.space_before=Pt(sb);x.paragraph_format.space_after=Pt(sa)
-sty('Normal',11.5);sty('Title',30,BL,True,0,4);sty('Heading 1',22,BL,True,0,8);sty('Heading 2',15,OR,True,16,6);sty('Heading 3',12,BL,True,8,3)
-for n in('List Bullet','List Number'): sty(n,11.5,sa=3)
+sty('Normal',11,sa=5);sty('Title',30,BL,True,0,4);sty('Heading 1',22,BL,True,0,8);sty('Heading 2',15,OR,True,12,4);sty('Heading 3',12,BL,True,8,3)
+for n in('List Bullet','List Number'): sty(n,11,sa=2)
 st['Heading 1'].paragraph_format.page_break_before=True
 b=st['Title'].element.find(qn('w:pPr')).find(qn('w:pBdr'))
 if b is not None: b.getparent().remove(b)
@@ -33,7 +33,7 @@ def nosplit(row):
 def plate(name,text,col,nc,kn=False):
     t=d.add_table(1,1);t.cell(0,0).paragraphs[0].paragraph_format.keep_with_next=kn;t.alignment=WD_TABLE_ALIGNMENT.CENTER;c=t.cell(0,0);shade(c,col);nosplit(t.rows[0]);p=c.paragraphs[0];p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(5)
     r=p.add_run(name+': ');r.bold=True;r.font.color.rgb=RGBColor.from_string(nc);p.add_run('«'+text+'»' if '«' not in text else text)
-    q=P('');q.paragraph_format.space_after=Pt(0);q.paragraph_format.line_spacing=Pt(6);q.paragraph_format.keep_with_next=kn
+    q=P('');q.paragraph_format.space_after=Pt(0);q.paragraph_format.line_spacing=Pt(5);q.paragraph_format.keep_with_next=kn
 def table(rows,w):
     t=d.add_table(len(rows),len(w));t.style='Table Grid';t.autofit=False;t.alignment=WD_TABLE_ALIGNMENT.CENTER
     for j,x in enumerate(w): t.columns[j].width=Cm(x)
@@ -63,10 +63,10 @@ def blok(c):
         for x in c[1]:P(x,'List Bullet')
     elif k=='n':numbered(c[1])
     elif k=='t':table(c[1],c[2])
-def pic(n,w=17,ratio=.3):
+def pic(n,w=10,ratio=.53):
     f=f'{H}/img/{n}.jpg'
     if not os.path.exists(f):return
-    im=Image.open(f).convert('RGB');W,hh=im.size;h=int(W*ratio);y=max(0,int((hh-h)*.45));im=im.crop((0,y,W,y+h)).resize((1500,int(1500*ratio)),Image.LANCZOS);b=io.BytesIO();im.save(b,'JPEG',quality=86);b.seek(0)
+    im=Image.open(f).convert('RGB');W,hh=im.size;h=int(W*ratio);y=max(0,int((hh-h)*.3));im=im.crop((0,y,W,y+h)).resize((1500,int(1500*ratio)),Image.LANCZOS);b=io.BytesIO();im.save(b,'JPEG',quality=86);b.seek(0)
     d.add_picture(b,Cm(w));d.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER
 P('Неделя на базе «Междуречье»','Title');p=P('Сценарий отборочного тура Идейных игр. Ведущая: Эврика');p.runs[0].font.size=Pt(14);pic('oblozhka')
 P('Коротко об игре','Heading 2')
@@ -83,7 +83,7 @@ P('В финал проходят только те, кто подал иниц�
 P('Доска базы','Heading 2')
 P('Доска видна на главном экране всю неделю. Каждый показатель меняется по баллам за свои задания: полный балл приводит его к цели, половина баллов проходит половину пути. Например, если за понедельник набрано 10 баллов из 20, время приёмки снизится со 120 до 75 минут.')
 table([['Показатель','Было','Цель','Какие задания его меняют'],['Время приёмки машины, минут','120','30','1 и 2'],['Лишнее на складе и в папках, единиц','14','0','3 и 4'],['Время поиска груза, минут','12','2','5'],['Срок заявки, дней','34','20','6'],['Отгрузки вовремя, процентов','75','95','7 и 8']],[7.5,2.3,2.3,4.9])
-P('Вступление','Heading 1').paragraph_format.page_break_before=False
+h=P('Вступление','Heading 1');h.paragraph_format.page_break_before=False;h.paragraph_format.space_before=Pt(18)
 P('Игрок видит его в понедельник перед первым заданием. Длится 40 секунд. Место действия: диспетчерская базы, на стене доска, все пять показателей красные.')
 plate('Громов, по телефону','Меня на неделю вызвали в командировку, остаёшься за меня. Доску видишь? Всё красное, а в пятницу планёрка. Каждый день берись за один участок. Всё, связь плохая, до пятницы!','E6F0F8',BL)
 plate('Эврика','Привет! Я Эврика, и всю неделю я рядом. Ты теперь за начальника базы. Не волнуйся, если склад для тебя в новинку: правила я покажу. Нужны только внимание и здравый смысл. Пойдём, у ворот уже ждёт машина.','FDEBDD',OR)
@@ -95,7 +95,7 @@ for D in DNI:
         for c in z['c']:blok(c)
     P('Итог дня','Heading 2');plate('Эврика',D['itog'],'FDEBDD',OR)
 P('Финал недели','Heading 2')
-P('Громов возвращается и смотрит на доску игрока. Его слова зависят от числа зелёных показателей.')
+P('Громов возвращается и смотрит на доску игрока. Его слова зависят от числа зелёных показателей.').paragraph_format.keep_with_next=True
 table([['На доске','Что говорит Громов'],['5 зелёных','«За неделю сделано то, до чего у меня год не доходили руки. В понедельник покажем это всем участкам».'],['3 или 4 зелёных','«Хорошо. Остальное доделаем вместе. Теперь хотя бы понятно, с чего начинать».'],['От 0 до 2 зелёных','«Теперь ты знаешь, каково мне. Разберём всё на понедельничной планёрке, начало положено».']],[4,13])
 P('Выходные. Своя инициатива','Heading 1');pic('d5b')
 plate('Эврика','Целую неделю ты чинишь чужую базу. А что бы ты поправил у себя на работе? Возьми одну вещь, которая мешает тебе чаще всего.','FDEBDD',OR)

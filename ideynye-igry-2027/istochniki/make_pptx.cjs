@@ -2,6 +2,7 @@
 const P=require('pptxgenjs'),fs=require('fs'),path=require('path'),sharp=require('sharp');const {applyTheme}=require(process.argv[2]);
 const T={name:'Идейные игры',headFontFace:'Calibri',bodyFontFace:'Calibri',colors:{dk1:'16324A',lt1:'FFFFFF',dk2:'0B4F8A',lt2:'EAF3FA',accent1:'E8691B',accent2:'1C8A8F',accent3:'2E9E5B',accent4:'C93A3A',accent5:'F6B26B',accent6:'7FA8C9',hlink:'0B4F8A',folHlink:'1C8A8F'}};
 const I=n=>path.join(__dirname,'img',n+'.jpg');
+const VERH={d1a:.25,d1b:.6,d2a:.45,d2b:.45,d3a:.55,d3b:.1,d4a:.25,d4b:.15,d5a:.85,d5b:.35}; // откуда резать кадр по высоте: 0 верх, 1 низ
 const DNI=[
 ['День 1','Приёмка','d1','У ворот первая машина, а водитель торопит с подписью. Не спешим и разбираемся.',['«Машина у ворот»','Сравни накладную с кузовом, найди 5 расхождений и реши, что ответить водителю.'],['«Понятно с первого раза»','Преврати инструкцию на целую страницу в 6 коротких шагов с картинками.'],['Время приёмки машины','120 → 30 минут']],
 ['День 2','Порядок','d2','Беспорядок бывает не только на складе. Загляни в общую папку и убедись.',['«Красный ярлык: склад»','Найди 7 нарушений на складе и реши: переставить, выяснить или списать.'],['«Красный ярлык: офис»','Разбери папку с «финал», «финал_2» и «финал_точно» и найди верный файл.'],['Лишнее на складе и в папках','14 → 0 единиц']],
@@ -47,7 +48,7 @@ for(const [d,t,im,q,a,b,pk] of DNI){s=p.addSlide({masterName:'DEN',sectionTitle:
  s.addShape(p.ShapeType.roundRect,{x:.6,y:.42,w:1.9,h:.76,rectRadius:.38,fill:{color:C.accent1},line:{color:C.accent1,width:0}});tx(s,d,{x:.6,y:.42,w:1.9,h:.76,fontSize:22,bold:true,color:C.background1,align:'center',valign:'middle'});
  s.addText(t,{placeholder:'title'});
  for(const [i,z] of [a,b].entries()){const x=.6+i*6.17;card(s,x,1.5,5.95,4.05);
-  const buf=await sharp(I(im+'ab'[i])).resize(1190,500,{fit:'cover',position:'centre'}).composite([{input:Buffer.from('<svg width="1190" height="500"><path d="M0 500V24A24 24 0 0 1 24 0H1166A24 24 0 0 1 1190 24V500Z"/></svg>'),blend:'dest-in'}]).png({palette:true,quality:92}).toBuffer();
+  const buf=await sharp(I(im+'ab'[i])).extract({left:0,top:Math.round((1072-807)*(VERH[im+'ab'[i]]??.5)),width:1920,height:807}).resize(1190,500).composite([{input:Buffer.from('<svg width="1190" height="500"><path d="M0 500V24A24 24 0 0 1 24 0H1166A24 24 0 0 1 1190 24V500Z"/></svg>'),blend:'dest-in'}]).png({palette:true,quality:92}).toBuffer();
   s.addImage({data:'image/png;base64,'+buf.toString('base64'),x,y:1.5,w:5.95,h:2.5,altText:z[0]});
   tx(s,z[0],{x:x+.25,y:4.12,w:5.45,h:.45,fontSize:20,bold:true,color:C.text2,valign:'middle'});tx(s,z[1],{x:x+.25,y:4.6,w:5.45,h:.85,fontSize:16});}
  evr(s,.6,5.72,1.3);tx(s,'«'+q.replace(/\.$/,'')+(q.endsWith('.')?'».':'»'),{x:2.1,y:5.75,w:5.9,h:1.2,fontSize:17,italic:true,valign:'middle'});
@@ -60,7 +61,7 @@ s.addText('Выходные: твоя инициатива',{placeholder:'title'
 say(s,'«Возьми одну вещь, которая мешает тебе чаще всего».',5.9,5.65,6.8,.85,18);
 // финал
 s=p.addSlide({masterName:'SLAJD',sectionTitle:'Итог'});s.addText('В финале Громов смотрит на твою доску',{placeholder:'title'});
-s.addImage({data:await crop('final',6.0,4.5),x:6.72,y:1.55,w:6.0,h:4.5,altText:'Порядок на базе'});
+s.addImage({data:await crop('final',6.0,4.5,'right'),x:6.72,y:1.55,w:6.0,h:4.5,altText:'Порядок на базе'});
 const cell=(t,o={})=>({text:t,options:{fontSize:17,color:C.text1,valign:'middle',fill:{color:C.background2},...o}});const hd=t=>cell(t,{bold:true,color:C.background1,fill:{color:C.text2},fontSize:16,align:t==='Показатель'?'left':'center'});
 s.addTable([[hd('Показатель'),hd('Было'),hd('Цель')],...[['Приёмка машины, минут','120','30'],['Лишнее, единиц','14','0'],['Поиск груза, минут','12','2'],['Срок заявки, дней','34','20'],['Отгрузки вовремя, %','75','95']].map(([a,b,c])=>[cell(a),cell(b,{align:'center',bold:true,color:C.accent4}),cell(c,{align:'center',bold:true,color:C.accent3})])],{x:.6,y:1.55,w:5.8,colW:[3.5,1.15,1.15],rowH:.75,border:{type:'solid',color:'FFFFFF',pt:2}});
 tx(s,'Показатели меняются от твоих баллов, поэтому доска и слова Громова у каждого свои.',{x:.6,y:6.25,w:12.1,h:.5,fontSize:18,bold:true,color:C.text2,valign:'middle'});
