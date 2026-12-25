@@ -333,6 +333,19 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 .planf2 .g b.todo{color:var(--orange)}
 .quiz .fb.no{text-transform:none;letter-spacing:0;font-size:21px;font-weight:500}.quiz .fb{padding-right:210px}.def .ex b{white-space:nowrap}
 .pile2{left:50px;right:50px;gap:9px 10px}.pile2 .nt{font-size:16px;padding:8px 12px}
+
+/* склад-модель, согласование, финал */
+.sim{position:absolute;left:80px;top:180px;width:920px}.sim svg{width:100%;display:block;border-radius:22px;box-shadow:var(--sh)}.sim image{transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+.sim .sl{font:700 17px var(--f);fill:#D7E7FA}.sim .ck{font:800 32px var(--f);fill:#fff}.sim .way{fill:#fff;fill-opacity:.07;stroke:#fff;stroke-opacity:.45;stroke-width:2;transition:.3s}.sim .way.bad{fill:#D9432F;fill-opacity:.55;stroke:#FF8E7C;stroke-opacity:1}.sim .way.ok{fill:#1E9E62;fill-opacity:.55;stroke:#7BE3AC;stroke-opacity:1}
+.sim .cnt{position:absolute;right:46px;bottom:62px;font-size:23px;font-weight:800;color:#fff;padding:12px 24px;border-radius:14px}.sim .cnt:empty{display:none}.sim .cnt.bad{background:var(--bad)}.sim .cnt.ok{background:#17814F}
+.gvs{position:absolute;left:1030px;right:80px;top:180px;display:flex;flex-direction:column;gap:13px}.gq{font-size:22px;line-height:1.35;font-weight:700;color:var(--navy);margin-bottom:4px}.gvs .opt.run{border-color:var(--orange);box-shadow:0 0 0 2px #FFD9C2}.gvs .opt small{font-size:17px}.gvs .opt.good small{color:#14583A}
+#gvs .gend{position:absolute;left:-950px;top:588px;width:920px}.gend{background:#FFF3EA;border-left:6px solid var(--orange);border-radius:12px;padding:14px 18px;font-size:20px;line-height:1.4;color:var(--navy)}
+.prv{display:flex;gap:14px;align-items:center}.prv img{width:120px;height:140px;object-fit:contain;flex:none}.prv p{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;font-size:21px;line-height:1.35;font-weight:600;color:var(--navy);box-shadow:var(--sh)}
+.oshib .card{padding:28px 32px}.oshib h3{font-size:30px;color:var(--orange2,#C2561A)}.oshib p{font-size:22px;color:var(--ink)}.ask{margin-top:18px;background:#EAF2FB;border-radius:14px;padding:14px 18px;font-size:21px;line-height:1.35;font-weight:700;color:var(--navy)}.ask small,.stalo small{display:block;font-size:15px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.sogl{position:absolute;left:80px;top:190px;width:800px;min-height:560px;padding:36px 42px}.sogl dt{font-size:17px;font-weight:700;color:var(--muted);margin-top:22px}.sogl dd{margin:6px 0 0;font-size:24px;line-height:1.35;color:var(--ink);padding-bottom:18px;border-bottom:1px solid var(--line)}.sogl dd.k{font-size:28px;font-weight:800;color:var(--navy);border:0}
+.pech{position:absolute;right:36px;bottom:30px;font-size:28px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:10px 22px;border:5px solid;border-radius:12px;transform:rotate(-6deg);background:#fffffFd0;animation:pech .3s ease-in}.pech.ok{color:#17814F}.pech.no{color:#C23A28}@keyframes pech{from{transform:scale(1.7) rotate(-6deg);opacity:0}}
+.sact{position:absolute;left:920px;right:80px;top:190px;display:flex;flex-direction:column;gap:14px}.sact .qh{font-size:30px;font-weight:800;color:var(--navy);margin-bottom:6px}.sact .opt{font-size:23px}.sact .opt.big{padding:24px 26px;font-weight:700}.sact .btn{align-self:flex-start;margin-top:8px}.smsg{background:#FFF3EA;color:#7A3A12;border-radius:14px;padding:16px 20px;font-size:21px;line-height:1.4}.sw{font-size:23px;line-height:1.45;color:var(--ink)}.stalo{background:#E8F7EF;border-radius:16px;padding:18px 22px;font-size:22px;line-height:1.4;font-weight:600;color:#14583A}.stalo small{color:#17814F}
+.shag{margin-top:24px;padding:14px 32px}.shag div{display:flex;gap:20px;align-items:flex-start;padding:20px 0}.shag div+div{border-top:1px solid var(--line)}.shag i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;font:800 21px/42px var(--f);text-align:center}.shag b{display:block;font-size:25px;color:var(--navy)}.shag span{display:block;font-size:20px;color:var(--muted);margin-top:4px}.shag span:before{content:'Например: '}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
@@ -620,25 +633,12 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="foot"><span>Документы учебные, составлены для кейса</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" id="glav" data-title="Практика: выбираем главную версию">
+<section class="slide" id="glav" data-title="Практика: какая причина держит нарушение">
  <div class="prog"><i></i></div>
- <div class="top"><div class="kicker">04 · Практика</div><h2>Какую версию проверять первой?</h2></div>
- <div class="mx">
-  <div class="ax" style="left:0;top:-30px">↑ сильно влияет на проблему</div>
-  <div class="ax" style="right:0;bottom:-30px">можем изменить сами →</div>
-  <button class="q4" data-q="a" style="left:0;top:0"><h4>Влияет, но быстро не изменить</h4></button>
-  <button class="q4" data-q="b" style="left:494px;top:0"><h4>Влияет, и в наших силах</h4></button>
-  <button class="q4" data-q="c" style="left:0;top:318px"><h4>Влияет слабо, и быстро не изменить</h4></button>
-  <button class="q4" data-q="d" style="left:494px;top:318px"><h4>В наших силах, но влияет слабо</h4></button>
- </div>
- <div class="mside">
-  <div class="card" id="gcur"></div>
-  <div class="st"><b>1</b><span>Насколько сильно версия влияет на проблему?</span></div>
-  <div class="st"><b>2</b><span>Можем ли мы изменить это сами?</span></div>
-  <div class="st"><b>3</b><span>Нажмите на квадрат, который выбрала группа</span></div>
- </div>
- <div class="toast" id="gtoast"></div>
- <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
+ <div class="top"><div class="kicker">04 · Практика</div><h2 style="max-width:1440px">Меняем что-то одно. Когда проход останется свободным?</h2></div>
+ <div class="sim" id="gsim"></div>
+ <div class="gvs" id="gvs"></div>
+ <div class="foot"><span>Числа взяты из документов на прошлом слайде</span><span class="pg"></span></div>
 </section>
 
 <section class="slide" data-title="Ролик: Тоёда, Оно и 5 почему">
@@ -694,26 +694,26 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 <section class="slide sec" data-title="Раздел 5: План КРД">
  <div class="panel"></div><div class="num">05</div>
  <div class="txt"><span class="pill">Раздел 5</span><h2>План КРД</h2>
-  <ul class="dots f"><li>четыре ложных следа</li><li>практика: что не так с формулировкой?</li><li>шаблон, сроки и конструктор КРД</li></ul></div>
+  <ul class="dots f"><li>четыре ошибки в планах</li><li>практика: согласуете такой план?</li><li>шаблон, сроки и конструктор КРД</li></ul></div>
  <img class="ill f zoom" src="assets/s5.webp" alt="">
 </section>
 
-<section class="slide" data-title="Четыре ложных следа">
+<section class="slide" data-title="Четыре ошибки в планах КРД">
  <div class="prog"><i></i></div>
- <div class="top"><div class="kicker">05 · План КРД</div><h2>Четыре ложных следа в планах КРД</h2></div>
- <div class="body" style="top:190px"><div class="fakes">
-  <div class="card f"><span class="badge2">ложный след</span><h3>Поди туда, не знаю куда</h3><p>Общие слова: усилить, улучшить, обеспечить.</p><div class="ex2">Что покажем как доказательство, когда наступит срок?</div></div>
-  <div class="card f"><span class="badge2">ложный след</span><h3>Матрёшка</h3><p>Мероприятие о мероприятиях: разработать план, провести анализ.</p><div class="ex2">Решение откладывается.</div></div>
-  <div class="card f"><span class="badge2">ложный след</span><h3>Мероприятие в квадрате</h3><p>Обычные обязанности: проводить мониторинг, соблюдать правила.</p><div class="ex2">Если это и так делается, что изменится?</div></div>
-  <div class="card f"><span class="badge2">ложный след</span><h3>Мимо причины</h3><p>Мероприятие хорошее, но бьёт мимо найденной причины.</p><div class="ex2">Читается «сделали это, и причина исчезла»?</div></div>
+ <div class="top"><div class="kicker">05 · План КРД</div><h2>Четыре ошибки в планах КРД</h2></div>
+ <div class="body" style="top:190px"><div class="fakes oshib">
+  <div class="card f"><h3>Общие слова</h3><p>«Улучшить взаимодействие служб»</p><div class="ask"><small>Спросите автора плана</small>Что именно сделаем и чем это подтвердим?</div></div>
+  <div class="card f"><h3>Решим потом</h3><p>«Разработать план мероприятий»</p><div class="ask"><small>Спросите автора плана</small>Где само решение? Пока есть только обещание его придумать.</div></div>
+  <div class="card f"><h3>И так обязаны</h3><p>«Соблюдать правила хранения»</p><div class="ask"><small>Спросите автора плана</small>Что изменится завтра по сравнению со вчера?</div></div>
+  <div class="card f"><h3>Не та причина</h3><p>«Провести инструктаж», хотя правила все знают</p><div class="ask"><small>Спросите автора плана</small>Если это сделать, исчезнет ли причина, которую мы нашли?</div></div>
  </div></div>
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" id="exp" data-title="Практика: что не так с формулировкой?">
+<section class="slide" id="exp" data-title="Практика: согласуете такой план?">
  <div class="prog"><i></i></div>
- <div class="top"><div class="kicker">05 · Практика</div><h2>Что не так с формулировкой?</h2></div>
- <div class="quiz" id="exp_q"></div>
+ <div class="top"><div class="kicker">05 · Практика</div><h2>План пришёл к вам на согласование</h2></div>
+ <div class="card sogl" id="sdoc"></div><div class="sact" id="sact"></div>
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
 </section>
 
@@ -787,20 +787,28 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" id="final" data-title="Финал">
+<section class="slide" id="god" data-title="Тот же склад год спустя">
  <div class="prog"><i></i></div>
- <div class="top"><div class="kicker">Финал</div><h2>Прошёл год. Нарушение повторится?</h2></div>
- <div class="body" style="width:800px;right:auto;top:200px">
-  <p class="lead f">Задавайте этот вопрос каждый раз, когда пишете КРД. Если ответ «да» или «не знаю», это ещё не КРД.</p>
-  <div class="f" style="margin-top:34px"><div class="kicker" style="color:var(--blue);margin-bottom:16px">Три правила</div>
-  <ul class="dots"><li>Коррекция убирает нарушение, КРД убирает причину</li><li>Спрашиваем «почему», а не «кто»</li><li>Ищем, где ещё может повториться</li></ul></div>
-  <p class="f" style="margin-top:34px;font-size:21px;color:var(--muted)">Спасибо за работу! Памятка придёт на почту. Заполните, пожалуйста, анкету обратной связи.</p>
+ <div class="top"><div class="kicker">Финал</div><h2>Тот же склад. Прошёл год</h2></div>
+ <div class="sim" id="ysim"></div>
+ <div class="gvs" id="yact"></div>
+ <div class="foot"><span>Учебный кейс, числа из документов склада</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" id="final" data-title="Ваш первый шаг">
+ <div class="prog"><i></i></div>
+ <div class="top"><div class="kicker">Финал</div><h2>А что возвращается у вас?</h2></div>
+ <div class="body" style="width:850px;right:auto;top:190px">
+  <p class="lead f" style="font-size:24px">Напишите в чат, продолжив три строки. С этого и начнётся ваше следующее КРД.</p>
+  <div class="card shag f"><div><i>1</i><p><b>У нас снова и снова находят…</b><span>груз без бирок</span></p></div><div><i>2</i><p><b>Каждый раз мы пишем…</b><span>«провести инструктаж»</span></p></div><div><i>3</i><p><b>На этой неделе я спрошу «почему» у…</b><span>кладовщика, который принимает этот груз</span></p></div></div>
+  <p class="f" style="margin-top:26px;font-size:21px;line-height:1.45;color:var(--muted)">Спасибо за работу! Памятка придёт на почту. Заполните, пожалуйста, анкету обратной связи.</p>
  </div>
- <img class="ill f zoom" src="assets/final.webp" alt="" style="right:70px;top:170px;width:620px;height:620px">
+ <img class="ill f zoom" src="assets/final.webp" alt="" style="right:60px;top:190px;width:560px;height:560px">
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
 </section>
 
 </div>
+<div hidden><img data-sim="t" src="assets/sim_fura.webp" alt=""><img data-sim="p" src="assets/sim_poddon.webp" alt=""><img data-sim="l" src="assets/sim_pogruzchik.webp" alt=""></div>
 <div id="nav"><button id="tocb" title="Оглавление">☰</button><button id="pv">‹</button><span id="cnt"></span><button id="nx">›</button></div>
 <div id="toc"><div class="box"><div class="hd"><b>Оглавление</b><button id="tocx">✕</button></div><div class="cols" id="toclist"></div></div></div>
 
@@ -936,16 +944,24 @@ window.init_must=mkQuiz('must_q',[
  {t:'Показатель процесса не выходит на цель все четыре квартала года',a:0,lab:'Обязательно',w:'Систематический характер и издержки. Несоответствие оформляют по результативности процессов.'},
  {t:'Склад через месяц закрывают. На двери выцвела табличка с телефоном ответственного',a:1,lab:'Можно не делать',w:'Повтор ничтожно маловероятен. Табличку обновить можно, а отказ от КРД записываем с обоснованием.'}],
  ['КРД обязательно','Можно не делать, обосновав']);
-window.init_exp=mkQuiz('exp_q',[
- {t:'Усилить контроль за выпуском автомобилей на линию',c:'Нарушение: машина вышла в рейс без отметки о техосмотре',a:0,w:'Кто усилит, как часто, что покажем проверяющему? Нет ни действия, ни свидетельства.'},
- {t:'Создать рабочую группу по вопросу хранения баллонов',c:'Нарушение: полные и пустые газовые баллоны стоят вместе',a:1,w:'Группа соберётся и предложит мероприятия. А что изменится на складе, в плане не сказано.'},
- {t:'Провести водителям инструктаж о работе с тахографом',c:'Нарушение: данные тахографов не выгрузили в срок. <b>Причина:</b> выгрузку делает механик, а срок нигде не записан',a:3,w:'Выгружает механик, а инструктируют водителей. Срок так и останется незаписанным.'},
- {t:'До 1 марта внести в регламент: после перестановки стеллажей сектор не работает, пока начальник склада не утвердит новую схему',c:'Нарушение: груз лежит не по схеме. <b>Причина:</b> стеллажи переставили, а схему не обновили',a:4,w:'Меняется порядок работы, есть срок и ответственный, а свидетельством будет сам регламент.'},
- {t:'Вести журнал осмотра грузозахватных приспособлений',c:'Нарушение: в журнале осмотра нет записей за два месяца',a:2,w:'Журнал и так обязаны вести. Вопрос в том, почему его не вели.'},
- {t:'Заменить все светильники в проходе на светодиодные',c:'Нарушение: в проходе не горит свет. <b>Причина:</b> заявки на замену ламп передают устно, и они теряются',a:3,w:'Светло станет, но следующую устную заявку снова потеряют. По сути это коррекция.'},
- {t:'Подготовить предложения по улучшению учёта инструмента',c:'Нарушение: инструмент выдают без записи',a:1,w:'Решение отложено: сначала предложения, потом план, потом мероприятия.'},
- {t:'До 1 апреля настроить в учётной системе напоминание за 30 дней до поверки весов. Отвечает метролог',c:'Нарушение: у весов истёк срок поверки. <b>Причина:</b> сроки помнит один сотрудник',a:4,w:'Срок больше не держится на памяти одного человека. Выполнение легко проверить.'}],
- ['Поди туда, не знаю куда','Матрёшка','Мероприятие в квадрате','Мимо причины','Всё в порядке'],{label:'Формулировка',end:'Теперь соберём такое КРД для нашего склада.'});
+const ZM=['Общие слова','Решим потом','И так обязаны','Не та причина'];
+const SG=[
+ {n:'Машина вышла в рейс без отметки о техосмотре',p:'Пропуск на выезд выдают, не глядя на отметку',k:'Усилить контроль за выпуском автомобилей на линию',a:0,w:'Кто усилит, как часто и что покажем проверяющему, из плана не понять.',s:'До 1 марта внести в порядок выезда: пропуск выдают только после отметки о техосмотре. Отвечает начальник транспортного участка.'},
+ {n:'Полные и пустые газовые баллоны стоят вместе',p:'На площадке нет отдельных мест для полных и пустых',k:'До 1 марта создать рабочую группу по хранению баллонов. Отвечает начальник склада',a:1,near:{0:'Близко, но слова здесь конкретные: группу действительно можно создать. Чего в плане нет?'},w:'Группу соберут, и пункт закроют. А баллоны так и будут стоять вместе.',s:'До 1 марта разделить площадку на две секции с табличками и внести схему в инструкцию по хранению. Отвечает начальник склада.'},
+ {n:'Груз лежит не по схеме',p:'Стеллажи переставили, а схему не обновили',k:'До 1 марта внести в регламент: после перестановки стеллажей сектор не работает, пока не утверждена новая схема. Отвечает начальник склада',a:-1,w:'Меняется порядок работы, есть срок и ответственный. Свидетельством будет сам регламент.'},
+ {n:'Данные тахографов не выгрузили в срок',p:'Выгрузку делает механик, а срок нигде не записан',k:'До 15 февраля провести водителям инструктаж о работе с тахографом. Отвечает начальник гаража',a:3,w:'Выгружает механик, а учат водителей. Срок так и останется незаписанным.',s:'До 15 февраля записать срок выгрузки в инструкцию механика и поставить ему напоминание. Отвечает начальник гаража.'},
+ {n:'У весов истёк срок поверки',p:'Сроки поверки помнит один сотрудник',k:'До 1 апреля настроить в учётной системе напоминание за 30 дней до поверки весов. Отвечает метролог',a:-1,w:'Срок больше не держится на памяти одного человека. Выполнение легко проверить.'},
+ {n:'В журнале осмотра стропов нет записей за два месяца',p:'Осмотр не закреплён ни за одной должностью',k:'С 1 марта вести журнал осмотра стропов. Отвечают все работники участка',a:2,near:{3:'Близко: причину это правда не трогает. Но есть замечание точнее. Журнал ведь и раньше полагалось вести.',0:'Близко: «все работники» значит никто. Но есть замечание точнее. Журнал ведь и раньше полагалось вести.'},w:'Журнал и раньше полагалось вести. Завтра всё будет как вчера.',s:'До 1 марта закрепить осмотр стропов за мастером смены в должностной инструкции. Отвечает начальник участка.'}];
+let sk=0,sB=false,sr=[];window.init_exp=function(){if(!sB){sB=true;sDraw(0)}};
+function sDraw(step,msg){const q=SG[sk],D=document.getElementById('sdoc'),R=document.getElementById('sact'),ok=q.a<0;
+ D.innerHTML='<div class="kicker">План КРД · '+(sk+1)+' из '+SG.length+'</div><dl><dt>Несоответствие</dt><dd>'+q.n+'</dd><dt>Корневая причина</dt><dd>'+q.p+'</dd><dt>КРД</dt><dd class="k">'+q.k+'</dd></dl>'+(step===2?'<div class="pech '+(ok?'ok':'no')+'">'+(ok?'Согласовано':'Не согласовано')+'</div>':'');
+ const B=(t,f,c)=>{const b=document.createElement('button');b.className=c||'opt';b.innerHTML=t;b.onclick=f;R.appendChild(b);return b};
+ R.innerHTML='<div class="qh">'+(step===0?'Согласуете?':step===1?'Какое замечание напишете?':ok?'План можно согласовать':'Замечание: '+ZM[q.a].toLowerCase())+'</div>';
+ if(step===0){B('Согласовано',()=>ok?sDraw(2):sDraw(0,'Рано. Прочитайте причину и КРД ещё раз: исчезнет ли причина?'),'opt big');B('Не согласовано',()=>ok?sDraw(0,'К чему замечание? Причина закрыта, срок и ответственный есть.'):sDraw(1),'opt big')}
+ if(step===1)ZM.forEach((z,j)=>B(z,()=>j===q.a?sDraw(2):sDraw(1,q.near&&q.near[j]||'Не совсем. Сравните КРД с корневой причиной.')));
+ if(msg)R.insertAdjacentHTML('beforeend','<p class="smsg">'+msg+'</p>');
+ if(step===2){R.insertAdjacentHTML('beforeend','<p class="sw">'+q.w+'</p>'+(q.s?'<div class="stalo"><small>Можно записать так</small>'+q.s+'</div>':''));
+  if(sk<SG.length-1)B('Следующий план →',()=>{sk++;sDraw(0)},'btn');else R.insertAdjacentHTML('beforeend','<p class="smsg" style="background:#EAF2FB;color:var(--navy)">Все планы разобраны. Теперь соберём КРД для нашего склада.</p>')}}
 
 /* ===== документы ===== */
 const row=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
@@ -969,12 +985,47 @@ function dDraw(){const T=document.getElementById('dtabs'),d=DC[dk];T.innerHTML='
   if(dd[dk]!=null&&x.ok)mark();b.onclick=()=>{if(dd[dk]!=null)return;mark();if(x.ok){dd[dk]=j;dDraw()}};Q.appendChild(b)});
  if(dd[dk]!=null&&dk<DC.length-1){const n=document.createElement('button');n.className='btn';n.style.alignSelf='flex-start';n.textContent='Следующий документ →';n.onclick=()=>{dk++;dDraw()};Q.appendChild(n)}}
 
-/* ===== матрица ===== */
-const GV=[{t:'Не хватает погрузчиков, чтобы сразу развезти груз',q:'c',w:'Груз одной машины развозят за 2 часа, это не главное. А новый погрузчик быстро не купить'},{t:'Проходы проверяют только при АПК',q:'d',w:'Чаще проверять можем, но от проверок место не появится'},{t:'Груз приходит крупными партиями на поддонах',q:'a',w:'Влияет сильно, но объём поставки мы сами не меняем'},{t:'Машины приходят в одно и то же время',q:'b',w:'Влияет сильно, а время приёмки назначаем мы сами'},{t:'Кладовщики торопятся разгрузить машины',q:'d',w:'Торопятся, потому что машины ждут. Это следствие'}];
-let gk=0,gB=false;window.init_glav=function(){if(!gB){gB=true;gDraw()}};
-function gDraw(){document.getElementById('gcur').innerHTML=gk<GV.length?'<div class="kicker">Версия '+(gk+1)+' из '+GV.length+'</div><p class="gv">'+GV[gk].t+'</p>':'<div class="kicker">Что дальше</div><p class="gv">Версию из оранжевого квадрата проверяем методом «5 почему»</p>'}
-document.querySelectorAll('#glav .q4').forEach(z=>z.onclick=()=>{if(gk>=GV.length)return;const v=GV[gk];if(z.dataset.q!==v.q){z.classList.remove('shk');void z.offsetWidth;z.classList.add('shk');toast('gtoast','Не совсем. Задайте два вопроса справа');return}
- z.insertAdjacentHTML('beforeend','<div class="cd">'+v.t+'<small>'+v.w+'</small></div>');gk++;gDraw();if(gk===GV.length)document.querySelector('#glav .q4[data-q="b"]').classList.add('win')});
+/* ===== склад: что будет, если поменять одно ===== */
+function sim(id){const H=document.getElementById(id);let run=0;
+ H.innerHTML='<svg viewBox="0 0 900 560" role="img"><rect width="900" height="560" rx="22" fill="#0B4EA2"/><g stroke="#fff" stroke-opacity=".07">'+Array.from({length:17},(_,k)=>'<path d="M'+(k+1)*50+' 0V560"/>').join('')+Array.from({length:11},(_,k)=>'<path d="M0 '+(k+1)*50+'H900"/>').join('')+'</g><path d="M190 380V30H870V530H190V495" fill="none" stroke="#fff" stroke-width="4"/><text x="180" y="520" text-anchor="end" class="sl">ворота</text>'
+ +'<g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"><rect x="430" y="58" width="400" height="50"/><rect x="430" y="124" width="400" height="50"/></g><text x="630" y="200" text-anchor="middle" class="sl">стеллажи</text>'
+ +'<rect class="way" x="422" y="236" width="446" height="70" rx="8"/><text x="645" y="334" text-anchor="middle" class="sl">проход к эвакуационному выходу</text><rect x="862" y="236" width="16" height="70" fill="#2FBF71"/>'
+ +'<rect x="212" y="336" width="186" height="176" rx="6" fill="none" stroke="#FF9A5A" stroke-width="3" stroke-dasharray="9 7"/><text x="305" y="326" text-anchor="middle" class="sl" style="fill:#FFC29A">зона приёмки, 9 мест</text>'
+ +'<g class="tr"></g><g class="ld"></g><g class="pl"></g><rect x="212" y="52" width="130" height="56" rx="10" fill="#0A2A57"/><text class="ck" x="277" y="90" text-anchor="middle"></text></svg><div class="cnt"></div>';
+ const q=s=>H.querySelector(s),im=(src,x,y,w,h,p)=>{const e=el('image',{href:src,width:w,height:h},p);e.style.transform='translate('+x+'px,'+y+'px)';return e};
+ const A=n=>{const m=document.querySelector('[data-sim="'+n+'"]');return m.src};
+ const zone=k=>[222+(k%3)*58,346+Math.floor(k/3)*54],pass=k=>[430+k*60,244],rack=k=>[436+(k%8)*49,k<8?62:128];
+ const wait=ms=>new Promise(z=>setTimeout(z,ms));
+ async function go(o,fast){const me=++run,G=q('.pl'),T=q('.tr'),L=q('.ld'),ck=q('.ck'),c=q('.cnt'),w=ms=>fast?Promise.resolve():wait(ms);
+  G.innerHTML=T.innerHTML=L.innerHTML='';q('.way').classList.remove('bad','ok');c.innerHTML='';c.className='cnt';
+  for(let k=0;k<(o.loaders||1);k++)im(A('l'),418+k*86,392,84,75,L);
+  const P=[];const put=async(n,at)=>{const e=im(A('p'),60,at,50,50,G);P.push(e);await w(30);const[x,y]=n<9?zone(n):pass(n-9);e.style.transform='translate('+x+'px,'+y+'px)';await w(110)};
+  if(o.turns){let rk=0;const tm=['9:00','11:00','14:00'];for(let t=0;t<3;t++){ck.textContent=tm[t];
+    if(t){for(const e of P.splice(0)){const[x,y]=rack(rk++);e.style.transform='translate('+x+'px,'+y+'px)';await w(60);if(me!==run)return}T.innerHTML='';await w(500)}
+    im(A('t'),8,395,168,78,T);for(let k=0;k<o.t[t];k++){await put(k,410);if(me!==run)return}await w(800);if(me!==run)return}}
+  else{ck.textContent=o.idle?'8:00':'9:45';o.t.forEach((_,k)=>im(A('t'),8,215+k*98,168,78,T));await w(300);let n=0;for(let t=0;t<o.t.length;t++)for(let k=0;k<o.t[t];k++){await put(n++,230+t*98);if(me!==run)return}
+    if(o.moved){await w(400);if(me!==run)return;for(let k=0;k<o.moved;k++){const e=P[P.length-1-k],[x,y]=rack(k);e.style.transform='translate('+x+'px,'+y+'px)';await w(250);if(me!==run)return}}}
+  await w(500);if(me!==run||o.idle)return;const bad=o.turns?0:o.t.reduce((a,b)=>a+b,0)-(o.moved||0)-9;q('.way').classList.add(bad>0?'bad':'ok');
+  c.className='cnt '+(bad>0?'bad':'ok');c.textContent=bad>0?'В проходе '+bad+' '+(bad===1?'поддон':bad<5?'поддона':'поддонов'):'Проход свободен';if(o.done)o.done(bad)}
+ return go}
+const GV=[{t:'Привезли второй погрузчик',o:{t:[6,5,5],loaders:2,moved:3},w:'За полчаса два погрузчика увезут 3 поддона, а приехало 16.'},
+ {t:'Проверяем проход каждый день, а не только при АПК',o:{t:[6,5,5]},w:'Нарушение заметят раньше, но девать поддоны всё равно некуда.'},
+ {t:'Партии стали меньше: по 4 поддона в машине',o:{t:[4,4,4]},w:'Стало легче. Но приехало 12 поддонов, а мест 9.'},
+ {t:'Машины приходят по одной, в своё время',o:{t:[6,5,5],turns:1},w:'Пока едет следующая машина, зона успевает освободиться.'}];
+let gGo,gB=false,gS=[];window.init_glav=function(){if(gB)return;gB=true;gGo=sim('gsim');gGo({t:[6,5,5]});gDraw(-1)};
+function gDraw(cur){const R=document.getElementById('gvs');R.innerHTML='<p class="gq">Сейчас три машины за полчаса привозят 16 поддонов. Что изменим?</p>';
+ GV.forEach((v,k)=>{const b=document.createElement('button');b.className='opt'+(gS[k]?' '+gS[k]:'')+(cur===k?' run':'');b.innerHTML=v.t+(gS[k]?'<small>'+v.w+'</small>':'');
+  b.onclick=()=>{gDraw(k);gGo({...v.o,done:bad=>{gS[k]=bad>0?'bad':'good';gDraw(-1)}})};R.appendChild(b)});
+ if(gS[3]==='good')R.insertAdjacentHTML('beforeend','<div class="gend">Нарушение держится на том, что <b>машины приходят разом</b>. Разберёмся, почему так выходит.</div>')}
+
+/* ===== год спустя ===== */
+const YR=[{t:'В плане был третий инструктаж',o:{t:[6,5,5]},s:'Пишу это нарушение четвёртый раз. Подписи за инструктаж снова на месте.'},{t:'В плане была новая форма заявки',o:{t:[6,5,5],turns:1},s:'Проход свободен. По этому пункту замечаний нет.'}];
+let yGo,yB=false,yS=[];window.init_god=function(){if(yB)return;yB=true;yGo=sim('ysim');yGo({t:[],idle:1},true);yDraw(-1,-1)};
+function yDraw(cur,say){const R=document.getElementById('yact');R.innerHTML='<p class="gq">Проверяющий снова приехал на наш склад. Посмотрим, что там утром.</p>';
+ YR.forEach((v,k)=>{const b=document.createElement('button');b.className='opt'+(yS[k]?' '+yS[k]:'')+(cur===k?' run':'');b.textContent=v.t;b.onclick=()=>{yDraw(k,-1);yGo({...v.o,done:bad=>{yS[k]=bad>0?'bad':'good';yDraw(-1,k)}})};R.appendChild(b)});
+ if(say>=0)R.insertAdjacentHTML('beforeend','<div class="prv"><img src="'+document.querySelector('.vc img[src*="'+PRV+'"],.vc:last-child img').src+'" alt="Проверяющий АПК"><p>'+YR[say].s+'</p></div>');
+ if(yS[0]&&yS[1])R.insertAdjacentHTML('beforeend','<div class="gend">Оба плана выполнили в срок. <b>Сработал тот, который убрал причину.</b></div>')}
+const PRV='p_proveryayushchiy';
 
 /* ===== Исикава ===== */
 const KS=()=>st.getBoundingClientRect().width/1600;
