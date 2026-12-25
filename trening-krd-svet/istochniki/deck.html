@@ -346,6 +346,13 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 .pech{position:absolute;right:36px;bottom:30px;font-size:28px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:10px 22px;border:5px solid;border-radius:12px;transform:rotate(-6deg);background:#fffffFd0;animation:pech .3s ease-in}.pech.ok{color:#17814F}.pech.no{color:#C23A28}@keyframes pech{from{transform:scale(1.7) rotate(-6deg);opacity:0}}
 .sact{position:absolute;left:920px;right:80px;top:190px;display:flex;flex-direction:column;gap:14px}.sact .qh{font-size:30px;font-weight:800;color:var(--navy);margin-bottom:6px}.sact .opt{font-size:23px}.sact .opt.big{padding:24px 26px;font-weight:700}.sact .btn{align-self:flex-start;margin-top:8px}.smsg{background:#FFF3EA;color:#7A3A12;border-radius:14px;padding:16px 20px;font-size:21px;line-height:1.4}.sw{font-size:23px;line-height:1.45;color:var(--ink)}.stalo{background:#E8F7EF;border-radius:16px;padding:18px 22px;font-size:22px;line-height:1.4;font-weight:600;color:#14583A}.stalo small{color:#17814F}
 .shag{margin-top:24px;padding:14px 32px}.shag div{display:flex;gap:20px;align-items:flex-start;padding:20px 0}.shag div+div{border-top:1px solid var(--line)}.shag i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;font:800 21px/42px var(--f);text-align:center}.shag b{display:block;font-size:25px;color:var(--navy)}.shag span{display:block;font-size:20px;color:var(--muted);margin-top:4px}.shag span:before{content:'Например: '}
+/* второй случай */
+.akt2{position:absolute;left:80px;right:80px;top:172px;background:#FFF3EA;border-left:6px solid var(--orange);border-radius:12px;padding:14px 22px;font-size:23px;font-weight:600;color:var(--navy)}.akt2 b{color:var(--orange);margin-right:14px}
+.dela{position:absolute;left:80px;top:256px;width:1000px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:268px;gap:18px}.dela .card{padding:20px 24px}.dela h4{font-size:19px;color:var(--navy);margin-bottom:12px}.dela svg{width:100%;height:196px}.dela svg text{font:700 17px var(--f);fill:#0A2A57}.dela svg .sm2{font-weight:600;fill:#5D6E82}
+.dela .dok{font-size:22px;line-height:1.45;color:var(--ink)}.dela table{width:100%;border-collapse:collapse;font-size:20px}.dela th{font-size:16px;color:var(--muted);text-align:left;font-weight:600}.dela td,.dela th{padding:12px 6px;border-bottom:1px solid var(--line)}.dela .kl{display:flex;gap:16px;align-items:center}.dela .kl img{width:130px;height:210px;object-fit:contain}.dela .kl p{font-size:21px;color:var(--ink);font-weight:600}
+.zad{position:absolute;left:1104px;right:80px;top:256px;height:554px;padding:30px 32px;display:flex;flex-direction:column;gap:22px}.zad h3{font-size:28px}.zad div{display:flex;gap:14px;font-size:22px;line-height:1.35;font-weight:700;color:var(--navy)}.zad i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font:800 18px/36px var(--f);text-align:center}.zad .btn{margin-top:auto}.zad #tmv{text-align:center;font-size:40px;font-weight:800;color:var(--navy);min-height:52px}
+.raz{position:absolute;left:80px;top:180px;width:800px;display:flex;flex-direction:column;gap:16px}.raz .opt{padding:22px 26px}.raz .opt b{font-size:24px;color:var(--navy);margin-bottom:6px}.raz .opt span{font-size:22px;line-height:1.4;color:var(--blue)}.raz .opt.good span{color:var(--ink)}
+.raz2{position:absolute;left:930px;right:80px;top:180px;display:flex;flex-direction:column;gap:14px}.raz2 .opt{font-size:21px}.raz2 .opt small{color:#7A3A12;font-size:19px;line-height:1.35;font-weight:500}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
@@ -407,7 +414,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="top"><div class="kicker">Программа</div><h2>Шесть шагов от нарушения до результата</h2></div>
  <div class="body">
   <svg viewBox="0 0 1440 520" style="width:100%;height:480px;display:block" id="psvg"></svg>
-  <div class="chips3" style="margin-top:22px"><div class="f"><b>Время</b>75–80 минут без перерыва</div><div class="f"><b>Практика</b>Настоящие формулировки и один большой кейс</div><div class="f"><b>Чат</b>Отвечаем голосом или в чат, ошибаться можно</div></div>
+  <div class="chips3" style="margin-top:22px;grid-template-columns:1fr 1fr"><div class="f"><b>Практика</b>Настоящие формулировки и два случая со склада</div><div class="f"><b>Чат</b>Отвечаем голосом или в чат, ошибаться можно</div></div>
  </div>
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
 </section>
@@ -694,7 +701,7 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
 <section class="slide sec" data-title="Раздел 5: План КРД">
  <div class="panel"></div><div class="num">05</div>
  <div class="txt"><span class="pill">Раздел 5</span><h2>План КРД</h2>
-  <ul class="dots f"><li>четыре ошибки в планах</li><li>практика: согласуете такой план?</li><li>шаблон, сроки и конструктор КРД</li></ul></div>
+  <ul class="dots f"><li>четыре ошибки в планах</li><li>практика: согласуете такой план?</li><li>шаблон, сроки и конструктор КРД</li><li>второй случай: разбираете сами</li></ul></div>
  <img class="ill f zoom" src="assets/s5.webp" alt="">
 </section>
 
@@ -751,10 +758,31 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
 </section>
 
+<section class="slide" id="two" data-title="Практика: второй случай">
+ <div class="prog"><i></i></div>
+ <div class="top"><div class="kicker">05 · Практика</div><h2>Второй случай: разбираете сами</h2></div>
+ <div class="akt2"><b>Из акта</b>На стеллаже лежит герметик с истёкшим сроком годности. Нарушение находят третий раз за год</div>
+ <div class="dela">
+  <div class="card"><h4>Стеллаж, февраль 2026 года</h4><svg viewBox="0 0 440 218" role="img" aria-label="Стеллаж. Впереди коробки со сроком до ноября, за ними коробки, срок которых истёк в январе"><text x="0" y="56" class="sm2">сзади</text><g transform="translate(96 12)"><g transform="translate(0 0)"><rect width="96" height="74" rx="6" fill="#E9A08F"/><path d="M0 22h96M48 0v22" stroke="#0A2A57" stroke-opacity=".25" stroke-width="3"/><rect x="10" y="32" width="76" height="32" rx="4" fill="#fff"/><text x="48" y="54" text-anchor="middle">до 01.26</text></g><g transform="translate(108 0)"><rect width="96" height="74" rx="6" fill="#E9A08F"/><path d="M0 22h96M48 0v22" stroke="#0A2A57" stroke-opacity=".25" stroke-width="3"/><rect x="10" y="32" width="76" height="32" rx="4" fill="#fff"/><text x="48" y="54" text-anchor="middle">до 01.26</text></g><g transform="translate(216 0)"><rect width="96" height="74" rx="6" fill="#E9A08F"/><path d="M0 22h96M48 0v22" stroke="#0A2A57" stroke-opacity=".25" stroke-width="3"/><rect x="10" y="32" width="76" height="32" rx="4" fill="#fff"/><text x="48" y="54" text-anchor="middle">до 01.26</text></g></g><path d="M84 92H428" stroke="#5D6E82" stroke-width="7"/><text x="0" y="164" class="sm2">впереди</text><g transform="translate(96 118)"><g transform="translate(0 0)"><rect width="96" height="74" rx="6" fill="#9CC3EA"/><path d="M0 22h96M48 0v22" stroke="#0A2A57" stroke-opacity=".25" stroke-width="3"/><rect x="10" y="32" width="76" height="32" rx="4" fill="#fff"/><text x="48" y="54" text-anchor="middle">до 11.26</text></g><g transform="translate(108 0)"><rect width="96" height="74" rx="6" fill="#9CC3EA"/><path d="M0 22h96M48 0v22" stroke="#0A2A57" stroke-opacity=".25" stroke-width="3"/><rect x="10" y="32" width="76" height="32" rx="4" fill="#fff"/><text x="48" y="54" text-anchor="middle">до 11.26</text></g><g transform="translate(216 0)"><rect width="96" height="74" rx="6" fill="#9CC3EA"/><path d="M0 22h96M48 0v22" stroke="#0A2A57" stroke-opacity=".25" stroke-width="3"/><rect x="10" y="32" width="76" height="32" rx="4" fill="#fff"/><text x="48" y="54" text-anchor="middle">до 11.26</text></g></g><path d="M84 198H428" stroke="#5D6E82" stroke-width="7"/></svg></div>
+  <div class="card"><h4>Порядок размещения груза, пункт 4</h4><p class="dok">«Поступивший груз размещают на свободное место стеллажа и вносят адрес места в учётную систему».</p></div>
+  <div class="card"><h4>Учётная система</h4><table><tr><th>Партия</th><th>Поступила</th><th>Срок годности</th></tr><tr><td>№ 14</td><td>март 2025</td><td>январь 2026</td></tr><tr><td>№ 31</td><td>ноябрь 2025</td><td>ноябрь 2026</td></tr></table></div>
+  <div class="card kl"><img src="assets/p_kladovshchik.webp" alt=""><p>«Инструктаж проходил, правила знаю. Новое ставлю вперёд, там свободно. Выдаю то, что ближе».</p></div>
+ </div>
+ <div class="card zad"><h3>Напишите в чат</h3><div><i>1</i>Коррекция</div><div><i>2</i>Корневая причина</div><div><i>3</i>КРД: что делаем, кто отвечает, срок, чем подтвердим</div><button class="btn" id="tmb">Запустить 4 минуты</button><span id="tmv"></span></div>
+ <div class="foot"><span>Случай учебный, документы составлены для тренинга</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" id="two2" data-title="Разбор второго случая">
+ <div class="prog"><i></i></div>
+ <div class="top"><div class="kicker">05 · Практика</div><h2>Сверяем ответы</h2></div>
+ <div class="raz" id="raz"></div><div class="raz2" id="raz2"></div>
+ <div class="foot"><span>Случай учебный, документы составлены для тренинга</span><span class="pg"></span></div>
+</section>
+
 <section class="slide sec" data-title="Раздел 6: Результативность">
  <div class="panel"></div><div class="num">06</div>
  <div class="txt"><span class="pill">Раздел 6</span><h2>Результативность</h2>
-  <ul class="dots f"><li>как понять, что КРД сработало</li><li>почему КРД не работает</li><li>что забираем в работу</li></ul></div>
+  <ul class="dots f"><li>как понять, что КРД сработало</li><li>практика: сработало или нет?</li><li>что забираем в работу</li></ul></div>
  <img class="ill f zoom" src="assets/sec3.webp" alt="">
 </section>
 
@@ -776,15 +804,11 @@ svg.lines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-event
  <div class="foot"><span>По СК-00.03.07 «Управление корректирующими действиями»</span><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-title="Почему КРД не работает">
+<section class="slide" id="res" data-title="Практика: КРД сработало?">
  <div class="prog"><i></i></div>
- <div class="top"><div class="kicker">06 · Результативность</div><h2>Почему КРД не работает</h2></div>
- <div class="body" style="display:flex;flex-direction:column;justify-content:center"><div class="take">
-  <div class="card f"><div class="ico or"><svg><use href="#i-search"/></svg></div><h3>Неверная корневая причина</h3><p>Нашли виноватого или симптом, а не причину.</p></div>
-  <div class="card f"><div class="ico"><svg><use href="#i-refresh"/></svg></div><h3>Изменились обстоятельства</h3><p>Появились новые риски, нужен новый анализ.</p></div>
-  <div class="card f"><div class="ico"><svg><use href="#i-doc"/></svg></div><h3>Сделано на бумаге</h3><p>Мероприятие выполнили формально.</p></div>
- </div><p class="f" style="font-size:16px;color:#8A9AAD;margin-top:24px">Первые две причины названы в СК-00.03.07</p></div>
- <div class="foot"><span>Корректирующие действия · Газпромнефть-Снабжение</span><span class="pg"></span></div>
+ <div class="top"><div class="kicker">06 · Практика</div><h2>КРД сработало?</h2></div>
+ <div class="quiz" id="res_q"></div>
+ <div class="foot"><span>По СК-00.03.07 «Управление корректирующими действиями»</span><span class="pg"></span></div>
 </section>
 
 <section class="slide" id="god" data-title="Тот же склад год спустя">
@@ -911,8 +935,6 @@ window.init_terms=function(){const sv=document.getElementById('ring');sv.innerHT
 /* практика */
 const PQ=[
  {t:'Утвердить фиксированную дату ежемесячного осмотра огнетушителей и внести её в график обходов',c:'Нарушение: на огнетушителях нет отметок о ежемесячном осмотре',a:1,w:'Это КРД: появился порядок, которого не было. Осмотр больше не держится на памяти.'},
- {t:'Подать заявку на очистку крыши от снега и сосулек',c:'Нарушение: над воротами гаража нависли сосульки',a:0,w:'Это коррекция: убираем опасность сейчас. Почему крышу не чистят по графику, пока не выяснили.'},
- {t:'Закрепить в должностной инструкции ведущего специалиста проверку отметок ООП и СХ на инструкциях',c:'Нарушение: на инструкциях нет отметки ООП и СХ. Причина: эту работу делал уволившийся сотрудник',a:1,w:'Это КРД: функция закреплена за должностью, а не за человеком.'},
  {t:'Ознакомиться с ГОСТ 53324-2009',c:'Нарушение: нарушена целостность обвалования резервуара',a:2,w:'Ни то ни другое: обвалование как было повреждено, так и осталось, а порядок работы не изменился.'},
  {t:'Изъять неповеренные весы подрядчика и вернуть их владельцу',c:'Нарушение: на складе взвешивают на неповеренных весах подрядной организации',a:0,w:'Это коррекция. А причина в том, что сотрудник не знал, куда обратиться за своими весами.'},
  {t:'Рассмотреть возможность введения дополнительных площадей для хранения',c:'Нарушение: на стеллажах нет табличек с допустимой нагрузкой',a:2,w:'Ни то ни другое: мимо нарушения и мимо причины. Табличек как не было, так и нет.'}];
@@ -1017,6 +1039,21 @@ function gDraw(cur){const R=document.getElementById('gvs');R.innerHTML='<p class
  GV.forEach((v,k)=>{const b=document.createElement('button');b.className='opt'+(gS[k]?' '+gS[k]:'')+(cur===k?' run':'');b.innerHTML=v.t+(gS[k]?'<small>'+v.w+'</small>':'');
   b.onclick=()=>{gDraw(k);gGo({...v.o,done:bad=>{gS[k]=bad>0?'bad':'good';gDraw(-1)}})};R.appendChild(b)});
  if(gS[3]==='good')R.insertAdjacentHTML('beforeend','<div class="gend">Нарушение держится на том, что <b>машины приходят разом</b>. Разберёмся, почему так выходит.</div>')}
+
+/* ===== второй случай ===== */
+let tmT,tmE=0;const tmS=()=>{const s=Math.max(0,Math.ceil((tmE-Date.now())/1000)),v=document.getElementById('tmv');v.textContent=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Время вышло';if(!s)clearInterval(tmT)};
+document.getElementById('tmb').onclick=e=>{clearInterval(tmT);tmE=Date.now()+240000;tmS();tmT=setInterval(tmS,250);e.currentTarget.textContent='Начать отсчёт снова';e.currentTarget.classList.add('ghost')};
+const RZ=[['Коррекция','Убрать просроченную партию № 14 с этого стеллажа и проверить сроки у остальных партий.'],['Корневая причина','Порядок размещения не учитывает срок годности. Новую партию ставят вперёд, старая остаётся сзади, и её не выдают.'],['КРД','До 1 апреля внести в порядок размещения и выдачи: впереди стоит партия с ближайшим сроком, её выдают первой. Отвечает начальник склада. Подтвердим новой редакцией порядка и проверкой стеллажа.']];
+const RA=[['«Провести кладовщикам инструктаж»','Не та причина. Кладовщик всё делает по порядку: ставит груз на свободное место.'],['«Проверить сроки на всём складе»','Это коррекция, и она нужна. Но следующую партию снова поставят вперёд.'],['«Усилить контроль сроков годности»','Общие слова. Кто, как часто и что сделает, если найдёт просрочку?'],['«Настроить в системе отчёт о сроках»','Хорошее дополнение: предупредит заранее. Но порядок на стеллаже тоже нужно поменять.']];
+let rB=false;window.init_two2=function(){if(rB)return;rB=true;const A=document.getElementById('raz'),B=document.getElementById('raz2');A.innerHTML='<p class="gq">Нажмите на строку, когда прочитаете ответы группы</p>';B.innerHTML='<p class="gq">Если в чате написали так</p>';
+ RZ.forEach(x=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+x[0]+'</b><span>показать ответ</span>';b.onclick=()=>{b.classList.add('good');b.querySelector('span').textContent=x[1]};A.appendChild(b)});
+ RA.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x[0];b.onclick=()=>{if(!b.querySelector('small')){b.classList.add('back');b.insertAdjacentHTML('beforeend','<small>'+x[1]+'</small>')}};B.appendChild(b)})};
+window.init_res=mkQuiz('res_q',[
+ {t:'КРД выполнили вчера, приказ приложен. Руководитель просит сразу поставить 100%',a:2,w:'Приказ подтверждает, что КРД выполнено. Сработало ли оно, покажет только внутренний аудит.'},
+ {t:'До КРД нарушение находили 12 раз в год, после КРД нашли 3 раза',a:1,w:'Стало лучше, но нарушение повторилось, а середины в стандарте нет. Ищем причину, которую не увидели.'},
+ {t:'На аудите прежнее нарушение не повторилось, но в том же процессе нашли другое',a:0,w:'Это КРД своё дело сделало, решение закрепляем в НМД. Для нового нарушения нужен свой анализ.'},
+ {t:'Год нарушения не было. Потом склад перешёл на круглосуточную приёмку, и оно вернулось',a:1,w:'Обстоятельства изменились, появились новые риски. Руководитель заново организует анализ причин.'}],
+ ['Результативно: 100%','Нерезультативно: 0%','Оценивать рано'],{end:'Если нарушение вернулось, проверьте: ту ли причину нашли, не изменились ли обстоятельства, не осталось ли КРД на бумаге.'});
 
 /* ===== год спустя ===== */
 const YR=[{t:'В плане был третий инструктаж',o:{t:[6,5,5]},s:'Пишу это нарушение четвёртый раз. Подписи за инструктаж снова на месте.'},{t:'В плане была новая форма заявки',o:{t:[6,5,5],turns:1},s:'Проход свободен. По этому пункту замечаний нет.'}];
