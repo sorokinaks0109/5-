@@ -16,6 +16,6 @@ window.F=n=>{const t=n/25;let s='',d='',o;
  if((o=vis(t,7.3,9.35))>0){s+='<g stroke="#F0702A" opacity="'+o+'"><circle cx=780 cy=444 r='+(30+22*(1-o)+2*Math.sin(t*6))+' /><path d="M780 '+(410)+'V150"/></g>';d+=box(o,600,56,360,'bad','<b>Пломба</b><span>проверяем до открытия дверей</span>')}
  for(const [a,h,p,x,y,X,b,w] of K)if((o=vis(t,a,18.3))>0){const c=b?'#F0702A':'#1E63B4',r=w?58:44;s+='<g stroke="'+c+'" opacity="'+o+'"><circle cx='+x+' cy='+y+' r='+(r+20*(1-o))+' /><path d="M'+x+' '+(y+r)+'L'+(X+(w?190:165))+' 748" stroke-width=4 /></g>';d+=box(o,X,745,w?390:330,b?'bad':'ok','<b>'+h+'</b><span>'+p+'</span>')}
  if((o=vis(t,12.2,18.3))>0)d+=box(o,60,50,330,'','<div class=kk>Шаг 1</div><b style="font-size:32px">Осмотреть груз</b>');
- if((o=vis(t,21,99))>0){d+=box(o,850,640,700,'','<b style="font-size:44px;line-height:1.15">Подпись ставят последней</b><div class=st>'+['Осмотреть','Снять','Записать','Подписать'].map((q,i)=>'<i style="opacity:'+e(t,21.5+i*.35)+'">'+q+'</i>').join('')+'</div>')}
+ if((o=vis(t,21,99))>0){d+=box(o,745,640,805,'','<b style="font-size:44px;line-height:1.15">Подпись ставят последней</b><div class=st>'+['Осмотреть','Сфотографировать','Записать','Подписать'].map((q,i)=>'<i style="opacity:'+e(t,21.5+i*.35)+'">'+q+'</i>').join('')+'</div>')}
  document.getElementById('s').innerHTML=s;document.getElementById('d').innerHTML=d}
 </script>
