@@ -184,8 +184,7 @@ if os.environ.get('MAN')=='0':c=None
 elif B:c=Chel(.02,.75,6);poza_ishchet(c);c.lico(1.15)
 else:
     c=Chel(.05,.95,10);poza_skaner(c);bpy.context.view_layer.update()
-    pc,al,ac=c.palm('Right');Mw=c.root.matrix_world;pc=Mw@pc;az=8+5
-    SL=.3;e=glb('skaner',SL,0,0,0,az,-8);off=Vector((.0,.13,.3))*SL;e.location=pc+Vector((.035,-.02,.0))-(e.rotation_euler.to_matrix()@off)
+    e=glb('skaner',.3,0,0,0);v_ruku(c,e,.3)
 # ---------- свет и камера
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;g=w.node_tree.nodes['Background'];g.inputs[0].default_value=lin('#DCE8FA');g.inputs[1].default_value=.55
 su=bpy.data.lights.new('s','SUN');su.energy=3.0;su.angle=R(7);so=bpy.data.objects.new('s',su);C.objects.link(so);so.rotation_euler=(R(42),R(-8),R(-32))

@@ -16,8 +16,8 @@ def noise(m,c1,c2,sc=3,bump=.05,det=6,r=None):
     return m
 def nm(k,h,r=.6,mt=0):
     m=mat(h,r,mt).copy();m.name=k;return m
-POL=noise(nm('pol','#C4CDD8',.32),'#B4BECB','#CBD4DE',1.6,.02) if not B else noise(nm('pol','#C4CDD8',.55),'#98A2AE','#C2CAD4',2.1,.05)
-WALL=nm('stena','#E9EEF5',.8);WALLB=nm('niz','#3E7FCB',.6)
+POL=noise(nm('pol','#C4CDD8',.32),'#BFD0E6','#D3E1F2',1.6,.02) if not B else noise(nm('pol','#C4CDD8',.55),'#A3B1C4','#C6D2E2',2.1,.05)
+WALL=nm('stena','#E3ECF8',.8);WALLB=nm('niz','#1673D1',.6)
 WOOD=noise(nm('stol','#D9A566',.45),'#CF9A5C','#E2B47A',5,.03);WOOD.node_tree.nodes['Texture Coordinate'];
 FNT=bpy.data.fonts.load('/usr/share/fonts/opentype/inter/Inter-Bold.otf')
 def txt(s,x,y,z,h,m,par=None,rx=90,rz=0,al='CENTER'):
@@ -183,17 +183,28 @@ exec(open('s5/chel.py').read())
 if B:c=Chel(.02,.75,6);poza_ishchet(c);c.lico(1.15)
 else:
     c=Chel(.05,.95,10);poza_skaner(c);bpy.context.view_layer.update()
-    pc,al,ac=c.palm('Right');Mw=c.root.matrix_world;pc=Mw@pc;az=8+5
-    SL=.3;e=glb('skaner',SL,0,0,0,az,-8);off=Vector((.0,.13,.3))*SL;e.location=pc+Vector((.035,-.02,.0))-(e.rotation_euler.to_matrix()@off)
+    e=glb('skaner',.3,0,0,0);v_ruku(c,e,.3)
 # ---------- свет и камера
-w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;g=w.node_tree.nodes['Background'];g.inputs[0].default_value=lin('#D3E2F8');g.inputs[1].default_value=.55
-su=bpy.data.lights.new('s','SUN');su.energy=2.3;su.angle=R(7);so=bpy.data.objects.new('s',su);C.objects.link(so);so.rotation_euler=(R(42),R(-8),R(-32))
+w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;g=w.node_tree.nodes['Background'];g.inputs[0].default_value=lin('#DCE8FA');g.inputs[1].default_value=.55
+su=bpy.data.lights.new('s','SUN');su.energy=3.0;su.angle=R(7);so=bpy.data.objects.new('s',su);C.objects.link(so);so.rotation_euler=(R(42),R(-8),R(-32))
 def area(x,y,z,s,e,tg,c='#FFFFFF'):
     l=bpy.data.lights.new('a','AREA');l.size=s;l.energy=e;l.color=lin(c)[:3];o=bpy.data.objects.new('a',l);C.objects.link(o);o.location=(x,y,z);o.rotation_euler=(Vector(tg)-Vector((x,y,z))).to_track_quat('-Z','Y').to_euler()
 area(-1,-3.5,4.6,3,130,(0,2,1),'#FFF4E6');area(1.5,-6,2.6,2.5,90,(.1,.8,1.4),'#FFF8F0');area(-3,3.4,2.4,2,60,(-2,0,0))
 cam=bpy.data.cameras.new('c');cam.lens=44;co=bpy.data.objects.new('c',cam);C.objects.link(co);S.camera=co
 cp,tg=Vector((-.6,-8.3,2.95)),Vector((.1,1.0,1.1));co.location=cp;co.rotation_euler=(tg-cp).to_track_quat('-Z','Y').to_euler()
 S.render.engine='CYCLES';cy=S.cycles;cy.device='CPU';cy.samples=SMP;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=5;cy.adaptive_threshold=.03
-S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Punchy';S.view_settings.exposure=1.12
+VAR=os.environ.get('VAR','a')
+S.view_settings.view_transform='Standard';S.view_settings.look='None';S.view_settings.exposure=float(os.environ.get('EX','-.24' if B else '-.08'))
+KART=set(m for k in('korobka_z','korobka') if k in CACHE for d in CACHE[k][0] for m in d.materials)|set(c.M.data.materials[:])
+SAT=float(os.environ.get('SAT','1.22'))
+# сочность: насыщенность на всех материалах
+for m in bpy.data.materials:
+    if not m.use_nodes:continue
+    nt=m.node_tree;b=nt.nodes.get('Principled BSDF')
+    if not b:continue
+    q=b.inputs['Base Color'];h=nt.nodes.new('ShaderNodeHueSaturation');h.inputs['Saturation'].default_value=1.05 if m in KART else SAT
+    if q.links:l=q.links[0].from_socket;nt.links.new(l,h.inputs['Color'])
+    else:h.inputs['Color'].default_value=q.default_value[:]
+    nt.links.new(h.outputs['Color'],q)
 if __name__=='__main__' and OUT!='-':
     S.render.resolution_x=WW;S.render.resolution_y=HH;S.render.filepath=os.path.abspath(OUT);bpy.ops.render.render(write_still=True)

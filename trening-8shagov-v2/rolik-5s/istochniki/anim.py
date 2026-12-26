@@ -14,20 +14,21 @@ def hide(e,v=True):
     e.hide_render=v
     for q in e.children:hide(q,v)
 def reg(n,f=lambda e:True):return [e for k,e in REG if k==n and f(e)]
-DN={-1:((-.28,.05,-.95),(-.12,-.25,-.97),(-.03,-.25,-.97)),1:((.28,.05,-.95),(.12,-.25,-.97),(.03,-.25,-.97))}
-def P(tors=(0,0,0),head=(0,0,0),r=None,l=None,rt=(0,0,0),lt=(0,0,0),rc=(18,5),lc=(18,5),lico=0,loc=(0,0),rz=0):
-    return dict(tors=tors,head=head,r=r or DN[-1],l=l or DN[1],rt=rt,lt=lt,rc=rc,lc=lc,lico=lico,loc=loc,rz=rz)
+DN={-1:VNIZ['Right'],1:VNIZ['Left']}
+LAD=(12,15,18,22);OTK=(14,18,22,26)
+def P(tors=(0,0,0),head=(0,0,0),r=None,l=None,rc=LAD,lc=LAD,rb=0.,lb=0.,lico=0,loc=(0,0),rz=0):
+    f=lambda q:tuple(tuple(map(float,x)) for x in q)
+    return dict(tors=tors,head=head,r=f(r or DN[-1]),l=f(l or DN[1]),rc=rc,lc=lc,rb=rb,lb=lb,lico=lico,loc=loc,rz=rz)
 def lp(a,b,u):
     f=lambda x,y:tuple(f(p,q) for p,q in zip(x,y)) if isinstance(x,tuple) else mix(x,y,u);return {k:f(a[k],b[k]) for k in a}
-def pose(c,p):
+def pose(c,p,W=None,pole=(-.6,.3,-1)):
     for b in c.pb:b.matrix_basis=Matrix.Identity(4)
     c.up();c.root.location=(*p['loc'],0);c.root.rotation_euler=(0,0,R(p['rz']));c.tors(*p['tors']);c.head(*p['head'])
-    c.arm('Right',*p['r'],p['rt'],*p['rc']);c.arm('Left',*p['l'],p['lt'],*p['lc']);c.lico(p['lico'])
-ISH=P((3,2,3),(3,5,9),((-.8,-.25,.45),(.62,-.05,.9),(.75,.0,.45)),((.5,-.15,-.85),(.62,-.7,.12),(.7,-.6,.2)),lt=(0,70,40),rc=(18,0),lc=(10,-5),lico=1.1,loc=(.02,.75),rz=6)
-SKR=P((-4,0,0),(-12,8,-3),((-.35,-.1,-.93),(.22,-.92,.22),(.1,-.95,.15)),rt=(0,0,20),rc=(45,14),loc=(.05,.95),rz=10)
-def scan_v_ruke(c,e,L=.3,kr=0):
-    pc,al,ac=c.palm('Right');M=c.root.matrix_world;d=(M.to_3x3()@al);az=math.degrees(math.atan2(d.y,d.x))+90;e.rotation_euler=(R(-8+kr),0,R(az));e.scale=(L,)*3
-    e.location=(M@pc)+Matrix.Rotation(R(az),3,'Z')@Vector((.035,-.02,0))-(e.rotation_euler.to_matrix()@(Vector((0,.13,.3))*L))
+    u,f,h,n=p['r']
+    if W is not None:
+        U,F=c.ik('Right',W[0],pole);u=Vector(u).normalized().lerp(U,W[1]);f=Vector(f).normalized().lerp(F,W[1])
+    c.arm('Right',u,f,h,n,p['rc'],p['rb']);c.arm('Left',*p['l'],p['lc'],p['lb']);c.lico(p['lico'])
+ISH=P((3,2,3),(3,5,9),((-.80,-.46,.40),(.46,-.36,.80),(.90,-.12,.26),(.1,-.35,-1)),((.34,.02,-.94),(.55,-.80,.16),(.62,-.76,.08),(-.15,.1,1)),rc=(8,8,10,14),lc=OTK,lico=1.1,loc=(.02,.75),rz=6)
 FR={}
 def scena(n):
     def w(f):FR[n]=f;return f
@@ -36,7 +37,7 @@ NM={}
 if SC=='A':
     c=Chel()
     def go(t):
-        q=dict(ISH);y=-26*math.sin(t*2.6-.3);q['head']=(y,6+4*math.sin(t*3),7);q['tors']=(3-y*.25,2,3);pose(c,q)
+        q=dict(ISH);y=5-19*math.sin(t*2.6-.3);q['head']=(y,6+4*math.sin(t*3),7);q['tors']=(3-y*.25,2,3);pose(c,q)
         u=sm(t,0,3.1);camera(mv((-.9,-7.2,2.7),(.35,-3.6,1.95),u),mv((.0,1,1.1),(-.12,.75,1.38),u),44)
 if SC=='B':
     c=Chel();rn=random.Random(8);IT=[]
@@ -106,11 +107,13 @@ if SC=='H':
             if f.center.z>.903 or (f.center.z>.893 and f.center.y<-.07):f.material_index=k
     for e in reg('pogruzchik'):hide(e)
     H1,H2,H3=Chel(),Chel(),Chel();kaska(H1,nm('k1','#F0641A',.35));kaska(H3,nm('k2','#1673D1',.35))
-    PN=((.15,-.75,.45),(.1,-.35,.95),(.05,-.2,1))
+    ZH=lambda w,k=1.:((.26,-.10,-.95),(.34,-.90,.22+.10*w),(.30,-.93,.16+.10*w),(-.35,.1,1))
+    ZR=lambda w:tuple((-q[0],q[1],q[2]) for q in ZH(w))
     def go(t):
-        w=math.sin(t*5);pose(H1,lp(P((6,0,0),(22,4,0),loc=(-.85,.75),rz=38),P((8,2,0),(24,-2,4),l=((.3,-.5,-.7),(.25,-.85,.3+.12*w),(.2,-.9,.35)),lt=(0,60,30),lc=(10,-5),loc=(-.85,.75),rz=38),sm(t,.2,.5)-sm(t,1.7,.5)))
-        q=lp(P((0,0,0),(-20,4,0),loc=(.05,1.05),rz=0),P((0,-2,0),(6,-6,0),r=((-.45,-.45,-.3),(-.05,-.35,.95),(0,-.15,1)),rt=(0,0,0),rc={'Index':0,'Middle':62,'Ring':66,'Pinky':66} if 0 else (30,10),loc=(.05,1.05),rz=0),bk(t,1.75,.5));pose(H2,q)
-        pose(H3,lp(P((-6,0,0),(-22,5,0),loc=(.95,.75),rz=-38),P((-6,3,0),(-20,-5,-4),r=((-.3,-.5,-.7),(-.25,-.85,.35-.1*w),(-.2,-.9,.4)),rt=(0,-60,-30),rc=(10,-5),loc=(.95,.75),rz=-38),sm(t,2.3,.5)))
+        w=math.sin(t*5.2);v=math.sin(t*4.6+1)
+        pose(H1,lp(P((6,0,0),(22,4,0),loc=(-.85,.75),rz=38),P((8,2,0),(24,-2,4),l=ZH(w),lc=OTK,loc=(-.85,.75),rz=38),sm(t,.2,.55)-sm(t,1.7,.6)))
+        k=sm(t,1.65,.6);pose(H2,lp(P((0,0,0),(-20,4,0),loc=(.05,1.05),rz=0),P((0,-2,0),(6,-5,0),r=ZR(v),l=ZH(-v),rc=OTK,lc=OTK,loc=(.05,1.05),rz=0),k-.0))
+        pose(H3,lp(P((-6,0,0),(-22,5,0),loc=(1.0,.75),rz=-38),P((-6,3,0),(-20,-5,-4),r=((-.16,-.05,-.98),(-.02,-.93,.26-.10*w),(.02,-.96,.18-.10*w),(.35,.1,1)),rc=OTK,loc=(1.0,.75),rz=-38),sm(t,2.4,.55)))
         u=sm(t,0,3.9);camera(mv((-1.0,-4.6,1.9),(.6,-4.2,1.75),u),(.05,.9,1.28),44)
 if SC=='I':
     for o in bpy.data.objects:
@@ -134,16 +137,19 @@ if SC=='I':
         if o.parent is None and abs(o.location.x-.62)<.01 and 2<o.location.y<2.3 and o.location.z<1.1:o.location.y-=.2;o.location.x-=.02
     s_=glb('skaner',.3,.6,1.98,.99,180);c=Chel();DK_=Vector((.6,1.95,1.09))
     area(.4,4.6,2.6,1.6,55,(.3,1.4,1.4),'#FFF6EC')
-    ST0=P((0,0,0),(18,2,0),loc=(.28,1.42),rz=180);ST1=P((-6,6,0),(-24,20,0),loc=(.28,1.42),rz=180)
-    GR_=P((-10,12,0),(-14,22,0),((-.35,-.55,-.76),(-.16,-.98,.05),(-.05,-.98,-.1)),rt=(0,0,20),rc=(24,8),loc=(.28,1.46),rz=180)
-    UP=P((3,0,0),(-6,3,0),((-.4,-.25,-.88),(.2,-.75,.62),(.08,-.85,.5)),rt=(0,0,20),rc=(45,14),loc=(.28,1.42),rz=180)
+    LC=dict(loc=(.28,1.40),rz=180);LV=((.26,.02,-.96),(.14,-.42,-.90),(.10,-.40,-.92),(-1,-.2,0))
+    ST0=P((0,0,0),(18,2,0),**LC);ST1=P((-6,6,0),(-22,18,0),**LC);RD=((-.3,-.1,-.95),(0,-.9,.3),(.04,-1,0),(1,0,0))
+    MD=P((-4,6,0),(-20,20,0),r=RD,rc=(20,22,24,26),rb=.15,**LC);GR_=P((-10,12,0),(-14,22,0),r=((-.3,-.3,-.8),(0,-.95,-.1),(0,-1,0),(1,0,0)),rc=(24,26,28,30),rb=.25,**LC)
+    ZH_=dict(GR_);ZH_['rc']=(62.,68.,72.,76.);ZH_['rb']=1.
+    UP=P((3,0,0),(-4,4,0),r=((-.3,-.3,-.8),(.2,-.9,.3),(.46,-.88,.14),(.88,.46,0)),rc=(62.,68.,72.,76.),rb=1.,**LC)
     def go(t):
-        q=lp(ST0,ST1,sm(t,1.0,.45));q=lp(q,GR_,sm(t,2.15,.6))
-        if t>2.85:g=dict(GR_);g['rc']=lp(dict(a=(24.,8.)),dict(a=(45.,14.)),sm(t,2.85,.15))['a'];q=lp(g,UP,sm(t,3.0,.6));nk=6*math.sin((t-3.7)*9)*math.exp(-(t-3.7)*2.2) if t>3.7 else 0;q['head']=(q['head'][0],q['head'][1]+nk,0)
-        pose(c,q)
-        if t>2.95:
-            scan_v_ruke(c,s_);p1,r1=s_.location.copy(),s_.rotation_euler.copy();v=sm(t,2.95,.18)
-            if v<1:s_.location=Vector((.6,1.98,.99)).lerp(p1,v);s_.rotation_euler=(mix(0,r1.x,v),0,r1.z)
+        q=lp(ST0,ST1,sm(t,.9,.45));q=lp(q,MD,sm(t,1.35,.55));q=lp(q,GR_,sm(t,1.9,.65));q=lp(q,ZH_,sm(t,2.5,.3));q=lp(q,UP,sm(t,2.95,.7))
+        if t>3.7:q['head']=(q['head'][0],q['head'][1]+6*math.sin((t-3.7)*9)*math.exp(-(t-3.7)*2.2),0)
+        c.root.location=(*q['loc'],0);c.root.rotation_euler=(0,0,R(180));c.up();Mi=c.A.matrix_world.inverted();h,n=Vector((0,-1,0)),Vector((1,0,0))
+        Wg=Mi@Vector((.6,1.941,1.08))-c.hvat('Right',h,n);Wm=Vector((-.235,-.13,.66));Wu=Vector((-.13,-.225,.665))
+        W=Wm.lerp(Wg+n*-.03,sm(t,1.9,.6));W=W.lerp(Wg,sm(t,2.4,.25));W=W.lerp(Wu,sm(t,2.95,.7));pose(c,q,(W,sm(t,1.35,.55)))
+        if t>2.8:
+            v_ruku(c,s_,.3);p1,e1=s_.location.copy(),s_.rotation_euler.to_quaternion();v=sm(t,2.8,.2);s_.location=Vector((.6,1.98,.99)).lerp(p1,v);s_.rotation_euler=Quaternion((0,0,1),R(180)).slerp(e1,v).to_euler()
         else:s_.location=(.6,1.98,.99);s_.rotation_euler=(0,0,R(180))
         u=sm(t,1.2,2.4);camera(mv((-.35,4.7,1.75),(1.15,3.75,1.72),u),mv((.3,1.5,1.25),(.32,1.5,1.3),u),46)
         cam.dof.use_dof=True;cam.dof.aperture_fstop=1.6;cam.dof.focus_distance=(co.location-Vector((.3,1.5,1.3))).length
