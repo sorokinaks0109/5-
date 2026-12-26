@@ -174,7 +174,7 @@ if SC=='still':
         's_board':((.0,-.35,1.9),(.38,2.5,1.84),40),'s_nokey':((.0,-.35,1.9),(.38,2.5,1.84),40),'s_std':((1.25,.35,1.85),(1.78,2.5,1.72),42)}
     if key=='s_truck':
         for e in reg('stul')+reg('telezhka')+reg('bak')+[e for n,e in REG if n=='korobka_z' and e.parent is None and e.location.x<-2]:hide(e)
-    cy.samples=24
+    cy.samples=10;cy.denoising_quality='FAST'
     for n in ARG[0].split(','):
         if n=='s_nokey':
             k=[e for q,e in REG if e.parent==PG and abs(e.location.x+.62)<.01];[hide(e) for e in k]
@@ -188,6 +188,15 @@ if SC=='J':
     for q in(tr,co):
         for cu in ([] if not q.animation_data else [cu for l in q.animation_data.action.layers for s in l.strips for b in s.channelbags for cu in b.fcurves]):
             for k in cu.keyframe_points:k.interpolation='LINEAR'
+def kach(w,h,sp,bo,dq):
+    S.render.resolution_x=w;S.render.resolution_y=h;cy.samples=sp;cy.max_bounces=bo;cy.diffuse_bounces=min(bo,2);cy.glossy_bounces=2;cy.transparent_max_bounces=2;cy.caustics_reflective=cy.caustics_refractive=False;cy.denoising_quality=dq;cy.denoising_prefilter='FAST' if dq!='HIGH' else 'ACCURATE'
+if os.environ.get('BENCH'):
+    go(1.)
+    for q_ in((1440,810,4,3,'FAST'),(1280,720,4,3,'FAST'),(1280,720,3,2,'FAST'),(1280,720,4,3,'BALANCED')):
+        for rep in(0,1):
+            kach(*q_);q=time.time();S.render.filepath=os.path.abspath('s5/pt/b_%d_%d_%d_%s.png'%(q_[0],*q_[2:]));bpy.ops.render.render(write_still=True);print('к',q_,round(time.time()-q,1),flush=True)
+    sys.exit()
+if not TEST:kach(*((1440,810,4,3,'FAST') if SC=='I' else (1280,720,4,3,'FAST') if SC in 'AH' else (1280,720,3,2,'FAST')))
 for f in range(a,z,st):
     p=os.path.abspath('%s/%04d.png'%(d,f))
     if os.path.exists(p) and not TEST:continue

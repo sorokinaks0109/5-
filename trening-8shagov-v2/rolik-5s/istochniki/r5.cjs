@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const [m,a,z,sub]=process.argv.slice(2);const D=__dirname;const b=await chromium.launch();const p=await b.newPage({viewport:{width:1600,height:900}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+D+'/r5.html');await p.evaluate(()=>document.fonts.ready);
+const ls=d=>fs.existsSync(d)?fs.readdirSync(d).map(x=>+x.slice(0,4)):[];const R={},T={};for(const s of 'ABDEFGHIJ'){R[s]=ls(D+'/pf/'+s);T[s]=ls(D+'/pt/'+s)}
+const go=async(v,o,q)=>{await p.evaluate(async([v,R,T,test,ST])=>{await F(v,k=>{if(k=='bylo'||k=='stalo')return 'o/'+k+'.png';if(k[0]=='s')return test&&!ST.includes(k+'.png')?'o/bylo.png':'st/'+k+'.png';const [s,n]=k.split('/');if(R[s].includes(+n))return 'pf/'+k+'.png';if(!test)throw Error('нет кадра '+k);const L=T[s].length?T[s]:R[s],d=T[s].length?'pt':'pf';const c=L.reduce((q,x)=>Math.abs(x-n)<Math.abs(q-n)?x:q);return d+'/'+s+'/'+String(c).padStart(4,'0')+'.png'})},[v,R,T,m==='t',fs.readdirSync(D+'/st')]);await p.screenshot({path:o,...(q?{type:'jpeg',quality:q}:{})})};
+if(m==='t'){fs.mkdirSync(z,{recursive:true});for(const v of a.split(','))await go(+v,`${z}/${(+v).toFixed(2).padStart(5,'0')}.jpg`,90)}
+else for(let n=+a;n<+z;n++){const f=`${D}/dv/${String(n).padStart(5,'0')}.jpg`;if(!fs.existsSync(f))await go(n/+sub,f,95)}
+await b.close()})()
