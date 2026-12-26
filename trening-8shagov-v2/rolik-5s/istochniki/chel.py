@@ -1,3 +1,6 @@
+exec(open('s5/ruka.py').read())
+UG_X=obhvat()
+KOZHA=[(.67,.345,.235,1),(.59,.23,.15,1)];KESH={}
 from mathutils import Quaternion
 class Chel:
     P='/home/user/5-/trening-8shagov-v2/rolik-5s/modeli/chelovek_rig.glb'
@@ -12,7 +15,7 @@ class Chel:
             for l in list(n.inputs['Metallic'].links):m.node_tree.links.remove(l)
             n.inputs['Roughness'].default_value=.55;n.inputs['Metallic'].default_value=0
         s.root=bpy.data.objects.new('chel',None);S.collection.objects.link(s.root);s.A.parent=s.root;s.root.location=(x,y,0);s.root.rotation_euler=(0,0,R(rz));s.root.scale=(h,)*3
-        s.pb=s.A.pose.bones
+        s.pb=s.A.pose.bones;s.novye_kisti()
     def lico(s,a=1):
         """озадаченное лицо: уголки рта вниз, брови домиком"""
         me=s.M.data
@@ -30,10 +33,32 @@ class Chel:
     def aim(s,n,d,tw=0):
         p=s.b(n);c=(p.tail-p.head).normalized();d=Vector(d).normalized();s.rot(n,c.rotation_difference(d))
         if tw:s.rot(n,Quaternion(d,R(tw)))
+    KH=dict(Right=((-.291,-.029,.446),(.018,-.047,0)),Left=((.291,-.029,.450),(-.018,-.047,0)))
+    def novye_kisti(s):
+        """убирает прежние кисти (шесть пальцев, неверные суставы) и ставит новые"""
+        me=s.M.data;s.fr={};nm={g.index:g.name.split(':')[-1] for g in s.M.vertex_groups}
+        W=np.array([sum(g.weight for g in v.groups if 'Hand' in nm[g.group]) for v in me.vertices])
+        im=[n.image for n in me.materials[0].node_tree.nodes if n.type=='TEX_IMAGE' and n.image.name.startswith('Color')][0];w,h=im.size;px=np.empty(w*h*4,np.float32);im.pixels.foreach_get(px);px=px.reshape(h,w,4)
+        uv=np.empty(len(me.loops)*2);me.uv_layers[0].data.foreach_get('uv',uv);uv=uv.reshape(-1,2);cl_=px[(np.clip(uv[:,1]%1,0,.9999)*h).astype(int),(np.clip(uv[:,0]%1,0,.9999)*w).astype(int),:3]
+        P=np.array([v.co[:] for v in me.vertices]);kill=[]
+        for p in me.polygons:
+            li=list(p.loop_indices);vi=list(p.vertices)
+            if W[vi].mean()>.3 and cl_[li].mean(0)[0]>cl_[li].mean(0)[2]*1.12 and P[vi][:,2].mean()<.51 and abs(P[vi][:,0]).mean()>.2:kill.append(p.index)
+        import bmesh
+        bm=bmesh.new();bm.from_mesh(me);bm.faces.ensure_lookup_table();bmesh.ops.delete(bm,geom=[bm.faces[i] for i in kill],context='FACES')
+        # мелкие обрывки у манжеты
+        bm.to_mesh(me);bm.free()
+        mt=bpy.data.materials.get('kozha')
+        if not mt:
+            mt=bpy.data.materials.new('kozha');mt.use_nodes=True;nt=mt.node_tree;b=nt.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.52;b.inputs['Subsurface Weight'].default_value=.12;b.inputs['Subsurface Radius'].default_value=(.02,.008,.005);b.inputs['Subsurface Scale'].default_value=.5
+            at=nt.nodes.new('ShaderNodeAttribute');at.attribute_name='rum';mx=nt.nodes.new('ShaderNodeMix');mx.data_type='RGBA';nt.links.new(at.outputs['Fac'],mx.inputs[0]);mx.inputs[6].default_value=KOZHA[0];mx.inputs[7].default_value=KOZHA[1];nt.links.new(mx.outputs[2],b.inputs['Base Color'])
+        for sd in('Right','Left'):
+            H=Vector(s.A.data.bones['mixamorig:'+sd+'Hand'].head_local);m,c=s.KH[sd];h_=(Vector(m)-H).normalized();c=Vector(c);c=(c-h_*c.dot(h_)).normalized();n=c.cross(h_) if sd=='Right' else h_.cross(c)
+            s.fr[sd]=s.A.data.bones['mixamorig:'+sd+'Hand'].matrix_local.to_3x3().inverted()@Matrix((h_,c,n)).transposed()
+            o=bpy.data.objects.new('kist_'+sd,bpy.data.meshes.new('kist_'+sd));S.collection.objects.link(o);o.parent=s.A;o.data.materials.append(mt);setattr(s,'k'+sd,o);s.kesh={}
     def osi(s,side):
         """h вдоль ладони к пальцам, c поперёк к указательному, n куда смотрит ладонь"""
-        H=s.b(side+'Hand').head;i,p,m=[s.b(side+'Hand%s1'%q).head for q in('Index','Pinky','Middle')]
-        h=(m-H).normalized();c=(i-p);c=(c-h*c.dot(h)).normalized();n=c.cross(h) if side=='Right' else h.cross(c);return h,n,c
+        m=s.b(side+'Hand').matrix.to_3x3().normalized()@s.fr[side];return m.col[0].copy(),m.col[2].copy(),m.col[1].copy()
     def kist(s,side,f,h,n):
         """направить кисть вдоль h ладонью к n; половину поворота берёт предплечье"""
         h=Vector(h).normalized();n=Vector(n);n=(n-h*n.dot(h)).normalized()
@@ -41,40 +66,44 @@ class Chel:
             a,b,_=s.osi(side);s.rot(side+'Hand',a.rotation_difference(h));a,b,_=s.osi(side);b=(b-h*b.dot(h)).normalized();return math.atan2(b.cross(n).dot(h),b.dot(n))
         q=ugol();s.rot(side+'ForeArm',Quaternion(Vector(f).normalized(),q*.6));s.rot(side+'Hand',Quaternion(h,ugol()))
     def pal(s,side,curl,thumb):
-        """curl: углы сгиба к ладони (указательный, средний, безымянный, мизинец); thumb: 0 свободно, 1 обхват"""
-        h,n,c=s.osi(side);ax=h.cross(n).normalized()
-        for fn,a in zip(('Index','Middle','Ring','Pinky'),curl):
-            for i,k in((1,.9),(2,1.15),(3,.8)):s.rot(side+'Hand%s%d'%(fn,i),Quaternion(ax,R(a*k)))
-        if thumb>0:
-            for i,(a,b,d) in((1,(.45,.80,.40)),(2,(.80,.50,.15)),(3,(.95,-.05,-.1))):
-                p=s.b(side+'HandThumb%d'%i);o=(p.tail-p.head).normalized() if i<3 else p.matrix.to_3x3().col[1].normalized();t=(h*a+n*b+c*d).normalized();s.rot(side+'HandThumb%d'%i,o.rotation_difference(o.lerp(t,thumb).normalized()))
+        """curl: четыре угла либо 4x3 угла по суставам; thumb: 0 свободно, 1 раскрыт, 2 обхват"""
+        ug={}
+        for f,a in zip(FN,curl):ug[f]=tuple(a) if isinstance(a,(tuple,list)) else (a*.8,a*1.2,a*.8)
+        A,B,k=(BOL0,BOLO,thumb) if thumb<=1 else (BOLO,BOLX,thumb-1);th=[tuple(p+(q-p)*k for p,q in zip(x,y)) for x,y in zip(A,B)]
+        o=getattr(s,'k'+side);ke=str([[round(x,2) for x in ug[f]] for f in FN])+str([[round(x,3) for x in y] for y in th])
+        if ke not in KESH:KESH[ke]=forma(cepi(ug,th))
+        v,fc,ru=KESH[ke];h,n,c=s.osi(side);v=v@np.array((h,c,n))+np.array(s.b(side+'Hand').head)
+        if side=='Left':fc=fc[:,::-1]
+        me=bpy.data.meshes.new('kist_'+side);me.vertices.add(len(v));me.vertices.foreach_set('co',v.ravel().astype(np.float32));me.loops.add(len(fc)*3);me.loops.foreach_set('vertex_index',fc.ravel());me.polygons.add(len(fc));me.polygons.foreach_set('loop_start',np.arange(len(fc))*3);me.update(calc_edges=True);me.polygons.foreach_set('use_smooth',np.ones(len(fc),bool))
+        a=me.attributes.new('rum','FLOAT','POINT');a.data.foreach_set('value',ru.astype(np.float32));me.materials.append(bpy.data.materials['kozha']);old=o.data;o.data=me;bpy.data.meshes.remove(old)
     def arm(s,side,u,f,h,n,curl=(12,15,18,22),thumb=0):
         s.aim(side+'Arm',u);s.aim(side+'ForeArm',f);s.kist(side,f,h,n);s.pal(side,curl,thumb)
     def ik(s,side,W,pole):
         """направления плеча и предплечья, чтобы запястье пришло в W (оси фигуры)"""
         A=s.b(side+'Arm').head;l1=(s.b(side+'ForeArm').head-A).length;l2=(s.b(side+'Hand').head-s.b(side+'ForeArm').head).length
         d=Vector(W)-A;L=min(d.length,(l1+l2)*.985);e=d.normalized();x=(l1*l1-l2*l2+L*L)/(2*L);r=math.sqrt(max(0,l1*l1-x*x));p=Vector(pole);p=(p-e*p.dot(e)).normalized();E=A+e*x+p*r;return (E-A).normalized(),(A+e*L-E).normalized()
-    def hvat(s,side,h,n,off=(.050,.021)):
+    def hvat(s,side,h,n):
         """сдвиг от запястья к середине рукоятки в кулаке"""
-        return Vector(h).normalized()*off[0]+Vector(n).normalized()*off[1]
+        return Vector(h).normalized()*RH[0]+Vector(n).normalized()*RH[1]
     def head(s,yaw=0,pitch=0,roll=0,neck=.35):
         for n,k in(('Neck',neck),('Head',1-neck)):
             for ax,a in(((0,0,1),yaw),((1,0,0),pitch),((0,1,0),roll)):s.rot(n,Quaternion(ax,R(a*k)))
     def tors(s,yaw=0,pitch=0,roll=0):
         for n in('Spine','Spine1'):
             for ax,a in(((0,0,1),yaw),((1,0,0),pitch),((0,1,0),roll)):s.rot(n,Quaternion(ax,R(a/2)))
-    def palm(s,side):
-        """точка ладони и оси: вдоль пальцев, поперёк (к указательному)"""
-        h=s.b(side+'Hand').head;i,p,m=[s.b(side+'Hand%s1'%q).head for q in('Index','Pinky','Middle')];return (h+m)/2*1.0,(m-h).normalized(),(i-p).normalized()
 VNIZ=dict(Right=((-.24,.06,-.95),(-.10,-.20,-.97),(-.05,-.14,-1),(1,-.1,0)),Left=((.24,.06,-.95),(.10,-.20,-.97),(.05,-.14,-1),(-1,-.1,0)))
+XV=tuple(UG_X[f] for f in FN)
+RU=Vector((0,.095,.33));RO=Vector((0,-.31,.951)).normalized()     # середина и ось рукоятки у сканера
+def os_skanera():
+    """столбцы: оси n,h,c кисти в осях сканера"""
+    c=RO;n=Vector((1,0,0));h=n.cross(c);return n,h,c
 def poza_ishchet(c):
-    c.tors(3,2,3);c.head(3,5,9)
-    c.arm('Right',(-.80,-.46,.40),(.46,-.36,.80),(.90,-.12,.26),(.1,-.35,-1),(8,8,10,14))
-    c.arm('Left',(.34,.02,-.94),(.55,-.80,.16),(.62,-.76,.08),(-.15,.1,1),(14,18,22,26))
-def derzhit(c,W=(-.10,-.235,.60),h=(.42,-.9,.12),n=(.9,.42,0)):
-    u,f=c.ik('Right',W,(-.6,.3,-1));c.arm('Right',u,f,h,n,(62,68,72,76),1)
-def v_ruku(c,e,L):
+    c.tors(-14,7,2);c.head(-22,11,4);c.arm('Right',*VNIZ['Right']);c.arm('Left',*VNIZ['Left'])
+def derzhit(c,W=(-.12,-.235,.62),h=(.42,-.9,.02),n=(.9,.42,0)):
+    u,f=c.ik('Right',W,(-.6,.3,-1));c.arm('Right',u,f,h,n,XV,2)
+def v_ruku(c,e,L=None):
     """поставить сканер e в правый кулак"""
-    h,n,k=c.osi('Right');H=c.b('RightHand').head;q=H+c.hvat('Right',h,n);M=c.A.matrix_world;m3=M.to_3x3().normalized();B=Matrix((m3@n,-(m3@h),m3@k)).transposed();e.rotation_euler=B.to_euler();e.scale=(L,)*3;e.location=M@q-B@(Vector((0,.13,.3))*L)
+    L=L or SM;h,n,k=c.osi('Right');H=c.b('RightHand').head;q=H+c.hvat('Right',h,n);M=c.A.matrix_world;m3=M.to_3x3().normalized()
+    K=Matrix((n,h,k)).transposed();N,h0,c0=os_skanera();B=m3@K@Matrix((N,h0,c0));e.rotation_euler=B.to_euler();e.scale=(L*SX,L,L);e.location=M@q-B@(RU*L)
 def poza_skaner(c):
     c.tors(-4,0,0);c.head(-12,8,-3);derzhit(c);c.arm('Left',*VNIZ['Left'])

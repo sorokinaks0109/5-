@@ -15,7 +15,8 @@ def hide(e,v=True):
     for q in e.children:hide(q,v)
 def reg(n,f=lambda e:True):return [e for k,e in REG if k==n and f(e)]
 DN={-1:VNIZ['Right'],1:VNIZ['Left']}
-LAD=(12,15,18,22);OTK=(14,18,22,26)
+G4=lambda q:tuple((a*.8,a*1.2,a*.8) for a in q)
+LAD=G4((12,15,18,22));OTK=G4((14,18,22,26));RAS=((-6,3,3),)*4;XV_=tuple(tuple(map(float,q)) for q in XV)
 def P(tors=(0,0,0),head=(0,0,0),r=None,l=None,rc=LAD,lc=LAD,rb=0.,lb=0.,lico=0,loc=(0,0),rz=0):
     f=lambda q:tuple(tuple(map(float,x)) for x in q)
     return dict(tors=tors,head=head,r=f(r or DN[-1]),l=f(l or DN[1]),rc=rc,lc=lc,rb=rb,lb=lb,lico=lico,loc=loc,rz=rz)
@@ -28,7 +29,10 @@ def pose(c,p,W=None,pole=(-.6,.3,-1)):
     if W is not None:
         U,F=c.ik('Right',W[0],pole);u=Vector(u).normalized().lerp(U,W[1]);f=Vector(f).normalized().lerp(F,W[1])
     c.arm('Right',u,f,h,n,p['rc'],p['rb']);c.arm('Left',*p['l'],p['lc'],p['lb']);c.lico(p['lico'])
-ISH=P((3,2,3),(3,5,9),((-.80,-.46,.40),(.46,-.36,.80),(.90,-.12,.26),(.1,-.35,-1)),((.34,.02,-.94),(.55,-.80,.16),(.62,-.76,.08),(-.15,.1,1)),rc=(8,8,10,14),lc=OTK,lico=1.1,loc=(.02,.75),rz=6)
+ISH=P((0,7,1),(0,16,4),lico=1.1,loc=(.02,.75),rz=4)
+def ishet(t):
+    """оглядывается: стол и ящики, пол, коробки"""
+    y=34*math.sin(t*2.3+.5);q=dict(ISH);q['tors']=(y*.45,7+2*math.sin(t*4.6),1-y*.06);q['head']=(y*.75,10+4*math.cos(t*4.6),4-y*.08);return q
 FR={}
 def scena(n):
     def w(f):FR[n]=f;return f
@@ -37,7 +41,7 @@ NM={}
 if SC=='A':
     c=Chel()
     def go(t):
-        q=dict(ISH);y=5-19*math.sin(t*2.6-.3);q['head']=(y,6+4*math.sin(t*3),7);q['tors']=(3-y*.25,2,3);pose(c,q)
+        pose(c,ishet(t))
         u=sm(t,0,3.1);camera(mv((-.9,-7.2,2.7),(.35,-3.6,1.95),u),mv((.0,1,1.1),(-.12,.75,1.38),u),44)
 if SC=='B':
     c=Chel();rn=random.Random(8);IT=[]
@@ -61,7 +65,7 @@ if SC=='B':
                 v=cl((t-3.95-d2*1.5)/.7);v=v**2.4;sg=1 if l0.x>-.3 else -1;L+=Vector((sg*7.5,-1.5,2.6))*v;ro+=Vector((2,3*sg,2))*v
             else:L.z=l0.z+.75*u+.05*math.sin(t*2.4)
             e.location=L;e.rotation_euler=ro
-        y=16*math.sin(t*1.7);q=lp(ISH,P((0,-3,0),(y,-9,0),lico=0,loc=(.02,.75),rz=6),sm(t,.15,.6));pose(c,q)
+        y=16*math.sin(t*1.7);q=lp(ishet(0),P((0,-3,0),(y,-9,0),lico=0,loc=(.02,.75),rz=6),sm(t,.15,.6));pose(c,q)
         u=t/5.7;camera(mv((-1.1,-8.2,2.8),(.55,-7.7,2.75),sm(u,0,1)),(.0,1,1.22),43)
 if SC=='D':
     T0=[e for n,e in REG if e.parent==PG];T0.sort(key=lambda e:e.location.x);DT=[(e,e.location.copy(),e.rotation_euler.copy()) for e in T0]
@@ -73,11 +77,20 @@ if SC=='D':
         u=t/4;camera(mv((-.75,-.75,2.15),(1.05,-.55,1.8),sm(u,0,1)),mv((.25,2.5,1.86),(.42,2.5,1.82),u),44,0)
 if SC=='E':
     for e in reg('pogruzchik')+reg('gruzovik'):hide(e)
-    s_=glb('skaner',.3,0,0,0);A0,B0=Vector((3.2,1.95,1.78)),Vector((.62,2.17,1.0))
+    s_=glb('skaner',.3,0,0,0);PT=[(3.93,2.06,2.05),(3.93,1.45,2.10),(2.9,1.36,2.02),(1.5,1.36,1.70),(.66,1.72,1.50),(.62,2.255,1.32),(.62,2.255,1.0)]
+    KT=(.35,.75,1.05,1.35,1.62,1.88,2.05)
+    def put_(t):
+        if t<=KT[0]:return Vector(PT[0])
+        if t>=KT[-1]:return Vector(PT[-1])
+        i=max(k for k in range(len(KT)) if KT[k]<=t);g=lambda k:Vector(PT[max(0,min(len(PT)-1,k))]);T=lambda k:KT[max(0,min(len(KT)-1,k))]
+        h=KT[i+1]-KT[i];u=(t-KT[i])/h;m0=Vector() if i==0 else (g(i+1)-g(i-1))/(T(i+1)-T(i-1))*h;m1=Vector() if i+2>=len(PT) else (g(i+2)-g(i))/(T(i+2)-T(i))*h
+        return g(i)*(2*u**3-3*u*u+1)+m0*(u**3-2*u*u+u)+g(i+1)*(-2*u**3+3*u*u)+m1*(u**3-u*u)
     def go(t):
-        u=sm(t,.55,1.35);p=A0.lerp(B0,u);p.z+=.55*math.sin(math.pi*u)**.8;p.y-=.45*math.sin(math.pi*u);w=max(0,t-1.9);p.z+=.05*abs(math.sin(w*11))*math.exp(-w*6)
-        s_.location=p;s_.rotation_euler=(math.sin(math.pi*u)*-.5,0,u*6.283);s_.scale=(mix(.36,.32,u),)*3
-        v=sm(t,.65,1.4);camera(mv((1.9,-1.9,2.0),(.15,-.35,1.62),v),mv((2.95,2.1,1.72),(.66,2.1,1.06),v),44)
+        p=put_(t);w=max(0,t-2.05);p.z+=.03*abs(math.sin(w*11))*math.exp(-w*7)
+        u=sm(t,.75,.95);L=mix(.36,.30,u);s_.location=p;s_.rotation_euler=(math.sin(math.pi*u)*-.35,0,u*3*math.pi);s_.scale=(L*SX,L,L)
+        v=sm(t,.6,1.35);tg=mv((3.2,2.1,1.85),(.66,2.1,1.06),v);tg=tg.lerp(p+Vector((-.1,.3,-.22)),.75*math.sin(math.pi*v));camera(mv((2.3,-2.1,2.05),(.15,-.35,1.62),v),tg,44)
+if SC in 'FH':
+    q_=glb('skaner',.3,.62,2.255,1.0,180);q_.scale=(.3*SX,.3,.3)
 if SC=='F':
     br=reg('metla')[0];rn=random.Random(3);DU=[mat('#8C7B66'),mat('#A9977E'),mat('#5F666F')];PT=[]
     for i in range(170):
@@ -135,22 +148,28 @@ if SC=='I':
     # док ближе к краю
     for o in bpy.data.objects:
         if o.parent is None and abs(o.location.x-.62)<.01 and 2<o.location.y<2.3 and o.location.z<1.1:o.location.y-=.2;o.location.x-=.02
-    s_=glb('skaner',.3,.6,1.98,.99,180);c=Chel();DK_=Vector((.6,1.95,1.09))
+    s_=glb('skaner',.3,.6,2.047,.99,180);c=Chel();DK_=Vector((.6,1.95,1.09))
     area(.4,4.6,2.6,1.6,55,(.3,1.4,1.4),'#FFF6EC')
-    LC=dict(loc=(.28,1.40),rz=180);LV=((.26,.02,-.96),(.14,-.42,-.90),(.10,-.40,-.92),(-1,-.2,0))
-    ST0=P((0,0,0),(18,2,0),**LC);ST1=P((-6,6,0),(-22,18,0),**LC);RD=((-.3,-.1,-.95),(0,-.9,.3),(.04,-1,0),(1,0,0))
-    MD=P((-4,6,0),(-20,20,0),r=RD,rc=(20,22,24,26),rb=.15,**LC);GR_=P((-10,12,0),(-14,22,0),r=((-.3,-.3,-.8),(0,-.95,-.1),(0,-1,0),(1,0,0)),rc=(24,26,28,30),rb=.25,**LC)
-    ZH_=dict(GR_);ZH_['rc']=(62.,68.,72.,76.);ZH_['rb']=1.
-    UP=P((3,0,0),(-4,4,0),r=((-.3,-.3,-.8),(.2,-.9,.3),(.46,-.88,.14),(.88,.46,0)),rc=(62.,68.,72.,76.),rb=1.,**LC)
+    LC=dict(loc=(.38,1.55),rz=180)
+    ST0=P((0,0,0),(18,2,0),**LC);ST1=P((-6,6,0),(-22,18,0),**LC);DK0=Vector((.6,2.047,.99));DR=Matrix.Rotation(R(180),3,'Z')
+    N0,H0,C0=os_skanera();gl=lambda v:tuple(float(x) for x in (DR@DR@v));hL,nL=gl(H0),gl(N0)      # фигура тоже повёрнута на 180
+    al=((-.3,-.3,-.8),(0,-.95,-.1))
+    MD=P((-5,6,0),(-20,20,0),r=(*al,hL,nL),rc=RAS,rb=1.,**LC);GR_=P((-11,19,0),(-14,18,0),r=(*al,hL,nL),rc=RAS,rb=1.,**LC)
+    ZH_=dict(GR_);ZH_['rc']=XV_;ZH_['rb']=2.
+    UP=P((3,0,0),(-4,4,0),r=(*al,(.52,-.85,-.05),(.85,.52,0)),rc=XV_,rb=2.,**LC)
     def go(t):
-        q=lp(ST0,ST1,sm(t,.9,.45));q=lp(q,MD,sm(t,1.35,.55));q=lp(q,GR_,sm(t,1.9,.65));q=lp(q,ZH_,sm(t,2.5,.3));q=lp(q,UP,sm(t,2.95,.7))
+        q=lp(ST0,ST1,sm(t,.9,.45));q=lp(q,MD,sm(t,1.1,.5));q=lp(q,GR_,sm(t,1.8,.6));q=lp(q,ZH_,sm(t,2.42,.33));q=lp(q,UP,sm(t,2.95,.7))
         if t>3.7:q['head']=(q['head'][0],q['head'][1]+6*math.sin((t-3.7)*9)*math.exp(-(t-3.7)*2.2),0)
-        c.root.location=(*q['loc'],0);c.root.rotation_euler=(0,0,R(180));c.up();Mi=c.A.matrix_world.inverted();h,n=Vector((0,-1,0)),Vector((1,0,0))
-        Wg=Mi@Vector((.6,1.941,1.08))-c.hvat('Right',h,n);Wm=Vector((-.235,-.13,.66));Wu=Vector((-.13,-.225,.665))
-        W=Wm.lerp(Wg+n*-.03,sm(t,1.9,.6));W=W.lerp(Wg,sm(t,2.4,.25));W=W.lerp(Wu,sm(t,2.95,.7));pose(c,q,(W,sm(t,1.35,.55)))
-        if t>2.8:
-            v_ruku(c,s_,.3);p1,e1=s_.location.copy(),s_.rotation_euler.to_quaternion();v=sm(t,2.8,.2);s_.location=Vector((.6,1.98,.99)).lerp(p1,v);s_.rotation_euler=Quaternion((0,0,1),R(180)).slerp(e1,v).to_euler()
-        else:s_.location=(.6,1.98,.99);s_.rotation_euler=(0,0,R(180))
+        c.root.location=(*q['loc'],0);c.root.rotation_euler=(0,0,R(180));c.up();Mi=c.A.matrix_world.inverted();h,n=Vector(hL),Vector(nL)
+        Wg=Mi@(DK0+DR@(RU*SM))-c.hvat('Right',h,n);Wm=Wg-h*.15+Vector((0,0,-.01));Wn=Wg-h*.115;Wu=Vector((-.15,-.215,.655))
+        W0=Vector((-.262,-.045,.468));P1=Vector((-.30,.095,.655));P2=Vector((-.27,-.05,.665))
+        a=sm(t,.95,.95);a=a*.999;A=[W0,P1,P2,Wn];B4=W0*(1-a)**3+P1*3*a*(1-a)**2+P2*3*a*a*(1-a)+Wn*a**3
+        W=B4.lerp(Wg,sm(t,2.0,.4));W=W+Vector((0,0,.03))*sm(t,2.85,.2);W=W.lerp(Wu,sm(t,2.98,.67))
+        g=sm(t,1.05,.45);h0=Vector((-.05,-.14,-1)).normalized();hh=(h0.lerp(h,g)+Vector((0,-.12,0))*math.sin(math.pi*g)).normalized();n0=Vector((1,-.1,0)).normalized()
+        if t<2.95:q['r']=(q['r'][0],q['r'][1],tuple(hh),tuple(n0.lerp(n,g)))
+        pose(c,q,(W,sm(t,.8,.18)))
+        if t>=2.8:v_ruku(c,s_)
+        else:s_.location=DK0;s_.rotation_euler=(0,0,R(180));s_.scale=(SM*SX,SM,SM)
         u=sm(t,1.2,2.4);camera(mv((-.35,4.7,1.75),(1.15,3.75,1.72),u),mv((.3,1.5,1.25),(.32,1.5,1.3),u),46)
         cam.dof.use_dof=True;cam.dof.aperture_fstop=1.6;cam.dof.focus_distance=(co.location-Vector((.3,1.5,1.3))).length
 if SC=='J':

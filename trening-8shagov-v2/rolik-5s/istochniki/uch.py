@@ -180,10 +180,10 @@ else:
     glb('metla',1.35,1.86,2.4,.0,0);glb('konus',.5,4.05,1.45,0,0)
 # ---------- человек
 exec(open('s5/chel.py').read())
-if B:c=Chel(.02,.75,6);poza_ishchet(c);c.lico(1.15)
+if B:c=Chel(.02,.75,4);poza_ishchet(c);c.lico(1.15)
 else:
     c=Chel(.05,.95,10);poza_skaner(c);bpy.context.view_layer.update()
-    e=glb('skaner',.3,0,0,0);v_ruku(c,e,.3)
+    e=glb('skaner',.3,0,0,0);v_ruku(c,e)
 # ---------- свет и камера
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;g=w.node_tree.nodes['Background'];g.inputs[0].default_value=lin('#DCE8FA');g.inputs[1].default_value=.55
 su=bpy.data.lights.new('s','SUN');su.energy=3.0;su.angle=R(7);so=bpy.data.objects.new('s',su);C.objects.link(so);so.rotation_euler=(R(42),R(-8),R(-32))
