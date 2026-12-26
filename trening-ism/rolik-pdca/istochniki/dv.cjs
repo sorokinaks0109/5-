@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const [m,a,z,sub]=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage({viewport:{width:1600,height:900}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+__dirname+'/dv.html');await p.evaluate(()=>document.fonts.ready);const have=fs.readdirSync(__dirname+'/pt').map(x=>+x.slice(0,4)),real=new Set(fs.readdirSync(__dirname+'/pf').map(x=>+x.slice(0,4)));
+const go=async(v,o,q)=>{await p.evaluate(async([v,have,real,test])=>{const R=new Set(real);await F(v,k=>{if(R.has(k))return 'pf/'+String(k).padStart(4,'0')+'.png';if(!test)throw Error('нет кадра '+k);const T=have.reduce((q,x)=>Math.abs(x-k)<Math.abs(q-k)?x:q);return 'pt/'+String(T).padStart(4,'0')+'.png'})},[v,have,[...real],m==='t']);await p.screenshot({path:o,...(q?{type:'jpeg',quality:q}:{})})};
+if(m==='t'){fs.mkdirSync(z,{recursive:true});for(const v of a.split(','))await go(+v,`${z}/${(+v).toFixed(2).padStart(5,'0')}.jpg`,90)}
+else for(let n=+a;n<+z;n++)await go(n/+sub,`${__dirname}/dv/${String(n).padStart(5,'0')}.jpg`,95);
+await b.close()})()
