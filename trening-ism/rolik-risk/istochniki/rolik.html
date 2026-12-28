@@ -32,22 +32,36 @@ const tag=(w,c,y,t)=>t<0?'':`<div class="ob" style="top:${y}px;transform:transla
 const pop=(w,x,y,t,o={})=>t<0?'':`<div class="pl" style="left:${x}px;top:${y}px;color:${o.c||'#0C2A45'};transform:scale(${Math.max(0,bk(P(t,0,.4)))});transform-origin:${o.g||'50% 50%'}">${w}</div>`;
 const foam=(x,y,w,t,o=1)=>`<svg style="left:${x}px;top:${y-16}px;opacity:${o}" width="${w}" height="40" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 24${[...Array(12)].map((_,i)=>`q25 ${i%2?14:-14-3*Math.sin(t*3+i)} 50 0`).join('')}V40H0Z" fill="#8BE6F5" opacity=".85"/><path d="M40 32H250M310 34H560" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`;
 /* судно в воде: всё ниже ватерлинии скрыто, тонет вниз и с креном. x: левый край, w: ширина, k: высота/ширина, d: осадка */
-const ves=(src,x,wy,w,k,d,t,sk=0,flip=0)=>{const h=w*k,b=Math.sin(t*2.1+x*.001)*w*.008,r=Math.sin(t*1.6)*1.4+sk*24*(flip?-1:1);
- return`<div class="bt" style="left:${x-w*.3}px;top:${wy-h*1.35}px;width:${w*1.6}px;height:${h*1.35}px"><div class="a" style="left:${w*.3}px;bottom:${-h*d-b-sk*h*1.15}px;width:${w}px;height:${h}px;transform-origin:${flip?50:62}% 80%;transform:rotate(${r}deg)${flip?' scaleX(-1)':''}"><img src="../art/${src}" style="width:100%;left:0;bottom:0"></div></div>`+(sk<.98?foam(x+w*(d>.205?.09:.14),wy,w*(d>.205?.78:.7),t,1-sk):'')+(sk>0&&sk<1.0?[0,1,2,3,4].map(i=>{const u=(sk*3+i*.2)%1;return`<div class="a" style="left:${x+w*(.25+i*.13)}px;top:${wy-20-u*50}px;width:${16+i%3*9}px;height:${16+i%3*9}px;border-radius:50%;background:#fff;opacity:${(1-u)*Math.min(1,(1-sk)*4)}"></div>`}).join(''):'')};
+const ves=(src,x,wy,w,k,d,t,sk=0,flip=0)=>{const h=w*k,b=Math.sin(t*2.1+x*.001)*w*.008,r=Math.sin(t*1.6)*1.4-sk*34*(flip?-1:1);
+ return`<div class="bt" style="left:${x-w*.3}px;top:${wy-h*1.35}px;width:${w*1.6}px;height:${h*1.35}px"><div class="a" style="left:${w*.3}px;bottom:${-h*d-b-sk*h*1.15}px;width:${w}px;height:${h}px;transform-origin:${flip?50:62}% 80%;transform:rotate(${r}deg)${flip?' scaleX(-1)':''}"><img src="../art/${src}" style="width:100%;left:0;bottom:0"></div></div>`+(sk<.98?foam(x+w*(d>.205?.09:.14),wy,w*(d>.205?.78:.7),t,1-sk):'')+(sk>.12&&sk<1.0?[0,1,2,3,4].map(i=>{const u=(sk*3+i*.2)%1;return`<div class="a" style="left:${x+w*(.25+i*.13)}px;top:${wy-20-u*50}px;width:${16+i%3*9}px;height:${16+i%3*9}px;border-radius:50%;background:#fff;opacity:${(1-u)*Math.min(1,(1-sk)*4)}"></div>`}).join(''):'')};
+/* лодка села на камень: v это время после удара; нос вниз, товар падает в воду и уплывает, человек остаётся на лодке */
+const CG=[['tyuk.webp',820,598,.16,.62,150,46],['tyuk.webp',835,692,.17,.5,20,86],['kuvshin_or.webp',760,698,.065,.7,235,30],['kuvshin_zh.webp',645,698,.065,.5,40,104]];
+const crash=(x,wy,w,t,v)=>{const h=w*.558,u=v<0?0:v,r=v<0?Math.sin(t*1.6)*1.4:7.5*eo(P(u,0,.45))+Math.exp(-u*2.6)*Math.sin(u*13)*4+Math.sin(t*1.5)*.5,b=v<0?-Math.sin(t*2.1)*w*.008:0,k=w/760,sm=ei(P(u,0,.5));
+ let o=`<div class="bt" style="left:${x-w*.3}px;top:${wy-h*1.6}px;width:${w*1.6}px;height:${h*1.6}px"><div class="a" style="left:${w*.3}px;bottom:${-h*(.212+.05*sm)+b}px;width:${w}px;height:${h}px;transform-origin:46% 74%;transform:rotate(${r}deg)"><img src="../art/${v<0?'lodka':'lodka_pustaya'}.webp" style="width:100%;left:0;bottom:0"></div></div>`+foam(x+w*L(.09,.2,sm),wy,w*L(.78,.7,sm),t);
+ if(v<0)return o;
+ CG.forEach(([n,cx,cy,f,a,dx,dy],i)=>{const d=.06+i*.05,q=P(u,d,a+.25),X0=x+cx/2000*w,Y0=wy-h*.788+cy/2000*w,W=f*w*1.05,X=X0+dx*k*q-eo(P(u,d+a+.25,5))*(150+i*26)*k,fy=wy+dy*k,H=W*(n[0]=='t'?.31:.95),wet=q>=1,ty=u-d-a-.25;
+  if(!wet){const Y=L(Y0,fy-H*.3,q*q)-Math.sin(q*3.1416)*90*k*(1-i*.12);o+=`<img src="../art/${n}" style="left:${X-W/2}px;top:${Y-H/2}px;width:${W}px;transform:rotate(${q*(i%2?-70:55)}deg)">`}
+  else{const go=P(ty,1.5+i*.25,1.3),bob=Math.sin(ty*3.4+i)*5*k+Math.exp(-ty*4)*Math.cos(ty*11)*24*k,sub=H*.34+bob+go*H*1.3;if(go<1)o+=`<div class="bt" style="left:${X-W}px;top:${fy-H*2}px;width:${2*W}px;height:${2*H}px"><img src="../art/${n}" style="left:${W/2}px;bottom:${-sub}px;width:${W}px;transform:rotate(${(i%2?-14:12)+Math.sin(ty*2.2+i)*6}deg)"></div>`+rip(X,fy,W,t+i,1-go);
+   if(ty<.6)o+=spl(X,fy,ty,.55*k,i)}});
+ return o+spl(x+w*.86,wy-10*k,u,1.25*k,9)};
+/* круги на воде вокруг плавающей вещи */
+const rip=(x,y,W,t,o)=>[0,1].map(i=>{const e=W*(.62+i*.2+.03*Math.sin(t*3+i));return`<div class="a" style="left:${x-e}px;top:${y-5+i*3}px;width:${2*e}px;height:${11+i*3}px;border-radius:50%;background:${i?'#8BE6F5':'#fff'};opacity:${(i?.45:.9)*o};clip-path:inset(45% 0 0 0)"></div>`}).join('');
+/* брызги */
+const spl=(x,y,u,k,z)=>u<0||u>1?'':[...Array(13)].map((_,i)=>{const a=(-90+(i-6)*12+Math.sin(i*5+z)*7)*Math.PI/180,v=(250+((i*37+z*11)%7)*38)*k,X=x+Math.cos(a)*v*u*1.25,Y=y+Math.sin(a)*v*u*1.5+430*k*u*u,r=(7+(i*5+z)%4*5)*k*(1-u*.75);return Y>y+14*k?'':`<div class="a" style="left:${X-r}px;top:${Y-r}px;width:${2*r}px;height:${2*r}px;border-radius:50%;background:${i%3?'#fff':'#8BE6F5'}"></div>`}).join('');
 const boat=(x,y,w,t,sk)=>ves('lodka.webp',x,y,w,.558,.212,t,sk),ship=(x,y,w,t,sk,f)=>ves('korabl.webp',x,y,w,.7465,.2,t,sk,f);
 const im=(s,l,w,b,tr='')=>`<img src="${s}" style="left:${l}px;width:${w}px;bottom:${b}px;transform:${tr}">`;
 const zm=(k,t,a=1.12)=>$('#'+k+' .bg').style.transform=`scale(${a-.009*t})`,put=(k,h)=>$('#'+k+' .v').innerHTML=h;
 const SN={
 A(t){zm('A',t);put('A',boat(L(-760,-60,eo(P(t,0,4.5)))+t*22,800,900,t)+cap(['Человек повёз товар'],'#004596',96,t-.5)+cap(['А что, если не довезу?'],'#E65907',220,t-2.5,99,{f:72,k:'#A83C00'}))},
-B(t){zm('B',t);const x=L(-700,480,ei(P(t,.2,3.6))),s=ei(P(t,3.7,2.1));
- put('B',boat(x,800,760,t,s)+cap(['Древний Китай'],'#004596',84,t-.4,99,{f:46})+cap(['Весь товар','в одной лодке'],'#0070BA',202,t-.9,3.1)+cap(['Лодка разбилась,','и купец потерял всё'],'#CD222C',202,t-4.2,99,{k:'#A8231C'}))},
-R(t){zm('R',t);const s=ei(P(t,2.5,1.6)),B=[[622,1150,300,0],[668,790,360,0],[745,1130,430,0],[838,690,520,0]];
- const go=(i,z)=>{const[y,x,w]=B[i];return boat(L(-700-i*60,x,eo(P(t,.1+i*.12,4.6))),y,w,t+i,0)};
- const bad=boat(L(-620,60,eo(P(t,.1,2.4))),765,430,t+7,s);
- put('R',go(0)+go(1)+bad+go(2)+go(3)+cap(['Разделили товар','между лодками'],'#0070BA',84,t-.5,2.6)+cap(['Одна утонет,','остальные доплывут'],'#0070BA',84,t-3.2)+tag('Снизить риск','#004596',274,t-4.6))},
+B(t){zm('B',t);const x=L(-720,212,P(t,.1,3.2)**.92),v=t-3.3;
+ put('B',`<div class="a" style="inset:0;transform:translate(${v>0&&v<.5?Math.sin(v*60)*7*(1-v*2):0}px,0)">${crash(x,748,760,t,v)}</div>`+cap(['Древний Китай'],'#004596',84,t-.4,99,{f:46})+cap(['Весь товар','в одной лодке'],'#0070BA',202,t-.7,2.9)+cap(['Лодка разбилась,','и купец потерял всё'],'#CD222C',202,t-3.9,99,{k:'#A8231C'}))},
+R(t){zm('R',t);const B=[[622,1190,300,900],[668,900,360,715],[772,1110,430,330],[852,600,520,-420]];
+ const go=(i,z)=>{const[y,x,w,x0]=B[i];return boat(L(x0,x,eo(P(t,.1,5.4)))+t*5,y,w,t+i,0)};
+ const bad=crash(L(-420,118,P(t,.1,1.9)**.92),737,430,t+7,t-2);
+ put('R',go(0)+go(1)+bad+go(2)+go(3)+cap(['Разделили товар','между лодками'],'#0070BA',84,t-.5,2.6)+cap(['Одна разобьётся,','остальные доплывут'],'#0070BA',84,t-3.2)+tag('Снизить риск','#004596',274,t-4.6))},
 C(t){zm('C',t);const p=eo(P(t,.35,.8));put('C',im('../art/zaym.webp',560,1000,-110+(1-p)*-760+Math.sin(t*1.8)*2)+cap(['Вавилон'],'#472A7A',84,t-.4,99,{f:46})+cap(['Купец брал','заём под корабль'],'#7957B2',202,t-1))},
 S(t){zm('S',t);const n=ei(P(t,4.2,.9));$('#noch').style.opacity=n*.9;
- const a=t<4.4?ship(L(1650,760,eo(P(t,.1,3)))-t*12,800,680,t,0,1):'',o=t<4.4?1-P(t,3.9,.45):1,s=ei(P(t,5.9,2.2)),b=t>=4.4?ship(L(520,860,eo(P(t,4.4,2)))+(t-4.4)*8,800,680,t,s):'';
+ const a=t<4.4?ship(L(1650,760,eo(P(t,.1,3)))-t*12,800,680,t,0,1):'',o=t<4.4?1-P(t,3.9,.45):1,s=P(t,5.5,3)**1.5,b=t>=4.4?ship(L(520,860,eo(P(t,4.4,2)))+(t-4.4)*8,800,680,t,s):'';
  put('S',`<div class="a" style="inset:0;opacity:${t<4.4?o:P(t,4.4,.4)}">${a+b}</div>`+cap(['Корабль вернулся:','долг с процентами'],'#0070BA',84,t-.6,3.5)+cap(['Корабль утонул:','долг прощали'],'#CD222C',84,t-4.6,99,{k:'#A8231C'})+tag('Передать риск','#472A7A',274,t-7.2)+cap(['Потерю взял на себя тот,','кто дал деньги'],'#C94A00',398,t-7.9,99,{f:40}))},
 D(t){const p=eo(P(t,.3,.8)),W=1300,l=170,b=-(1-p)*760;
  const env=[0,1,2].map(i=>{const u=P(t,1.9+i*.8,.85);if(u<=0||u>=1)return'';const f=i%2,x=L(f?1010:640,f?640:1010,ei(u)),y=590-Math.sin(u*3.1416)*330;return`<svg style="left:${x-65}px;top:${y-44}px;transform:rotate(${(f?-1:1)*(u-.5)*30}deg)" width="130" height="88" viewBox="0 0 130 88"><rect width="130" height="88" rx="8" fill="#fff"/><path d="M4 5L65 50 126 5" fill="none" stroke="#7957B2" stroke-width="6"/><circle cx="65" cy="48" r="13" fill="#CD222C"/></svg>`}).join('');

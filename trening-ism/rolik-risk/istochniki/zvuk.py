@@ -20,9 +20,10 @@ wt=sosfilt(butter(2,[250,900],'band',fs=SR,output='sos'),rg.standard_normal(N));
 a=int(A*SR);b=int((C-.3)*SR);e=np.minimum(1,np.minimum(np.arange(b-a)/SR/1.2,(b-a-np.arange(b-a))/SR/1.2));L[a:b]+=(wt[a:b]*e*.28)[:,None]
 a=int(S*SR);b=int((D-.3)*SR);e=np.minimum(1,np.minimum(np.arange(b-a)/SR/1.2,(b-a-np.arange(b-a))/SR/1.2));L[a:b]+=(wt[a:b]*e*.24)[:,None]
 put(A+2.5,sv(.5,500,2000,600),.4)
-put(B+3.6,tuk(85,.4),1.1,.2);put(B+3.9,sv(1.6,1500,600,200,.3),.7,.2)
-put(R+2.5,sv(1.3,1300,600,200,.3),.5,-.4);put(R+4.6,pop(560),.5)
-put(C+1,pop(520),.4);put(S+4.2,tuk(58,.6),1);put(S+5.9,sv(1.9,1300,500,170,.3),.7,.3);put(S+7.2,pop(480),.5)
+put(B+3.3,tuk(85,.4),1.2,.1);put(B+3.3,sv(.9,2400,1200,400,.12),.7,.1)
+for i,a in enumerate((.93,.86,1.11,.96)):put(B+3.3+a,sv(.5,1900,900,350,.12),.5-.06*i,-.1)
+put(R+2,tuk(110,.3),.7,-.4);put(R+2.05,sv(.8,2200,1100,400,.12),.45,-.4);put(R+2.95,sv(.6,1900,900,350,.12),.35,-.4);put(R+4.6,pop(560),.5)
+put(C+1,pop(520),.4);put(S+4.2,tuk(58,.6),1);put(S+5.7,sv(2.6,1100,500,160,.35),.7,.3);put(S+7.2,pop(480),.5)
 for i in range(3):put(D+1.9+i*.8,sv(.8,500,1800,700,.5),.35,.3*(-1)**i)
 for i in range(0,36,3):put(D+4.3+i*.03,pop(520+i*8,.06),.22)
 put(D+5.9,pop(880),.6);put(D+7.2,pop(520),.5)
