@@ -5,7 +5,7 @@ f=''.join("@font-face{font-family:Manrope;font-weight:200 800;src:url(data:font/
 sy=''.join(re.findall(r'<symbol id="i-.*?</symbol>',k,re.S));assert sy
 t=t.replace('/*FONTS*/',f).replace('<!--SYM-->','<svg width="0" height="0" style="position:absolute">'+sy+'</svg>').replace('LOGO','data:image/svg+xml;base64,'+b(K+'media/logo.svg'))
 # картинки берутся из novyj/art, а общие из titul-proba/art
-P=lambda n:next((p for p in('../art/'+n+'.webp','../../titul-proba/art/'+n+'.webp') if os.path.exists(p)),None)
+P=lambda n:next((p for p in('../art/'+n+'.webp','../../titul-proba/art/'+n+'.webp','../../rolik-sistema/art/'+n+'.webp') if os.path.exists(p)),None)
 # каждая картинка вшивается один раз
 im={}
 def r(m):
