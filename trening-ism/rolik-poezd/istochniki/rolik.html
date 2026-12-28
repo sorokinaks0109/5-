@@ -8,20 +8,32 @@
 .tw{background:#fff;padding:7px 11px 7px 0;clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%)}
 .tg{height:88px;display:flex;align-items:center;padding:0 62px 0 92px;font-size:46px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 27px) 100%,0 100%)}
 .hh{font-weight:800;letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
-#wp i{position:absolute;top:-10%;height:120%;width:170%;transform:skewX(-18deg);z-index:9}
+#lay{position:absolute;inset:0;z-index:2}.v{position:absolute;inset:0}
 </style><body>
-<div class="sc" id="A"><div class="v"></div></div><div class="sc" id="B" style="background:linear-gradient(125deg,#0070BA,#004596 48%,#0C2A45)"><div class="v"></div></div><div class="sc" id="C" style="background:linear-gradient(125deg,#0070BA,#004596 48%,#0C2A45)"><div class="v"></div></div><div class="sc" id="D"><div class="v"></div></div><div class="sc" id="E" style="background:#D8F0FB"><div class="v"></div></div><div class="sc" id="F"><div class="v"></div></div><div class="sc" id="G"><div class="v"></div></div><div class="sc" id="H" style="background:linear-gradient(125deg,#0070BA,#004596 48%,#0C2A45)"><div class="v"></div></div>
-<div id="wp"><i style="background:#2FB4E9"></i><i style="background:#48A044"></i><i style="background:#004596"></i></div>
-<script>
-/* Начала сцен в секундах. Под голос достаточно поправить эти числа: внутри сцены всё считается от её начала. */
-const Q={A:0,B:8,C:17,D:24,E:33,F:41,G:49.5,H:58,end:67};
-const $=s=>document.querySelector(s),cl=x=>Math.min(1,Math.max(0,x)),P=(t,a,d)=>cl((t-a)/d),eo=x=>1-(1-x)**3,ei=x=>x<.5?4*x**3:1-(2-2*x)**3/2,bk=x=>{const c=1.9;return 1+(c+1)*(x-1)**3+c*(x-1)**2},L=(a,b,p)=>a+(b-a)*p;
-const O='#C94A00',G='#157347',put=(k,h)=>$('#'+k+' .v').innerHTML=h;
-/* x не задан: плашка выезжает от левого края; задан: всплывает на своём месте */
-const mv=(t,x)=>x==null?`left:0;transform:translateX(${L(-105,0,eo(P(t,0,.6)))}%)`:`left:${x}px;opacity:${P(t,0,.25)};transform:translateY(${(1-eo(P(t,0,.5)))*50}px)`;
-const cap=(s,c,y,t,o={})=>t<0?'':`<div class="ob" style="top:${y}px;${mv(t,o.x)}"><div class="cp" style="border-left:26px solid ${c};color:${o.k||'#0C2A45'};font-size:${o.f||50}px">${s.join('<br>')}</div></div>`;
-const tag=(w,c,y,t,o={})=>t<0?'':`<div class="ob" style="top:${y}px;${mv(t,o.x)}"><div class="tw" style="${o.x==null?'':'padding-left:7px'}"><div class="tg" style="background:${c};${o.x==null?'':'padding-left:44px'}${o.f?';font-size:'+o.f+'px':''}">${w}</div></div></div>`;
-const bg=(s,t,o='',a=1.1)=>`<img class="bg" src="${s}" style="transform:scale(${a-.008*t});${o}">`,im=(s,l,tp,w,o='')=>`<img src="${s}" style="left:${l}px;top:${tp}px;width:${w}px;${o}">`;
+<div class="sc" id="A"><div class="v"></div></div>
+<div class="sc" id="B"><div class="v"></div></div>
+<div class="sc" id="C"><div class="v"></div></div>
+<div class="sc" id="D"><div class="v"></div></div>
+<div class="sc" id="E"><div class="v"></div></div>
+<div class="sc" id="F"><div class="v"></div></div>
+<div class="sc" id="G"><div class="v"></div></div>
+<div class="sc" id="H"><div class="v"></div></div>
+<div id="lay"></div><svg width="0" height="0"><filter id="mb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0 0"/></filter></svg>
+<script src="../../rolik-obshchee/dvizhenie.js"></script><script>
+/* Начала сцен в секундах, расставлены по голосу: внутри сцены всё считается от её начала. */
+const Q={A:0,B:7.25,C:15.65,D:22.4,E:29.7,F:34.4,G:40.95,H:49.9,end:58.2};
+const SI='linear-gradient(125deg,#0070BA,#004596 48%,#0C2A45)',BGS={B:SI,C:SI,E:'#D8F0FB',G:'linear-gradient(125deg,#1E8E5A,#157347 45%,#0C2A45)'};
+const TR={B:{v:'mozaika',d:1.2,c:['#8BE6F5']},C:{v:'naezd',d:.9,x:1200,y:260},D:{v:'krug',d:1.1,x:800,y:420,c:['#8BE6F5','#2FB4E9','#472A7A']},E:{v:'ryvok',d:.8},F:{v:'mozaika',d:1.2,c:['#FFB37E']},G:{v:'krug',d:1.1,x:1150,y:560,c:['#FFD27A','#E65907','#157347']},H:{v:'lenta',d:1.3,c:['#0C2A45']}};
+const O='#C94A00',G='#157347',put=(k,h)=>$('#'+k+' .v').innerHTML=h,sh=(t,a,d,k)=>t>a&&t<a+d?Math.sin(t*62)*k*(1-(t-a)/d):0;
+const im=(s,l,tp,w,o='')=>`<img src="${s}" style="left:${l}px;top:${tp}px;width:${w}px;${o}">`;
+/* чертёж: белый силуэт превращается в настоящий поезд вслед за светящейся линией, p от 0 до 1 */
+const cher='filter:brightness(0) invert(1);opacity:.2;',skan=(s,l,tp,w,h,p)=>im(s,l,tp,w,cher)+`<div class="a" style="left:${l}px;top:${tp}px;width:${w}px;height:${h}px;clip-path:inset(0 ${(1-p)*100}% 0 0)">${im(s,0,0,w)}</div>`+(p>0&&p<1?`<div class="a" style="left:${l+w*p-5}px;top:${tp-22}px;width:10px;height:${h+44}px;border-radius:5px;background:#FFD27A;box-shadow:0 0 34px 10px #FFB37E"></div>`:'');
+/* полосы скорости */
+const polosy=(t,o,c='#fff')=>o<=0?'':`<svg width="1600" height="900" style="opacity:${o}">${[...Array(16)].map((_,i)=>{const x=1700-((t*(2300+rnd(i)*1400)+rnd(i+40)*2400)%2400),y=60+rnd(i+80)*700;return`<path d="M${x} ${y}h${160+rnd(i+9)*300}" stroke="${c}" stroke-width="${4+rnd(i+3)*6}" stroke-linecap="round" opacity="${.35+rnd(i+5)*.5}"/>`}).join('')}</svg>`;
+/* осколки разлетаются из точки */
+const iskry=(x,y,u,n,c,r=230)=>u<=0||u>=1?'':`<svg width="1600" height="900">${[...Array(n)].map((_,i)=>{const a=rnd(i+n)*6.28,q=eo(u)*r*(.45+rnd(i+7)*.8);return`<path d="M0 -13L11 9L-12 7Z" transform="translate(${x+Math.cos(a)*q} ${y+Math.sin(a)*q+u*u*120}) rotate(${u*500+i*50}) scale(${(1-u)*(1+rnd(i+2)*1.3)})" fill="${c[i%c.length]}"/>`}).join('')}</svg>`;
+const num=(s,t)=>[...s].map((c,i)=>c==' '?'&nbsp;':`<span style="display:inline-block;transform:translateY(${(1-bk(P(t,i*.07,.4)))*80}px);opacity:${P(t,i*.07,.2)}">${c}</span>`).join('');
+const plak=(x,y,w,h,t,c,body)=>t<=0?'':`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#fff;border-radius:34px;border-left:26px solid ${c};box-shadow:0 20px 50px #0c2a4566;transform:perspective(1200px) rotateY(${(1-e5(P(t,0,.8)))*70}deg) scale(${bk(P(t,0,.55))});transform-origin:0 50%;padding:24px 40px;color:#0C2A45;font-weight:800">${body}</div>`;
 const TBY=300,DK=.86,DX=800,DVY=532,DBY=684,DR=.9,DW=286,DSY=244;
 const ST='../art/fon_stanciya.webp',PF='../art/poezd_pered.webp',PB='../art/poezd_bok.webp',IN='../art/inzhener.webp',RU='../art/ruletka.webp',RA='../art/rabota.webp';
 /* крестик или галочка в круге */
@@ -37,25 +49,41 @@ const line=(o=1)=>`<svg width="1600" height="900" style="opacity:${o}"><path d="
 /* рамка вокруг двери */
 const dv=(x,p)=>p<=0?'':`<div class="a" style="left:${x}px;top:566px;width:70px;height:106px;border:7px solid #FFD400;border-radius:12px;opacity:${p}"></div>`;
 const SN={
-A(t){const x=L(-1500,60,eo(P(t,.2,3)));put('A',sky+im(PB,x,TBY,1480)+cap(['Франция, 2014 год'],'#0070BA',70,t-.6,{f:56})+cap(['Новые поезда просторнее','и шире прежних'],O,190,t-3.4,{f:54}))},
-B(t){const e=eo(P(t,.1,.8)),q=eo(P(t,.5,.8));put('B',net+im(PF,980,36+(1-q)*860,440)+im(PB,880,500+(1-q)*860,640)+dim2(1048,476,1352,476,eo(P(t,2.4,.6)))+dim2(890,790,1510,790,eo(P(t,3.8,.6)))+dv(978,P(t,5.2,.3))+dv(1220,P(t,5.4,.3))+im(IN,40,330+(1-e)*600,760)
- +cap(['Поезд проверяют по чертежу'],'#0070BA',56,t-.4,{f:48})
- +[['Ширина верна',2.6],['Длина верна',4],['Двери на месте',5.4]].map(([w,a],i)=>t<a?'':`<div class="a hh" style="left:${92}px;top:${174+i*58}px;font-size:40px;opacity:${P(t,a,.3)};padding-left:62px">${w}</div>`+mk(118,196+i*58,23,1,P(t,a+.1,.45))).join(''))},
-C(t){const e=eo(P(t,.1,.7));put('C',net+im(PF,900,130+(1-e)*760,600)+mk(1420,250,86,1,P(t,1.2,.5))+tag('Верификация',"#0070BA",250,t-.5,{f:62})+cap(['Мы сделали то,','что написано?'],'#0070BA',372,t-1.6,{f:58}))},
-D(t){const u=ei(P(t,.3,3.2)),k=L(.12,DK,u),sh=t>3.4&&t<4.1?Math.sin(t*70)*7*(1-P(t,3.4,.7)):0,w=1000*k;
- put('D',`<div class="a" style="inset:0;transform:translateX(${sh}px)"><img class="bg" src="${ST}" style="left:0;top:0;width:1600px;height:900px">${im(PF,DX-w/2,L(DVY,DBY,u)-w*DR,w)}</div>`+(t>3.4?`<svg width="1600" height="900" style="opacity:${.85+.15*Math.sin(t*6)}">${[-1,1].map(s=>`<g transform="translate(${DX+s*DW} ${DBY-70})"><path d="M0 -58L14 -20 52 -32 28 0 52 32 14 20 0 58 -14 20 -52 32 -28 0 -52 -32 -14 -20Z" fill="#FFD400" stroke="#CD222C" stroke-width="9" stroke-linejoin="round"/></g>`).join('')}</svg>`:'')
- +cap(['На старых станциях поезд не пройдёт'],'#CD222C',50,t-3.9,{k:'#A8231C',f:50})+cap(['Платформы стоят слишком близко'],'#0070BA',160,t-5.6,{f:46}))},
-E(t){const a=eo(P(t,.5,1)),b=eo(P(t,3.4,1));
- put('E',`<div class="lf" style="background:linear-gradient(#A9DBF5,#eaf7fd 70%)">${sect(410,206,260,L(-520,DSY,a))}</div><div class="rt" style="background:linear-gradient(#FFD9BF,#fff3ea 70%)">${sect(1190,146,260,L(-520,146,b))}${t>4.2?`<svg width="1600" height="900" style="opacity:${.85+.15*Math.sin(t*6)}"><path d="M1012 548h34v44h-34zM1334 548h34v44h-34z" fill="#CD222C"/></svg>`:''}</div>`+line()
- +mk(410,812,56,1,P(t,1.5,.5))+mk(1190,812,56,0,P(t,4.3,.5))
- +cap(['Новые станции','измерили'],G,56,t-.6,{f:46,k:'#0E5434'})+cap(['Старые станции','не измерили'],'#CD222C',56,t-3.5,{x:1030,f:46,k:'#A8231C'}))},
-F(t){const e=eo(P(t,.2,.8)),n=Math.round(1300*eo(P(t,1.6,2))/10)*10,m=Math.round(50*eo(P(t,4.4,1.6)));put('F',bg(ST,t)+dim(.3)+im(RA,640,190+(1-e)*760,920)
- +cap(['Пришлось подрезать платформы'],'#0070BA',56,t-.5,{f:50})+(t>1.5?cap([`<span style="font-size:92px;color:#A83C00">${String(n).replace(/(\d)(\d{3})$/,'$1 $2')}</span>`,'платформ, примерно'],O,200,t-1.5,{f:46}):'')+(t>4.3?cap([`<span style="font-size:92px;color:#A83C00">${m} млн</span>`,'евро, примерно'],O,480,t-4.3,{f:46}):''))},
-G(t){const e=eo(P(t,.2,.8));put('G',bg(ST,t)+dim(.12)+im(RU,760,250+(1-e)*760,800)+tag('Валидация',G,70,t-.5,{f:62})+cap(['Это работает там, где нужно,','и у того, кому нужно?'],G,196,t-1.8,{f:52,k:'#0E5434'}))},
-H(t){const e=eo(P(t,.1,.7));put('H',net+im(PF,1010,110+(1-e)*760,520)+cap(['Поезд сделали правильно'],'#0070BA',150,t-.5,{f:56})+mk(1000,192,50,1,P(t,1.2,.5))+cap(['Только сначала надо было выйти','на станцию с рулеткой'],O,300,t-3,{f:52,k:'#A83C00'})
- +(t>4.6?`<svg width="1600" height="900"><rect x="92" y="620" width="150" height="150" rx="34" fill="#E65907"/><circle cx="167" cy="695" r="44" fill="#fff"/><circle cx="167" cy="695" r="16" fill="#0C2A45"/><rect x="236" y="724" width="${L(0,1180,ei(P(t,4.7,1.8)))}" height="46" fill="#FFD400"/><path d="${[...Array(40)].map((_,i)=>i*29<L(0,1160,ei(P(t,4.7,1.8)))?`M${256+i*29} 724v${i%5?16:28}`:'').join('')}" stroke="#0C2A45" stroke-width="4"/></svg>`:''))}};
-const K=Object.keys(SN);
-function F(t){const i=K.reduce((r,k,j)=>t>=Q[k]?j:r,0);K.forEach((k,j)=>{$('#'+k).style.visibility=j==i?'visible':'hidden';if(j!=i)put(k,'')});SN[K[i]](t-Q[K[i]]);
- let w=null;K.slice(1).forEach(k=>{const u=t-Q[k]+.62;if(u>=0&&u<1.4)w=u});[...document.querySelectorAll('#wp i')].forEach((e,j)=>{const p=w==null?0:ei(P(w,j*.07,1.1));e.style.left=L(-215,145,p)+'%'})}
-window.F=F;
+A(t){const p=eo(P(t,-1,3.2)),x=L(-1900,60,p),z=L(1.9,1.03,ei(P(t,1.3,2.1)))+.12*ei(P(t,4,1.6)),v=1-P(t,1.2,1.2);
+ put('A',kam(sky+polosy(t,v)+im(PB,x,TBY,1480,v>.02?`filter:blur(${v*5}px)`:''),L(1250,800,P(t,3.4,1.2)),640,z)
+ +cap(['Франция, 2014 год'],'#0070BA',64,t-1.1,{f:56})+cap(['Новые поезда просторнее','и шире прежних'],O,182,t-4.1,{f:54,k:'#A83C00'}))},
+B(t){const e=spr(t-.2,1.1,4.5),s=1.02+.05*Math.sin(P(t,0,8.4)*3.14);
+ put('B',net+kolca(1200,420,t,'#fff',.3)+kam(skan(PF,980,36,440,524,ei(P(t,2,1)))+skan(PB,880,500,640,193,ei(P(t,3.05,1)))+dim2(1048,476,1352,476,eo(P(t,2.5,.6)))+dim2(890,790,1510,790,eo(P(t,3.4,.6)))+dv(978,P(t,4.6,.2)*(t<5.6?.6+.4*Math.cos(t*16):1))+dv(1220,P(t,4.8,.2)*(t<5.6?.6+.4*Math.cos(t*16):1)),1200,430,s)+im(IN,40,330+(1-e)*600,760)
+ +cap(['Поезд проверяют по чертежу'],'#0070BA',56,t-.35,{f:48})
+ +[['Ширина верна',2.55],['Длина верна',3.45],['Двери на месте',4.75]].map(([w,a],i)=>t<a?'':`<div class="a hh" style="left:154px;top:${174+i*60}px;font-size:42px">${wd(w,t-a,.09)}</div>`+mk(118,198+i*60,24,1,P(t,a+.1,.45))).join('')
+ +(t>6.3?`<div class="a" style="left:905px;top:306px;transform:rotate(-8deg) scale(${L(2.6,1,eo(P(t,6.3,.28)))});opacity:${P(t,6.3,.14)};padding:16px 36px;border:9px solid #fff;border-radius:22px;background:#157347;font-size:58px;font-weight:800;white-space:nowrap;box-shadow:0 20px 50px #0c2a4588">Точно по заданию</div>`:''))},
+C(t){const q=ei(P(t,3.9,1.5)),a=bk(P(t,.15,.6)),b=bk(P(t,.4,.6)),lx=L(760,975,q),rx=L(1190,975,q),ok=P(t,5.5,.5);
+ const ch=`<div class="a" style="left:${lx}px;top:240px;width:380px;height:470px;border:6px dashed #fff;border-radius:34px;background:#0070BA;transform:scale(${a})">${im(PF,36,50,296,'filter:brightness(0) invert(1);opacity:.35;')}</div>`,
+ po=`<div class="a" style="left:${rx}px;top:240px;width:380px;height:470px;border-radius:34px;background:#ffffff${q<1?'ee':'f5'};box-shadow:0 26px 70px #0c2a4588;transform:scale(${b*(1+.05*Math.sin(ok*3.14))})">${im(PF,42,56,296)}</div>`,
+ nm=(w,x,o)=>`<div class="a hh" style="left:${x}px;top:732px;width:380px;text-align:center;font-size:42px;opacity:${o}">${w}</div>`;
+ put('C',net+kolca(1165,470,t,'#fff',.45)+ch+po+nm('Написано',lx,P(t,.5,.3)*(1-P(q,.2,.4)))+nm('Сделано',rx,P(t,.7,.3)*(1-P(q,.2,.4)))+nm('Совпало',975,P(t,5.5,.3))+mk(1330,262,78,1,ok)
+ +tag('Верификация','#0070BA',236,t-1.75,{f:62})+cap(['Мы сделали то,','что написано?'],'#0070BA',362,t-4.1,{f:56}))},
+D(t){const u=ei(P(t,-.2,3.1)),k=L(.12,DK,u),w=1000*k,b=P(t,2.9,.15),z=1+.2*ei(P(t,4.2,1.4));
+ put('D',`<div class="a" style="inset:0;transform:translateX(${sh(t,2.9,.9,17)}px)">`+kam(`<img class="bg" src="${ST}" style="left:0;top:0;width:1600px;height:900px;transform:scale(${1.02})">${im(PF,DX-w/2,L(DVY,DBY,u)-w*DR,w)}`
+ +(b?`<svg width="1600" height="900">${[-1,1].map(s=>`<g transform="translate(${DX+s*DW} ${DBY-70}) scale(${bk(P(t,2.9,.35))*(1+.09*Math.sin(t*7))})"><path d="M0 -58L14 -20 52 -32 28 0 52 32 14 20 0 58 -14 20 -52 32 -28 0 -52 -32 -14 -20Z" fill="#FFD400" stroke="#CD222C" stroke-width="9" stroke-linejoin="round"/></g>`).join('')}</svg>`:'')+iskry(DX-DW,DBY-70,P(t,2.9,1.1),16,['#FFD400','#fff','#E65907'])+iskry(DX+DW,DBY-70,P(t,2.9,1.1),18,['#FFD400','#fff','#E65907']),DX+DW,DBY-70,z)+'</div>'
+ +cap(['На старых станциях поезд не пройдёт'],'#CD222C',50,t-1.4,{k:'#A8231C',f:50})+cap(['Платформы стоят слишком близко'],'#0070BA',160,t-4.4,{f:46}))},
+E(t){const a=spr(t-.1,.9,4.2),b=eo(P(t,2.2,.8)),bad=P(t,3,.3),r=ei(P(t,1.7,.7));
+ put('E',`<div class="lf" style="background:linear-gradient(#A9DBF5,#eaf7fd 70%)">${sect(410,206,260,L(-520,DSY,a))}${dim2(204,640,616,640,eo(P(t,.9,.6)),'#0070BA')}</div><div class="rt" style="background:linear-gradient(#FFD9BF,#fff3ea 70%);transform:translateX(${(1-r)*900}px)"><div class="a" style="inset:0;transform:translateX(${sh(t,3,.6,13)}px)">${sect(1190,146,260,L(-520,146,b))}${bad?`<svg width="1600" height="900" style="opacity:${.8+.2*Math.sin(t*9)}"><path d="M1012 548h34v44h-34zM1334 548h34v44h-34z" fill="#CD222C"/></svg>`:''}${iskry(1030,570,P(t,3,.9),12,['#CD222C','#E65907','#fff'],150)}${iskry(1350,570,P(t,3,.9),13,['#CD222C','#E65907','#fff'],150)}</div></div><div class="a" style="inset:0;transform:translateX(${(1-r)*900}px)">${line()}</div>`
+ +mk(410,812,56,1,P(t,1.3,.5))+mk(1190,812,56,0,P(t,3.1,.5))
+ +cap(['Новые станции','измерили'],G,56,t-.55,{f:46,k:'#0E5434'})+cap(['Старые станции','не измерили'],'#CD222C',56,t-2.5,{x:1030,f:46,k:'#A8231C'}))},
+F(t){const e=spr(t-.1,1.1,4.5),n=Math.round(1300*eo(P(t,1.3,1.5))/10)*10,m=Math.round(50*eo(P(t,4,1.3))),d=Math.sin(t*55)*2.2;
+ put('F',kam(`<img class="bg" src="${ST}">`+`<div class="a" style="inset:0;background:#0C2A45;opacity:.3"></div>`+im(RA,640+d,190+(1-e)*760,920)+[...Array(9)].map((_,i)=>{const u=((t*.7+i/9)%1);return`<div class="a" style="left:${990-u*330-rnd(i)*60}px;top:${800-u*170*(.4+rnd(i+3))}px;width:${50+u*120}px;height:${50+u*120}px;margin:-${25+u*60}px;border-radius:50%;background:#fff;opacity:${.55*(1-u)*P(t,.5,.4)}"></div>`}).join('')+iskry(1035,770,(t*1.6)%1,9,['#FFD400','#FFB37E'],170),1050,640,1.35-.31*ei(P(t,.3,1.6)))
+ +cap(['Пришлось подрезать платформы'],'#0070BA',56,t-.35,{f:50})
+ +plak(92,190,560,216,t-1.2,O,`<div style="font-size:112px;line-height:1;color:#A83C00;white-space:nowrap">${t<2.8?String(n).replace(/(\d)(\d{3})$/,'$1&nbsp;$2'):'1&nbsp;300'}</div><div style="font-size:42px;margin-top:10px">платформ, примерно</div>`)
+ +plak(92,446,560,216,t-3.9,'#7957B2',`<div style="font-size:112px;line-height:1;color:#472A7A;white-space:nowrap">${m}&nbsp;млн</div><div style="font-size:42px;margin-top:10px">евро, примерно</div>`))},
+G(t){const p=bk(P(t,-.2,.7)),R=300,r=ei(P(t,.9,1.3)),sc=(x,s,st,a,body)=>{const q=bk(P(t,a,.55));return q<=0?'':`<div class="a" style="left:${x}px;top:612px;width:300px;height:216px;border-radius:30px;border:9px solid #fff;overflow:hidden;background:#D8F0FB;box-shadow:0 22px 50px #0c2a4577;transform:perspective(1100px) rotateY(${(1-P(t,a,.6))*90}deg) scale(${q})">${body}</div>`};
+ const lyudi=[['#0070BA',90,1],['#E65907',205,1],['#7957B2',148,1.2]].map(([c,x,k])=>`<g transform="translate(${x} 200) scale(${k})"><path d="M-46 20V-26Q-46 -62 0 -62Q46 -62 46 -26V20Z" fill="${c}" stroke="#fff" stroke-width="5"/><circle cy="-94" r="27" fill="#FFB58A" stroke="#fff" stroke-width="5"/><path d="M-28 -98Q-24 -126 0 -126Q24 -126 28 -98Q0 -112 -28 -98Z" fill="#0C2A45"/></g>`).join('');
+ put('G',kolca(1180,440,t+2,'#fff',.45)+`<div class="a" style="left:${1180-R}px;top:${440-R}px;width:${2*R}px;height:${2*R}px;border-radius:50%;border:12px solid #fff;overflow:hidden;box-shadow:0 30px 80px #0c2a4577;transform:scale(${p*(1+.03*Math.sin(t*1.5))})">${im(ST,-240,-20,1100)}${im(RU,10,150,560)}</div>`
+ +tag('Валидация','#1E8E5A',70,t-2.4,{f:62})+cap(['Это работает там, где нужно,','и у того, кому нужно?'],G,190,t-4.1,{f:46,k:'#0E5434',st:.24})
+ +[[92,5.6],[440,7.2]].map(([x,a],i)=>{const o=1-P(t,a+.2,.3);return o<=0?'':`<div style="opacity:${o}">${okno('?',x,612,300,216,t-.7-i*.15,{r:30,b:'#ffffff14',c:'#ffffff99',s:5,k:'#ffffffcc',f:110})}</div>`}).join('')
+ +sc(92,0,0,5.6,im(ST,-20,-14,380)+im(PF,96,52,110))+mk(382,624,34,1,P(t,6.3,.45))+sc(440,0,0,7.2,`<svg width="300" height="216">${lyudi}</svg>`)+mk(730,624,34,1,P(t,7.9,.45)))},
+H(t){const w=ei(P(t,5,1.6)),e=spr(t-2.6,1,4.2),z=1.02+.07*ei(P(t,3.6,2.6));
+ put('H',kam(`<img class="bg" src="${ST}">`+im(PF,DX-L(118,90,ei(P(t,2.3,1))),L(300,372,ei(P(t,2.3,1))),L(236,180,ei(P(t,2.3,1))))
+ +im(RU,40,400+(1-e)*620,640)+(w>0?`<svg width="1600" height="900"><g transform="translate(436 706)"><rect y="${-L(4,24,P(w,0,.25))}" width="${L(215,880,w)}" height="${2*L(4,24,P(w,0,.25))}" rx="5" fill="#FFD400" stroke="#0C2A45" stroke-width="4"/><path d="${[...Array(31)].map((_,i)=>i&&i*28<L(205,870,w)?`M${i*28} -22v${i%5?15:28}`:'').join('')}" opacity="${P(w,.15,.15)}" stroke="#0C2A45" stroke-width="4"/><path d="M${L(215,880,w)} -40v80" stroke="#CD222C" stroke-width="12" stroke-linecap="round"/></g></svg>`:''),800,640,z)
+ +cap(['Поезд сделали правильно'],'#0070BA',56,t-.35,{f:54})+mk(944,108,46,1,P(t,1.2,.5))+cap(['Но сначала стоило измерить','старую станцию рулеткой'],O,176,t-2.6,{f:52,k:'#A83C00',st:.3}))}};
 </script></body></html>
