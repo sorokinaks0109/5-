@@ -9,5 +9,8 @@ im={}
 def r(m):
     im.setdefault(m[1],'data:image/webp;base64,'+b('../art/'+m[1]+'.webp')) if os.path.exists('../art/'+m[1]+'.webp') else print('нет',m[1]);return m[0]
 t=re.sub(r'art/(\w+)\.webp',r,t)
-for n,d in im.items(): t=t.replace(f'art/{n}.webp',d)
+import json
+t=t.replace("url(art/tit.webp)","url('+IM.tit+')")
+t=re.sub(r'src="art/(\w+)\.webp"',r'data-p="\1"',t)
+t=t.replace('</div><script>','</div><script>const IM='+json.dumps(im)+';document.querySelectorAll("[data-p]").forEach(x=>x.src=IM[x.dataset.p]);',1)
 open('../Титул_и_заставки_ИСМ.html','w').write(t);print(len(t)//1024,'КБ')
