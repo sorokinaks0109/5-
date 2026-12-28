@@ -16,7 +16,7 @@ def tuk(f=95,d=.3):
     t=np.arange(int(d*SR))/SR;return nrm(np.sin(2*np.pi*np.cumsum(f*(1+.9*np.exp(-t/.02)))/SR)*np.exp(-t/.075)*np.minimum(1,t/.002))
 for k in 'BCDEGH':put(Q[k]-.6,sv(1.1,350,2600,400),.8)
 A,B,C,D,E=(Q[k] for k in 'ABCDE')
-put(A+3.2,tuk(120),1);put(A+4,sv(.5,500,2000,600),.4)
+put(A+3.2,tuk(120),1);put(A+4.15,pop(820,.1),.5);put(A+4.3,sv(.5,500,2000,600),.4)
 put(B+1.9,pop(480),.6);put(B+2.9,pop(700),.5);put(B+4.5,sv(.9,1800,900,250,.4),.7);put(B+5.5,sv(.5,500,2000,600),.4)
 for i in range(3):put(C+2+i*.45,pop(560+i*90),.55,-.4)
 put(C+3.9,sv(.5,500,2000,600),.4)
