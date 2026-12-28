@@ -1,0 +1,84 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Варианты оформления тренинга ИСМ</title><style>
+/*FONTS*/
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#dfe5ec;font-family:Manrope,sans-serif;color:#0C2A45}
+#st{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;background:#fff;box-shadow:0 20px 60px #0c2a4540}
+.s{position:absolute;inset:0;display:none;overflow:hidden}.s.on{display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+button:focus-visible{outline:4px solid #E65907;outline-offset:3px}
+.a{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.12s + .1s)}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+.z{animation:zo .9s cubic-bezier(.2,1.2,.3,1) both;animation-delay:calc(var(--i,0)*.12s + .2s)}@keyframes zo{from{opacity:0;transform:scale(.7)}}
+.fl{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-16px)}}
+img{display:block;object-fit:contain}
+#nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;background:#fff;border-radius:40px;padding:7px;box-shadow:0 8px 30px #0c2a4540;z-index:9;font-size:15px;font-weight:700;white-space:nowrap}
+#nav button{padding:9px 18px;border-radius:30px;color:#004596}#nav button.on{background:#004596;color:#fff}
+/* матрица, общее */
+.mx{position:absolute;left:150px;top:236px;width:660px;height:520px;display:grid;grid-template:repeat(5,1fr)/repeat(5,1fr);gap:8px}
+.mx button{border-radius:12px;position:relative;transition:transform .15s,filter .15s}.mx button:hover{transform:scale(1.05);filter:brightness(1.07)}
+.g{background:#48A044}.y{background:#E6E200}.r{background:#CD222C}
+.dot{position:absolute;width:62px;height:62px;border-radius:50%;background:#0C2A45;border:6px solid #fff;box-shadow:0 8px 20px #0006;transition:left .9s cubic-bezier(.3,1.3,.4,1),top .9s cubic-bezier(.3,1.3,.4,1),opacity .6s,transform .6s;pointer-events:none;z-index:4;opacity:0}
+.axx,.axy{position:absolute;font-weight:700;font-size:21px}.axx{left:150px;width:660px;top:768px;text-align:center}.axy{left:-152px;top:478px;width:520px;text-align:center;transform:rotate(-90deg)}
+.rp{position:absolute;left:880px;right:80px;top:236px}
+.risk{font-size:29px;line-height:1.35;font-weight:700}.hint{font-size:22px;line-height:1.45;margin-top:14px;min-height:98px}
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;transition:opacity .4s}.ms.off{opacity:.35;pointer-events:none}
+.ms button{padding:16px 20px;border-radius:16px;font-size:20px;line-height:1.3}.ms b{display:block;font-size:24px;margin-bottom:3px}
+/* ===== 1 светлый ===== */
+.v1{background:radial-gradient(900px 520px at 100% 0,#dff2fc,transparent 70%),#fff}
+.v1 .k{position:absolute;left:80px;top:54px;color:#C94A00;font-weight:800;font-size:19px}.v1 h2{position:absolute;left:80px;top:84px;font-size:52px;font-weight:800;color:#004596;letter-spacing:-.02em}
+.v1 .pan{position:absolute;inset:0;background:linear-gradient(140deg,#004596,#0070BA);clip-path:polygon(0 0,56% 0,42% 100%,0 100%)}
+.v1 .ct{position:absolute;left:90px;top:210px;width:620px;color:#fff}.v1 .ct h1{font-size:92px;font-weight:800;letter-spacing:-.03em;line-height:1}.v1 .ct p{font-size:29px;line-height:1.45;margin-top:28px}
+.v1 .ct small{font-size:22px;font-weight:700;color:#bfe8fb;display:block;margin-bottom:18px}
+.v1 .cd{position:absolute;top:220px;width:340px;height:540px;background:#fff;border-radius:26px;box-shadow:0 14px 40px #00459622;padding:26px;border-bottom:10px solid var(--c);transition:transform .3s,box-shadow .3s}.v1 .cd:hover{transform:translateY(-12px);box-shadow:0 26px 60px #00459638}
+.v1 .cd img{width:100%;height:210px}.v1 .cd h3{font-size:31px;font-weight:800;color:#004596;margin:20px 0 8px;letter-spacing:-.02em}.v1 .cd p{font-size:22px;line-height:1.4}.v1 .cd p+p{margin-top:12px;color:#3f5870}
+.v1 .ms button{background:#E8F5FC;border:2px solid #9fd8f2}.v1 .ms button.on{background:#004596;color:#fff}
+/* ===== 2 яркий ===== */
+.v2{font-family:SofiaC,sans-serif;background:#F2F2F2}
+.v2.cov{background:#472A7A;color:#fff}.v2 .sh{position:absolute}
+.v2.cov h1{position:absolute;left:90px;top:270px;font-size:210px;font-weight:900;line-height:.88;letter-spacing:-.02em}.v2.cov p{position:absolute;left:98px;top:480px;width:640px;font-size:38px;line-height:1.3;font-weight:500}
+.v2 .num{position:absolute;left:90px;top:80px;font-size:120px;font-weight:900;color:#00D6D2;line-height:1}
+.v2 .col{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;position:absolute;top:0;bottom:0;width:400px;padding:210px 28px 0;color:var(--t);background:var(--c);transition:left .55s cubic-bezier(.3,.9,.2,1),width .55s cubic-bezier(.3,.9,.2,1);overflow:hidden}
+.v2 .col h3{font-size:46px;font-weight:900;line-height:1}.v2 .col p{font-size:32px;line-height:1.25;margin-top:14px;width:290px;font-weight:500}.v2 .col .m{opacity:0;transition:opacity .3s;width:490px}.v2 .col.op .m{opacity:1;transition-delay:.3s}
+.v2 .col img{position:absolute;right:20px;bottom:80px;width:300px;height:300px}
+.v2 .hd{position:absolute;left:28px;top:50px;font-size:84px;font-weight:900;line-height:1;z-index:3;color:#fff;pointer-events:none}
+.v2.ex{background:#0C2A45;color:#fff}.v2.ex .hd{left:80px;top:80px}.v2 .risk{font-size:38px;line-height:1.15}.v2 .hint{font-size:28px;line-height:1.3}.v2 .axx,.v2 .axy{font-size:27px}
+.v2 .ms button{background:#0097D8;font-size:25px;line-height:1.15;border-radius:0}.v2 .ms b{font-size:33px}.v2 .ms button:nth-child(2){background:#7957B2}.v2 .ms button:nth-child(3){background:#0070BA}.v2 .ms button:nth-child(4){background:#E65907}.v2 .ms button.on{background:#fff;color:#0C2A45}.v2 .mx button{border-radius:0}.v2 .mx{gap:5px}
+/* ===== 3 герои ===== */
+.v3{font-family:Onest,sans-serif;background:#2FB4E9}
+.v3.cov h1{position:absolute;left:90px;top:250px;font-size:112px;font-weight:800;letter-spacing:-.03em;color:#0C2A45;line-height:1}.v3.cov p{position:absolute;left:94px;top:400px;width:480px;font-size:33px;line-height:1.4;color:#0C2A45}
+.v3 .sun{position:absolute;border-radius:50%}.v3 .fl0{position:absolute;left:0;right:0;bottom:0;background:#004596}
+.v3 .bub{position:absolute;background:#fff;border-radius:34px;padding:30px 38px;font-size:28px;line-height:1.4}.v3 .bub:after{content:'';position:absolute;left:-26px;top:70px;border:14px solid transparent;border-right-color:#fff}
+.v3.in{background:#EAF6FD}.v3.in .fl0{height:120px;background:#cfeaf8}
+.v3 .tb{position:absolute;left:560px;width:470px;height:240px;border-radius:30px;padding:26px 32px;background:var(--c);color:var(--t);transition:transform .25s}.v3 .tb:hover{transform:scale(1.03) rotate(-.6deg)}.v3 .tb h3{font-size:36px;font-weight:800}.v3 .tb p{font-size:24px;line-height:1.35;margin-top:10px}
+.v3.in h2{position:absolute;left:80px;top:58px;font-size:56px;font-weight:800;letter-spacing:-.02em;color:#004596}
+.v3 .mx button{border-radius:22px}.v3 .rp{right:70px;left:870px}.v3 .ms button{background:#fff;border-radius:22px;box-shadow:0 6px 18px #00459620}.v3 .ms button.on{background:#004596;color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="st"></div><div id="nav"></div><script>
+const T=[['Управляющие','Куда идём и по каким правилам?','Стратегия, бюджет, управление ИСМ','o6'],['Основные','За что нам платит клиент?','Закупки, склад, доставка МТР','o2'],['Поддерживающие','Без чего остальные не смогут работать?','Персонал, ИТ, бухгалтерия','o5'],['Развития','Как будем работать лучше завтра?','Цифровые решения, бережливое производство','o3']];
+const I=n=>`<img src="img/${n}.webp" alt="">`;
+const cov='Как заявка превращается в груз на площадке и почему один сбой тянет за собой остальные';
+const cells=(()=>{let h='';for(let v=5;v>=1;v--)for(let t=1;t<=5;t++){const z=t==5?(v>=3?'r':v==2?'y':'y'):t*v>=12?'r':t*v>=5?'y':'g';h+=`<button class="${z}" data-t="${t}" data-v="${v}" aria-label="Тяжесть ${t}, вероятность ${v}"></button>`}return h})();
+const mat=`<div class="mx a">${cells}<div class="dot"></div></div><div class="axx">Тяжесть последствий: от 1 до 5</div><div class="axy">Вероятность: от 1 до 5</div><div class="rp a" style="--i:2"><div class="risk">Груз весит 40 тонн, а на площадке кран на 25 тонн. Груз могут уронить.</div><div class="hint">Куда поставить этот риск? Нажмите на клетку.</div><div class="ms off"><button data-m="0"><b>Снизить</b>Заказать кран на 50 тонн</button><button data-m="1"><b>Передать</b>Застраховать груз</button><button data-m="2"><b>Принять</b>Поднимать как есть</button><button data-m="3"><b>Уклониться</b>Не поднимать целиком, разделить груз</button></div></div>`;
+const S=[
+[`<div class="s v1"><div class="pan"></div><div class="ct"><small class="a">Раздел 2</small><h1 class="a" style="--i:1">Процессы</h1><p class="a" style="--i:2">${cov}</p></div><div class="z" style="--i:3;position:absolute;left:830px;top:130px"><div class="fl"><img src="img/o2.webp" style="width:690px;height:620px"></div></div></div>`,
+`<div class="s v1"><div class="k">Процессы</div><h2>Четыре типа процессов</h2>${T.map((t,i)=>`<div class="cd a" style="--i:${i};left:${80+i*366}px;--c:${['#004596','#E65907','#0097D8','#7957B2'][i]}">${I(t[3])}<h3>${t[0]}</h3><p>${t[1]}</p><p>${t[2]}</p></div>`).join('')}</div>`,
+`<div class="s v1"><div class="k">Практика</div><h2>Матрица рисков: куда его поставить?</h2>${mat}</div>`],
+[`<div class="s v2 cov"><div class="sh a" style="right:0;top:0;width:640px;height:900px;background:#7957B2"></div><div class="sh a" style="--i:2;right:0;bottom:0;width:420px;height:420px;background:#00D6D2;border-radius:420px 0 0 0"></div><div class="sh a" style="--i:3;right:640px;top:0;width:180px;height:180px;background:#E65907;border-radius:0 0 0 180px"></div><div class="num a">2</div><h1 class="a" style="--i:1">Процессы</h1><p class="a" style="--i:2">${cov}</p><div class="z" style="--i:4;position:absolute;right:70px;top:160px"><div class="fl"><img src="img/o2.webp" style="width:660px;height:590px"></div></div></div>`,
+`<div class="s v2"><div class="hd a">Четыре типа процессов</div>${T.map((t,i)=>`<button class="col" data-c="${i}" style="--c:${['#004596','#C94A00','#0070BA','#472A7A'][i]};--t:#fff"><h3>${t[0]}</h3><p>${t[1]}</p><p class="m">${t[2]}</p>${I(t[3])}</button>`).join('')}</div>`,
+`<div class="s v2 ex"><div class="hd a">Куда поставить этот риск?</div>${mat}</div>`],
+[`<div class="s v3 cov"><div class="sun z" style="right:60px;top:70px;width:780px;height:780px;background:#F2F2F2"></div><div class="fl0" style="height:110px"></div><h1 class="a">Процессы</h1><p class="a" style="--i:1">${cov}</p><img class="a" style="--i:3;position:absolute;right:545px;bottom:0;height:600px;transform-origin:50% 100%" src="img/inzhener.webp"><img class="a" style="--i:2;position:absolute;right:40px;bottom:0;height:650px" src="img/kladovshchik.webp"></div>`,
+`<div class="s v3 in"><div class="fl0"></div><h2>Четыре типа процессов</h2><img class="a" style="position:absolute;left:10px;bottom:0;height:600px;scale:-1 1" src="img/moderator.webp">${T.map((t,i)=>`<div class="tb a" style="--i:${i+1};left:${570+(i%2)*490}px;top:${200+(i>>1)*264}px;--c:${['#004596','#C94A00','#00D6D2','#472A7A'][i]};--t:${i==2?'#0C2A45':'#fff'}"><h3>${t[0]}</h3><p><b>${t[1]}</b></p><p>${t[2]}</p></div>`).join('')}</div>`,
+`<div class="s v3 in"><h2>Поможем кладовщику с риском?</h2><div class="sun" style="right:60px;top:20px;width:190px;height:190px;background:#2FB4E9;overflow:hidden"><img src="img/kladovshchik.webp" style="height:250px;margin:14px 0 0 -8px"></div>${mat}</div>`]];
+const st=document.getElementById('st'),nav=document.getElementById('nav');let v=0,n=0;
+function fit(){st.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}addEventListener('resize',fit);fit();
+const N=['1. Светлый','2. Яркий','3. С героями'];
+nav.innerHTML=N.map((x,i)=>`<button data-v="${i}">${x}</button>`).join('')+'<button id="nx">Следующий слайд</button>';
+function show(){st.innerHTML=S[v][n];st.firstChild.classList.add('on');nav.querySelectorAll('[data-v]').forEach((b,i)=>b.classList.toggle('on',i==v));location.hash=`${v+1}-${n+1}`;
+ const C=[...st.querySelectorAll('.col')];if(C.length){const op=k=>C.forEach((c,i)=>{c.classList.toggle('op',i==k);c.style.width=(i==k?560:347)+'px';c.style.left=(i*347+(k<i?213:0))+'px'});C.forEach((c,i)=>c.onclick=()=>op(i));op(0)}
+ const mx=st.querySelector('.mx');if(mx){const d=st.querySelector('.dot'),h=st.querySelector('.hint'),ms=st.querySelector('.ms');
+  const put=(t,q)=>{const b=mx.querySelector(`[data-t="${t}"][data-v="${q}"]`);d.style.opacity=1;d.style.transform='none';d.style.left=b.offsetLeft+b.offsetWidth/2-31+'px';d.style.top=b.offsetTop+b.offsetHeight/2-31+'px'};
+  mx.querySelectorAll('button').forEach(b=>b.onclick=()=>{put(b.dataset.t,b.dataset.v);ms.classList.remove('off');ms.querySelectorAll('button').forEach(x=>x.classList.remove('on'));const ok=b.dataset.t==5&&b.dataset.v>=4;h.textContent=ok?'Согласна. Под грузом могут быть люди, а кран перегружен почти вдвое. Что делаем?':'Посмотрим ещё раз: под грузом могут быть люди, поэтому тяжесть 5. Кран перегружен почти вдвое, поэтому вероятность высокая.';if(!ok)setTimeout(()=>put(5,4),1300)});
+  ms.querySelectorAll('button').forEach(b=>b.onclick=()=>{ms.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));const m=+b.dataset.m;h.textContent=['Вероятность падает. Тяжесть остаётся: если груз всё же упадёт, последствия те же.','Страховая вернёт деньги за груз. Людей полис не защитит, поэтому точка не сдвинулась.','Так нельзя: риск остаётся в красной зоне, а под грузом люди.','Подъёма на 40 тонн больше нет, и этот риск ушёл с поля.'][m];if(m==0)put(5,1);if(m==1)put(5,4);if(m==2)put(5,4);if(m==3){put(5,4);d.style.opacity=0;d.style.transform='translateX(200px)'}})}}
+nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){v=+b.dataset.v}else n=(n+1)%3;show()};
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'){n++;if(n>2){n=0;v=(v+1)%3}show()}if(e.key=='ArrowLeft'){n--;if(n<0){n=2;v=(v+2)%3}show()}});
+const m=location.hash.match(/(\d)-(\d)/);if(m){v=m[1]-1;n=m[2]-1}show();
+</script></body></html>
