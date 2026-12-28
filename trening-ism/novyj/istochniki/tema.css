@@ -133,6 +133,7 @@
 #grp{position:absolute;left:0;right:0;top:0;height:58px;display:none;align-items:center;gap:14px;padding:0 60px;color:#fff;z-index:4}#grp svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#grp b{font-size:27px;font-weight:800}#grp span{margin-left:auto;font-size:22px;font-weight:600}
 #st.gw{background:linear-gradient(120deg,#7957B2,#5A3C96 60%,#472A7A)}#st.gw #grp{display:flex}
 #st.gw .s.on{transform:translateY(58px) scale(.922);transform-origin:50% 0;border-radius:26px}
+.s.gs.on{transform-origin:50% 0;transition:transform .6s cubic-bezier(.4,0,.2,1),border-radius .6s}
 #st.gw :is(#p8,#pc,#pg,#pk,#x25,#x27,#x31,#x32,#x37,#x39,#y42,#y43,#pq,#s7,#x33,#y47,#y50,#xe .en).s,#st.gw #pq,#st.gw #dve{background:linear-gradient(115deg,#fff 40%,#f1ebfb)!important}
 #ji,#pv1,.inf,#kr{background:linear-gradient(135deg,#fffffff0 15%,#ffffff9c),var(--k,#004596)!important;border:0;box-shadow:0 10px 26px #0c2a451f}#ji:not([style*="--k"]),#pv1:not([style*="--k"]){--k:#0070BA}#if9:not([style*="--k:#C"]):not([style*="--k:#1"]){--k:#0070BA}
 /* слайд 6: стена на весь экран */

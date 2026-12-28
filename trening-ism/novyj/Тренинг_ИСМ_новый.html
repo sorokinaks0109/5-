@@ -351,6 +351,7 @@ html,body,#st,.s{overflow:clip!important}
 #grp{position:absolute;left:0;right:0;top:0;height:58px;display:none;align-items:center;gap:14px;padding:0 60px;color:#fff;z-index:4}#grp svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#grp b{font-size:27px;font-weight:800}#grp span{margin-left:auto;font-size:22px;font-weight:600}
 #st.gw{background:linear-gradient(120deg,#7957B2,#5A3C96 60%,#472A7A)}#st.gw #grp{display:flex}
 #st.gw .s.on{transform:translateY(58px) scale(.922);transform-origin:50% 0;border-radius:26px}
+.s.gs.on{transform-origin:50% 0;transition:transform .6s cubic-bezier(.4,0,.2,1),border-radius .6s}
 #st.gw :is(#p8,#pc,#pg,#pk,#x25,#x27,#x31,#x32,#x37,#x39,#y42,#y43,#pq,#s7,#x33,#y47,#y50,#xe .en).s,#st.gw #pq,#st.gw #dve{background:linear-gradient(115deg,#fff 40%,#f1ebfb)!important}
 #ji,#pv1,.inf,#kr{background:linear-gradient(135deg,#fffffff0 15%,#ffffff9c),var(--k,#004596)!important;border:0;box-shadow:0 10px 26px #0c2a451f}#ji:not([style*="--k"]),#pv1:not([style*="--k"]){--k:#0070BA}#if9:not([style*="--k:#C"]):not([style*="--k:#1"]){--k:#0070BA}
 /* слайд 6: стена на весь экран */
@@ -714,10 +715,11 @@ const WE={pa:0,pk:1,x39:3,y47:4,y53:5},WT=[['Фундамент системы �
 let wo=0;const wcl=()=>{wo=0;$('#stn').classList.remove('y')},wop=k=>{const w=WT[k];wo=1;$('#stn').innerHTML=`<h2 class="h">${w[0]}</h2>${stena(k+1)}<div class="wq" style="--k:#C94A00;top:206px"><b>Что с грузом</b><p>${w[1]}</p></div><div class="wq" style="--k:#004596;top:482px"><b>Что в системе</b><p>${w[2]}</p></div>`;$('#stn').classList.add('y')};
 INI.y53=()=>wop(5);
 /* слайды, где работает группа: фиолетовая рамка и подпись сверху. Где сначала идёт ролик, рамка появляется вместе с вопросом */
-const GR='p8 pc pg s7 pk x25 x27 x32 x33 x37 x38 x39 y42 y43 y44 y47 y50 y52'.split(' '),GV={p9:['#pq','y'],x31:['#v31','z'],xe:['#v38','z']},
-grp=()=>{const id=SL[n].id,v=GV[id];st.classList.toggle('gw',!wo&&SL[n].classList.contains('on')&&(GR.includes(id)||!!v&&$(v[0]).classList.contains(v[1])))};setInterval(grp,120);
+let tr=0;const GR='p8 pc pg s7 pk x25 x27 x32 x33 x37 x38 x39 y42 y43 y44 y47 y50 y52'.split(' '),GV={p9:['#pq','y'],x31:['#v31','z'],xe:['#v38','z']},
+/* пока шторка не закрыла экран или поверх стоит стена, рамку не трогаем, иначе старый слайд прыгает на весь экран */
+grp=f=>{if(!f&&(wo||tr))return;const id=SL[n].id,v=GV[id];st.classList.toggle('gw',SL[n].classList.contains('on')&&(GR.includes(id)||!!v&&$(v[0]).classList.contains(v[1])))};setInterval(grp,120);Object.keys(GV).forEach(i=>$('#'+i).classList.add('gs'));
 const go=d=>{if(at)astop();const id=SL[n].id;if(wo){if((id=='y53')==(d>0))return wcl();return show(n+d)}const f=STEP[id];if(!f||!f(d)){if(d>0&&id in WE&&id!='y53')return wop(WE[id]);show(n+d)}};
-function show(k,fast){clearTimeout(at);at=0;T.forEach(clearTimeout);T=[];const old=SL[n];n=(k+SL.length)%SL.length;$('#ct').textContent=(n+1)+' / '+SL.length;history.replaceState(null,'','#'+(n+1));const sw=()=>{SL.forEach(x=>x.classList.remove('on'));SL[n].offsetWidth;SL[n].classList.add('on');vd.pause();vs.pause();vr.pause();ve.pause();vp.pause();wcl();(INI[SL[n].id]||(()=>{}))();af=-1;atick(1800);grp()};
+function show(k,fast){clearTimeout(at);at=0;T.forEach(clearTimeout);T=[];const old=SL[n];n=(k+SL.length)%SL.length;$('#ct').textContent=(n+1)+' / '+SL.length;history.replaceState(null,'','#'+(n+1));tr=1;const sw=()=>{tr=0;SL.forEach(x=>x.classList.remove('on'));SL[n].offsetWidth;SL[n].classList.add('on');vd.pause();vs.pause();vr.pause();ve.pause();vp.pause();wcl();(INI[SL[n].id]||(()=>{}))();af=-1;atick(1800);grp(1)};
  if(fast||!old)return sw();const w=$('#wp');w.classList.remove('go');w.offsetWidth;w.classList.add('go');later(sw,520)}
 $('#nx').onclick=$('#go').onclick=()=>go(1);$('#pv').onclick=()=>go(-1);
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key))go(-1)});
