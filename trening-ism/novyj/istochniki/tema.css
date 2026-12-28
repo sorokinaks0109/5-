@@ -135,3 +135,8 @@
 #st.gw .s.on{transform:translateY(58px) scale(.922);transform-origin:50% 0;border-radius:26px}
 #st.gw :is(#p8,#pc,#pg,#pk,#x25,#x27,#x31,#x32,#x37,#x39,#y42,#y43,#pq,#s7,#x33,#y47,#y50,#xe .en).s,#st.gw #pq,#st.gw #dve{background:linear-gradient(115deg,#fff 40%,#f1ebfb)!important}
 #ji,#pv1,.inf,#kr{background:linear-gradient(135deg,#fffffff0 15%,#ffffff9c),var(--k,#004596)!important;border:0;box-shadow:0 10px 26px #0c2a451f}#ji:not([style*="--k"]),#pv1:not([style*="--k"]){--k:#0070BA}#if9:not([style*="--k:#C"]):not([style*="--k:#1"]){--k:#0070BA}
+/* слайд 6: стена на весь экран */
+#br{width:1600px}#p6 .gr{width:1600px;height:104px}.bk{height:88px;font-size:26px}
+#p6 .df{top:150px;width:456px;height:270px;border-radius:26px;padding:24px 30px;background:linear-gradient(135deg,#fffffff0 15%,#ffffff9c),var(--k);box-shadow:0 10px 26px #0c2a451f}#p6 .df b{color:var(--k);font-size:29px}#p6 .df span{font-size:24px;line-height:1.32;display:block}
+#p6 .bq{left:480px;top:806px;right:200px;background:none!important;box-shadow:none;color:#fff;padding:14px 0;font-size:31px}
+#i8{border-left:0!important;background:linear-gradient(135deg,#fffffffa 25%,#ffffffc4),var(--k)!important}
