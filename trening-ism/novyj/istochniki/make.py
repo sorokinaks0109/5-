@@ -18,4 +18,5 @@ t=t.replace('</div><script>','</div><script>const IM='+json.dumps(im)+';document
 t=t.replace('PDCAVIDEO','data:video/mp4;base64,'+b('../video/pdca.mp4'))
 t=t.replace('SISTVIDEO','data:video/mp4;base64,'+b('../video/sistema.mp4'))
 t=t.replace('RISKVIDEO','data:video/mp4;base64,'+b('../video/risk.mp4'))
+t=t.replace('EKOVIDEO','data:video/mp4;base64,'+b('../video/eko.mp4'))
 open('../Тренинг_ИСМ_новый.html','w').write(t);print(len(t)//1024,'КБ')
