@@ -1,7 +1,7 @@
 # наклейки с белой каймой: python3 nakleyki.py [имя ...]
 import cv2,numpy as np,sys,os
 A=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../art/')
-N={'lenta':'evrika2_lenta','pokaz':'evrika2_pokaz','lupa':'evrika2_lupa','ideya':'evrika2_ideya','stol':'kladovshik_stol','put':'kl_put','idet':'kladovshik_idet_1','polka':'kladovshik_polka','kryuchok':'kladovshik_kryuchok','stolkr':'stol_kryuchok'}
+N={'lenta':'evrika2_lenta','pokaz':'evrika2_pokaz','lupa':'evrika2_lupa','ideya':'evrika2_ideya','stol':'kladovshik_stol','put':'kl_put','spina':'kladovshik_spina','licom':'kladovshik_licom','polka':'kladovshik_polka','kryuchok':'kladovshik_kryuchok','stolkr':'stol_kryuchok'}
 E=lambda k:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k))
 for n in sys.argv[1:] or N:
     a=cv2.imread(A+N[n]+'.webp',-1)
