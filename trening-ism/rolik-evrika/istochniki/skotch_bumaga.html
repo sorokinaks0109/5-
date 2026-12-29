@@ -61,7 +61,7 @@ const SC=[
    lenta(t,9.75,11.75,'60 метров',300,900,{h:215});lenta(t,12.0,99,'',300,980,{h:215,d:.4});
    if(t>12.3){const n=Math.min(10,1+Math.floor((t-12.3)/.17));c.save();c.translate(540,300);c.rotate(-.035);const q=1+.12*Math.exp(-((t-12.3)%.17)*18)*(n<10||t<14);c.scale(q,q);c.font='800 100px Z';c.textAlign='center';c.globalCompositeOperation='multiply';c.fillStyle=NAVY;c.fillText(n+(n==1?' раз в день':n<5?' раза в день':' раз в день'),0,36,820);c.restore()}}},
  {a:14.8,f(t){zoomFon('fon_malina',1.05+.03*S(t*.8)+.13*p(t,16.6,19.8),540,900);vozduh(t,'255,210,190');const g=p(t,16.7,19.4);
-   if(t>16.7)ob('petli',540,960,1180,{a:p(t,16.7,17.3),s:mix(.8,1.06,g),r:.02*S(t)});
+   if(t>16.7){const e=p(t,16.7,18.1);c.save();c.beginPath();c.moveTo(-10,H+10);c.lineTo(-10,mix(H+260,-300,e));c.lineTo(W+10,mix(H+20,-540,e));c.lineTo(W+10,H+10);c.clip();ob('petli',540,960,1180,{s:mix(1.03,1.06,g),r:.02*S(t)});c.restore()}
    const s=mix(300,1360,g);ob('klubok',540,mix(1000,1010,g),s*p(t,14.9,15.4,bk)+.1,{r:-.3+t*mix(.25,.12,g)*1.2,lift:.3});
    nal('put',t,17.55,99,540,1130,1130,{iz:1,r:.02});lenta(t,15.05,16.75,'Мелочь?',300,820,{h:215});lenta(t,16.95,99,'',270,900,{h:225,d:.4});if(t>17.3){const n=Math.round(150*p(t,17.35,19.45,ou));c.save();c.translate(540,270);c.rotate(-.035);const q=1+.16*Math.exp(-Math.max(0,t-19.45)*6)*(t>19.45);c.scale(q,q);c.font='800 132px Z';c.textAlign='center';c.globalCompositeOperation='multiply';c.fillStyle=NAVY;c.fillText(n+' км',0,48);c.restore()}lenta(t,19.0,99,'за один год',470,620,{h:135,x:640,r:.025,d:.4})}},
  {a:20.55,f(t){zoomFon('fon_biryuza',1.12-.006*(t-20),540,900);vozduh(t);
