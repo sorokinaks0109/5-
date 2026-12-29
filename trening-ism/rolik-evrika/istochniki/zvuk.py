@@ -1,0 +1,22 @@
+# тихие звуки к пробе; python3 zvuk.py выход.wav
+import sys,os
+z=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../rolik-sistema/istochniki/zvuk.py')).read()
+i=z.index("SR=48000");j=z.index("N=int(");k=z.index("A,B,C,D,E,G,H=")
+exec(z[:i]+"SR=48000;Q={'end':26.5}\n"+z[j:k])
+def zv(f,d=.9): # мягкий колокольчик
+    t=np.arange(int(d*SR))/SR;return nrm((np.sin(2*np.pi*f*t)+.35*np.sin(4*np.pi*f*t)*np.exp(-t*6))*np.exp(-t*5)*np.minimum(1,t/.006))
+put(.2,sv(1.6,400,1200,600,.5),.3);put(2.25,pop(900,.05),.4);put(2.45,pop(900,.05),.3);put(2.75,zv(784),.5)
+for i,(a,q) in enumerate([(4.6,-.5),(5.4,.5),(6.2,0)]):put(a-.1,sv(.5,400,1900,700),.5,q);put(a+.7,pop(560+i*90),.4,q)
+for i,(a,q) in enumerate([(9.15,-.5),(9.7,.5),(10.25,0)]):put(a,sv(.6,1600,700,220,.3),.5,q);put(a+.45,tuk(80,.25),.6,q)
+put(10.3,sv(1.1,900,400,150,.3),.4)
+put(11.4,sv(1.1,250,900,400,.6),.4);put(12.45,pop(420),.5);put(12.6,sv(.5,1500,700,300,.4),.35)
+put(13.15,tuk(105),.9);put(13.27,zv(1047,1.4),.7);put(13.35,zv(1319,1.4),.5);put(13.2,sv(1.3,300,3000,600,.6),.9);put(14.0,sv(1.4,1800,700,260,.4),.55)
+put(17.75,sv(.5,400,1500,600),.35,.4);put(18.1,tuk(120,.2),.5,.4);put(18.15,sv(.8,600,2400,700,.5),.55,.2);put(18.95,zv(988,1.1),.6,.3);put(18.95,tuk(100),.6,.3)
+put(19.3,sv(1.2,300,1900,500,.6),.6)
+for i in range(3):put(20.0+i*.16,pop(520+i*90),.35,-.3+i*.2)
+put(20.2,pop(480),.3,.3);put(20.9,sv(.8,500,1300,600),.2,.3)
+for a in(21.95,23.35):put(a,pop(1100,.05),.6,.3);put(a+.05,pop(700,.07),.4,.3)
+put(22.1,sv(.4,500,1900,800),.35,.3);put(23.7,sv(.6,400,2400,700),.6);put(24.3,zv(1175,1.2),.5)
+for i in range(23):put(24.5+i*.05,pop(1500+int(rg.integers(0,5))*90,.025),.1)
+for i in range(3):put(25.05+i*.18,pop(560+i*110),.45,.1)
+wavfile.write(sys.argv[1],SR,(np.clip(L/np.abs(L).max()*.25,-1,1)*32767).astype(np.int16))
