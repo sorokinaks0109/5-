@@ -130,9 +130,9 @@
 /* важные слова */
 .sx em,.bt em,.ch6 em{font-style:normal;color:#C94A00}.sx u{text-decoration:none;color:#0070BA}
 /* работаем группой */
-#grp{position:absolute;left:0;right:0;top:0;height:58px;display:none;align-items:center;gap:14px;padding:0 60px;color:#fff;z-index:4}#grp svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#grp b{font-size:27px;font-weight:800}#grp span{margin-left:auto;font-size:22px;font-weight:600}
+#grp{position:absolute;left:0;right:0;top:0;height:48px;display:none;align-items:center;gap:14px;padding:0 60px;color:#fff;z-index:4}#grp svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#grp b{font-size:27px;font-weight:800}#grp span{margin-left:auto;font-size:22px;font-weight:600}
 #st.gw{background:linear-gradient(120deg,#7957B2,#5A3C96 60%,#472A7A)}#st.gw #grp{display:flex}
-#st.gw .s.on{transform:translateY(58px) scale(.922);transform-origin:50% 0;border-radius:26px}
+#st.gw .s.on{transform:translateY(48px) scale(.876);transform-origin:50% 0;border-radius:26px}
 .s.gs.on{transform-origin:50% 0;transition:transform .6s cubic-bezier(.4,0,.2,1),border-radius .6s}
 #st.gw :is(#p8,#pc,#pg,#pk,#x25,#x27,#x31,#x32,#x37,#x39,#y42,#y43,#pq,#s7,#x33,#y47,#y50,#xe .en).s,#st.gw #pq,#st.gw #dve{background:linear-gradient(115deg,#fff 40%,#f1ebfb)!important}
 #ji,#pv1,.inf,#kr{background:linear-gradient(135deg,#fffffff0 15%,#ffffff9c),var(--k,#004596)!important;border:0;box-shadow:0 10px 26px #0c2a451f}#ji:not([style*="--k"]),#pv1:not([style*="--k"]){--k:#0070BA}#if9:not([style*="--k:#C"]):not([style*="--k:#1"]){--k:#0070BA}
@@ -141,3 +141,26 @@
 #p6 .df{top:150px;width:456px;height:270px;border-radius:26px;padding:24px 30px;background:linear-gradient(135deg,#fffffff0 15%,#ffffff9c),var(--k);box-shadow:0 10px 26px #0c2a451f}#p6 .df b{color:var(--k);font-size:29px}#p6 .df span{font-size:24px;line-height:1.32;display:block}
 #p6 .bq{left:480px;top:806px;right:200px;background:none!important;box-shadow:none;color:#fff;padding:14px 0;font-size:31px}
 #i8{border-left:0!important;background:linear-gradient(135deg,#fffffffa 25%,#ffffffc4),var(--k)!important}
+
+/* кнопка карточек внизу фиолетовой рамки */
+#grb{position:absolute;left:0;right:0;bottom:0;height:63px;display:none;place-items:center;z-index:4}#st.gw #grb{display:grid}
+#dal{text-align:center;height:49px;min-width:250px;padding:0 40px;border-radius:40px;background:#E65907;background:linear-gradient(180deg,#F0701E,#D44F00);color:#fff;font-size:25px;font-weight:800;box-shadow:0 6px 18px #0c2a4566;transition:transform .15s}#dal:hover{transform:scale(1.04)}#dal.ans{background:#fff;color:#472A7A}
+#dlt{color:#fff;font-size:22px;font-weight:700}
+#nav{bottom:7px;padding:4px}#nav button{width:38px;height:38px}#nav #sod{background:#004596;display:grid;place-items:center;margin-right:4px}#sod svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round}
+/* содержание */
+#sd{position:absolute;inset:0;z-index:25;background:linear-gradient(115deg,#fff 62%,#eef5fb 62.1%);display:none;padding:26px 70px}#sd.y{display:block;animation:stn .25s both}
+#sd h2{font-size:44px;font-weight:800;letter-spacing:-.03em;color:#004596}#sdx{position:absolute;right:66px;top:22px;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#DDF1FB;color:#004596;font-size:42px;line-height:1;font-weight:600}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 26px;margin-top:14px}.sg>div{border-radius:24px;padding:10px 16px 10px;background:linear-gradient(135deg,#fffffff5 20%,#ffffffb8),var(--k);box-shadow:0 8px 22px #0c2a451c}
+.sg b{display:block;font-size:25px;font-weight:800;color:var(--k);padding:0 10px 5px}.sg button{display:flex;width:100%;gap:12px;text-align:left;font-size:19px;font-weight:600;line-height:1.2;color:#0C2A45;padding:3px 10px;border-radius:10px;background:none}.sg button i{font-style:normal;font-weight:800;color:var(--k);width:26px;flex:none}.sg button:hover{background:#ffffffd0}.sg button.y{background:var(--k);color:#fff}.sg button.y i{color:#fff}
+/* сообщение о второй части */
+#ms0{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:760px;background:#fff;border-radius:34px;padding:44px 54px;text-align:center;box-shadow:0 30px 90px #0c2a4599;display:none;color:#0C2A45}#ms0.y{display:block}#ms0 b{font-size:38px;font-weight:800;color:#004596}#ms0 p{font-size:25px;line-height:1.4;font-weight:600;margin:16px 0 26px}#ms0 :is(label,button){display:inline-block;margin:0 8px;padding:15px 34px;border-radius:40px;font-size:24px;font-weight:800;background:#C94A00;color:#fff;cursor:pointer}#ms0 button{background:#DDF1FB;color:#004596}
+/* слайд 20: выбранная сторона заметна сразу */
+.pr.l.y{background:linear-gradient(135deg,#ffffff3d,#ffffff00 50%,#0c2a4547),#C94A00!important;color:#fff;box-shadow:0 0 0 6px #FFC9A6,0 14px 32px #0c2a4538}.pr.l:hover:not(.ok):not(.y){box-shadow:0 0 0 4px #0070BA}
+/* слайд 22: выбранный уровень горит своим цветом, остальные бледнеют, никто не двигается */
+.tb,.tb.y{transform:none;opacity:1}.tb:not(.y){background:color-mix(in srgb,var(--k) 20%,#fff)!important;color:var(--k)}.tb{transition:background .35s,color .35s}
+/* область применения: плитка, о которой говорим */
+.t1.now{outline:7px solid #004596;outline-offset:5px}
+.go2.ok{background:linear-gradient(135deg,#ffffff3d,#ffffff00 50%),#157347!important;color:#fff}
+/* слайд 52: Эврика из портала */
+.ev2{position:absolute;left:142px;top:424px;width:420px;height:420px;border-radius:50%;background:#fff;box-shadow:0 0 0 9px #fff,0 0 0 15px #C94A00,0 20px 50px #0c2a4540}.ev2 img{width:420px;height:420px;border-radius:50%;display:block}
+#sp1{min-height:186px;justify-content:center}#sp1:after{left:50%;bottom:-17px;width:30px;height:30px;margin-left:-15px;border:solid #0097D8;border-width:0 3px 3px 0;background:#fff;transform:rotate(45deg)}

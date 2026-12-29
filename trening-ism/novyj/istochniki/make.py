@@ -1,3 +1,6 @@
+"""python3 make.py            собирает ../Тренинг_ИСМ_новый.html с роликами из ../video (webm, для почты)
+python3 make.py hd КУДА   собирает файл в лучшем качестве с роликами из ../video_hd (webm, Full HD, 50 кадров)"""
+import sys
 import base64,re,os
 K='../../../trening-krd-svet/istochniki/';b=lambda p:base64.b64encode(open(p,'rb').read()).decode()
 t=open('src.html').read().replace('/*TEMA*/',open('tema.css').read());k=open(K+'deck.html').read()
@@ -15,9 +18,9 @@ import json
 t=t.replace("url(art/tit.webp)","url('+IM.tit+')")
 t=re.sub(r'src="art/(\w+)\.webp"',r'data-p="\1"',t)
 t=t.replace('</div><script>','</div><script>const IM='+json.dumps(im)+';document.querySelectorAll("[data-p]").forEach(x=>x.src=IM[x.dataset.p]);',1)
-t=t.replace('PDCAVIDEO','data:video/mp4;base64,'+b('../video/pdca.mp4'))
-t=t.replace('SISTVIDEO','data:video/mp4;base64,'+b('../video/sistema.mp4'))
-t=t.replace('RISKVIDEO','data:video/mp4;base64,'+b('../video/risk.mp4'))
-t=t.replace('EKOVIDEO','data:video/mp4;base64,'+b('../video/eko.mp4'))
-if os.path.exists('../video/poezd.mp4'):t=t.replace('POEZDVIDEO','data:video/mp4;base64,'+b('../video/poezd.mp4'))
-open('../Тренинг_ИСМ_новый.html','w').write(t);print(len(t)//1024,'КБ')
+HD=sys.argv[1:2]==['hd']
+for s,n in(('PDCA','pdca'),('SIST','sistema'),('RISK','risk'),('EKO','eko'),('POEZD','poezd')):
+    assert t.count(s+'VIDEO')==1,s
+    t=t.replace(s+'VIDEO','data:video/webm;base64,'+b(('../video_hd/' if HD else '../video/')+n+'.webm'))
+o=sys.argv[2] if HD else '../Тренинг_ИСМ_новый.html'
+open(o,'w').write(t);print(len(t)//1024,'КБ')
