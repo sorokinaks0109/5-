@@ -3,10 +3,10 @@
 const { chromium } = require('playwright'), { spawn } = require('child_process'), fs = require('fs'), path = require('path'), http = require('http');
 const [rezhim, out, ...r] = process.argv.slice(2);
 (async () => {
-  const srv = http.createServer((q, s) => { const f = path.join(__dirname, path.basename(decodeURIComponent(q.url.split('?')[0]))); fs.readFile(f, (e, d) => { s.writeHead(e ? 404 : 200, { 'content-type': f.endsWith('html') ? 'text/html' : 'image/png' }); s.end(d) }) }).listen(0);
+  const srv = http.createServer((q, s) => { const f = path.join(__dirname, '..', path.normalize(decodeURIComponent(q.url.split('?')[0]))); fs.readFile(f, (e, d) => { s.writeHead(e ? 404 : 200, { 'content-type': f.endsWith('html') ? 'text/html' : f.endsWith('webp') ? 'image/webp' : 'image/png' }); s.end(d) }) }).listen(0);
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   p.on('pageerror', e => console.log('ОШИБКА', e.message)); p.on('console', m => m.type() == 'error' && console.log(m.text()));
-  await p.goto(`http://localhost:${srv.address().port}/proba.html?rec`); await p.evaluate(() => __ready);
+  await p.goto(`http://localhost:${srv.address().port}/istochniki/${process.env.ROLIK || 'skotch'}.html?rec`); await p.evaluate(() => __ready);
   const kadr = (t, q) => p.evaluate(([t, q]) => { __draw(t); return document.getElementById('c').toDataURL('image/jpeg', q).slice(23) }, [t, q]).then(x => Buffer.from(x, 'base64'));
   if (rezhim == 'snim') { fs.mkdirSync(out, { recursive: true }); for (const t of r) fs.writeFileSync(`${out}/${(+t).toFixed(2).padStart(5, '0')}.jpg`, await kadr(+t, .92)) }
   else {
