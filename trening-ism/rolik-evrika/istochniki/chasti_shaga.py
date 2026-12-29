@@ -32,6 +32,8 @@ if cv2 is not None:
     n[...,:3]=(rgb*(1-w)+bl*w)
 n[...,:3]=(n[...,:3]*.74).astype(np.uint8);R['noga2']=Image.fromarray(n)
 R['dal']=Image.fromarray(np.dstack([(np.array(R['dal'])[...,:3]*.86).astype(np.uint8),np.array(R['dal'])[...,3]]))
+z=np.array(R['dal']);kr=(z[...,0].astype(int)>z[...,2].astype(int)+8)&(np.arange(z.shape[0])[:,None]<560);z[kr,:3]=(62,88,128)
+niz2=Image.new('RGBA',a.size);ImageDraw.Draw(niz2).polygon([(500,410),(560,395),(590,425),(612,520),(618,630),(592,652),(552,625),(520,560)],fill=(62,88,128,255));niz2.alpha_composite(Image.fromarray(z));R['dal']=niz2
 W=Image.new('RGBA',(900*6,1620),'#DCE8F3')
 for i,q in enumerate(['korpus','ruka','dal','noga','noga2']):
     c=Image.new('RGBA',(1024,2048));c.paste(R[q],(0,0));c.save(f'shag_{q}.webp',quality=93,method=6);W.alpha_composite(R[q],(900*i,0))

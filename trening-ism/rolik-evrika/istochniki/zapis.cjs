@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), { spawn } = require('child_process')
 const [rezhim, out, ...r] = process.argv.slice(2);
 (async () => {
   const srv = http.createServer((q, s) => { const f = path.join(__dirname, '..', path.normalize(decodeURIComponent(q.url.split('?')[0]))); fs.readFile(f, (e, d) => { s.writeHead(e ? 404 : 200, { 'content-type': f.endsWith('html') ? 'text/html' : f.endsWith('webp') ? 'image/webp' : 'image/png' }); s.end(d) }) }).listen(0);
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: +(process.env.RAZMER || '1920x1080').split('x')[0], height: +(process.env.RAZMER || '1920x1080').split('x')[1] } });
   p.on('pageerror', e => console.log('ОШИБКА', e.message)); p.on('console', m => m.type() == 'error' && console.log(m.text()));
   await p.goto(`http://localhost:${srv.address().port}/istochniki/${process.env.ROLIK || 'skotch'}.html?rec`); await p.evaluate(() => __ready);
   const kadr = (t, q) => p.evaluate(([t, q]) => { __draw(t); return document.getElementById('c').toDataURL('image/jpeg', q).slice(23) }, [t, q]).then(x => Buffer.from(x, 'base64'));
