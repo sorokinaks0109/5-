@@ -8,7 +8,7 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,PI=Math.P
 const io=k=>k<.5?4*k*k*k:1-(-2*k+2)**3/2,ou=k=>1-(1-k)**3,inn=k=>k*k*k,bk=k=>1+2.2*(k-1)**3+1.2*(k-1)**2,ln=k=>k;
 const p=(t,a,b,e=io)=>e(cl((t-a)/(b-a))),rnd=i=>{const x=S(i*127.1+3.7)*43758.5;return x-Math.floor(x)};
 const NAVY='#141B5C',I={},SH={};
-const ART=['fon_sklad','fon_prohod','fon_malina','fon_biryuza','fon_final','motok','polosa','korobka','gora_korobok','kartochka','klubok','petli','lampochka','noutbuk'],NAK=['lenta','pokaz','lupa','ideya','stol','put','idet','polka','kryuchok','stolkr'];
+const ART=['fon_sklad','fon_prohod','fon_malina','fon_biryuza','fon_final','motok','polosa','korobka','gora_korobok','kartochka','klubok','petli','lampochka','noutbuk'],NAK=['lenta','pokaz','lupa','ideya','stol','put','spina','licom','polka','kryuchok','stolkr'];
 const R_={fon_malina:'r_fon_150',fon_final:'r_fon_final'};for(const n of['motok','polosa','gora_korobok','kartochka','klubok','lampochka','noutbuk'])R_[n]='r_'+n;
 const mk=(w,h)=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');x.imageSmoothingQuality='high';return[q,x]};
 const load=(n,u)=>new Promise(r=>{const m=new Image;m.onload=()=>{I[n]=m;r()};m.onerror=()=>{console.error('нет '+n);const[q,x]=mk(1000,1000);x.fillStyle='#f0f8';x.fillRect(0,0,1000,1000);I[n]=q;r()};m.src=u});
@@ -21,11 +21,12 @@ const __dur=DUR,__ready=(async()=>{await Promise.all([...ART.map(n=>load(n,'../a
 function ob(n,x,y,w,o={}){const m=I[n],h=w*m.height/m.width,a=o.a??1,s=o.s??1,L=o.lift||0;if(a<=0||s<=0)return;c.save();c.globalAlpha*=cl(a);const py=(o.py??0)*h;c.translate(x,y+py);
  const u=w/512;if(o.ten!==0){c.save();c.globalAlpha*=.55-.25*cl(L);c.translate(6+L*30,(o.td??16)+L*70);c.rotate(o.r||0);c.scale(s*(o.fx||1),s);c.drawImage(SH[n],-w/2-60*u,-h/2-py-60*u,w+120*u,h+120*u);c.restore()}
  c.rotate(o.r||0);c.scale(s*(o.fx||1),s);c.drawImage(m,-w/2,-h/2-py,w,h);c.restore()}
-/* прилёт: наклейка летит, прихлопывается и чуть пружинит; потом тихо покачивается; уход */
-function nal(n,t,a,b,x,y,w,o={}){if(t<a||t>b)return;const k=cl((t-a)/.5),e=p(t,b-.38,b,inn),q=ou(k),d=(t-a-.42),pr=d>0?Math.exp(-d*7)*S(d*22):0,di=o.iz??-1;
- const tx=mix(di*(900+w*.3)*(o.vx??1),0,q)+e*(o.kuda??di)*1500,ty=mix(o.vy??-120,0,q)-S(PI*q)*60;
- let hop=0;for(const z of o.hop||[]){const g=cl((t-z)/.42);hop+=S(PI*g)*46}
- ob(n,x+tx,y+ty-hop,w,{r:(o.r||0)+mix(-di*.28,0,q)+pr*.035+(o.kach??.011)*S(t*1.7+(o.f||0))+e*.25*(o.kuda??di),s:mix(1.18,1,p(t,a+.22,a+.46,inn))*(1+pr*.02),lift:cl(1-p(t,a+.2,a+.46,inn)+hop/60),py:.42,fx:o.fx})}
+/* наклейка мягко въезжает, тихо покачивается как бумага на сквозняке и так же мягко уезжает; без рывков и отскоков */
+const myag=k=>1-(1-k)**4,plav=k=>k*k*k*(k*(k*6-15)+10);
+function nal(n,t,a,b,x,y,w,o={}){if(t<a||t>b)return;const di=o.iz??-1,q=myag(cl((t-a)/1.35)),e=plav(cl((t-(b-.95))/.95)),u=p(t,a+.5,a+1.9,plav);
+ let v=0;for(const z of o.hop||[]){const g=cl((t-z)/1.5);v+=S(PI*g)**2}
+ const tx=mix(di*(540+w*.62),0,q)+e*(o.kuda??di)*(560+w*.6),ty=mix(o.vy??40,0,q)+u*5*S(t*1.05+(o.f||0))-v*12;
+ ob(n,x+tx,y+ty,w,{r:(o.r||0)-di*.07*(1-q)+u*.009*S(t*.95+(o.f||0))+v*.012+e*.05*(o.kuda??di),s:1+v*.012,lift:.25*(1-q)+.12*v,py:.42,fx:o.fx})}
 const zoomFon=(n,z,x=540,y=864,dx=0,dy=0,fl=1)=>{const m=I[n],s=Math.max(W/m.width,H/m.height)*z;c.save();if(fl<0){c.translate(W,0);c.scale(-1,1)}c.drawImage(m,x-x*z*1+dx-(m.width*s-W*z)/2,y-y*z+dy-(m.height*s-H*z)/2,m.width*s,m.height*s);c.restore()};
 /* пылинки и мягкий свет сверху, чтобы воздух жил */
 function vozduh(t,col='255,236,190',n=34){c.save();c.globalCompositeOperation='screen';for(let i=0;i<n;i++){const x=(rnd(i)*W+30*S(t*.5+i)+t*(8+10*rnd(i+9)))%W,y=(rnd(i+40)*H-t*(12+22*rnd(i+70))+9*H)%H,r=2+6*rnd(i+20)**2;const a=.12+.3*(.5+.5*S(t*1.3+i*2));const g=c.createRadialGradient(x,y,0,x,y,r*2.6);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-r*3,y-r*3,r*6,r*6)}c.restore()}
@@ -38,7 +39,7 @@ function lenta(t,a,b,txt,y,w,o={}){if(t<a||t>b)return;const m=I.polosa,h=o.h||w*
  const f=o.f||h*.5;c.font=`800 ${f}px Z`;const mw=c.measureText(txt).width,ff=mw>w*.86?f*w*.86/mw:f;c.font=`800 ${ff}px Z`;c.textAlign='center';c.textBaseline='alphabetic';c.globalCompositeOperation='multiply';c.fillStyle=NAVY;c.fillText(txt,o.x??540,ff*.36);c.globalCompositeOperation='source-over';c.globalAlpha=.25;c.fillStyle='#fff';c.restore();
  const z=p(t,a+(o.d||.55),a+(o.d||.55)+.35,inn);if(z<1&&e==0){const R=h*1.25;ob('motok',x0+ex+z*900,-R*.12-z*120,R,{r:(ex+z*900)/(R/2),lift:.2})}c.restore()}
 /* бумажная карточка с вопросом */
-function karta(t,a,b,x,y,w,num,L,col,r){if(t<a||t>b)return;const k=p(t,a,a+.4,bk),e=p(t,b-.3,b,inn),d=t-a-.3,pr=d>0?Math.exp(-d*6)*S(d*18)*.05:0,h=w*I.kartochka.height/I.kartochka.width;c.save();c.translate(x,y-e*1300);c.rotate(r+pr+.008*S(t*1.6+x)+(1-k)*.4+e*.3);c.scale(k,k);ob('kartochka',0,0,w,{});
+function karta(t,a,b,x,y,w,num,L,col,r){if(t<a||t>b)return;const k=mix(.6,1,p(t,a,a+.6,myag)),e=p(t,b-.3,b,inn),pr=0,h=w*I.kartochka.height/I.kartochka.width;c.save();c.translate(x,y-e*1300);c.globalAlpha=p(t,a,a+.3,ln);c.rotate(r+pr+.006*S(t*1.1+x)+(1-k)*.25+e*.3);c.scale(k,k);ob('kartochka',0,0,w,{});
  const f=w*.128;c.textBaseline='alphabetic';c.fillStyle=col;c.beginPath();c.arc(-w*.345,h*.04,w*.09,0,7);c.fill();c.font=`800 ${w*.1}px Z`;c.textAlign='center';c.fillStyle='#fff';c.fillText(num,-w*.345,h*.04+w*.036);c.textAlign='left';c.fillStyle=NAVY;L.forEach((s,i)=>{c.font=`700 ${f}px Z`;const q=c.measureText(s).width,g=w*.66;if(q>g)c.font=`700 ${f*g/q}px Z`;c.fillText(s,-w*.225,h*.04+f*(i-(L.length-1)/2)*1.25+f*.36)});c.restore()}
 function konfetti(t,t0,x,y,n=60){const k=(t-t0)/2.6;if(k<0||k>1)return;for(let i=0;i<n;i++){const a=-PI/2+(rnd(i)-.5)*2.6,v=900+900*rnd(i+50),px=x+Math.cos(a)*v*ou(k)*.9,py=y+S(a)*v*ou(k)+1500*k*k,z=14+16*rnd(i+90);c.save();c.translate(px,py);c.rotate(i+k*9*(rnd(i+7)-.5));c.scale(1,Math.cos(k*20+i));c.globalAlpha=cl((1-k)*4);c.fillStyle=['#FFC928','#FF7A3D','#3ED6C8','#FFF3D6','#7A6BFF'][i%5];c.shadowColor='#0006';c.shadowBlur=6;c.shadowOffsetY=6;c.fillRect(-z/2,-z*.32,z,z*.64);c.restore()}}
 /* субтитры */
@@ -48,16 +49,19 @@ function sub(t){const q=SL.find((q,i)=>t>=q[0][1]-.06&&t<Math.min(q[q.length-1][
 function put(y0,y1){if(!I.pol){const m=I.polosa,[q,x]=mk(m.height,1600);x.translate(0,1600);x.rotate(-PI/2);x.drawImage(m,m.width*.2,0,m.width*.6,m.height,0,0,1600,m.height);I.pol=q}const T=I.pol,B=1960,wd=y=>mix(8,118,(y-y0)/(B-y0));c.save();c.shadowColor='#050828';c.shadowBlur=16;c.shadowOffsetY=9;c.fillStyle='#D9A300';c.beginPath();c.moveTo(540-wd(B),B);c.lineTo(540-wd(y1),y1);c.lineTo(540+wd(y1),y1);c.lineTo(540+wd(B),B);c.fill();c.shadowColor='transparent';const Z=y=>1/((y-y0)/(B-y0)+.07);
  for(let y=Math.floor(y1);y<B;y+=2){const w=wd(y),v=(Z(y)*420)%1600,d=Math.min(1600-v,Math.max(1,(Z(y)-Z(y+2))*420));c.drawImage(T,0,v,T.width,d,540-w,y,2*w,2.6)}
  c.restore()}
+/* кладовщик уходит вдаль спиной и возвращается лицом; разворот бумажный, вокруг вертикальной оси */
+const HOD=[[7.55,9.45,0],[9.45,11.45,1],[11.45,13.1,0],[13.1,14.95,1]],ZD=5.6;
+function hodit(t,Y){if(t<7.5||t>15.4)return;const h=HOD.find(q=>t<q[1])||HOD[3],k=cl((t-h[0])/(h[1]-h[0])),m=mix(k,plav(k),.55),z=h[2]?mix(ZD,1,m):mix(1,ZD,m),vh=1-myag(cl((t-7.5)/.9));
+ const d=1/z,y=Y+40+(1735-Y-40)*(d-0)*1.0,R=.26;let f=1;for(const q of[9.45,11.45,13.1]){const g=(t-q)/R;if(Math.abs(g)<1)f=Math.abs(S(PI/2*g))}
+ const n=h[2]?'licom':'spina',w=1130*I[n].width/I[n].height*d,ho=1130*d,sh=(t-7.5)*PI*1.75,b=S(PI*k)**.6;ob(n,540+S(sh)*9*d*b,y-ho/2+vh*700-(1-Math.cos(2*sh))*5*d*b,w,{fx:Math.max(.03,f),r:S(sh)*.016*b,py:.45,td:14*d,lift:.04})}
 /* ---------- сцены ---------- */
 const SC=[
  {a:0,f(t){zoomFon('fon_sklad',mix(1.16,1.04,p(t,0,2.2,ou))+.008*t,540,1000);vozduh(t);nal('stol',t,.75,9,570,1385,1290,{iz:-1,hop:[1.75]});if(t>3.1)nal('gora_korobok',t,3.1,9,1010,1560,560,{iz:1,kach:.004});lenta(t,3.35,9,'А скотч где?',300,980,{h:210})}},
  {a:5.95,f(t){const z=1+.32*p(t,5.95,8.2,ou)+.012*(t-8);zoomFon('fon_prohod',z,540,864);const Y=864;
-   const g=p(t,8.2,9.5);if(g>0)put(Y+34*z,mix(1960,Y+34*z,g));
+   if(t>7.7){const k=cl((t-7.55)/1.9),D=1/mix(1,ZD,mix(k,plav(k),.55)),y1=mix(Math.min(1960,Y+40+(1735-Y-40)*D+225*(1-p(t,7.7,8.1))),Y+34*z,p(t,9.3,9.7));put(Y+34*z,Math.max(Y+34*z,y1))}
    const G2=c.createRadialGradient(540,Y,20,540,Y,260);G2.addColorStop(0,`rgba(255,225,120,${.5+.15*S(t*4)})`);G2.addColorStop(1,'rgba(255,225,120,0)');c.save();c.globalCompositeOperation='screen';c.fillStyle=G2;c.fillRect(250,Y-290,580,580);c.restore();ob('motok',540,Y+8*S(t*2),mix(74,118,p(t,6,8.2))*(1+.05*S(t*5)),{r:t*.6,lift:.1});
    vozduh(t);
-   /* наклейка скачет туда и обратно вглубь прохода */
-   let u=null,v=0;if(t>8.1&&t<11.5){u=(t-8.1)/3.2;v=5}else if(t>=11.5){u=((t-11.5)/.62)%1;v=2}
-   if(u!=null&&t<14.9){u=cl(u);const go=u<.5?io(u*2):1-io(u*2-1),y=mix(1660,Y+70,go),d=1/(1+go*6.2),yy=mix(1690,Y+75,(1-d)/(1-1/7.2));const hop=Math.abs(S(u*PI*v*2))*60*d;ob('idet',540,yy-hop-500*d,760*d,{fx:u<.5?1:-1,r:.05*S(u*PI*v*4),lift:hop/70,py:.45,td:16*d})}
+   hodit(t,Y);
    lenta(t,9.75,11.75,'60 метров',300,900,{h:215});lenta(t,12.0,99,'',300,980,{h:215,d:.4});
    if(t>12.3){const n=Math.min(10,1+Math.floor((t-12.3)/.17));c.save();c.translate(540,300);c.rotate(-.035);const q=1+.12*Math.exp(-((t-12.3)%.17)*18)*(n<10||t<14);c.scale(q,q);c.font='800 100px Z';c.textAlign='center';c.globalCompositeOperation='multiply';c.fillStyle=NAVY;c.fillText(n+(n==1?' раз в день':n<5?' раза в день':' раз в день'),0,36,820);c.restore()}}},
  {a:14.8,f(t){zoomFon('fon_malina',1.05+.03*S(t*.8)+.13*p(t,16.6,19.8),540,900);vozduh(t,'255,210,190');const g=p(t,16.7,19.4);
@@ -66,16 +70,16 @@ const SC=[
    nal('put',t,17.55,99,540,1130,1130,{iz:1,r:.02});lenta(t,15.05,16.75,'Мелочь?',300,820,{h:215});lenta(t,16.95,99,'',270,900,{h:225,d:.4});if(t>17.3){const n=Math.round(150*p(t,17.35,19.45,ou));c.save();c.translate(540,270);c.rotate(-.035);const q=1+.16*Math.exp(-Math.max(0,t-19.45)*6)*(t>19.45);c.scale(q,q);c.font='800 132px Z';c.textAlign='center';c.globalCompositeOperation='multiply';c.fillStyle=NAVY;c.fillText(n+' км',0,48);c.restore()}lenta(t,19.0,99,'за один год',470,620,{h:135,x:640,r:.025,d:.4})}},
  {a:20.55,f(t){zoomFon('fon_biryuza',1.12-.006*(t-20),540,900);vozduh(t);
    if(t>22.75&&t<25.3){const k=p(t,22.75,23.2,bk),z=p(t,23.7,24.8);ob('klubok',800,720,440*k*(1-z)+.1,{r:t*(1+z*9),lift:.3,a:1-p(t,24.6,24.8)});ob('motok',800,720,330*p(t,24.35,24.8,bk)*(1-p(t,25.0,25.3,inn))+.1,{r:t*2,lift:.3})}
-   nal('lenta',t,20.75,99,460,1290,1500,{iz:-1,hop:[21.65]});lenta(t,20.95,22.75,'Я Эврика!',300,960,{h:215});
-   lenta(t,25.15,99,'Три вопроса',220,900,{h:180,d:.45});karta(t,25.9,99,265,520,470,1,['Что','мешает?'],'#E8452C',-.05);karta(t,26.45,99,800,560,470,2,['Что','сделать?'],'#6A45E8',.05);karta(t,27.0,99,800,910,470,3,['Что станет','лучше?'],'#F57F28',-.04)}},
- {a:28.15,f(t){zoomFon('fon_sklad',1.1+.012*(t-28),540,900,0,0,-1);vozduh(t);nal('lupa',t,28.35,32.25,560,1345,1360,{iz:1,hop:[30.8]});lenta(t,29.1,99,'1. Что мешает?',280,1000,{h:200});
-   nal('polka',t,32.15,99,560,1190,1190,{iz:-1});lenta(t,33.5,99,'Скотч далеко от стола',480,860,{h:140,x:580,r:.02,d:.45})}},
- {a:35.35,f(t){zoomFon('fon_biryuza',1.08+.01*(t-35),540,900,0,0,-1);vozduh(t);nal('ideya',t,35.5,38.0,500,1345,1330,{iz:-1,hop:[36.7]});lenta(t,36.0,99,'2. Что сделать?',280,1000,{h:200});nal('stolkr',t,37.95,99,540,1200,1080,{iz:1,hop:[40.0]});lenta(t,38.9,99,'Повесить на крючок',480,840,{h:140,x:560,r:.02,d:.45})}},
- {a:41.25,f(t){zoomFon('fon_sklad',1.14-.008*(t-41),540,950);vozduh(t);nal('kryuchok',t,41.45,99,520,1230,1240,{iz:-1,hop:[44.3]});lenta(t,42.6,99,'3. Что станет лучше?',270,1030,{h:180});
-   lenta(t,45.3,99,'Без лишних километров',455,840,{h:130,x:520,r:.02,d:.45});nal('gora_korobok',t,47.0,99,880,1560,520,{iz:1,vy:-300,kach:.004});lenta(t,47.2,99,'Груз собирают быстрее',625,840,{h:130,x:570,r:-.02,d:.45})}},
+   {const k=p(t,24.7,26.0,plav);nal('lenta',t,20.75,99,mix(460,490,k),mix(1290,1545,k),mix(1500,1225,k),{iz:1,hop:[21.65]})}lenta(t,20.95,22.75,'Я Эврика!',300,960,{h:215});
+   lenta(t,25.15,99,'Три вопроса',220,900,{h:180,d:.45});karta(t,25.9,99,285,500,480,1,['Что','мешает?'],'#E8452C',-.045);karta(t,26.45,99,795,520,480,2,['Что','сделать?'],'#6A45E8',.045);karta(t,27.0,99,540,880,480,3,['Что станет','лучше?'],'#F57F28',-.02)}},
+ {a:28.15,f(t){zoomFon('fon_sklad',1.1+.012*(t-28),540,900,0,0,-1);vozduh(t);nal('lupa',t,28.3,32.4,560,1345,1360,{iz:1,hop:[30.8]});lenta(t,29.1,99,'1. Что мешает?',280,1000,{h:200});
+   nal('polka',t,31.6,99,560,1190,1190,{iz:-1});lenta(t,33.5,99,'Скотч далеко от стола',480,860,{h:140,x:580,r:.02,d:.45})}},
+ {a:35.35,f(t){zoomFon('fon_biryuza',1.08+.01*(t-35),540,900,0,0,-1);vozduh(t);nal('ideya',t,35.45,38.1,500,1345,1330,{iz:-1,hop:[36.7]});lenta(t,36.0,99,'2. Что сделать?',280,1000,{h:200});nal('stolkr',t,37.3,99,540,1200,1080,{iz:1,hop:[40.0]});lenta(t,38.9,99,'Повесить на крючок',480,840,{h:140,x:560,r:.02,d:.45})}},
+ {a:41.25,f(t){zoomFon('fon_sklad',1.14-.008*(t-41),540,950);vozduh(t);nal('kryuchok',t,41.45,99,520,1300,1240,{iz:-1,hop:[44.3]});lenta(t,42.6,99,'3. Что станет лучше?',270,1030,{h:180});
+   lenta(t,45.3,99,'Без лишних километров',455,840,{h:130,x:520,r:.02,d:.45});nal('gora_korobok',t,46.7,99,880,1600,520,{iz:1,vy:0,kach:.004});lenta(t,47.2,99,'Груз собирают быстрее',625,840,{h:130,x:570,r:-.02,d:.45})}},
  {a:49.05,f(t){zoomFon('fon_final',1.15+.05*S(t*.9),540,900);vozduh(t,'255,220,160',50);konfetti(t,50.85,540,900,80);nal('ideya',t,49.25,99,490,1330,1340,{iz:1,hop:[50.85,51.3]});lenta(t,50.45,99,'Готовая идея!',290,1000,{h:210})}},
  {a:52.25,f(t){zoomFon('fon_biryuza',1.1,540,900);vozduh(t);const k=p(t,52.4,53.1,bk),zk=p(t,55.5,56.6)*(1-p(t,58.45,58.95)),zz=1+.36*zk;c.save();c.translate(540-150*zk,790+80*zk+(1-k)*900);c.scale(zz,zz);nb(t);c.restore();nal('pokaz',t,53.1,99,330,1600,1060,{iz:-1});{const k=p(t,54.3,54.8,bk);if(k>0)ob('lampochka',735,1490+10*S(t*2.4),210*k,{r:.06*S(t*1.8),lift:.3})}lenta(t,53.75,99,'Портал инициатив',250,1000,{h:185})}},
- {a:59.85,f(t){zoomFon('fon_sklad',1.2-.06*p(t,59.5,62,ou),540,1000);vozduh(t);nal('kryuchok',t,58.6,99,540,1200,1290,{iz:-1,hop:[61.5]});lenta(t,61.2,64.15,'Скотч под рукой',290,1000,{h:200});lenta(t,64.2,99,'Всего один крючок!',290,1020,{h:200});konfetti(t,64.9,250,1000,50)}},
+ {a:59.85,f(t){zoomFon('fon_sklad',1.2-.06*p(t,59.5,62,ou),540,1000);vozduh(t);nal('kryuchok',t,57.5,99,540,1200,1290,{iz:-1,hop:[61.5]});lenta(t,61.2,64.15,'Скотч под рукой',290,1000,{h:200});lenta(t,64.2,99,'Всего один крючок!',290,1020,{h:200});konfetti(t,64.9,250,1000,50)}},
  {a:66.0,f(t){zoomFon('fon_final',1.12+.05*S(t*.9),540,900);vozduh(t,'255,220,160',50);konfetti(t,73.2,760,1150,60);nal('pokaz',t,66.15,99,430,1320,1480,{iz:-1,hop:[66.6]});lenta(t,66.45,99,'А у вас?',230,820,{h:200});karta(t,67.8,99,285,560,500,'?',['Сколько','километров?'],'#E8452C',-.05);karta(t,71.0,99,800,610,500,'!',['Какая','идея?'],'#6A45E8',.05);const k=p(t,71.3,71.8,bk);if(k>0){ob('lampochka',905,1105+12*S(t*2.4),330*k,{r:.06*S(t*1.8),lift:.4})}}}];
 /* ноутбук с порталом; EK это белый экран на картинке в долях */
 const EK=[.1345,.0581,.8629,.7253];
