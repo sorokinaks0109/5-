@@ -1,0 +1,63 @@
+# звук к бумажному ролику: голос + тихая музыка + бумага и скотч; python3 zvuk_bumaga.py голос.wav выход.wav
+import sys,numpy as np
+from scipy.io import wavfile
+from scipy.signal import butter,sosfilt,resample_poly
+SR=48000;D=78.4;N=int(D*SR);sr,v=wavfile.read(sys.argv[1]);v=v.astype(float);v=v.mean(1) if v.ndim>1 else v;v/=np.abs(v).max()
+if sr!=SR:v=resample_poly(v,SR,sr)
+v=np.pad(v,(0,max(0,N-len(v))))[:N];fx=np.zeros((N,2));mu=np.zeros((N,2));R=np.random.default_rng(3)
+T=lambda d:np.arange(int(d*SR))/SR
+bp=lambda x,a,b:sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x)
+def add(b,t,x,g,pan=0):
+    i=int(t*SR);x=x[:max(0,N-i)];b[i:i+len(x),0]+=x*g*(1-max(0,pan));b[i:i+len(x),1]+=x*g*(1+min(0,pan))
+nr=lambda x:x/np.abs(x).max()
+def vzh(d=.5,a=400,b=3200):t=T(d);return nr(bp(R.normal(size=len(t)),a,b)*np.sin(np.pi*t/d)**2)
+def skotch(d=.55):# отмотка ленты: частый треск с растущей высотой
+    t=T(d);n=bp(R.normal(size=len(t)),900,6500);g=(.35+.65*(np.sin(2*np.pi*(55*t+45*t*t))>0))*(.6+.4*R.random(len(t)));return nr(n*g*np.minimum(1,t*25)*np.minimum(1,(d-t)*18))
+def shlep():t=T(.25);return nr(np.sin(2*np.pi*(95*t+5*(1-np.exp(-t*40))))*np.exp(-t*20)+.5*bp(R.normal(size=len(t)),500,3500)*np.exp(-t*50))
+def buh():t=T(.5);return nr(np.sin(2*np.pi*(52*t+6*(1-np.exp(-t*25))))*np.exp(-t*9)+.3*bp(R.normal(size=len(t)),150,1200)*np.exp(-t*30))
+def kart(d=.8):t=T(d);return nr(bp(R.normal(size=len(t)),180,1700)*(.4+.6*np.abs(np.sin(2*np.pi*5*t)))*np.sin(np.pi*t/d)**1.2)
+def gul(d=1.2):t=T(d);return nr(bp(R.normal(size=len(t)),50,300)*(.65+.35*np.sin(2*np.pi*8*t))*np.sin(np.pi*t/d))
+def hlop(f=500):t=T(.11);return np.sin(2*np.pi*(f*t+1300*t*t))*np.exp(-t*32)
+def klik():t=T(.035);return np.sin(2*np.pi*2100*t)*np.exp(-t*160)
+def zvon(f):t=T(1.2);return (np.sin(2*np.pi*f*t)+.4*np.sin(4*np.pi*f*t)*np.exp(-t*6))*np.exp(-t*4)*np.minimum(1,t/.004)
+for t in(.1,48.5,74.95):add(fx,t,kart(),.3)
+for t in(48.95,75.55):add(fx,t,buh(),.32)
+for t,d in((3.35,.55),(9.75,.55),(12.0,.4),(15.05,.55),(16.95,.4),(19.0,.4),(20.95,.55),(25.15,.45),(29.1,.55),(33.5,.45),(36.0,.55),(38.9,.45),(42.6,.55),(45.3,.45),(47.2,.45),(50.45,.55),(53.75,.55),(61.2,.55),(64.2,.55),(66.45,.55),(75.6,.55),(75.95,.55)):add(fx,t,skotch(d),.13,.1);add(fx,t+d,shlep(),.12,.2)
+for t,q in((.75,-.3),(3.1,.4),(17.55,.2),(20.75,-.3),(28.35,.3),(32.15,-.2),(35.5,-.2),(37.95,.2),(41.45,-.2),(47.0,.4),(49.25,.2),(53.1,-.3),(66.15,-.2)):add(fx,t,vzh(.4),.1,q);add(fx,t+.43,shlep(),.3,q*.6)
+for t in(5.95,28.15,52.25):add(fx,t-.3,vzh(.6,300,2400),.2)
+for t in(14.8,35.35,66.0):
+    for i in range(4):add(fx,t-.47+i*.06,skotch(.25),.1,.4*(-1)**i)
+    for i in range(3):add(fx,t+.1+i*.07,skotch(.28),.08,.4*(-1)**i)
+for t in(20.55,41.25):add(fx,t-.6,gul(),.36)
+add(fx,59.25,vzh(1.2,200,2000),.24);add(fx,8.2,skotch(1.2),.08)
+for i in range(10):add(fx,12.3+i*.17,hlop(420+i*40),.12,.3*(-1)**i)
+for i in range(6):add(fx,8.3+i*.5,hlop(300),.06,.2*(-1)**i)
+for i in range(26):add(fx,17.35+2.1*i/26,hlop(480+i*26)[:2400],.05)
+add(fx,16.7,gul(2.6),.2);add(fx,19.45,buh(),.3);add(fx,19.45,zvon(523),.1)
+for i,t in enumerate((25.9,26.45,27.0)):add(fx,t+.2,shlep(),.25,(-.3,.3,.3)[i]);add(fx,t+.2,zvon((523,659,784)[i]),.08)
+for t in(67.8,71.0):add(fx,t+.2,shlep(),.22);add(fx,t+.2,zvon(659),.06)
+add(fx,24.5,hlop(620),.2,.3)
+for t in(50.85,64.9,73.2):add(fx,t,hlop(700),.14);[add(fx,t+i*.07,zvon(f),.07,.2*(-1)**i) for i,f in enumerate((784,988,1175,1568))]
+for t in(54.3,71.3):add(fx,t,hlop(560),.14,.3);add(fx,t+.1,zvon(1175),.07,.3)
+for t in(56.95,58.3):add(fx,t,klik(),.35,.2);add(fx,t+.05,hlop(600),.1,.2)
+add(fx,58.75,zvon(1047),.1)
+# музыка: щипок, мягкий бас и щётка, 104 удара в минуту
+b=60/104;H=[(0,4,7),(9,12,16),(5,9,12),(7,11,14)];f0=lambda n:261.63*2**(n/12)
+def shch(f):t=T(.8);return (np.sin(2*np.pi*f*t)+.3*np.sin(4*np.pi*f*t)*np.exp(-t*9)+.12*np.sin(6*np.pi*f*t)*np.exp(-t*16))*np.exp(-t*6)*np.minimum(1,t/.003)
+def bas(f):t=T(.6);return np.tanh(1.6*np.sin(2*np.pi*f*t))*np.exp(-t*4.5)*np.minimum(1,t/.006)
+def bar():t=T(.3);return np.sin(2*np.pi*(58*t+4*(1-np.exp(-t*30))))*np.exp(-t*13)
+def shchet():t=T(.09);return bp(R.normal(size=len(t)),5000,11000)*np.exp(-t*55)
+k=0
+while k*b/2<D-1.6:
+    t=k*b/2+.1;h=H[(k//16)%4];tih=(20.9<t<21.9)
+    if not tih:
+        o=(0,2,1,2,0,1,2,1)[k%8];add(mu,t,shch(f0(h[o]+(12 if k%8 in(3,6) else 0))),.05 if k%2==0 else .032,.35*(-1)**k)
+        if k%8 in(0,3,6):add(mu,t,bas(f0(h[0]-24)),.075)
+        if k%4==0 and t>2.5:add(mu,t,bar(),.14)
+        if k%2==1 and t>5.9:add(mu,t,shchet(),.03,.2)
+        if k%8==4 and t>8:add(mu,t,shchet(),.06,-.1)
+    k+=1
+add(mu,D-1.75,sum(shch(f0(n)) for n in(0,4,7,12)),.06)
+e=np.sqrt(np.convolve(v**2,np.ones(6000)/6000,'same'));du=(1-.5*np.clip(e/.06,0,1))[:,None]
+y=v[:,None]*.8+fx*.75*(1-.35*np.clip(e/.06,0,1))[:,None]+mu*1.15*du;y[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None];y*=.93/np.abs(y).max()
+wavfile.write(sys.argv[2],SR,(y*32000).astype('int16'));print('музыка к голосу, дБ',round(20*np.log10(np.sqrt((mu*du*1.15)[int(5*SR):int(12*SR)].std())**2/ (v[int(5*SR):int(12*SR)]*.8).std()),1))
