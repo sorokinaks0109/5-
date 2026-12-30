@@ -29,6 +29,10 @@ def oblast(k,cx,cy,rx,ry,pv=None,ugol=None,sdvig=None,volna=None,kraj=.4,sh=None
     if sh:x1,y1=min(x1,sh[1]),min(y1,sh[0])
     gy,gx=np.mgrid[y0:y1,x0:x1].astype(np.float32);d=np.hypot((gx/k-cx)/rx,(gy/k-cy)/ry);w=np.clip((K-d)/kraj,0,1);w=(w*w*(3-2*w)).astype(np.float32)
     return dict(b=(x0,y0,x1,y1),gx=gx,gy=gy,w=w,k=k,pv=pv or(cx,cy),u=ugol,s=sdvig,v=volna)
+def kontur(k,P,kr,sh,pv,ugol=None,sdvig=None):
+    """живой кусок по контуру P: внутри движется как твёрдый, на полосе kr вокруг плавно сходит на нет"""
+    P=np.array(P,float)*k;kr=kr*k;x0,y0=np.maximum(0,P.min(0)-kr-2).astype(int);x1,y1=np.minimum([sh[1],sh[0]],P.max(0)+kr+2).astype(int);M=np.ones((y1-y0,x1-x0),np.uint8);cv2.fillPoly(M,[(P-[x0,y0]).astype(np.int32)],0)
+    w=np.clip(1-cv2.distanceTransform(M,cv2.DIST_L2,5)/kr,0,1);w=(w*w*(3-2*w)).astype(np.float32);gy,gx=np.mgrid[y0:y1,x0:x1].astype(np.float32);return dict(b=(x0,y0,x1,y1),gx=gx,gy=gy,w=w,k=k,pv=pv,u=ugol,s=sdvig,v=None)
 def ozhivit(A,al,Z,t):
     sm_=[]
     for z in Z:
@@ -76,6 +80,46 @@ def pruzhina(t,a,d=.55):
     """выскакивает с лёгким отскоком: 0 до a, потом 1"""
     u=(t-a)/d
     return 0. if u<=0 else float(1-np.exp(-5.2*u)*np.cos(8.2*u))
+def poza(t,K,d=.5):
+    """резко меняет положение с отскоком: K=[(время,значение),...]"""
+    v=p=K[0][1]
+    for a,b in K[1:]:v+=(b-p)*pruzhina(t,a,d);p=b
+    return v
+def plan(al,mk,C,u,seed=1):
+    """живые штрихи: маркер обводит настоящие линии рисунка возле медленного пути C; u точек листа в экранной единице. Отдаёт x,y,t,касание"""
+    d=2;I=cv2.GaussianBlur(cv2.resize(al,None,fx=1/d,fy=1/d,interpolation=cv2.INTER_AREA),(0,0),1.6);h,w=I.shape;gx,gy=cv2.Sobel(I,5,1,0),cv2.Sobel(I,5,0,1);g=lambda v:cv2.GaussianBlur(v,(0,0),4)
+    th=.5*np.arctan2(2*g(gx*gy),g(gx*gx)-g(gy*gy))+np.pi/2;ink=I>.22
+    if mk is not None:ink&=cv2.resize(mk.astype(np.uint8),(w,h),interpolation=cv2.INTER_NEAREST)>0
+    ys,xs=np.nonzero(ink);tr=cKDTree(np.c_[xs,ys]) if len(xs) else None;V=np.zeros((h,w),bool);R=np.random.default_rng(seed);u=u/d;t,b=C[0,2],C[-1,2];at=lambda q:np.array([np.interp(q,C[:,2],C[:,0]),np.interp(q,C[:,2],C[:,1])])/d;p=None;O=[]
+    def hod(q,s):
+        L=[q];a=th[int(q[1]),int(q[0])];D=np.array([np.cos(a),np.sin(a)])*s;n=0;mx=R.uniform(80,190)*u
+        while n<mx:
+            z=L[-1]+D*3;x,y=int(z[0]),int(z[1])
+            if not(4<=x<w-4 and 4<=y<h-4):break
+            nr=np.array([-D[1],D[0]]);v=[I[int(z[1]+nr[1]*o),int(z[0]+nr[0]*o)]-abs(o)*.02 for o in(-3,-2,-1,0,1,2,3)];o=int(np.argmax(v))-3
+            if v[o+3]<.13:break
+            z=z+nr*o*.6;a=th[int(z[1]),int(z[0])];N=np.array([np.cos(a),np.sin(a)]);N=N if N@D>0 else -N;D=D*.55+N*.45;D/=np.hypot(*D);L.append(z);n+=3
+        return np.array(L)
+    while t<b-.05:
+        ds=R.uniform(.17,.30);c=at(min(b,t+ds*.6));best=None
+        if tr is not None:
+            for rad in(75,150):
+                q=tr.query_ball_point(c,rad*u);q=[i for i in q if not V[ys[i],xs[i]]]
+                if not q:continue
+                for i in R.choice(q,min(12,len(q)),replace=False):
+                    s0=np.array([xs[i],ys[i]],float);A,B=hod(s0,1),hod(s0,-1);L=np.vstack([B[::-1],A[1:]]) if len(A)+len(B)>2 else A
+                    m=np.hypot(*np.diff(L,axis=0).T).sum()/u if len(L)>1 else 0;L=L if p is None or np.hypot(*(L[0]-p))<np.hypot(*(L[-1]-p)) else L[::-1];oc=min(m,230)-(0 if p is None else .45*np.hypot(*(L[0]-p))/u)
+                    if m>24 and (best is None or oc>best[0]):best=(oc,L,m)
+                if best:break
+        if best is None:
+            a=R.uniform(0,6.28);e=np.array([np.cos(a),np.sin(a)])*38*u;L=np.linspace(c-e,c+e,12);m=76
+        else:L,m=best[1:]
+        if m>240:n=int(len(L)*240/m);L=L[:max(4,n)];m=240
+        for z in L[::2]:cv2.circle(V_:=V.view(np.uint8),(int(z[0]),int(z[1])),max(3,int(9*u)),1,-1)
+        if p is not None:
+            hp=min(.22,.05+np.hypot(*(L[0]-p))/u/2000);n=max(2,int(hp*100));e=sm(np.arange(1,n)/n)[:,None];Q=p+(L[0]-p)*e;O.append(np.c_[Q,t+hp*np.arange(1,n)/n,np.zeros(n-1)]);t+=hp
+        ds=float(np.clip(m/900,.13,.27));s=np.r_[0,np.cumsum(np.hypot(*np.diff(L,axis=0).T))];s/=s[-1];n=max(6,int(ds*100));v=np.linspace(0,1,n);e=.35*v+.65*v*v*(3-2*v);Q=np.c_[np.interp(e,s,L[:,0]),np.interp(e,s,L[:,1])];O.append(np.c_[Q,t+ds*v,np.ones(n)]);t+=ds+.004;p=L[-1]
+    O=np.vstack(O);O[:,:2]*=d;O[:,2]=C[0,2]+(O[:,2]-O[0,2])*(b-C[0,2])/(O[-1,2]-O[0,2]);return O
 class Sloy:
     """кусок листа: цвет, плотность контура, время контура и время краски"""
     def __init__(s,x,y,a,col,T,w=.07,art=None,Tc=None,wc=.8,put=None,fade=None,zh=None,sdv=None):
@@ -125,28 +169,30 @@ def nadpis(s,x,y,z,a,b,col=INK,ruka=True,sred=True):
     for c,k in kus:d.text((u,int(z*1.15)*2),c,font=shrift(z*2,k),fill=255,anchor='ls');u+=shrift(z*2,k).getlength(c)
     al=np.asarray(im.resize((im.width//2,im.height//2),Image.LANCZOS)).astype(np.float32)/255;h,w=al.shape;gy,gx=np.mgrid[0:h,0:w]
     p=(gx-m+(gy-z*.9)*.22)/W;v=np.linspace(0,1,200);e=.1;pr=np.where(v<e,v*v/(2*e),np.where(v>1-e,1-e-(1-v)**2/(2*e),v-e/2));pr/=pr[-1];T=(a+(b-a)*np.interp(np.clip(p,0,1),pr,v)).astype(np.float32)
-    n=60;xs=np.linspace(0,1,n);ts=a+(b-a)*np.interp(xs,pr,v);voln=np.sin(xs*np.pi*max(1.5,W/z*.55))*z*.05
+    n=160;xs=np.linspace(0,1,n);ts=a+(b-a)*np.interp(xs,pr,v);voln=np.sin(xs*2*np.pi*max(2,round(min(len(s)*1.0,6.2*(b-a)))))*z*.2*np.minimum(1,np.minimum(xs,1-xs)*12)
     P=np.c_[x+xs*W,y-z*.2+voln,ts]
     return Sloy(round(x-m),round(y-int(z*1.15)),al,col,T,.08,put=P if ruka else None)
 def zagruz(f,k,crop=None):
     A=cv2.cvtColor(cv2.imread(ART+f if '/' not in f else f),cv2.COLOR_BGR2RGB)
     if crop:A=A[crop[1]:crop[1]+crop[3],crop[0]:crop[0]+crop[2]]
     return A
-def risunok(A,k,x,y,gruppy,zad=.55,wc=.85,rasb=900,ruka=True,seed=3,fade=None,shum=.5,zh=None):
+def risunok(A,k,x,y,gruppy,zad=.55,wc=.85,rasb=900,ruka=True,seed=3,fade=None,shum=.5,zh=None,u=1.2,sdv=None):
     """A картинка RGB, k масштаб, x,y место на листе, gruppy: [(маска или None, [точки в пикселях картинки], начало, конец)]"""
     h,w=int(A.shape[0]*k),int(A.shape[1]*k);S=cv2.resize(A,(w,h),interpolation=cv2.INTER_AREA);G=cv2.cvtColor(S,cv2.COLOR_RGB2GRAY)
     bh=cv2.morphologyEx(G,cv2.MORPH_BLACKHAT,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17))).astype(np.float32)
     al=np.clip((bh-34)/52,0,1)*np.clip((175-G.astype(np.float32))/60,0,1)
     d=4;hh,ww=h//d+1,w//d+1;gy,gx=np.mgrid[0:hh,0:ww]*d;T=np.zeros((hh,ww),np.float32);put=[]
-    for mk,P,a,b in gruppy:
-        C=po_vremeni(np.array(P)*k,a,b);D,i=cKDTree(C[:,:2]).query(np.c_[gx.ravel(),gy.ravel()]);t=(C[i,2]+np.maximum(0,D-30)/rasb).reshape(hh,ww)
-        if mk is None:T[:]=t
-        else:
-            M=np.zeros((hh,ww),np.uint8);cv2.fillPoly(M,[(np.array(mk)*k/d).astype(np.int32)],1);T=np.where(M>0,t,T)
-        put.append(C+np.array([x,y,0]))
+    for gn,(mk,PP) in enumerate(gruppy):
+        M=None
+        if mk is not None:M=np.zeros((hh,ww),np.uint8);cv2.fillPoly(M,[(np.array(mk)*k/d).astype(np.int32)],1)
+        KK=[]
+        for pn,p in enumerate(PP):
+            C=po_vremeni(np.array(p[0])*k,p[1],p[2]);prosto=len(p)>3;C=np.c_[C,np.ones(len(C))] if prosto else plan(al,None if M is None else cv2.resize(M,(w,h),interpolation=cv2.INTER_NEAREST),C,u,seed*100+gn*10+pn);KK.append(C);put.append(C+np.array([x,y,0,0]))
+        C=np.vstack(KK);C=C[C[:,3]>.5];D,i=cKDTree(C[:,:2]).query(np.c_[gx.ravel(),gy.ravel()]);t=(C[i,2]+np.maximum(0,D-26*u)/(rasb*u)).reshape(hh,ww)
+        T=t.astype(np.float32) if M is None else np.where(M>0,t,T)
     Tb=cv2.GaussianBlur(T.astype(np.float32),(0,0),38/d);N=noise(hh,ww,[150/d,50/d,18/d],seed)
     up=lambda v:cv2.resize(v.astype(np.float32),(ww*d,hh*d),interpolation=cv2.INTER_CUBIC)[:h,:w]
-    s=Sloy(x,y,al,INK,up(T),.16,art=np.clip(S.astype(np.float32)/250,0,1),Tc=up(Tb+zad+(N-.35)*shum),wc=wc,fade=fade,zh=[oblast(k,*z[:4],sh=(h,w),**z[4]) for z in zh] if zh else None);s.puti=put if ruka else [];return s
+    s=Sloy(x,y,al,INK,up(T),.16,art=np.clip(S.astype(np.float32)/250,0,1),Tc=up(Tb+zad+(N-.35)*shum),wc=wc,fade=fade,zh=[kontur(k,z[1],z[2],(h,w),**z[3]) if z[0]=='K' else oblast(k,*z[:4],sh=(h,w),**z[4]) for z in zh] if zh else None,sdv=sdv);s.puti=put if ruka else [];return s
 def mazok(S,k,x,y,P,a,b,ruka=True,w=.08,rasb=0,fade=None,sdv=None,vh=.12):
     """S рисунок RGBA, левый верхний угол x,y, P путь в точках рисунка: проявляется вслед за рукой"""
     S=cv2.resize(S,None,fx=k,fy=k,interpolation=cv2.INTER_AREA).astype(np.float32);h,w_=S.shape[:2];C=po_vremeni(np.array(P,float)*k,a,b,vh=vh);gy,gx=np.mgrid[0:h:3,0:w_:3];D,i=cKDTree(C[:,:2]).query(np.c_[gx.ravel(),gy.ravel()])
@@ -173,11 +219,59 @@ def sdelat_ruku():
 class Ruka:
     def __init__(s,k=.34):
         s.O,s.tip=sdelat_ruku();s.k=k*2/1.0*.92;h,w=s.O.shape[:2];s.sh=cv2.GaussianBlur(cv2.resize(s.O[...,3]/255,(w//4,h//4),interpolation=cv2.INTER_AREA),(0,0),7)
-    def na(s,I,x,y,lift,lev=False):
-        """lev: левая рука входит слева; чем дальше тянуться, тем круче рука уходит вниз"""
-        if not hasattr(s,'Ol'):s.Ol=s.O[:,::-1].copy();s.shl=s.sh[:,::-1].copy()
-        O,Sh,tx,zn=(s.Ol,s.shl,s.O.shape[1]-1-s.tip[0],-1) if lev else (s.O,s.sh,s.tip[0],1);ty=s.tip[1]
-        X=1920-x if lev else x;g=zn*np.radians(np.interp(X,[250,900,1900],[34,20,-3])+lift*1.5);k=s.k*(1+.025*lift);c,q=np.cos(g)*k,np.sin(g)*k
-        M=lambda f,dx,dy:np.array([[c*f,-q*f,x+dx-(c*tx-q*ty)],[q*f,c*f,y+dy-(q*tx+c*ty)]],np.float32)
-        sh=cv2.warpAffine(Sh,M(4,16+26*lift,20+34*lift),(1920,1080),flags=cv2.INTER_LINEAR);I*=1-sh[...,None]*(.24-.09*lift)*np.array([1,.93,.85],np.float32)
-        R=cv2.warpAffine(O,M(1,0,-lift*16),(1920,1080),flags=cv2.INTER_LINEAR);I*=1-R[...,3:]/255;I+=R[...,:3]
+    def na(s,I,x,y,lift,g,sx,sy,dl):
+        """x,y кончик; sx,sy=±1 из какого угла экрана рука (1,1 справа снизу); g подъём руки к вертикали, dl качание кисти, градусы"""
+        tx,ty=s.tip;k=s.k*(1+.02*lift);R=lambda a:np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]]);A=R(np.radians(dl))@np.diag([sx,sy])@R(np.radians(g))*k
+        M=lambda f,dx,dy:np.c_[A*f,np.array([x+dx,y+dy])-A@np.array([tx,ty])].astype(np.float32)
+        sh=cv2.warpAffine(s.sh,M(4,14+22*lift,18+28*lift),(1920,1080),flags=cv2.INTER_LINEAR);I*=1-sh[...,None]*(.24-.09*lift)*np.array([1,.93,.85],np.float32)
+        W=cv2.warpAffine(s.O,M(1,0,-lift*9),(1920,1080),flags=cv2.INTER_LINEAR);I*=1-W[...,3:]/255;I+=W[...,:3]
+UGLY=[(1,1),(1,-1),(-1,1),(-1,-1)];GG=np.arange(0,59,4.)
+def vidno(X,Y,sx,sy,g,L=470.):
+    """сколько руки видно на экране, если кончик в X,Y"""
+    x=np.where(sx>0,1920-X,X);y=np.where(sy>0,1080-Y,Y);c=lambda a:(max(1e-3,np.cos(np.radians(a))),np.sin(np.radians(a)))
+    a,b=c(g-2),c(g+25);l=np.minimum(x/a[0],y/a[1] if a[1]>.01 else 1e9);x2,y2=x-L*a[0],y-L*a[1];return np.where(l<L,l,L+np.maximum(0,np.minimum(x2/b[0],y2/b[1])))
+class Hod:
+    """движение одной руки: пути [(массив x,y,t,касание на экране)], у каждого свой ближайший угол, между ними рука уходит и заходит"""
+    def __init__(s,P,D,F=200,pis=()):
+        from scipy.ndimage import gaussian_filter1d as g1
+        s.F=F;N=len(P);E=[];s.g=[]
+        for p in P: # для каждого угла свой наклон руки, который меняется вдоль пути
+            e=[];g_=[];dt=max(1e-3,(p[-1,2]-p[0,2])/(len(p)-1))
+            for u in UGLY:
+                L=np.array([vidno(p[:,0],p[:,1],*u,g) for g in GG]);g=GG[(np.maximum(L,590)*1.+GG[:,None]*1.6).argmin(0)];g=g1(g,.06/dt,mode='nearest');g_.append(g);e.append(max(float(vidno(p[q,0],p[q,1],*u,g[q])) for q in range(0,len(p),2)))
+            E.append(np.array(e)+(np.array([0,0,170,170]) if any(abs(p[0,2]-q)<1e-3 for q in pis) else 0));s.g.append(g_)
+        f=lambda e:(e/100)**2.4+np.maximum(0,e-640)*.25;c=f(E[0]);B=[]
+        for i in range(1,N):
+            gap=P[i][0,2]-P[i-1][-1,2];W=np.full((4,4),3. if gap>=.36 else 60*(.36-gap)/.36+45);np.fill_diagonal(W,0);G=c[:,None]+W;B.append(G.argmin(0));c=G.min(0)+f(E[i])
+        j=int(c.argmin());V=[j]
+        for b in B[::-1]:j=int(b[j]);V.append(j)
+        s.V=V=V[::-1];s.dl=[float(E[i][V[i]]) for i in range(N)];n=int(D*F)+1;s.X=np.full((n,3),np.nan);s.G=np.zeros((n,3));T=np.arange(n)/F
+        def kr(p,v,g):a=np.radians(g+12);l=float(vidno(p[0],p[1],*UGLY[v],g))+190;return np.array([p[0]+UGLY[v][0]*np.cos(a)*l,p[1]+UGLY[v][1]*np.sin(a)*l]),l
+        def zap(a,b,f,g,v):
+            for q in range(max(0,int(np.ceil(a*F))),min(n,int(np.floor(b*F))+1)):s.X[q]=f(T[q]);s.G[q]=(*UGLY[v],g(T[q]))
+        dn=lambda l:.10+l/4000;kl=lambda v:min(1.,max(0.,v))
+        s.kus=[];nach=None
+        for i,p in enumerate(P):
+            v=V[i];g0,g9=s.g[i][v][0],s.g[i][v][-1]
+            if nach is None:
+                o,l=kr(p[0],v,g0);d=dn(l);a=p[0,2]-d;zap(a,p[0,2],lambda t:(*(p[0,:2]+(o-p[0,:2])*(1-kl((t-a)/d))**2.3),.6*(1-kl((t-a)/d))),lambda t:g0,v);nach=a
+            zap(p[0,2],p[-1,2],lambda t:(np.interp(t,p[:,2],p[:,0]),np.interp(t,p[:,2],p[:,1]),.35*(1-np.interp(t,p[:,2],p[:,3]))),lambda t:np.interp(t,p[:,2],s.g[i][v]),v)
+            o,l=kr(p[-1],v,g9);d=dn(l)
+            if i+1<N:
+                q=P[i+1];z=V[i+1];gap=q[0,2]-p[-1,2];gz=s.g[i+1][z][0];o2,l2=kr(q[0],z,gz);d2=dn(l2)
+                if v==z and gap<max(.6,d+d2):
+                    A,C=p[-1],q[0];h=min(1,np.hypot(*(A[:2]-C[:2]))/300);e=lambda t:float(sm((t-A[2])/max(gap,1e-3)));zap(A[2],C[2],lambda t:(*(A[:2]+(C[:2]-A[:2])*e(t)),.5*h*np.sin(np.pi*kl((t-A[2])/max(gap,1e-3)))),lambda t:g9+(gz-g9)*e(t),v);continue
+                if d+d2>gap:d,d2=gap*d/(d+d2),gap*d2/(d+d2)
+            a=p[-1,2];zap(a,a+d-1e-6,lambda t:(*(p[-1,:2]+(o-p[-1,:2])*kl((t-a)/d)**2.1),.6*kl((t-a)/d)),lambda t:g9,v);s.kus.append((nach,a+d));nach=None
+            if i+1<N and gap-d-d2<1e-6:
+                a=q[0,2]-d2;zap(a+1e-6,q[0,2],lambda t:(*(q[0,:2]+(o2-q[0,:2])*(1-kl((t-a)/d2))**2.3),.6*(1-kl((t-a)/d2))),lambda t:gz,z);nach=a
+        s.D=np.zeros(n);w=~np.isnan(s.X[:,0]);z=np.r_[True,(np.diff(s.G[:,:2],axis=0)!=0).any(1)]|~w;i=0
+        while i<n: # запястье отстаёт от кончика, поэтому кисть качается, а рукав почти стоит
+            if not w[i]:i+=1;continue
+            j=i+1
+            while j<n and w[j] and not z[j]:j+=1
+            if j-i>6:
+                s.X[i:j]=g1(s.X[i:j],.013*F,axis=0,mode='nearest');p=s.X[i:j,:2];ps=g1(p,.15*F,axis=0,mode='nearest');a=np.radians(s.G[i:j,2]-2);v=np.c_[s.G[i:j,0]*np.cos(a),s.G[i:j,1]*np.sin(a)]*430;q=ps+v-p;dd=np.degrees(np.arctan2(v[:,0]*q[:,1]-v[:,1]*q[:,0],(v*q).sum(1)));s.D[i:j]=g1(12*np.tanh(dd/12),.02*F,mode='nearest')
+            i=j
+    def __call__(s,t):
+        i=int(round(t*s.F));i=min(i,len(s.X)-1);return None if np.isnan(s.X[i,0]) else (*s.X[i],s.G[i,2],int(s.G[i,0]),int(s.G[i,1]),s.D[i])
