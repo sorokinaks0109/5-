@@ -253,7 +253,7 @@ TI.txt('Диаграмма',960,680,250,48.4,49.05);TI.txt('Исикавы',960,
 def plyv(B,t):
     e=np.clip((t-48.3)/1.9,0,1);SKs.na(B,-700+(e*.5+.5*float(sm(e)))*1760,250+22*sn(t,.9),.62,.62,3.5*sn(t,.9,1.2))
 TI.dop.append(plyv)
-s=R_;uh=lambda t:1-rz(t,52.6,53.2);pad=lambda t:(0,1100*max(0,t-52.35)**2);n0=len(s.L);s.txt('Кто виноват?',1660,905,94,51.0,51.52,INK);Z2=nakl(ZACH,-2,.42);s.maz(Z2,480/Z2.shape[1],1660,880,[(1,.4),(.5,.45),(0,.6)],51.8,52.12)
+s=R_;uh=lambda t:1-rz(t,52.6,53.2);pad=lambda t:(0,1100*max(0,t-52.35)**2);n0=len(s.L);s.txt('Кто',1672,835,122,50.95,51.17,INK);s.txt('виноват?',1672,945,122,51.24,51.62,INK);Z2=nakl(ZACH,-2,.42);s.maz(Z2,470/Z2.shape[1],1672,915,[(1,.4),(.5,.45),(0,.6)],51.84,52.14)
 for l in s.L[n0:]:l.fade,l.sdv=uh,pad
 def voprosy(B,t):
     for v in VE:
