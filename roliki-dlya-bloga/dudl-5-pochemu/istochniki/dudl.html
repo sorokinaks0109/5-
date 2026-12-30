@@ -1,0 +1,64 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Дудл: пять почему</title>
+<style>@font-face{font-family:Cav;src:url(shrifty/caveat-cyrillic-700-normal.woff2);unicode-range:U+0400-045F}@font-face{font-family:Cav;src:url(shrifty/caveat-latin-700-normal.woff2);unicode-range:U+0000-00FF}body{margin:0;background:#fff}canvas{display:block;width:100vw}</style>
+<canvas id="c" width="1920" height="1080"></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d'),NS='http://www.w3.org/2000/svg',INK='#1c2b34',OR='#f0701e';
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const pts=(d,ox,oy,k,rough=1.1)=>{const out=[];for(const s of d.split(/(?=M)/)){const p=document.createElementNS(NS,'path');p.setAttribute('d',s);const L=p.getTotalLength();if(!L)continue;const n=Math.max(2,Math.ceil(L*k/7)),a=rnd()*9,b=rnd()*9,q=[];for(let i=0;i<=n;i++){const t=p.getPointAtLength(L*i/n),l=L*k*i/n;q.push([ox+t.x*k+Math.sin(l/37+a)*rough+Math.sin(l/11+b)*rough*.35,oy+t.y*k+Math.cos(l/41+b)*rough+Math.sin(l/13+a)*rough*.35])}out.push({q,L:L*k})}return out};
+/* список того, что рисует рука: k линия, h штриховка внутри контура, t надпись */
+const IT=[];let G=0;const line=(d,ox,oy,k=1,o={})=>pts(d,ox,oy,k,o.r).forEach(s=>IT.push({k:'l',...s,c:o.c||INK,w:o.w||6.5,g:G,v:o.v||1}));
+const hatch=(d,ox,oy,k,col,step=17,al=.8)=>{const p=new Path2D(),m=new DOMMatrix([k,0,0,k,ox,oy]);p.addPath(new Path2D(d),m);const e=document.createElementNS(NS,'path');e.setAttribute('d',d);const s=document.createElementNS(NS,'svg');s.append(e);document.body.append(s);const b=e.getBBox();s.remove();
+ const X=ox+b.x*k,Y=oy+b.y*k,W=b.width*k,H=b.height*k,q=[];let L=0;for(let u=0,i=0;u<=W+H;u+=step,i++){const A=[Math.min(X+u,X+W),Y+Math.max(0,u-W)],B=[X+Math.max(0,u-H),Math.min(Y+u,Y+H)];const pr=i%2?[A,B]:[B,A];for(const [a,z] of[pr])for(let j=0;j<=6;j++)q.push([a[0]+(z[0]-a[0])*j/6+rnd()*3,a[1]+(z[1]-a[1])*j/6+rnd()*3])}for(let i=1;i<q.length;i++)L+=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);IT.push({k:'h',q,L,c:col,w:step*1.02,clip:p,al,g:G,v:3.4})};
+const text=(s,X,Y,z,col=INK)=>{x.font=`700 ${z}px Cav`;IT.push({k:'t',s,X,Y,z,c:col,W:x.measureText(s).width,L:x.measureText(s).width*1.9,g:G,v:1})};
+const circ=(a,b,r,r2=r)=>`M${a} ${b-r2}A${r} ${r2} 0 1 0 ${a+.1} ${b-r2}`;
+function build(){
+ // 0: погрузчик и лужа
+ G=0;const X=95,Y=165,K=1.12;const body='M186 402L186 320Q188 300 210 298L322 298L340 250Q348 232 372 232L520 232Q560 236 566 290L572 392Q572 412 552 412L527 412A54 54 0 0 0 423 412L297 412A64 64 0 0 0 186 402';
+ line(body,X,Y,K);line(circ(236,424,56)+circ(236,424,20),X,Y,K);line(circ(475,428,48)+circ(475,428,17),X,Y,K);
+ line('M190 92Q320 62 470 84L474 106Q320 86 192 114ZM206 112L198 298M226 108L216 298M448 103L482 231',X,Y,K);
+ line('M128 40L128 430M160 40L160 424M128 40L160 40M128 130L160 130M128 230L160 230M128 330L128 430L6 430L6 442L142 442L160 424',X,Y,K);
+ line('M398 231L388 156Q396 142 416 148L438 231M318 297L322 270Q360 258 396 262M264 297L284 226M256 216L314 232',X,Y,K);
+ hatch(body+'Z',X,Y,K,OR);
+ G=1;const lu='M246 530Q190 508 300 498Q420 478 530 500Q612 514 566 536Q480 560 380 550Q300 556 246 530Z';line('M352 428Q334 456 352 462Q370 456 352 428Z',X,Y,K);line(lu,X,Y,K);hatch(lu,X,Y,K,'#33454f',13,.9);
+ // 2..6: цепочка
+ const R=[['Погрузчик течёт.',i=>{line('M50 4Q10 56 24 82Q50 112 76 82Q90 56 50 4Z',...i);hatch('M50 4Q10 56 24 82Q50 112 76 82Q90 56 50 4Z',...i,'#33454f',13)}],
+  ['Прокладка износилась.',i=>{line(circ(50,52,46)+circ(50,52,22),...i);line('M84 20L98 6M92 34L108 28M68 70L82 84L74 92',...i)}],
+  ['Износ никто не заметил.',i=>{line('M2 52Q50 4 98 52Q50 98 2 52Z'+circ(50,52,18),...i);line('M8 98L92 6',...i,{c:OR,w:9})}],
+  ['Погрузчик не осматривали.',i=>{line(circ(42,42,36)+'M68 68L100 102',...i,{w:8});line('M28 34Q34 22 48 22',...i)}],
+  ['Осмотра нет в графике.',i=>{line('M4 16L96 14L98 98L4 100ZM4 38L97 36M26 4L26 24M74 4L74 24',...i);line('M36 54L66 84M66 54L36 84',...i,{c:OR,w:9})}]];
+ R.forEach((r,n)=>{G=n+2;const y=92+n*196;if(n==0){line('M742 560Q850 470 806 330Q790 200 880 150M850 148L884 148L876 182',0,0,1,{c:OR,w:7});text('Почему?',604,196,60,OR)}else{line(`M948 ${y-76}Q940 ${y-48} 950 ${y-18}M934 ${y-36}L951 ${y-16}L966 ${y-38}`,0,0,1,{c:OR,w:7});text('Почему?',992,y-30,54,OR)}
+  r[1]([898,y,1.02]);text(r[0],1034,y+74,76)});
+ // 7: вывод
+ G=7;line('M876 914Q1010 856 1330 862Q1760 862 1764 940Q1760 1026 1330 1024Q876 1028 864 942Q866 896 950 874',0,0,1,{c:OR,w:10,v:1.5,r:2});
+ text('Вот настоящая',250,900,84,OR);text('причина!',330,978,84,OR);line('M612 958Q720 1010 836 962M800 942L840 960L812 994',0,0,1,{c:OR,w:8})}
+// когда начинается и заканчивается каждая группа
+const TM=[[.3,5.4],[5.5,7.4],[7.7,10],[10.2,12.3],[12.5,14.7],[14.9,17.3],[17.5,19.9],[20.3,23.6]];let ST=[];
+function plan(){TM.forEach(([a,b],g)=>{const I=IT.filter(i=>i.g==g),hop=.07,S=I.reduce((s,i)=>s+i.L/i.v+14,0),k=(b-a-hop*(I.length-1))/S;let t=a;I.forEach(i=>{i.a=t;i.b=t+=(i.L/i.v+14)*k;t+=hop})});}
+const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);let pen=[0,0];
+function stroke(i,p){const q=i.q,n=p*(q.length-1),m=Math.floor(n);x.lineCap=x.lineJoin='round';x.strokeStyle=i.c;const last=m<q.length-1?[q[m][0]+(q[m+1][0]-q[m][0])*(n-m),q[m][1]+(q[m+1][1]-q[m][1])*(n-m)]:q[m];
+ if(i.k=='h'){x.save();x.clip(i.clip);x.globalAlpha=i.al;x.lineWidth=i.w;for(let a=0;a<=m;a+=7){x.beginPath();x.moveTo(...q[a]);for(let j=a+1;j<=Math.min(m,a+6);j++)x.lineTo(...q[j]);if(m<a+6)x.lineTo(...last);x.stroke()}x.restore()}
+ else{for(let j=0;j<=m&&j<q.length-1;j++){const e=j==m?last:q[j+1],s=Math.min(1,(j+1.5)/4,(q.length-j+1)/4);x.lineWidth=i.w*(.72+.28*s+.12*Math.sin(j*.31+q[0][0]));x.beginPath();x.moveTo(...q[j]);x.lineTo(...e);x.stroke()}}return last}
+function drawText(i,p){x.font=`700 ${i.z}px Cav`;x.fillStyle=i.c;if(p>=1){x.fillText(i.s,i.X,i.Y);return[i.X+i.W,i.Y-i.z*.2]}const w=i.W*p,h=i.z;x.save();x.beginPath();x.moveTo(i.X-20,i.Y-h);x.lineTo(i.X+w+h*.16,i.Y-h);x.lineTo(i.X+w-h*.06,i.Y+h*.45);x.lineTo(i.X-20,i.Y+h*.45);x.clip();x.fillText(i.s,i.X,i.Y);x.restore();const f=w/(i.z*.36)*Math.PI*2;return[i.X+w+Math.cos(f)*i.z*.06,i.Y-i.z*.2+Math.sin(f)*i.z*.2]}
+/* рука в рабочей перчатке, острие маркера в точке 0,0 */
+function hand([X,Y],lift){x.save();x.translate(X,Y-lift*26);x.rotate(Math.sin(X/260)*.05);x.scale(1.18,1.18);x.lineJoin=x.lineCap='round';
+ const P=(d,f,w=5)=>{const p=new Path2D(d);x.fillStyle=f;x.fill(p);if(w){x.lineWidth=w;x.strokeStyle=INK;x.stroke(p)}};
+ x.save();x.shadowColor='rgba(20,40,50,.28)';x.shadowBlur=26;x.shadowOffsetX=22;x.shadowOffsetY=26;
+ P('M214 112Q262 96 300 134L1240 1330L1010 1420L186 236Q172 150 214 112Z','#2f6f8f');x.restore();
+ P('M232 208Q270 200 316 156',"rgba(0,0,0,0)",4);
+ P('M0 0L10 -20L20 -13Z',INK,2);P('M8 -22L28 -46L44 -34L22 -11Z','#e9eef0');P('M28 -46L152 -196Q168 -206 178 -196Q188 -186 180 -174L44 -34Z',OR);P('M128 -168L154 -146','rgba(0,0,0,0)',4);
+ // ладонь
+ P('M92 -58Q130 -84 172 -52Q232 -8 252 66Q262 118 226 152Q190 186 146 160Q104 132 88 92Z','#d9dfe1');
+ // согнутые пальцы
+ P('M92 112Q74 128 86 148Q104 168 134 160Q166 156 168 132Q160 108 92 112Z','#d9dfe1');P('M76 76Q56 92 66 112Q82 132 118 126Q152 120 152 96Q142 74 76 76Z','#d9dfe1');P('M62 38Q40 54 50 76Q64 96 104 90Q142 84 142 60Q132 38 62 38Z','#d9dfe1');
+ // большой и указательный держат маркер
+ P('M142 62Q104 66 70 36Q46 16 34 -4Q30 -20 46 -24Q62 -26 74 -10Q98 14 128 12Q160 22 142 62Z','#e6ebec');P('M176 -26Q160 -66 118 -70Q84 -72 56 -50Q38 -38 44 -24Q52 -12 70 -22Q96 -38 118 -30Q134 -22 142 0','#e6ebec');
+ P('M196 154Q236 142 252 96L282 116Q272 172 222 196Z',OR);x.restore()}
+function __draw(t){x.setTransform(1,0,0,1,0,0);x.fillStyle='#fdfdfb';x.fillRect(0,0,1920,1080);const v=x.createRadialGradient(960,500,500,960,540,1200);v.addColorStop(0,'rgba(190,205,210,0)');v.addColorStop(1,'rgba(170,190,198,.38)');x.fillStyle=v;x.fillRect(0,0,1920,1080);
+ // камера: сначала ближе к погрузчику, потом весь лист
+ const z=1.5-.5*sm((t-5.6)/2.6),fx=430+(960-430)*sm((t-5.6)/2.6),fy=500+(540-500)*sm((t-5.6)/2.6);const cx=Math.max(960/z,fx),cy=Math.max(540/z,Math.min(1080-540/z,fy));x.setTransform(z,0,0,z,960-cx*z,540-cy*z);
+ let pos=null,lift=0,prev=null,next=null;for(const i of IT){if(t>=i.b){prev=i.k=='t'?drawText(i,1):stroke(i,1)}else if(t>i.a){const p=(t-i.a)/(i.b-i.a);pos=i.k=='t'?drawText(i,p):stroke(i,p)}else{next=i;break}}
+ const s=i=>i.k=='t'?[i.X,i.Y-i.z*.2]:i.q[0];
+ if(!pos){if(!prev){const n=s(next),e=sm(t/TM[0][0]);pos=[n[0]+(1-e)*700,n[1]+(1-e)*600];lift=1-e}else if(next){const I=IT[IT.indexOf(next)-1],e=sm((t-I.b)/(next.a-I.b)),n=s(next);pos=[prev[0]+(n[0]-prev[0])*e,prev[1]+(n[1]-prev[1])*e];lift=Math.sin(e*Math.PI)}else{const e=sm((t-IT.at(-1).b-.15)/.9);pos=[prev[0]+e*1500,prev[1]+e*900];lift=e}}
+ pen=pos;x.globalAlpha=1;hand(pos,lift)}
+window.__draw=__draw;window.__dur=25.6;
+window.__ready=document.fonts.load('700 70px Cav','Аa').then(()=>{build();plan();window.IT_=IT.map(i=>[+i.a.toFixed(3),+i.b.toFixed(3),i.k,Math.round(i.L),Math.round(i.k=='t'?i.X:i.q[0][0])]);window.READY=1;if(!location.hash&&!navigator.webdriver){const s=performance.now();(function f(n){__draw(((n-s)/1000)%__dur);requestAnimationFrame(f)})(s)}return true})
+</script></html>

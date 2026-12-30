@@ -1,0 +1,112 @@
+<!doctype html><meta charset="utf-8"><title>150 километров за скотчем</title>
+<style>
+@font-face{font-family:Z;font-weight:100 900;src:url(shrifty/geologica-cyrillic-wght-normal.woff2);unicode-range:U+0400-04FF}@font-face{font-family:Z;font-weight:100 900;src:url(shrifty/geologica-latin-wght-normal.woff2);unicode-range:U+0-FF,U+2000-206F}
+@font-face{font-family:T;font-weight:100 900;src:url(shrifty/geologica-cyrillic-wght-normal.woff2);unicode-range:U+0400-04FF}@font-face{font-family:T;font-weight:100 900;src:url(shrifty/geologica-latin-wght-normal.woff2);unicode-range:U+0-FF,U+2000-206F}
+body{margin:0;background:#000}</style><canvas id="c" width="1080" height="1920"></canvas><script src="slova.js"></script><script>
+const W=1080,H=1920,DUR=78.4,cv=document.getElementById('c');let c=cv.getContext('2d');c.imageSmoothingQuality='high';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,PI=Math.PI,S=Math.sin;
+const io=k=>k<.5?4*k*k*k:1-(-2*k+2)**3/2,ou=k=>1-(1-k)**3,inn=k=>k*k*k,bk=k=>1+2.2*(k-1)**3+1.2*(k-1)**2,ln=k=>k;
+const p=(t,a,b,e=io)=>e(cl((t-a)/(b-a))),rnd=i=>{const x=S(i*127.1+3.7)*43758.5;return x-Math.floor(x)};
+const NAVY='#141B5C',I={},SH={};
+const ART=['fon_sklad','fon_prohod','fon_malina','fon_biryuza','fon_final','motok','polosa','korobka','gora_korobok','kartochka','klubok','petli','lampochka','noutbuk'],NAK=['lenta','pokaz','lupa','ideya','stol','put','spina','licom','polka','kryuchok','stolkr'];
+const R_={fon_malina:'r_fon_150',fon_final:'r_fon_final'};for(const n of['motok','polosa','gora_korobok','kartochka','klubok','lampochka','noutbuk'])R_[n]='r_'+n;
+const mk=(w,h)=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');x.imageSmoothingQuality='high';return[q,x]};
+const load=(n,u)=>new Promise(r=>{const m=new Image;m.onload=()=>{I[n]=m;r()};m.onerror=()=>{console.error('нет '+n);const[q,x]=mk(1000,1000);x.fillStyle='#f0f8';x.fillRect(0,0,1000,1000);I[n]=q;r()};m.src=u});
+/* тени и размытые копии готовим один раз */
+function ten(n){const m=I[n],w=512,h=Math.round(512*m.height/m.width),[q,x]=mk(w+120,h+120);x.shadowColor='#050828';x.shadowBlur=22;x.shadowOffsetX=5000;x.drawImage(m,60-5000,60,w,h);SH[n]=q}
+const __dur=DUR,__ready=(async()=>{await Promise.all([...ART.map(n=>load(n,'../art/'+(R_[n]||n)+'.webp')),...NAK.map(n=>load(n,'../art/nakleyka_'+n+'.webp'))]);await Promise.all([document.fonts.load('800 80px Z','Скотч 150'),document.fonts.load('800 80px T','Скотч 150')]);
+ for(const n of['motok','polosa','gora_korobok','kartochka','klubok','petli','lampochka','noutbuk',...NAK])ten(n);
+ const[q,x]=mk(700,700*I.gora_korobok.height/I.gora_korobok.width);x.filter='blur(9px) brightness(.62)';x.drawImage(I.gora_korobok,20,20,q.width-40,q.height-40);I.blur=q})();
+/* предмет или наклейка: x,y это центр; pivot ниже центра, наклон и прыжок только целиком */
+function ob(n,x,y,w,o={}){const m=I[n],h=w*m.height/m.width,a=o.a??1,s=o.s??1,L=o.lift||0;if(a<=0||s<=0)return;c.save();c.globalAlpha*=cl(a);const py=(o.py??0)*h;c.translate(x,y+py);
+ const u=w/512;if(o.ten!==0){c.save();c.globalAlpha*=.55-.25*cl(L);c.translate(6+L*30,(o.td??16)+L*70);c.rotate(o.r||0);c.scale(s*(o.fx||1),s);c.drawImage(SH[n],-w/2-60*u,-h/2-py-60*u,w+120*u,h+120*u);c.restore()}
+ c.rotate(o.r||0);c.scale(s*(o.fx||1),s);c.drawImage(m,-w/2,-h/2-py,w,h);c.restore()}
+/* наклейка мягко въезжает, тихо покачивается как бумага на сквозняке и так же мягко уезжает; без рывков и отскоков */
+const myag=k=>1-(1-k)**4,plav=k=>k*k*k*(k*(k*6-15)+10);
+function nal(n,t,a,b,x,y,w,o={}){if(t<a||t>b)return;const di=o.iz??-1,q=myag(cl((t-a)/1.35)),e=plav(cl((t-(b-.95))/.95)),u=p(t,a+.5,a+1.9,plav);
+ let v=0;for(const z of o.hop||[]){const g=cl((t-z)/1.5);v+=S(PI*g)**2}
+ const tx=mix(di*(540+w*.62),0,q)+e*(o.kuda??di)*(560+w*.6),ty=mix(o.vy??40,0,q)+u*5*S(t*1.05+(o.f||0))-v*12;
+ ob(n,x+tx,y+ty,w,{r:(o.r||0)-di*.07*(1-q)+u*.009*S(t*.95+(o.f||0))+v*.012+e*.05*(o.kuda??di),s:1+v*.012,lift:.25*(1-q)+.12*v,py:.42,fx:o.fx})}
+const zoomFon=(n,z,x=540,y=864,dx=0,dy=0,fl=1)=>{const m=I[n],s=Math.max(W/m.width,H/m.height)*z;c.save();if(fl<0){c.translate(W,0);c.scale(-1,1)}c.drawImage(m,x-x*z*1+dx-(m.width*s-W*z)/2,y-y*z+dy-(m.height*s-H*z)/2,m.width*s,m.height*s);c.restore()};
+/* пылинки и мягкий свет сверху, чтобы воздух жил */
+function vozduh(t,col='255,236,190',n=34){c.save();c.globalCompositeOperation='screen';for(let i=0;i<n;i++){const x=(rnd(i)*W+30*S(t*.5+i)+t*(8+10*rnd(i+9)))%W,y=(rnd(i+40)*H-t*(12+22*rnd(i+70))+9*H)%H,r=2+6*rnd(i+20)**2;const a=.12+.3*(.5+.5*S(t*1.3+i*2));const g=c.createRadialGradient(x,y,0,x,y,r*2.6);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-r*3,y-r*3,r*6,r*6)}c.restore()}
+function vin(){const g=c.createRadialGradient(540,900,700,540,960,1250);g.addColorStop(0,'rgba(6,6,40,0)');g.addColorStop(1,'rgba(6,6,40,.42)');c.fillStyle=g;c.fillRect(0,0,W,H);const d=c.createLinearGradient(0,1560,0,H);d.addColorStop(0,'rgba(6,8,46,0)');d.addColorStop(1,'rgba(6,8,46,.5)');c.fillStyle=d;c.fillRect(0,1560,W,360)}
+const pered=(x,y,w,k)=>c.drawImage(I.blur,x-w/2+k,y,w,w*I.blur.height/I.blur.width);
+/* заголовок: моток катится и отматывает полосу, слова уже напечатаны на ней */
+function lenta(t,a,b,txt,y,w,o={}){if(t<a||t>b)return;const m=I.polosa,h=o.h||w*m.height/m.width*(o.hk||1.18),k=p(t,a,a+(o.d||.55)),e=p(t,b-.3,b,inn),x0=(o.x??540)-w/2,ex=w*k;
+ c.save();c.translate((o.x??540),y);c.rotate((o.r??-.035)+e*.25);c.translate(-(o.x??540),e*-900+0);const d=t-a-.55,pr=d>0?Math.exp(-d*7)*S(d*24)*.03:0;c.translate(540,0);c.scale(1+pr,1-pr);c.translate(-540,0);
+ c.save();c.beginPath();c.rect(x0-60,-h*1.5,ex+60+(k>=1?80:0),h*3.4);c.clip();const u=w/512;c.globalAlpha=.55;c.drawImage(SH.polosa,x0-60*u,-h/2-60*(h/(SH.polosa.height-120))+14,w+120*u,h*SH.polosa.height/(SH.polosa.height-120));c.globalAlpha=1;c.drawImage(m,x0,-h/2,w,h);
+ const f=o.f||h*.5;c.font=`800 ${f}px Z`;const mw=c.measureText(txt).width,ff=mw>w*.86?f*w*.86/mw:f;c.font=`800 ${ff}px Z`;c.textAlign='center';c.textBaseline='alphabetic';c.globalCompositeOperation='multiply';c.fillStyle=NAVY;c.fillText(txt,o.x??540,ff*.36);c.globalCompositeOperation='source-over';c.globalAlpha=.25;c.fillStyle='#fff';c.restore();
+ const z=p(t,a+(o.d||.55),a+(o.d||.55)+.35,inn);if(z<1&&e==0){const R=h*1.25;ob('motok',x0+ex+z*900,-R*.12-z*120,R,{r:(ex+z*900)/(R/2),lift:.2})}c.restore()}
+/* бумажная карточка с вопросом */
+function karta(t,a,b,x,y,w,num,L,col,r){if(t<a||t>b)return;const k=mix(.6,1,p(t,a,a+.6,myag)),e=p(t,b-.3,b,inn),pr=0,h=w*I.kartochka.height/I.kartochka.width;c.save();c.translate(x,y-e*1300);c.globalAlpha=p(t,a,a+.3,ln);c.rotate(r+pr+.006*S(t*1.1+x)+(1-k)*.25+e*.3);c.scale(k,k);ob('kartochka',0,0,w,{});
+ const f=w*.128;c.textBaseline='alphabetic';c.fillStyle=col;c.beginPath();c.arc(-w*.345,h*.04,w*.09,0,7);c.fill();c.font=`800 ${w*.1}px Z`;c.textAlign='center';c.fillStyle='#fff';c.fillText(num,-w*.345,h*.04+w*.036);c.textAlign='left';c.fillStyle=NAVY;L.forEach((s,i)=>{c.font=`700 ${f}px Z`;const q=c.measureText(s).width,g=w*.66;if(q>g)c.font=`700 ${f*g/q}px Z`;c.fillText(s,-w*.225,h*.04+f*(i-(L.length-1)/2)*1.25+f*.36)});c.restore()}
+function konfetti(t,t0,x,y,n=60){const k=(t-t0)/2.6;if(k<0||k>1)return;for(let i=0;i<n;i++){const a=-PI/2+(rnd(i)-.5)*2.6,v=900+900*rnd(i+50),px=x+Math.cos(a)*v*ou(k)*.9,py=y+S(a)*v*ou(k)+1500*k*k,z=14+16*rnd(i+90);c.save();c.translate(px,py);c.rotate(i+k*9*(rnd(i+7)-.5));c.scale(1,Math.cos(k*20+i));c.globalAlpha=cl((1-k)*4);c.fillStyle=['#FFC928','#FF7A3D','#3ED6C8','#FFF3D6','#7A6BFF'][i%5];c.shadowColor='#0006';c.shadowBlur=6;c.shadowOffsetY=6;c.fillRect(-z/2,-z*.32,z,z*.64);c.restore()}}
+/* субтитры */
+function sub(t){const q=SL.find((q,i)=>t>=q[0][1]-.06&&t<Math.min(q[q.length-1][2]+.32,SL[i+1]?SL[i+1][0][1]-.06:1e9));if(!q)return;c.save();let f=56;c.font=`800 ${f}px T`;let w=c.measureText(q.map(w=>w[0]).join(' ')).width;if(w>980){f*=980/w;c.font=`800 ${f}px T`;w=980}let x=540-w/2;const sp=c.measureText(' ').width,k=p(t,q[0][1]-.06,q[0][1]+.1,ou);c.translate(0,1772+14*(1-k));c.globalAlpha=k;c.textAlign='left';c.textBaseline='alphabetic';c.lineJoin='round';
+ for(let z=0;z<2;z++){x=540-w/2;for(const[s,a,b]of q){const on=t>=a&&t<b,g=c.measureText(s).width;if(!z){c.strokeStyle='#0A0F45';c.lineWidth=17;c.shadowColor='#0008';c.shadowBlur=10;c.shadowOffsetY=5;c.strokeText(s,x,0)}else{c.shadowColor='transparent';c.fillStyle=on?'#FFD02E':'#fff';c.fillText(s,x,0)}x+=g+sp}}c.restore()}
+/* скотч, приклеенный к полу и уходящий вдаль: текстура полосы по законам перспективы */
+function put(y0,y1){if(!I.pol){const m=I.polosa,[q,x]=mk(m.height,1600);x.translate(0,1600);x.rotate(-PI/2);x.drawImage(m,m.width*.2,0,m.width*.6,m.height,0,0,1600,m.height);I.pol=q}const T=I.pol,B=1960,wd=y=>mix(8,118,(y-y0)/(B-y0));c.save();c.shadowColor='#050828';c.shadowBlur=16;c.shadowOffsetY=9;c.fillStyle='#D9A300';c.beginPath();c.moveTo(540-wd(B),B);c.lineTo(540-wd(y1),y1);c.lineTo(540+wd(y1),y1);c.lineTo(540+wd(B),B);c.fill();c.shadowColor='transparent';const Z=y=>1/((y-y0)/(B-y0)+.07);
+ for(let y=Math.floor(y1);y<B;y+=2){const w=wd(y),v=(Z(y)*420)%1600,d=Math.min(1600-v,Math.max(1,(Z(y)-Z(y+2))*420));c.drawImage(T,0,v,T.width,d,540-w,y,2*w,2.6)}
+ c.restore()}
+/* кладовщик уходит вдаль спиной и возвращается лицом; разворот бумажный, вокруг вертикальной оси */
+const HOD=[[7.55,9.45,0],[9.45,11.45,1],[11.45,13.1,0],[13.1,14.95,1]],ZD=5.6;
+function hodit(t,Y){if(t<7.5||t>15.4)return;const h=HOD.find(q=>t<q[1])||HOD[3],k=cl((t-h[0])/(h[1]-h[0])),m=mix(k,plav(k),.5),z=ZD**(h[2]?1-m:m),vh=1-myag(cl((t-7.5)/.9));
+ const d=1/z,y=Y+40+(1735-Y-40)*(d-0)*1.0,_=0;let f=1;for(const[q,R]of[[9.45,.3],[11.45,.42],[13.1,.3]]){const g=(t-q)/R;if(Math.abs(g)<1)f=Math.abs(S(PI/2*g))}
+ const n=h[2]?'licom':'spina',w=1130*I[n].width/I[n].height*d,ho=1130*d,sh=(t-7.5)*PI*1.75,b=S(PI*k)**.6;ob(n,540+S(sh)*9*d*b,y-ho/2+vh*700-(1-Math.cos(2*sh))*5*d*b,w,{fx:Math.max(.03,f),r:S(sh)*.016*b,py:.45,td:14*d,lift:.04})}
+/* ---------- сцены ---------- */
+const SC=[
+ {a:0,f(t){zoomFon('fon_sklad',mix(1.16,1.04,p(t,0,2.2,ou))+.008*t,540,1000);vozduh(t);nal('stol',t,.75,9,570,1385,1290,{iz:-1,hop:[1.75]});if(t>3.1)nal('gora_korobok',t,3.1,9,1010,1560,560,{iz:1,kach:.004});lenta(t,3.35,9,'А скотч где?',300,980,{h:210})}},
+ {a:5.95,f(t){const z=1+.32*p(t,5.95,8.2,ou)+.012*(t-8);zoomFon('fon_prohod',z,540,864);const Y=864;
+   if(t>7.7){const k=cl((t-7.55)/1.9),D=ZD**-mix(k,plav(k),.5),y1=mix(Math.min(1960,Y+40+(1735-Y-40)*D+225*(1-p(t,7.7,8.1))),Y+34*z,p(t,9.3,9.7));put(Y+34*z,Math.max(Y+34*z,y1))}
+   const G2=c.createRadialGradient(540,Y,20,540,Y,260);G2.addColorStop(0,`rgba(255,225,120,${.5+.15*S(t*4)})`);G2.addColorStop(1,'rgba(255,225,120,0)');c.save();c.globalCompositeOperation='screen';c.fillStyle=G2;c.fillRect(250,Y-290,580,580);c.restore();ob('motok',540,Y+8*S(t*2),mix(74,118,p(t,6,8.2))*(1+.05*S(t*5)),{r:t*.6,lift:.1});
+   vozduh(t);
+   hodit(t,Y);
+   lenta(t,9.75,11.75,'60 метров',300,900,{h:215});lenta(t,12.0,99,'',300,980,{h:215,d:.4});
+   if(t>12.3){const n=Math.min(10,1+Math.floor((t-12.3)/.17));c.save();c.translate(540,300);c.rotate(-.035);const q=1+.12*Math.exp(-((t-12.3)%.17)*18)*(n<10||t<14);c.scale(q,q);c.font='800 100px Z';c.textAlign='center';c.globalCompositeOperation='multiply';c.fillStyle=NAVY;c.fillText(n+(n==1?' раз в день':n<5?' раза в день':' раз в день'),0,36,820);c.restore()}}},
+ {a:14.8,f(t){zoomFon('fon_malina',1.05+.03*S(t*.8)+.13*p(t,16.6,19.8),540,900);vozduh(t,'255,210,190');const g=p(t,16.7,19.4);
+   if(t>16.7){const e=p(t,16.7,18.1);c.save();c.beginPath();c.moveTo(-10,H+10);c.lineTo(-10,mix(H+260,-300,e));c.lineTo(W+10,mix(H+20,-540,e));c.lineTo(W+10,H+10);c.clip();ob('petli',540,960,1180,{s:mix(1.03,1.06,g),r:.02*S(t)});c.restore()}
+   const s=mix(300,1360,g);ob('klubok',540,mix(1000,1010,g),s*p(t,14.9,15.4,bk)+.1,{r:-.3+t*mix(.25,.12,g)*1.2,lift:.3});
+   nal('put',t,17.55,99,540,1130,1130,{iz:1,r:.02});lenta(t,15.05,16.75,'Мелочь?',300,820,{h:215});lenta(t,16.95,99,'',270,900,{h:225,d:.4});if(t>17.3){const n=Math.round(150*p(t,17.35,19.45,ou));c.save();c.translate(540,270);c.rotate(-.035);const q=1+.16*Math.exp(-Math.max(0,t-19.45)*6)*(t>19.45);c.scale(q,q);c.font='800 132px Z';c.textAlign='center';c.globalCompositeOperation='multiply';c.fillStyle=NAVY;c.fillText(n+' км',0,48);c.restore()}lenta(t,19.0,99,'за один год',470,620,{h:135,x:640,r:.025,d:.4})}},
+ {a:20.55,f(t){zoomFon('fon_biryuza',1.12-.006*(t-20),540,900);vozduh(t);
+   if(t>22.75&&t<25.3){const k=p(t,22.75,23.2,bk),z=p(t,23.7,24.8);ob('klubok',800,720,440*k*(1-z)+.1,{r:t*(1+z*9),lift:.3,a:1-p(t,24.6,24.8)});ob('motok',800,720,330*p(t,24.35,24.8,bk)*(1-p(t,25.0,25.3,inn))+.1,{r:t*2,lift:.3})}
+   {const k=p(t,24.7,26.0,plav);nal('lenta',t,20.75,99,mix(460,490,k),mix(1290,1545,k),mix(1500,1225,k),{iz:1,hop:[21.65]})}lenta(t,20.95,22.75,'Я Эврика!',300,960,{h:215});
+   lenta(t,25.15,99,'Три вопроса',220,900,{h:180,d:.45});karta(t,25.9,99,285,500,480,1,['Что','мешает?'],'#E8452C',-.045);karta(t,26.45,99,795,520,480,2,['Что','сделать?'],'#6A45E8',.045);karta(t,27.0,99,540,880,480,3,['Что станет','лучше?'],'#F57F28',-.02)}},
+ {a:28.15,f(t){zoomFon('fon_sklad',1.1+.012*(t-28),540,900,0,0,-1);vozduh(t);nal('lupa',t,28.3,32.4,560,1345,1360,{iz:1,hop:[30.8]});lenta(t,29.1,99,'1. Что мешает?',280,1000,{h:200});
+   nal('polka',t,31.6,99,560,1190,1190,{iz:-1});lenta(t,33.5,99,'Скотч далеко от стола',480,860,{h:140,x:580,r:.02,d:.45})}},
+ {a:35.35,f(t){zoomFon('fon_biryuza',1.08+.01*(t-35),540,900,0,0,-1);vozduh(t);nal('ideya',t,35.45,38.1,500,1345,1330,{iz:-1,hop:[36.7]});lenta(t,36.0,99,'2. Что сделать?',280,1000,{h:200});nal('stolkr',t,37.3,99,540,1200,1080,{iz:1,hop:[40.0]});lenta(t,38.9,99,'Повесить на крючок',480,840,{h:140,x:560,r:.02,d:.45})}},
+ {a:41.25,f(t){zoomFon('fon_sklad',1.14-.008*(t-41),540,950);vozduh(t);nal('kryuchok',t,41.45,99,520,1300,1240,{iz:-1,hop:[44.3]});lenta(t,42.6,99,'3. Что станет лучше?',270,1030,{h:180});
+   lenta(t,45.3,99,'Без лишних километров',455,840,{h:130,x:520,r:.02,d:.45});nal('gora_korobok',t,46.7,99,880,1600,520,{iz:1,vy:0,kach:.004});lenta(t,47.2,99,'Груз собирают быстрее',625,840,{h:130,x:570,r:-.02,d:.45})}},
+ {a:49.05,f(t){zoomFon('fon_final',1.15+.05*S(t*.9),540,900);vozduh(t,'255,220,160',50);konfetti(t,50.85,540,900,80);nal('ideya',t,49.25,99,490,1330,1340,{iz:1,hop:[50.85,51.3]});lenta(t,50.45,99,'Готовая идея!',290,1000,{h:210})}},
+ {a:52.25,f(t){zoomFon('fon_biryuza',1.1,540,900);vozduh(t);const k=p(t,52.4,53.1,bk),zk=p(t,55.5,56.6)*(1-p(t,58.45,58.95)),zz=1+.36*zk;c.save();c.translate(540-150*zk,790+80*zk+(1-k)*900);c.scale(zz,zz);nb(t);c.restore();nal('pokaz',t,53.1,99,330,1600,1060,{iz:-1});{const k=p(t,54.3,54.8,bk);if(k>0)ob('lampochka',735,1490+10*S(t*2.4),210*k,{r:.06*S(t*1.8),lift:.3})}lenta(t,53.75,99,'Портал инициатив',250,1000,{h:185})}},
+ {a:59.85,f(t){zoomFon('fon_sklad',1.2-.06*p(t,59.5,62,ou),540,1000);vozduh(t);nal('kryuchok',t,57.5,99,540,1200,1290,{iz:-1,hop:[61.5]});lenta(t,61.2,64.15,'Скотч под рукой',290,1000,{h:200});lenta(t,64.2,99,'Всего один крючок!',290,1020,{h:200});konfetti(t,64.9,250,1000,50)}},
+ {a:66.0,f(t){zoomFon('fon_final',1.12+.05*S(t*.9),540,900);vozduh(t,'255,220,160',50);konfetti(t,73.2,760,1150,60);nal('pokaz',t,66.15,99,430,1320,1480,{iz:-1,hop:[66.6]});lenta(t,66.45,99,'А у вас?',230,820,{h:200});karta(t,67.8,99,285,560,500,'?',['Сколько','километров?'],'#E8452C',-.05);karta(t,71.0,99,800,610,500,'!',['Какая','идея?'],'#6A45E8',.05);const k=p(t,71.3,71.8,bk);if(k>0){ob('lampochka',905,1105+12*S(t*2.4),330*k,{r:.06*S(t*1.8),lift:.4})}}}];
+/* ноутбук с порталом; EK это белый экран на картинке в долях */
+const EK=[.1345,.0581,.8629,.7253];
+function nb(t){const w=1060,h=w*I.noutbuk.height/I.noutbuk.width;ob('noutbuk',0,0,w,{});const[a,b,d,e]=EK,x=-w/2+a*w,y=-h/2+b*h,sw=(d-a)*w,sh=(e-b)*h;c.save();c.beginPath();c.rect(x,y,sw,sh);c.clip();c.translate(x,y);const s=sw/1600;c.scale(s,s);portal(t,sh/s);c.restore()}
+const rr=(x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)},tx=(s,x,y,z,col,al='left',f='T',we=700)=>{c.font=`${we} ${z}px ${f}`;c.fillStyle=col;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y)};
+function portal(t,HH){const g=c.createLinearGradient(0,0,1600,HH);g.addColorStop(0,'#1BA9E6');g.addColorStop(1,'#0B4FB5');c.fillStyle=g;c.fillRect(0,0,1600,HH);tx('Портал инициатив',90,170,96,'#fff','left','T',800);
+ for(let i=0;i<3;i++){const k=p(t,53.5+i*.15,54+i*.15,ou);c.save();c.globalAlpha=k*(1-.55*p(t,58.55,58.9));c.translate(90+i*330,330+(1-k)*80);c.shadowColor='#0344';c.shadowBlur=30;c.shadowOffsetY=12;c.fillStyle='#fff';rr(0,0,296,HH-430,30);c.fill();c.shadowColor='transparent';c.fillStyle=['#FFE1A1','#BDEFE6','#D9D0FF'][i];rr(24,24,248,210,20);c.fill();const q=[I.gora_korobok,I.kartochka,I.motok][i],z=180/Math.max(q.width,q.height);c.drawImage(q,148-q.width*z/2,129-q.height*z/2,q.width*z,q.height*z);c.fillStyle='#C9D6E3';rr(24,270,230,24,12);c.fill();rr(24,312,160,24,12);c.fill();c.restore()}
+ const hit=S(PI*cl((t-56.95)/.24))*.09;c.save();c.translate(1300,170);const pu=(t*1.4)%1;if(t>55.6&&t<56.95){c.strokeStyle=`rgba(255,201,40,${1-pu})`;c.lineWidth=12;rr(-230-34*pu,-66-34*pu,460+68*pu,132+68*pu,66+34*pu);c.stroke()}c.scale(1-hit,1-hit);c.shadowColor='#0236';c.shadowBlur=26;c.shadowOffsetY=12;c.fillStyle='#FFC928';rr(-230,-66,460,132,66);c.fill();c.shadowColor='transparent';tx('+  Добавить',0,5,62,NAVY,'center','T',800);c.restore();
+ const m=p(t,57.12,57.42,bk);if(m>0&&t<58.95){c.save();c.globalAlpha=1-p(t,58.7,58.95);c.translate(1300,262);c.scale(1,m);c.shadowColor='#0238';c.shadowBlur=40;c.shadowOffsetY=16;c.fillStyle='#fff';rr(-240,0,480,HH-350,36);c.fill();c.shadowColor='transparent';const h2=S(PI*cl((t-58.3)/.24))*.06;c.save();c.translate(0,110);c.scale(1-h2,1-h2);c.fillStyle=`rgba(255,201,40,${.22+.7*p(t,57.95,58.2)})`;rr(-212,-78,424,156,30);c.fill();c.drawImage(I.lampochka,-205,-72,144,144*I.lampochka.height/I.lampochka.width);tx('Идея',-46,5,76,NAVY,'left','T',800);c.restore();c.fillStyle='#DDE6EF';for(const y of[270,390]){if(y>HH-440)break;c.beginPath();c.arc(-140,y,34,0,7);c.fill();rr(-80,y-18,y<300?250:190,36,18);c.fill()}c.restore()}
+ const n=p(t,58.7,59.15,bk);if(n>0){c.save();c.translate(800,HH/2+30);c.scale(n,n);c.shadowColor='#0128';c.shadowBlur=60;c.shadowOffsetY=20;c.fillStyle='#fff';rr(-620,-260,1240,520,50);c.fill();c.shadowColor='transparent';c.drawImage(I.lampochka,-590,-200,400,400);tx('Новая идея',-160,-90,100,NAVY,'left','T',800);c.fillStyle='#EDF4FB';rr(-160,0,700,130,28);c.fill();tx('Крючок для скотча',-124,68,60,NAVY);c.restore()}
+ const a=p(t,55.7,56.8),b=p(t,57.45,58.15),kx=mix(mix(1650,1370,a),1330,b),ky=mix(mix(HH+80,190,a),400,b);if(t>55.6&&t<58.9){for(const z of[56.98,58.33]){const w=cl((t-z)/.45);if(w>0&&w<1){c.strokeStyle=`rgba(255,255,255,${1-w})`;c.lineWidth=14*(1-w);c.beginPath();c.arc(z<57?1370:1330,z<57?190:400,20+110*ou(w),0,7);c.stroke()}}c.save();c.translate(kx,ky);c.scale(2.3,2.3);c.fillStyle=NAVY;c.strokeStyle='#fff';c.lineWidth=5;c.lineJoin='round';c.beginPath();for(const q of[[0,0],[0,62],[15,48],[26,74],[39,68],[28,43],[48,43]])c.lineTo(...q);c.closePath();c.stroke();c.fill();c.restore()}}
+/* ---------- переходы ---------- */
+const PER=['pan','lenty','motok','pan2','lenty','motok','korobka','pan','dyra','lenty'],HL={pan:.3,pan2:.3,lenty:.5,motok:.6,korobka:.55,dyra:.6};
+function stvorki(o,t){/* o: 0 закрыто, 1 открыто */const m=I.korobka,q=io(cl(o));if(q>=1)return;for(const d of[-1,1]){c.save();c.translate(d<0?0:W,0);const s=Math.cos(q*PI/2*.98);c.transform(s,d*0.10*q,0,1,0,0);const sw=m.width/2;c.shadowColor='rgba(4,6,40,.7)';c.shadowBlur=60;c.drawImage(m,d<0?0:sw,0,sw,m.height,d<0?0:-541,-10-120*q,541,H+20+240*q);c.shadowColor='transparent';c.fillStyle=`rgba(30,12,0,${.6*q})`;c.fillRect(d<0?0:-541,-130,541,H+260);c.restore()}}
+const[bq,bx]=mk(W,H);
+const vid=(i,t)=>{SC[i].f(t);vin()},vB=(i,t)=>{const o=c;c=bx;c.setTransform(1,0,0,1,0,0);vid(i,t);c=o};
+function shir(k,l,vert){/* полосы скотча закрывают экран и уходят */const m=I.polosa,n=8;for(let i=0;i<n;i++){const d=i%2?1:-1,z=i*.045,x=d*mix(-2300,0,p(k,z*.9,z*.9+.32,ou))+d*2300*p(k,.55+z*.6,.55+z*.6+.32,inn);c.save();c.translate(540+x,-10+i*276);c.rotate(-.09+.03*rnd(i));c.shadowColor='#050828';c.shadowBlur=30;c.shadowOffsetY=12;c.drawImage(m,-1000,-190,2000,380);c.restore()}}
+function __draw(t){c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;let i=SC.length-1;while(i&&t<SC[i].a)i--;
+ let n=-1,k=0;for(let j=1;j<SC.length;j++){const h=HL[PER[j-1]];if(Math.abs(t-SC[j].a)<h){n=j;k=(t-SC[j].a+h)/(2*h)}}
+ if(n<0)vid(i,t);else{const T=PER[n-1];
+  if(T=='pan'||T=='pan2'){const s=T=='pan'?-1:1,e=io(k),v=S(PI*k)**2*.05;const g=(q)=>q;vid(n-1,t);const[A,ax]=window.__A||(window.__A=mk(W,H));ax.drawImage(cv,0,0);vB(n,t);c.setTransform(1,0,0,1,0,0);const M=9;for(let q=0;q<M;q++){const u=cl(e+(q/(M-1)-.5)*v*2);c.globalAlpha=1/(q+1);c.drawImage(A,s*W*u,0);c.drawImage(bq,s*W*u-s*W,0)}c.globalAlpha=1;const x=(s<0?W-W*e:W*e),G=c.createLinearGradient(x-70,0,x+70,0);G.addColorStop(0,'rgba(5,8,40,0)');G.addColorStop(.5,'rgba(5,8,40,.55)');G.addColorStop(1,'rgba(5,8,40,0)');c.fillStyle=G;c.fillRect(x-70,0,140,H)}
+  if(T=='lenty'){vid(k<.5?n-1:n,t);shir(k)}
+  if(T=='korobka'){vid(k<.5?n-1:n,t);stvorki(Math.abs(k-.5)*2.2-.1)}
+  if(T=='motok'){vid(n-1,t);vB(n,t);const D=2500,x=mix(-D/2-60,W+D/2+60,mix(k,io(k),.35));c.save();c.beginPath();c.rect(0,0,cl(x-D*.375,0,W),H);c.clip();c.drawImage(bq,0,0);c.restore();ob('motok',x,960,D,{r:x/(D/2),lift:.4})}
+  if(T=='dyra'){vid(n-1,t);vB(n,t);const m=.5,D=mix(10,5200,k**2.6)*1,r=D*DY,y=930;c.save();c.translate(540,y);const g=p(k,0,.22,ou);const D2=Math.max(D,560*g);ob('motok',0,0,D2,{r:k*2.4,lift:.6});c.beginPath();c.arc(0,0,D2*DY,0,7);c.clip();const z=mix(.45,1,p(k,.1,1));c.scale(z,z);c.drawImage(bq,-540,-y);c.restore()}}
+ c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;if(t<.95)stvorki(p(t,.1,.95,ln),t);if(t>74.9)fin(t);sub(t)}
+const DY=0.246;
+function fin(t){stvorki(1-p(t,74.95,75.6,ln),t);lenta(t,75.6,99,'Какая идея',800,980,{h:220});lenta(t,75.95,99,'есть у вас?',1060,980,{h:220,r:.02})}
+if(!location.search){__ready.then(()=>{const t0=performance.now();(function f(){__draw(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(f)})()})}
+</script>
