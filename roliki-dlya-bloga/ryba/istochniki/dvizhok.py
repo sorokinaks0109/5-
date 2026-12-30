@@ -225,24 +225,24 @@ class Ruka:
         M=lambda f,dx,dy:np.c_[A*f,np.array([x+dx,y+dy])-A@np.array([tx,ty])].astype(np.float32)
         sh=cv2.warpAffine(s.sh,M(4,14+22*lift,18+28*lift),(1920,1080),flags=cv2.INTER_LINEAR);I*=1-sh[...,None]*(.24-.09*lift)*np.array([1,.93,.85],np.float32)
         W=cv2.warpAffine(s.O,M(1,0,-lift*9),(1920,1080),flags=cv2.INTER_LINEAR);I*=1-W[...,3:]/255;I+=W[...,:3]
-UGLY=[(1,1),(1,-1),(-1,1),(-1,-1)];GG=np.arange(0,59,4.)
+UGLY=[(1,1),(-1,1)];GG=np.arange(0,41,4.) # рука только снизу и сбоку
 def vidno(X,Y,sx,sy,g,L=470.):
     """сколько руки видно на экране, если кончик в X,Y"""
     x=np.where(sx>0,1920-X,X);y=np.where(sy>0,1080-Y,Y);c=lambda a:(max(1e-3,np.cos(np.radians(a))),np.sin(np.radians(a)))
     a,b=c(g-2),c(g+25);l=np.minimum(x/a[0],y/a[1] if a[1]>.01 else 1e9);x2,y2=x-L*a[0],y-L*a[1];return np.where(l<L,l,L+np.maximum(0,np.minimum(x2/b[0],y2/b[1])))
 class Hod:
     """движение одной руки: пути [(массив x,y,t,касание на экране)], у каждого свой ближайший угол, между ними рука уходит и заходит"""
-    def __init__(s,P,D,F=200,pis=()):
+    def __init__(s,P,D,F=200,pis=(),lev=(),raz=()):
         from scipy.ndimage import gaussian_filter1d as g1
         s.F=F;N=len(P);E=[];s.g=[]
         for p in P: # для каждого угла свой наклон руки, который меняется вдоль пути
             e=[];g_=[];dt=max(1e-3,(p[-1,2]-p[0,2])/(len(p)-1))
             for u in UGLY:
-                L=np.array([vidno(p[:,0],p[:,1],*u,g) for g in GG]);g=GG[(np.maximum(L,590)*1.+GG[:,None]*1.6).argmin(0)];g=g1(g,.06/dt,mode='nearest');g_.append(g);e.append(max(float(vidno(p[q,0],p[q,1],*u,g[q])) for q in range(0,len(p),2)))
-            E.append(np.array(e)+(np.array([0,0,170,170]) if any(abs(p[0,2]-q)<1e-3 for q in pis) else 0));s.g.append(g_)
+                L=np.array([vidno(p[:,0],p[:,1],*u,g) for g in GG]);g=GG[(np.maximum(L,590)*1.+GG[:,None]*1.6).argmin(0)];g=g1(g,.045/dt,mode='nearest');g_.append(g);e.append(max(float(vidno(p[q,0],p[q,1],*u,g[q])) for q in range(0,len(p),2)))
+            E.append(np.array(e)+(np.array([0,170]) if any(abs(p[0,2]-q)<1e-3 for q in pis) else 0)+(np.array([260,0]) if any(abs(p[0,2]-q)<1e-3 for q in lev) else 0));s.g.append(g_)
         f=lambda e:(e/100)**2.4+np.maximum(0,e-640)*.25;c=f(E[0]);B=[]
         for i in range(1,N):
-            gap=P[i][0,2]-P[i-1][-1,2];W=np.full((4,4),3. if gap>=.36 else 60*(.36-gap)/.36+45);np.fill_diagonal(W,0);G=c[:,None]+W;B.append(G.argmin(0));c=G.min(0)+f(E[i])
+            gap=P[i][0,2]-P[i-1][-1,2];W=np.full((2,2),3. if gap>=.36 else 60*(.36-gap)/.36+45);np.fill_diagonal(W,0);G=c[:,None]+W;B.append(G.argmin(0));c=G.min(0)+f(E[i])
         j=int(c.argmin());V=[j]
         for b in B[::-1]:j=int(b[j]);V.append(j)
         s.V=V=V[::-1];s.dl=[float(E[i][V[i]]) for i in range(N)];n=int(D*F)+1;s.X=np.full((n,3),np.nan);s.G=np.zeros((n,3));T=np.arange(n)/F
@@ -258,8 +258,8 @@ class Hod:
             zap(p[0,2],p[-1,2],lambda t:(np.interp(t,p[:,2],p[:,0]),np.interp(t,p[:,2],p[:,1]),.35*(1-np.interp(t,p[:,2],p[:,3]))),lambda t:np.interp(t,p[:,2],s.g[i][v]),v)
             o,l=kr(p[-1],v,g9);d=dn(l)
             if i+1<N:
-                q=P[i+1];z=V[i+1];gap=q[0,2]-p[-1,2];gz=s.g[i+1][z][0];o2,l2=kr(q[0],z,gz);d2=dn(l2)
-                if v==z and gap<max(.6,d+d2):
+                q=P[i+1];q0=q[0,2];z=V[i+1];gap=q0-p[-1,2];gz=s.g[i+1][z][0];o2,l2=kr(q[0],z,gz);d2=dn(l2)
+                if v==z and gap<max(.6,d+d2) and not any(p[-1,2]<=q<=C_ for q in raz for C_ in(q0,)):
                     A,C=p[-1],q[0];h=min(1,np.hypot(*(A[:2]-C[:2]))/300);e=lambda t:float(sm((t-A[2])/max(gap,1e-3)));zap(A[2],C[2],lambda t:(*(A[:2]+(C[:2]-A[:2])*e(t)),.5*h*np.sin(np.pi*kl((t-A[2])/max(gap,1e-3)))),lambda t:g9+(gz-g9)*e(t),v);continue
                 if d+d2>gap:d,d2=gap*d/(d+d2),gap*d2/(d+d2)
             a=p[-1,2];zap(a,a+d-1e-6,lambda t:(*(p[-1,:2]+(o-p[-1,:2])*kl((t-a)/d)**2.1),.6*kl((t-a)/d)),lambda t:g9,v);s.kus.append((nach,a+d));nach=None
@@ -275,3 +275,27 @@ class Hod:
             i=j
     def __call__(s,t):
         i=int(round(t*s.F));i=min(i,len(s.X)-1);return None if np.isnan(s.X[i,0]) else (*s.X[i],s.G[i,2],int(s.G[i,0]),int(s.G[i,1]),s.D[i])
+
+class Spr:
+    """вырезанный рисунок для больших перемещений: разные масштабы по ширине и высоте, поворот, плотность"""
+    def __init__(s,S,gotov=False):
+        s.L=[S.astype(np.float32).copy()]
+        if not gotov:s.L[0][...,:3]*=s.L[0][...,3:]/255
+    def na(s,B,x,y,kx,ky=None,rot=0,p=1.):
+        ky=kx if ky is None else ky;i=0
+        if p<=.003 or min(abs(kx),abs(ky))<.004:return
+        while max(abs(kx),abs(ky))*2**i<.55 and i<3:
+            i+=1
+            if len(s.L)<=i:s.L.append(cv2.resize(s.L[-1],None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA))
+        S=s.L[i];h,w=S.shape[:2];X,Y=kx*s.L[0].shape[1]/w,ky*s.L[0].shape[0]/h;c,q=np.cos(np.radians(rot)),np.sin(np.radians(rot));M=np.array([[c*X,-q*Y],[q*X,c*Y]]);e=np.abs(M)@[w/2,h/2]+2;x0,y0=max(0,int(x-e[0])),max(0,int(y-e[1]));x1,y1=min(B.shape[1],int(x+e[0])+1),min(B.shape[0],int(y+e[1])+1)
+        if x1<=x0 or y1<=y0:return
+        o=np.array([x-x0,y-y0])-M@[w/2,h/2];W=cv2.warpAffine(S,np.c_[M,o].astype(np.float32),(x1-x0,y1-y0),flags=cv2.INTER_LINEAR);R=B[y0:y1,x0:x1];R*=1-W[...,3:]/255*p;R+=W[...,:3]*p
+class Pyatno:
+    """акварельное пятно, растекается: R от 0 до 1"""
+    def __init__(s,c,seed,w=1300,h=1060,p=.55):
+        yy,xx=np.mgrid[0:h,0:w].astype(np.float32);n=noise(h,w,[320,120,45,18],seed);s.q=np.hypot((xx-w/2)/(w*.43),(yy-h/2)/(h*.43))+(n-.5)*.5;s.t=p*(.55+.6*noise(h,w,[260,90,30],seed+3));s.c=np.array(c,np.float32);s.s=Spr(np.dstack([np.ones((h,w,3),np.float32)*s.c,s.al(1)*255]))
+    def al(s,R):d=R-s.q;return np.clip(d/.05,0,1)*s.t+np.exp(-((d-.035)/.03)**2)*(d>0)*.22
+    def na(s,B,x,y,k,R=1.,p=1.,rot=0):
+        if R>=.999:return s.s.na(B,x,y,k,k,rot,p)
+        if R<=.01:return
+        h,w=s.q.shape;a=s.al(R);Spr(np.dstack([np.ones((h,w,3),np.float32)*s.c,a*255])).na(B,x,y,k,k,rot,p)
