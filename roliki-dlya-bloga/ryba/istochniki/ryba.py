@@ -19,7 +19,7 @@ class Scena:
         return l
     def maz(s,I,m,cx,cy,P,a,b,ruka=True,st='R',**kw):
         """кисть: рисунок I по центру cx,cy, P доли ширины и высоты"""
-        h,w=I.shape[:2];(X,Y),=s.q([(cx-w*m/2,cy-h*m/2)]);l=mazok(I,m*s.k,round(X),round(Y),[(w*p,h*q) for p,q in P],a,b,ruka,**kw);s.L.append(l)
+        h,w=I.shape[:2];(X,Y),=s.q([(cx-w*m/2,cy-h*m/2)]);l=mazok(I,m*s.k,round(X),round(Y),[(w*p,h*q) for p,q in P],a,b,ruka,**kw);l.a=l.a*1;s.L.append(l)
         if ruka:s._p(l.put,st)
     def pr(s,I,f):
         def g(t):
@@ -80,6 +80,10 @@ def ogon(f):return lambda t:7*sn(t,2.3,f)+5*sn(t,3.9,f*2.1)
 def svecha(x,y,f):return (x,y,20,36,dict(pv=(x,y+38),ugol=ogon(f),kraj=.5))
 web=lambda f:np.asarray(Image.open(ART+f).convert('RGBA'))
 OB,STV,STN,KOL,ZACH,VOP,GAL,BLE,DYM=[web(f'o{i}_{n}.webp') for i,n in enumerate('oblachko strelka_vpravo strelka_vniz kolco zacherk vopros galochka blesk dym'.split(),1)]
+def nakl(I,g,sy=.5,tem=.86):
+    """мазок потоньше, темнее и под наклоном"""
+    I=cv2.resize(I,None,fx=1,fy=sy,interpolation=cv2.INTER_AREA).astype(np.float32);I[...,:3]*=I[...,3:]/255*np.array([.93,tem*.62,tem*.6],np.float32);h,w=I.shape[:2];c,q=abs(np.cos(np.radians(g))),abs(np.sin(np.radians(g)));W,H_=int(w*c+h*q)+4,int(w*q+h*c)+4
+    M=cv2.getRotationMatrix2D((w/2,h/2),g,1);M[:,2]+=(W/2-w/2,H_/2-h/2);O=cv2.warpAffine(I,M,(W,H_),flags=cv2.INTER_CUBIC);a=np.maximum(O[...,3:],1);O[...,:3]=np.clip(O[...,:3]*255/a,0,255);O[...,3]=np.clip(O[...,3]*1.15,0,255);return O.astype(np.uint8)
 def bez_fona(A):
     """белый фон в прозрачность"""
     F=np.clip(A.astype(np.float32)/250,0,1);a=np.clip((1-F.min(2))*1.6,0,1)[...,None];C=np.where(a>.01,(F-1)/np.maximum(a,.01)+1,1);return np.dstack([np.clip(C,0,1)*255,a*255])
@@ -102,36 +106,42 @@ s.ris(SEM,k0,0,0,[(None,[(560,330),(700,560),(520,860),(300,1150),(720,1270)],.1
  (2060,590,140,150,dict(pv=(2070,740),ugol=lambda t:rz(t,5,6)*1.6*sn(t,.27,1)+spor(t)*4.5*sn(t,1.6))),
  (2425,800,175,165,dict(pv=(2430,960),ugol=lambda t:rz(t,5,6)*2.6*sn(t,.4,2)+spor(t)*3*sn(t,1.9))),
  (1180,370,200,235,dict(pv=(1200,630),ugol=lambda t:rz(t,7.6,8.6)*1.3*sn(t,.3)-rz(t,10.3,11.2)*4,sdvig=lambda t:(0,rz(t,10.3,11.2)*12)))])
-s.pr(OB,poyav(1612,158,490/OB.shape[1],9.55,1.1,.45))
-s.txt('Это ты',1622,138,92,10.45,10.95,OR);s.txt('не уследил!',1622,222,92,11.4,12.15,OR)
-s.maz(ZACH,560/ZACH.shape[1],1622,150,[(0,.6),(.5,.45),(1,.4)],12.7,13.25)
+s.pr(OB,poyav(1640,196,470/OB.shape[1],9.55,1.1,.45))
+s.txt('Это ты',1645,162,84,10.45,10.95,OR);s.txt('не уследил!',1645,238,84,11.4,12.15,OR)
+Z1=nakl(ZACH,13);s.maz(Z1,450/Z1.shape[1],1648,172,[(0,.9),(.5,.5),(1,.1)],12.7,13.25)
 # 2. Рыба становится диаграммой
-J=json.load(open(ART+'skelet.json'));SKE=zagruz('skelet_ishodnik.jpg',1);sk=.70*2752/SKE.shape[1];x0g,y0g,x1g,y1g=J['golova'];hy=float(np.mean([v[1] for v in J['verh']+J['niz']]));SX=1868-x1g*sk;SY=540-hy*sk
+J=json.load(open(ART+'skelet.json'));SKE=zagruz('skelet_ishodnik.jpg',1)
+# хребет длиннее, чтобы подписи помещались между рёбрами
+RA,XA,XB=1.46,500,1830;gx_=np.arange(SKE.shape[1]+int((XB-XA)*(RA-1)),dtype=np.float32);xe=XA+(XB-XA)*RA;mx_=np.where(gx_<XA,gx_,np.where(gx_<xe,XA+(gx_-XA)/RA,gx_-xe+XB)).astype(np.float32)
+SKE=cv2.remap(SKE,np.repeat(mx_[None],SKE.shape[0],0),np.repeat(np.arange(SKE.shape[0],dtype=np.float32)[:,None],len(gx_),1),cv2.INTER_CUBIC);px=lambda x:x if x<XA else XA+(x-XA)*RA if x<XB else x+xe-XB
+for g in('verh','niz'):J[g]=[[px(a),b,px(c),d] for a,b,c,d in J[g]]
+g=J['golova'];J['golova']=[px(g[0]),g[1],px(g[2]),g[3]];J['centr']=[px(J['centr_golovy'][0])+6,J['centr_golovy'][1]]
+sk=.585;x0g,y0g,x1g,y1g=J['golova'];hy=float(np.mean([v[1] for v in J['verh']+J['niz']]));SX=1868-x1g*sk;SY=540-hy*sk
 W_=lambda x,y:(SX+x*sk,SY+y*sk);VT=[W_(*v[2:]) for v in J['verh']];NT=[W_(*v[2:]) for v in J['niz']];cgx,cgy=W_(*J['centr'])
-IX=[((VT+NT)[n][0]-20,(VT[0][1]-215 if n<3 else NT[0][1]+222)) for n in range(6)]
-m=.933;fx,fy=-225,-160;R_=Scena(13.95,59.75,-330,-260,2310,1340,1,[(13.9,1052,560,.86),(17.6,1052,560,.83),(20.4,1010,540,.93),(23.2,1010,540,.93),(26.6,960,540,.82)]+[(a,min(1130,max(790,IX[n][0]+260)),390 if n<3 else 690,1.0) for n,a in((0,28.5),(1,31.6),(2,34.9),(3,39),(4,42.6),(5,45.6))]+[(48.1,960,540,.82),(58.7,960,540,.82),(60.3,IX[2][0],IX[2][1]+20,2.3)]);s=R_;S.append(s)
+IX=[((VT+NT)[n][0]-20,(VT[n][1]-190 if n<3 else NT[n-3][1]+182)) for n in range(6)]
+m=.933;fx,fy=-225,-160;R_=Scena(13.95,59.75,-330,-260,2310,1340,1,[(13.9,1052,560,.86),(17.6,1052,560,.83),(20.4,1010,540,.93),(23.2,1010,540,.93),(26.6,960,540,.82)]+[(a,IX[n][0]+230,255 if n<3 else 770,1.22) for n,a in((0,28.5),(1,31.6),(2,34.9),(3,39),(4,42.6),(5,45.6))]+[(48.1,960,540,.82),(58.7,960,540,.82),(60.3,IX[2][0],IX[2][1]+20,2.3)]);s=R_;S.append(s)
 bl=lambda t:1-.80*float(sm((t-17.95)/1.1))-.13*float(sm((t-19.6)/2.5))
 s.ris(RYB,m,fx,fy,[(None,[(2330,980),(1400,1180),(620,1000),(1300,780),(2180,700),(1500,470),(480,600)],14.7,16.6)],zad=.3,wc=.55,shum=.25,fade=bl,zh=[
- (470,740,190,230,dict(pv=(720,770),ugol=lambda t:rz(t,16.7,17.3)*7*sn(t,1.5))),(1800,330,430,150,dict(volna=(15,260,-1.9,lambda t:rz(t,15,17)))),(2230,480,100,190,dict(volna=(13,210,-2.4,lambda t:rz(t,15,17)))),
+ (470,740,190,230,dict(pv=(720,770),ugol=lambda t:rz(t,16.7,17.3)*4*sn(t,1.4))),(1800,330,430,150,dict(volna=(15,260,-1.9,lambda t:rz(t,15,17)))),(2230,480,100,190,dict(volna=(13,210,-2.4,lambda t:rz(t,15,17)))),
  (2057,700,25,25,dict(kraj=.75,sdvig=lambda t:(-15*okno(t,16.9,17.6,.18)+9*okno(t,17.6,18.6,.18),5*okno(t,16.9,17.6,.18)))),(2170,880,110,60,dict(pv=(2010,860),ugol=lambda t:5*okno(t,16.8,18.4)*abs(sn(t,1.6))))])
-hl=[x0g-14,y0g-60,SKE.shape[1],y1g+60];gr=[(None,[(J['verh'][0][0]-520,hy-190),(J['verh'][0][0]-420,hy+40),(J['verh'][0][0]-500,hy+190),(J['verh'][0][0]-280,hy),(J['verh'][1][0],hy),(x0g,hy)],18.2,19.55,'L')]
+hl=[x0g-14,y0g-60,SKE.shape[1],y1g+60];gr=[(None,[(110,470),(330,700),(130,1060),(480,hy),(J['verh'][1][0],hy),(x0g,hy)],18.2,19.55,'L')]
 sh_=(J['verh'][1][0]-J['verh'][0][0])*.5
 for n,(a,st) in enumerate(((26.0,'L'),(25.0,'R'),(23.95,'R'))):
     for g in('verh','niz'):
-        bx,by,tx,ty=J[g][n];z=-34 if g=='verh' else 34;Q=[(tx,ty),((tx+bx)/2+6,(ty+by)/2),(bx,by)];o=J['niz' if g=='verh' else 'verh'][n]
+        bx,by,tx,ty=J[g][n];z=2 if g=='verh' else -2;Q=[(tx,ty),((tx+bx)/2+6,(ty+by)/2),(bx,by)];o=J['niz' if g=='verh' else 'verh'][n]
         P_=[(J['verh'][n][2],J['verh'][n][3]),((J['verh'][n][2]+J['verh'][n][0])/2,(J['verh'][n][3]+J['verh'][n][1])/2),(J['verh'][n][0],hy),((J['niz'][n][2]+J['niz'][n][0])/2,(J['niz'][n][3]+J['niz'][n][1])/2),(J['niz'][n][2],J['niz'][n][3])]
         if n==1:P_=P_[::-1]
-        d=40 if g=='niz' else -40;gr.append(([(bx-sh_,by+z),(bx+sh_,by+z),(tx+sh_,ty+d),(tx-sh_,ty+d)],P_,a,a+.75,st))
+        d=110 if g=='niz' else -110;gr.append(([(bx-sh_,by+z),(bx+sh_,by+z),(tx+sh_,ty+d),(tx-sh_,ty+d)],P_,a,a+.75,st))
 gr.append(([(hl[0],hl[1]),(hl[2],hl[1]),(hl[2],hl[3]),(hl[0],hl[3])],[(x0g+20,y0g+20),((x0g+x1g)/2,y0g+30),(x1g-20,hy),((x0g+x1g)/2,y1g-30),(x0g+20,y1g-20)],19.95,21.0))
-hx=J['verh'][0][0]-330
-l=s.ris(SKE,sk,SX,SY,gr,zad=.3,wc=.6,shum=.3,zh=[(hx-190,hy,230,330,dict(pv=(hx+60,hy),ugol=lambda t:rz(t,20,21)*3*sn(t,.55)+okno(t,48.2,51,.8)*7*sn(t,1.3)))])
+hx=440
+l=s.ris(SKE,sk,SX,SY,gr,zad=.3,wc=.6,shum=.3,zh=[(hx-170,hy,250,340,dict(pv=(hx+30,hy),ugol=lambda t:rz(t,20,21)*3*sn(t,.55)+okno(t,48.2,51,.8)*7*sn(t,1.3))),(px(2367),633,27,27,dict(kraj=.7,sdvig=lambda t:(-9*okno(t,26.8,47.4,.5)+3*sn(t,.23)*rz(t,21.5,22),(-9*okno(t,26.8,37.3,.5)+10*okno(t,37.5,47.4,.5)))))])
 # ребро рисует одна рука: у нижней половины тот же путь, второй раз его не считаем
 vid=set();pu=[]
 for C,st in s.puti:
     kk=round(float(C[0,2]),3)
     if kk not in vid:vid.add(kk);pu.append((C,st))
 s.puti=pu
-s.txt('Ужин',cgx,cgy-8,100,22.2,22.6);s.txt('сгорел',cgx,cgy+82,100,22.95,23.4)
+s.txt('Ужин',cgx,cgy-6,88,22.2,22.6);s.txt('сгорел',cgx,cgy+70,88,22.95,23.4)
 VER=[('Люди',27.1,'v1_telefon'),('Методы',30.4,'v2_kniga'),('Оборудование',33.6,'v3_duhovka'),('Материалы',37.75,'v4_ryby'),('Измерения',41.4,'v5_taimer'),('Среда',44.4,'v6_plita')]
 def zhiv(n,a):
     z=a+2.2;v=lambda t:rz(t,z,z+.4)
@@ -149,8 +159,8 @@ def svet(sc,x,y,rx,ry,f,col=(255,150,40)):
         if abs(v)>.004:R=B[y0:y1,x0:x1];R+=(255-R)*G*v if v>0 else R*G*v
     return g
 for n,(nz,a,f) in enumerate(VER):
-    cxi,cyi=IX[n];tx,ty=(VT+NT)[n];s.txt(nz,tx-20,(ty-26 if n<3 else ty+74),84,a,a+(.75 if len(nz)>8 else .55),OR)
-    A=zagruz(f+'.jpg',1);h,w=A.shape[:2];q=min(268/w,238/h);P=[(w*.2,h*.25),(w*.55,h*.14),(w*.82,h*.32),(w*.45,h*.5),(w*.2,h*.7),(w*.55,h*.84),(w*.85,h*.72)]
+    cxi,cyi=IX[n];tx,ty=(VT+NT)[n];s.txt(nz,tx-14+(0,-34,26,-26,8,6)[n],(ty-20 if n<3 else ty+62),74,a,a+(.75 if len(nz)>8 else .55),OR)
+    A=zagruz(f+'.jpg',1);h,w=A.shape[:2];q=min(222/w,205/h);P=[(w*.2,h*.25),(w*.55,h*.14),(w*.82,h*.32),(w*.45,h*.5),(w*.2,h*.7),(w*.55,h*.84),(w*.85,h*.72)]
     s.ris(A,q,cxi-w*q/2,cyi-h*q/2,[(None,P,a+1.05,a+2.2)],zad=.3,wc=.6,shum=.3,rasb=700,seed=n+5,zh=zhiv(n,a))
     if n==2:s.dop.append(svet(s,cxi,cyi+25*q*4,62,45,lambda t:rz(t,36,36.5)*(.28+.22*sn(t,.8))))
     if n==4:
@@ -161,9 +171,9 @@ for n,(nz,a,f) in enumerate(VER):
             u=np.floor((t-43.6)*2.5);u=(u+float(sm(((t-43.6)*2.5-u)*2.2)))*30;g=np.radians(u-90);X,Y=(zx-s_.x0)*s_.k,(zy-s_.y0)*s_.k;o=lambda r:(int((X+np.cos(g)*r*q)*16),int((Y+np.sin(g)*r*q)*16));x0,y0=int(X-90),int(Y-90);Q=B[y0:y0+180,x0:x0+180];M=np.zeros(Q.shape[:2],np.uint8);e=lambda c:(c[0]-x0*16,c[1]-y0*16)
             cv2.line(M,e(o(-26)),e(o(112)),255,6,cv2.LINE_AA,4);cv2.circle(M,e((int(X*16),int(Y*16))),9*16,255,-1,cv2.LINE_AA,4);al=M[...,None].astype(np.float32)/255*p;Q*=1-al;Q+=al*np.array([206,52,40],np.float32)
         s_=s;s.dop.append(tik)
-for n in range(6):s.pr(VOP,poyav(IX[n][0]+168,IX[n][1]+4,128/VOP.shape[0],55.3+n*.5,9,.9))
+for n in range(6):s.pr(VOP,poyav(IX[n][0]+136,IX[n][1]+(-42 if n<3 else 22),112/VOP.shape[0],55.3+n*.5,9,.9))
 TX=1640;s.txt('Диаграмма',TX,60,140,48.1,48.75);s.txt('Исикавы',TX,186,140,49.15,49.75)
-uh=lambda t:1-rz(t,52.6,53.3);pad=lambda t:(0,900*max(0,t-52.35)**2);n0=len(s.L);s.txt('Кто виноват?',TX,1010,116,50.45,51.15,OR);s.maz(ZACH,620/ZACH.shape[1],TX,985,[(1,.4),(.5,.45),(0,.6)],51.5,52.05)
+uh=lambda t:1-rz(t,52.6,53.3);pad=lambda t:(0,900*max(0,t-52.35)**2);n0=len(s.L);s.txt('Кто виноват?',TX,1010,116,50.45,51.15,OR);Z2=nakl(ZACH,-2,.42);s.maz(Z2,560/Z2.shape[1],TX,980,[(1,.4),(.5,.45),(0,.6)],51.5,52.05)
 for l in s.L[n0:]:l.fade,l.sdv=uh,pad
 # 3. Проверяем духовку
 s=Scena(59.75,69.2,0,0,1920,1072,1.2,[(59.7,960,536,1.0),(61.9,960,536,1.01),(64.2,960,536,1.01),(66.2,960,536,1.02),(69.5,960,532,1.0)]);S.append(s)
@@ -171,22 +181,22 @@ udiv=lambda t:pruzhina(t,65.0,.7)*(1-rz(t,68,69))
 s.ris(CH,k0,0,0,[(None,[(180,330),(480,420),(300,760),(420,1050),(780,1330),(1200,1290),(1120,900),(880,640),(900,300)],60.15,61.55,'L'),([(1480,150),(2700,150),(2700,1400),(1480,1400)],[(1700,520),(2040,320),(2430,560),(2440,980),(2040,1200),(1650,990),(1720,640),(2040,480),(2330,700)],61.0,62.5)],zad=.3,wc=.55,shum=.3,zh=[
  (900,340,190,215,dict(pv=(960,580),ugol=lambda t:rz(t,62.3,63)*1.8*sn(t,.35)+udiv(t)*4,sdvig=lambda t:(0,-14*udiv(t)))),(640,630,140,120,dict(pv=(790,790),ugol=lambda t:rz(t,62.3,63)*3.2*sn(t,.6)))])
 s.dop.append(svet(s,400*k0,740*k0,150,190,lambda t:rz(t,62,62.6)*(.12+.10*sn(t,.9)+.05*sn(t,2.3))+.3*rz(t,65,66)))
-s.txt('180°',165,112,120,62.95,63.5,OR,ruka=False);s.pr(STN,poyav(350,132,118/STN.shape[0],63.65,2,.6))
+s.txt('180°',165,112,120,62.95,63.5,OR,ruka=False);s.pr(STN,poyav(352,118,128/STN.shape[0],63.65,2,.6))
 def ug(t):
     d=t-64.75
     if d<=0:return 118.+1.2*sn(t,1.1)
     e=float(sm(d/1.35));return 118+(UG-118)*e+(3.2*np.exp(-(d-1.2)*3.2)*np.sin((d-1.2)*13)+.9*sn(t,7) if d>1.2 else 0)*min(1,max(0,(d-1.2)/.12))
 s.dop.append(strelka(s,0,0,k0,ug,62.5));DX,DY=CX*k0,CY*k0;s.dop.append(svet(s,DX,DY,330,330,lambda t:rz(t,65.6,66.2)*(.12+.10*sn(t,1.3)),(255,40,20)))
 s.txt('250°',DX,DY+196,130,65.85,66.5,OR)
-s.maz(KOL,800/max(KOL.shape[:2]),DX,DY+2,[(.6,.02),(.2,.12),(.02,.5),(.16,.86),(.5,.98),(.86,.84),(.98,.5),(.84,.14),(.5,.02)],67.0,68.1)
-s.txt('Главная причина',DX,100,112,68.35,69.1)
+s.maz(KOL,872/max(KOL.shape[:2]),DX,DY+6,[(.6,.02),(.2,.12),(.02,.5),(.16,.86),(.5,.98),(.86,.84),(.98,.5),(.84,.14),(.5,.02)],67.0,68.1)
+s.txt('Главная причина',DX,78,100,68.35,69.1)
 # 4. Золотистая рыба
 s=Scena(69.2,73.95,0,0,1920,1072,1.2,[(69.1,960,536,1.0),(71.5,960,536,1.01),(74.2,990,560,1.08)]);S.append(s)
 rad=lambda t:rz(t,72.2,72.7)
 s.ris(FIN,k0,0,0,[(None,[(1080,160),(1200,480),(1080,860),(1250,1100),(1650,1020),(1780,700),(2060,560),(1980,960),(1900,1230),(2300,1180),(2400,860),(2380,640)],70.0,72.15),([(0,0),(900,0),(860,700),(880,1000),(1000,1250),(1000,1536),(0,1536)],[(640,320),(740,620),(560,900),(330,1130),(760,1280)],69.95,71.6,'L')],zad=.25,wc=.55,shum=.3,rasb=1100,zh=[
- (1770,660,240,170,dict(pv=(1540,840),ugol=lambda t:rad(t)*6*sn(t,1.3))),(1020,350,195,225,dict(pv=(1040,610),ugol=lambda t:rad(t)*3*sn(t,.8))),(690,440,170,190,dict(pv=(720,620),ugol=lambda t:rad(t)*3.5*sn(t,1.1,1))),
- (2060,560,140,150,dict(pv=(2060,710),ugol=lambda t:rad(t)*3.5*sn(t,1.2,2))),(1885,830,48,85,dict(kraj=.5,sdvig=lambda t:(rad(t)*13*max(0,sn(t,2.4)),0))),(1972,835,48,85,dict(kraj=.5,sdvig=lambda t:(-rad(t)*13*max(0,sn(t,2.4)),0))),
- (2295,700,95,170,dict(pv=(2310,900),ugol=lambda t:rad(t)*8*sn(t,1.7))),(2430,810,110,125,dict(pv=(2430,930),ugol=lambda t:rad(t)*4*sn(t,1.7,1))),svecha(805,1000,0),svecha(1972,1022,1.3),svecha(2046,1060,2.6)])
+ (1700,680,175,150,dict(pv=(1540,840),ugol=lambda t:rad(t)*4*sn(t,1.1))),(1020,350,195,225,dict(pv=(1040,610),ugol=lambda t:rad(t)*3*sn(t,.8))),(690,440,170,190,dict(pv=(720,620),ugol=lambda t:rad(t)*3.5*sn(t,1.1,1))),
+ (2055,570,170,185,dict(pv=(2055,720),ugol=lambda t:rad(t)*2*sn(t,1.0,2))),(1885,830,48,85,dict(kraj=.5,sdvig=lambda t:(rad(t)*13*max(0,sn(t,2.4)),0))),(1972,835,48,85,dict(kraj=.5,sdvig=lambda t:(-rad(t)*13*max(0,sn(t,2.4)),0))),
+ (2305,690,72,170,dict(pv=(2310,900),ugol=lambda t:rad(t)*4.5*sn(t,1.5))),(2430,810,110,125,dict(pv=(2430,930),ugol=lambda t:rad(t)*4*sn(t,1.7,1))),svecha(805,1000,0),svecha(1972,1022,1.3),svecha(2046,1060,2.6)])
 for x,y,m_,a in((1010,650,.62,72.2),(1340,690,.8,72.35),(1180,590,.5,72.5)):s.pr(BLE,poyav(x,y,m_*150/BLE.shape[0]*1.3,a,12,.7))
 rg=np.random.default_rng(6)
 for n in range(54): # праздничные мазки сверху
@@ -207,9 +217,9 @@ s.pr(STV,poyav(652,476,140/STV.shape[1],75.95,2,.6));s.pr(STV,poyav(1268,476,140
 # 6. Вопрос зрителю
 s=Scena(81.1,99,0,0,1920,1080,1.2,[(81.0,960,540,1.0),(86,960,560,1.05)]);S.append(s)
 v6=lambda t:rz(t,82,82.6)
-s.ris(RYB,.6,135,170,[(None,[(300,800),(1300,700),(2400,800)],81.05,81.75)],zad=.05,wc=.6,shum=.3,ruka=False,zh=[(470,740,190,230,dict(pv=(720,770),ugol=lambda t:v6(t)*7*sn(t,1.1))),(1800,330,430,150,dict(volna=(15,260,-1.9,v6))),(2230,480,100,190,dict(volna=(13,210,-2.4,v6))),
+s.ris(RYB,.6,135,170,[(None,[(300,800),(1300,700),(2400,800)],81.05,81.75)],zad=.05,wc=.6,shum=.3,ruka=False,zh=[(470,740,190,230,dict(pv=(720,770),ugol=lambda t:v6(t)*4*sn(t,1.1))),(1800,330,430,150,dict(volna=(15,260,-1.9,v6))),(2230,480,100,190,dict(volna=(13,210,-2.4,v6))),
  (2057,700,25,25,dict(kraj=.75,sdvig=lambda t:(-12*okno(t,82.2,83.7,.25)-2*okno(t,84,87,.2),-14*okno(t,82.2,83.7,.25)+8*okno(t,84,87,.2)))),(2170,880,110,60,dict(pv=(2010,860),ugol=lambda t:6*okno(t,81.8,83.6)*abs(sn(t,2.2))))])
-s.txt('А какая рыба сгорела у вас?',960,205,150,81.75,83.5,INK)
+s.txt('А какая рыба сгорела у вас?',960,205,150,81.95,83.5,INK)
 # две руки: у каждой свои пути, между ними плавные переходы
 PP={'R':[],'L':[]}
 for sc in S:
@@ -225,7 +235,7 @@ def ruka_syr(t,st='R'):
         if p[0]<=t<=p[1]:return (*tip(p,t),0.)
     pr=[p for p in P if p[1]<t];sl=[p for p in P if p[0]>t];A=pr[-1] if pr else None;B=sl[0] if sl else None
     a=tip(A,A[1]) if A else None;b=tip(B,B[0]) if B else None;L=lambda p,q:float(np.hypot(p[0]-q[0],p[1]-q[1]))
-    dl=lambda p:float(np.clip(L(p,VNE)*1.875/42/50,.6,1.3));da=dl(a) if A else 0;db_=dl(b) if B else 0
+    dl=lambda p:float(np.clip(L(p,VNE)*1.875/42/50,.6,1.15));da=dl(a) if A else 0;db_=dl(b) if B else 0
     if A and B and B[0]-A[1]<da+db_+.15:
         d=B[0]-A[1];e=float(sm((t-A[1])/d));l=np.sin(np.pi*e)*min(1,L(a,b)/380)*min(1,d/.25);return a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e-l*20,l
     if A and t-A[1]<da:e=float(sm((t-A[1])/da));return a[0]+(VNE[0]-a[0])*e,a[1]+(VNE[1]-a[1])*e,min(1,e*3)
