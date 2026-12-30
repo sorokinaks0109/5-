@@ -24,7 +24,7 @@ for q,(t0,p) in enumerate([(9.75,.8),(10.95,.2),(55.3,.3),(55.8,.4),(56.3,.5),(5
     n=int(.13*SR);t=np.arange(n)/SR;put(int(t0*SR),.55*np.sin(2*np.pi*(330+22*(q%6))*(t+2.2*t*t))*np.minimum(1,t/.006)*np.exp(-t/.03),p)
 for t0,g in((17.35,1),(17.62,.45),(82.55,1),(82.82,.45),(84.1,.6)): # тарелка с рыбой приземляется
     n=int(.25*SR);t=np.arange(n)/SR;put(int(t0*SR),g*(.9*np.sin(2*np.pi*(95-90*t)*t)*np.exp(-t/.05)+.12*np.sin(2*np.pi*2100*t)*np.exp(-t/.04)))
-for t0 in(7.72,8.75,9.62): # взмах камеры
+for t0 in(7.7,8.68,9.62): # взмах камеры
     n=int(.42*SR);t=np.linspace(0,1,n);put(int(t0*SR),.6*bp(R.normal(size=n),350,2400)*np.sin(np.pi*t)**2)
 for t0 in(29.35,30.68): # гудит телефон
     n=int(.62*SR);t=np.arange(n)/SR;put(int(t0*SR),.16*(np.sin(2*np.pi*148*t)+.5*np.sin(2*np.pi*296*t))*(.6+.4*np.sin(2*np.pi*24*t))*np.sin(np.pi*t/t[-1])**.5,.3)
