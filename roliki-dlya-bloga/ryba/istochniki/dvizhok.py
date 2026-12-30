@@ -23,16 +23,22 @@ def po_vremeni(P,a,b,n=26,vh=.12):
     C=krivaya(P,n) if len(P)>2 else np.linspace(P[0],P[1],40);s=np.r_[0,np.cumsum(np.hypot(*np.diff(C,axis=0).T))];s/=s[-1]
     u=np.linspace(0,1,400);v=np.where(u<vh,u*u/(2*vh),np.where(u>1-vh,1-vh-(1-u)**2/(2*vh),u-vh/2));v=v/v[-1]
     return np.c_[C,a+(b-a)*np.interp(s,v,u)]
-def oblast(k,cx,cy,rx,ry,pv=None,ugol=None,sdvig=None,volna=None,kraj=.4,sh=None):
+def tverd(gx,gy,w,k,tv,pol):
+    """твёрдые предметы (контуры tv) не гнутся: возле них движение сходит на нет на полосе pol"""
+    if not tv:return w
+    M=np.ones(w.shape,np.uint8);o=np.array([gx[0,0],gy[0,0]])
+    for P in tv:cv2.fillPoly(M,[np.round(np.array(P,float)*k-o).astype(np.int32)],0)
+    d=np.clip((cv2.distanceTransform(M,cv2.DIST_L2,5)-2)/(pol*k),0,1);return (w*d*d*(3-2*d)).astype(np.float32)
+def oblast(k,cx,cy,rx,ry,pv=None,ugol=None,sdvig=None,volna=None,kraj=.4,sh=None,tv=None,pol=40):
     """живой кусок рисунка: овал cx,cy,rx,ry (точки картинки), опора pv, поворот ugol(t) в градусах, сдвиг sdvig(t), волна (размах, длина, скорость, сила(t))"""
     K=1+kraj;x0,x1,y0,y1=[int(v*k) for v in(cx-rx*K,cx+rx*K,cy-ry*K,cy+ry*K)];x0,y0=max(0,x0),max(0,y0)
     if sh:x1,y1=min(x1,sh[1]),min(y1,sh[0])
     gy,gx=np.mgrid[y0:y1,x0:x1].astype(np.float32);d=np.hypot((gx/k-cx)/rx,(gy/k-cy)/ry);w=np.clip((K-d)/kraj,0,1);w=(w*w*(3-2*w)).astype(np.float32)
-    return dict(b=(x0,y0,x1,y1),gx=gx,gy=gy,w=w,k=k,pv=pv or(cx,cy),u=ugol,s=sdvig,v=volna)
-def kontur(k,P,kr,sh,pv,ugol=None,sdvig=None):
+    w=tverd(gx,gy,w,k,tv,pol);return dict(b=(x0,y0,x1,y1),gx=gx,gy=gy,w=w,k=k,pv=pv or(cx,cy),u=ugol,s=sdvig,v=volna)
+def kontur(k,P,kr,sh,pv,ugol=None,sdvig=None,tv=None,pol=14):
     """живой кусок по контуру P: внутри движется как твёрдый, на полосе kr вокруг плавно сходит на нет"""
     P=np.array(P,float)*k;kr=kr*k;x0,y0=np.maximum(0,P.min(0)-kr-2).astype(int);x1,y1=np.minimum([sh[1],sh[0]],P.max(0)+kr+2).astype(int);M=np.ones((y1-y0,x1-x0),np.uint8);cv2.fillPoly(M,[(P-[x0,y0]).astype(np.int32)],0)
-    w=np.clip(1-cv2.distanceTransform(M,cv2.DIST_L2,5)/kr,0,1);w=(w*w*(3-2*w)).astype(np.float32);gy,gx=np.mgrid[y0:y1,x0:x1].astype(np.float32);return dict(b=(x0,y0,x1,y1),gx=gx,gy=gy,w=w,k=k,pv=pv,u=ugol,s=sdvig,v=None)
+    w=np.clip(1-cv2.distanceTransform(M,cv2.DIST_L2,5)/kr,0,1);w=(w*w*(3-2*w)).astype(np.float32);gy,gx=np.mgrid[y0:y1,x0:x1].astype(np.float32);w=tverd(gx,gy,w,k,tv,pol);return dict(b=(x0,y0,x1,y1),gx=gx,gy=gy,w=w,k=k,pv=pv,u=ugol,s=sdvig,v=None)
 def ozhivit(A,al,Z,t):
     sm_=[]
     for z in Z:
@@ -299,3 +305,14 @@ class Pyatno:
         if R>=.999:return s.s.na(B,x,y,k,k,rot,p)
         if R<=.01:return
         h,w=s.q.shape;a=s.al(R);Spr(np.dstack([np.ones((h,w,3),np.float32)*s.c,a*255])).na(B,x,y,k,k,rot,p)
+
+class Detal:
+    """твёрдая деталь рисунка (крышка, ложка): вырезана по контуру, двигается целиком; под ней дорисовано то, что было закрыто"""
+    def __init__(s,P,al,K,pv,f,verh=None):
+        """P,al рисунок без фона (меняется на месте), K контур, pv опора, f(t) -> (поворот, dx, dy); выше линии verh под деталью пусто"""
+        h,w=al.shape;K=np.array(K,float);M=np.zeros((h,w),np.uint8);cv2.fillPoly(M,[np.round(K*16).astype(np.int32)],255,cv2.LINE_AA,4);m=M.astype(np.float32)/255
+        s.S=np.dstack([P*m[...,None],al*m]);s.pv,s.f=pv,f;D=cv2.dilate(M,np.ones((9,9),np.uint8));U=lambda x:cv2.inpaint(np.clip(x,0,255).astype(np.uint8),D,7,cv2.INPAINT_TELEA).astype(np.float32);F,Fa=U(P),U(al);a=np.where(D>0,Fa,al)
+        if verh is not None:a[(D>0)&(np.arange(h)[:,None]<verh)]=0
+        g=(D>0);P[g]=F[g]*(a[g]>0)[:,None];al[:]=a
+    def na(s,S,t):
+        u,dx,dy=s.f(t);M=cv2.getRotationMatrix2D(s.pv,-u,1);M[:,2]+=(dx,dy);W=cv2.warpAffine(s.S,M,(S.shape[1],S.shape[0]),flags=cv2.INTER_LINEAR);a=W[...,3:]/255;S*=1-a;S+=W;return S
