@@ -3,7 +3,7 @@ import cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from scipy.spatial import cKDTree
 import os
-H=os.path.dirname(os.path.abspath(__file__));ART=H+'/../art/'
+H=os.path.dirname(os.path.abspath(__file__));ART=os.environ.get('ART_R',H+'/../art/')
 INK=np.array([26,38,56],np.float32);OR=np.array([236,98,28],np.float32)
 sm=lambda t:np.clip(t,0,1)**3*(np.clip(t,0,1)*(np.clip(t,0,1)*6-15)+10)
 def noise(h,w,sc,seed):
@@ -23,24 +23,80 @@ def po_vremeni(P,a,b,n=26,vh=.12):
     C=krivaya(P,n) if len(P)>2 else np.linspace(P[0],P[1],40);s=np.r_[0,np.cumsum(np.hypot(*np.diff(C,axis=0).T))];s/=s[-1]
     u=np.linspace(0,1,400);v=np.where(u<vh,u*u/(2*vh),np.where(u>1-vh,1-vh-(1-u)**2/(2*vh),u-vh/2));v=v/v[-1]
     return np.c_[C,a+(b-a)*np.interp(s,v,u)]
+def oblast(k,cx,cy,rx,ry,pv=None,ugol=None,sdvig=None,volna=None,kraj=.4,sh=None):
+    """живой кусок рисунка: овал cx,cy,rx,ry (точки картинки), опора pv, поворот ugol(t) в градусах, сдвиг sdvig(t), волна (размах, длина, скорость, сила(t))"""
+    K=1+kraj;x0,x1,y0,y1=[int(v*k) for v in(cx-rx*K,cx+rx*K,cy-ry*K,cy+ry*K)];x0,y0=max(0,x0),max(0,y0)
+    if sh:x1,y1=min(x1,sh[1]),min(y1,sh[0])
+    gy,gx=np.mgrid[y0:y1,x0:x1].astype(np.float32);d=np.hypot((gx/k-cx)/rx,(gy/k-cy)/ry);w=np.clip((K-d)/kraj,0,1);w=(w*w*(3-2*w)).astype(np.float32)
+    return dict(b=(x0,y0,x1,y1),gx=gx,gy=gy,w=w,k=k,pv=pv or(cx,cy),u=ugol,s=sdvig,v=volna)
+def ozhivit(A,al,Z,t):
+    sm_=[]
+    for z in Z:
+        k=z['k'];dx=dy=0.
+        if z['u'] is not None or z['s'] is not None:
+            a=np.radians(z['u'](t)) if z['u'] else 0.;ox,oy=z['s'](t) if z['s'] else (0.,0.)
+            if abs(a)>1e-5 or abs(ox)+abs(oy)>1e-3:
+                X,Y=z['gx']-z['pv'][0]*k,z['gy']-z['pv'][1]*k;c,q=np.cos(a),np.sin(a);dx=c*X+q*Y-X-ox*k;dy=-q*X+c*Y-Y-oy*k
+        if z['v'] is not None:
+            R,l,v,f=z['v'];g=f(t)
+            if g>1e-3:dx=dx+R*k*g*np.sin(z['gy']/(l*k)*6.283+t*v)
+        if isinstance(dx,float) and isinstance(dy,float):continue
+        sm_.append((z,dx*z['w'],dy*z['w'] if not isinstance(dy,float) else np.zeros_like(z['w'])))
+    if not sm_:return A,al
+    A2,al2=A.copy(),al.copy()
+    # пересекающиеся куски складываем в одно смещение
+    H_,W_=al.shape;gr=[]
+    for z,dx,dy in sm_:
+        b=z['b'];g=[q for q in gr if not(b[2]<=q[0][0] or b[0]>=q[0][2] or b[3]<=q[0][1] or b[1]>=q[0][3])];L=[(z,dx,dy)]
+        for q in g:L+=q[1];gr.remove(q);b=(min(b[0],q[0][0]),min(b[1],q[0][1]),max(b[2],q[0][2]),max(b[3],q[0][3]))
+        gr.append((b,L))
+    for (x0,y0,x1,y1),L in gr:
+        my,mx=np.mgrid[y0:y1,x0:x1].astype(np.float32)
+        for z,dx,dy in L:
+            b=z['b'];S=(slice(b[1]-y0,b[3]-y0),slice(b[0]-x0,b[2]-x0));mx[S]+=dx;my[S]+=dy
+        A2[y0:y1,x0:x1]=cv2.remap(A,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);al2[y0:y1,x0:x1]=cv2.remap(al,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    return A2,al2
+class Predmet:
+    """вырезанный рисунок (RGBA), который двигается целиком: f(t) даёт None или (x,y,масштаб,поворот,плотность) в точках листа"""
+    fade=1;kon=1e9;nach=-1e9
+    def __init__(s,S,f,mnozh=False):s.S=S.astype(np.float32).copy();s.S[...,:3]*=s.S[...,3:]/255;s.f=f
+    def na(s,B,t):
+        g=s.f(t)
+        if g is None:return
+        x,y,k,a,p=g;h,w=s.S.shape[:2]
+        if p<=.003 or k<=.01:return
+        c,q=np.cos(np.radians(a))*k,np.sin(np.radians(a))*k;ex=abs(c)*w/2+abs(q)*h/2+3;ey=abs(q)*w/2+abs(c)*h/2+3;x0,y0,x1,y1=max(0,int(x-ex)),max(0,int(y-ey)),min(B.shape[1],int(x+ex)+1),min(B.shape[0],int(y+ey)+1)
+        if x1<=x0 or y1<=y0:return
+        S=s.S
+        if k<.5:
+            if not hasattr(s,'S2'):s.S2=cv2.resize(S,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA)
+            S=s.S2;c*=2;q*=2;w/=2;h/=2
+        W=cv2.warpAffine(S,np.float32([[c,-q,x-x0-c*w/2+q*h/2],[q,c,y-y0-q*w/2-c*h/2]]),(x1-x0,y1-y0),flags=cv2.INTER_LINEAR);R=B[y0:y1,x0:x1];R*=1-W[...,3:]/255*p;R+=W[...,:3]*p
+def pruzhina(t,a,d=.55):
+    """выскакивает с лёгким отскоком: 0 до a, потом 1"""
+    u=(t-a)/d
+    return 0. if u<=0 else float(1-np.exp(-5.2*u)*np.cos(8.2*u))
 class Sloy:
     """кусок листа: цвет, плотность контура, время контура и время краски"""
-    def __init__(s,x,y,a,col,T,w=.07,art=None,Tc=None,wc=.8,put=None,fade=None):
-        s.x,s.y,s.a,s.col,s.T,s.w,s.art,s.Tc,s.wc,s.put,s.fade=int(x),int(y),a,col,T,w,art,Tc,wc,put,fade
+    def __init__(s,x,y,a,col,T,w=.07,art=None,Tc=None,wc=.8,put=None,fade=None,zh=None,sdv=None):
+        s.x,s.y,s.a,s.col,s.T,s.w,s.art,s.Tc,s.wc,s.put,s.fade,s.zh,s.sdv=int(x),int(y),a,col,T,w,art,Tc,wc,put,fade,zh,sdv
         s.nach=float(T.min());s.kon=float(T[a>.05].max()+w) if (a>.05).any() else s.nach
         if art is not None:s.nach=min(s.nach,float(Tc.min()));s.kon=max(s.kon,float(Tc.max()+wc))
     def na(s,B,t):
         if t<s.nach:return
-        h,w=s.T.shape;X0,Y0=max(0,s.x),max(0,s.y);X1,Y1=min(B.shape[1],s.x+w),min(B.shape[0],s.y+h);q=(slice(Y0-s.y,Y1-s.y),slice(X0-s.x,X1-s.x));R=B[Y0:Y1,X0:X1]
+        h,w=s.T.shape;sx,sy=(s.x,s.y) if s.sdv is None else (s.x+int(s.sdv(t)[0]),s.y+int(s.sdv(t)[1]));X0,Y0=max(0,sx),max(0,sy);X1,Y1=min(B.shape[1],sx+w),min(B.shape[0],sy+h)
+        if X1<=X0 or Y1<=Y0:return
+        q=(slice(Y0-sy,Y1-sy),slice(X0-sx,X1-sx));R=B[Y0:Y1,X0:X1];ART_,AL_=s.art,s.a
+        if s.zh:ART_,AL_=ozhivit(s.art,s.a,s.zh,t)
         k=1. if s.fade is None else s.fade(t)
         if k<=0:return
-        i=np.clip((t-s.T[q])/s.w,0,1)*s.a[q]*k
+        i=np.clip((t-s.T[q])/s.w,0,1)*AL_[q]*k
         if s.art is not None:
-            c=np.clip((t-s.Tc[q])/s.wc,0,1);c=c*c*(3-2*c);A=s.art[q]
+            c=np.clip((t-s.Tc[q])/s.wc,0,1);c=c*c*(3-2*c);A=ART_[q]
             m=(c*k)[...,None];g=1-m*(1-A)
             if t<s.kon:g=g*(1-(c*(1-c)*.55*k)[...,None]*(1-A)) # мокрый край темнее
             R*=g;i=i*(1-c)
-        i=i[...,None];R*=1-i;R+=i*s.col
+        i=i[...,None];R*=1-i;R+=i*(s.col[q] if s.col.ndim>1 else s.col)
 def shtrih(P,a,b,w=9,col=INK,ruka=True,seed=1,vh=.12):
     """линия маркером: P точки в координатах листа"""
     C=po_vremeni(P,a,b,vh=vh);m=int(w*2+6);x0,y0=np.floor(C[:,:2].min(0)-m).astype(int);x1,y1=np.ceil(C[:,:2].max(0)+m).astype(int);W,Hh=x1-x0,y1-y0;k=3
@@ -76,7 +132,7 @@ def zagruz(f,k,crop=None):
     A=cv2.cvtColor(cv2.imread(ART+f if '/' not in f else f),cv2.COLOR_BGR2RGB)
     if crop:A=A[crop[1]:crop[1]+crop[3],crop[0]:crop[0]+crop[2]]
     return A
-def risunok(A,k,x,y,gruppy,zad=.55,wc=.85,rasb=900,ruka=True,seed=3,fade=None,shum=.5):
+def risunok(A,k,x,y,gruppy,zad=.55,wc=.85,rasb=900,ruka=True,seed=3,fade=None,shum=.5,zh=None):
     """A картинка RGB, k масштаб, x,y место на листе, gruppy: [(маска или None, [точки в пикселях картинки], начало, конец)]"""
     h,w=int(A.shape[0]*k),int(A.shape[1]*k);S=cv2.resize(A,(w,h),interpolation=cv2.INTER_AREA);G=cv2.cvtColor(S,cv2.COLOR_RGB2GRAY)
     bh=cv2.morphologyEx(G,cv2.MORPH_BLACKHAT,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17))).astype(np.float32)
@@ -90,7 +146,12 @@ def risunok(A,k,x,y,gruppy,zad=.55,wc=.85,rasb=900,ruka=True,seed=3,fade=None,sh
         put.append(C+np.array([x,y,0]))
     Tb=cv2.GaussianBlur(T.astype(np.float32),(0,0),38/d);N=noise(hh,ww,[150/d,50/d,18/d],seed)
     up=lambda v:cv2.resize(v.astype(np.float32),(ww*d,hh*d),interpolation=cv2.INTER_CUBIC)[:h,:w]
-    s=Sloy(x,y,al,INK,up(T),.16,art=np.clip(S.astype(np.float32)/250,0,1),Tc=up(Tb+zad+(N-.35)*shum),wc=wc,fade=fade);s.puti=put if ruka else [];return s
+    s=Sloy(x,y,al,INK,up(T),.16,art=np.clip(S.astype(np.float32)/250,0,1),Tc=up(Tb+zad+(N-.35)*shum),wc=wc,fade=fade,zh=[oblast(k,*z[:4],sh=(h,w),**z[4]) for z in zh] if zh else None);s.puti=put if ruka else [];return s
+def mazok(S,k,x,y,P,a,b,ruka=True,w=.08,rasb=0,fade=None,sdv=None,vh=.12):
+    """S рисунок RGBA, левый верхний угол x,y, P путь в точках рисунка: проявляется вслед за рукой"""
+    S=cv2.resize(S,None,fx=k,fy=k,interpolation=cv2.INTER_AREA).astype(np.float32);h,w_=S.shape[:2];C=po_vremeni(np.array(P,float)*k,a,b,vh=vh);gy,gx=np.mgrid[0:h:3,0:w_:3];D,i=cKDTree(C[:,:2]).query(np.c_[gx.ravel(),gy.ravel()])
+    T=(C[i,2]+(D/rasb if rasb else 0)).reshape(gx.shape).astype(np.float32);T=cv2.resize(T,(gx.shape[1]*3,gx.shape[0]*3),interpolation=cv2.INTER_LINEAR)[:h,:w_]
+    return Sloy(x,y,S[...,3]/255,S[...,:3],T,w,put=C+np.array([x,y,0]) if ruka else None,fade=fade,sdv=sdv)
 def bumaga(h,w,seed=9):
     r=np.random.default_rng(seed);n=cv2.GaussianBlur(r.normal(size=(h,w)).astype(np.float32),(0,0),1.1);f=noise(h,w,[420,160],seed)
     v=1+n*.016-f*.012;return np.clip(np.array([253,251,246],np.float32)*v[...,None],0,255).astype(np.float32)
@@ -110,9 +171,13 @@ def sdelat_ruku():
     R=O[:2048,:2048];A=al[...,None];R[...,:3]=R[...,:3]*(1-A)+im[...,:3]*A;R[...,3]=R[...,3]*(1-al)+al*255
     k=.5;O[...,:3]*=O[...,3:]/255;O=cv2.resize(O,None,fx=k,fy=k,interpolation=cv2.INTER_AREA);return O,(258*k+1,1493*k-2)
 class Ruka:
-    def __init__(s,k=.40):
+    def __init__(s,k=.34):
         s.O,s.tip=sdelat_ruku();s.k=k*2/1.0*.92;h,w=s.O.shape[:2];s.sh=cv2.GaussianBlur(cv2.resize(s.O[...,3]/255,(w//4,h//4),interpolation=cv2.INTER_AREA),(0,0),7)
-    def na(s,I,x,y,lift):
-        k=s.k*(1+.025*lift);g=np.radians(np.interp(x,[0,1920],[4,-5])+lift*1.5);c,q=np.cos(g)*k,np.sin(g)*k;M=lambda f,dx,dy:np.array([[c*f,-q*f,x+dx-(c*s.tip[0]-q*s.tip[1])],[q*f,c*f,y+dy-(q*s.tip[0]+c*s.tip[1])]],np.float32)
-        sh=cv2.warpAffine(s.sh,M(4,16+26*lift,20+34*lift),(1920,1080),flags=cv2.INTER_LINEAR);I*=1-sh[...,None]*(.24-.09*lift)*np.array([1,.93,.85],np.float32)
-        R=cv2.warpAffine(s.O,M(1,0,-lift*16),(1920,1080),flags=cv2.INTER_LINEAR);I*=1-R[...,3:]/255;I+=R[...,:3]
+    def na(s,I,x,y,lift,lev=False):
+        """lev: левая рука входит слева; чем дальше тянуться, тем круче рука уходит вниз"""
+        if not hasattr(s,'Ol'):s.Ol=s.O[:,::-1].copy();s.shl=s.sh[:,::-1].copy()
+        O,Sh,tx,zn=(s.Ol,s.shl,s.O.shape[1]-1-s.tip[0],-1) if lev else (s.O,s.sh,s.tip[0],1);ty=s.tip[1]
+        X=1920-x if lev else x;g=zn*np.radians(np.interp(X,[250,900,1900],[34,20,-3])+lift*1.5);k=s.k*(1+.025*lift);c,q=np.cos(g)*k,np.sin(g)*k
+        M=lambda f,dx,dy:np.array([[c*f,-q*f,x+dx-(c*tx-q*ty)],[q*f,c*f,y+dy-(q*tx+c*ty)]],np.float32)
+        sh=cv2.warpAffine(Sh,M(4,16+26*lift,20+34*lift),(1920,1080),flags=cv2.INTER_LINEAR);I*=1-sh[...,None]*(.24-.09*lift)*np.array([1,.93,.85],np.float32)
+        R=cv2.warpAffine(O,M(1,0,-lift*16),(1920,1080),flags=cv2.INTER_LINEAR);I*=1-R[...,3:]/255;I+=R[...,:3]
